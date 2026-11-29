@@ -911,9 +911,6 @@
         <item quantity="other">Uji coba %1$d hari, lalu %2$s per tahun. Diperpanjang otomatis.</item>
     </plurals>
     <!-- [ÇEVİRİ GEREKLİ] -->
-    <plurals name="paywall_anchor">
-        <item quantity="other">52 minggu seharga %d pass mingguan</item>
-    </plurals>
     <!-- [ÇEVİRİ GEREKLİ] -->
     <plurals name="limit_body">
         <item quantity="other">Tanpa Pro Anda memutuskan %d file per hari. Hitungan mulai lagi besok; pembersihan manual di Alat selalu terbuka.</item>
@@ -1193,4 +1190,137 @@
     <plurals name="watch_notif_similar_title">
         <item quantity="other">%d foto mirip baru</item>
     </plurals>
+
+    <!-- Faz 3B-2 Bad shots and photo types -->
+    <!-- [ÇEVİRİ GEREKLİ] Faz 3B-2 Bad shots and photo types: draft translation, needs a native review -->
+    <string name="review_position">%1$d / %2$d foto</string>
+    <string name="review_keep">Simpan</string>
+    <string name="review_trash">Ke Sampah</string>
+    <string name="review_keep_if_meant">Simpan jika memang disengaja.</string>
+    <string name="review_keep_if_needed">Simpan jika masih perlu.</string>
+    <string name="review_important">Mungkin dokumen penting.</string>
+    <string name="review_blurry">Tampak buram</string>
+    <string name="review_dark">Tampak gelap</string>
+    <string name="review_document">Dokumen atau struk</string>
+    <string name="review_meme">Tangkapan layar atau meme</string>
+    <string name="review_no_bulk">Tak ada hapus massal di sini; kamu memutuskan tiap foto.</string>
+    <string name="review_all_done">Semua selesai di sini</string>
+    <string name="review_done">Selesai</string>
+    <string name="review_move_failed">Foto ini tak bisa dipindah.</string>
+    <string name="review_bad_title">Buram dan gelap</string>
+    <string name="types_entry">Jenis foto</string>
+    <string name="types_title">Urusan kerja di galerimu</string>
+    <string name="types_body">Bukan kenangan, foto untuk urusan. Lebih dari 30 hari.</string>
+    <string name="types_documents">Foto dokumen dan struk</string>
+    <string name="types_screenshots">Tangkapan layar</string>
+    <string name="types_memes">Tangkapan dan meme</string>
+    <string name="types_important_note">mungkin dokumen penting</string>
+    <string name="types_note_ai">Jenis dipilah oleh AI di perangkat. Kutunjukkan satu per satu; yang mirip kartu identitas atau uang akan kuberi peringatan.</string>
+    <string name="types_show">Tampilkan satu per satu</string>
+    <string name="similar_eyes_closed">mata tertutup</string>
+    <string name="similar_eyes_open">mata terbuka</string>
+    <string name="plan_group_bad_shot">Foto buram dan gelap</string>
+    <string name="reason_bad_shot">Tampak buram atau gelap</string>
+    <string name="plan_group_photo_type">Foto dokumen dan meme</string>
+    <string name="reason_photo_type">Tampak seperti dokumen atau meme</string>
+    <plurals name="review_decisions_left">
+        <item quantity="other">Sisa %d keputusan hari ini</item>
+    </plurals>
+    <plurals name="types_photo_count">
+        <item quantity="other">%d foto</item>
+    </plurals>
+
+    <!-- Faz 3C Personal Plan -->
+    <!-- [ÇEVİRİ GEREKLİ] Faz 3C Personal Plan: draft translation, needs a native review -->
+    <string name="plan_title">Rencana pribadi</string>
+    <string name="plan_tools_sub">Urutan paling ringan menuju targetmu</string>
+    <string name="plan_question">Butuh ruang berapa?</string>
+    <string name="plan_now">Sekarang %1$s penuh, %2$s kosong. Kususun urutan paling ringan.</string>
+    <string name="plan_below">Turun di bawah %1$s</string>
+    <string name="plan_found_label">DENGAN YANG KUTEMUKAN</string>
+    <string name="plan_enough">Cukup untuk %1$s</string>
+    <string name="plan_not_enough">Dengan temuanku paling banyak %1$s</string>
+    <string name="plan_total">Total bisa %1$s; %2$s di antaranya tanpa menghapus apa pun.</string>
+    <string name="plan_build">Susun rencanaku</string>
+    <string name="plan_footer">Rencana ini saran; kamu menyetujui tiap langkah. Tak ada data yang keluar dari ponsel.</string>
+    <string name="plan_goal">Target %1$s</string>
+    <string name="plan_learning">Masih belajar: %1$d dari %2$d keputusan. Sampai saat itu urutannya sama untuk semua.</string>
+    <string name="plan_step_no_loss">Sisa dan salinan</string>
+    <string name="plan_step_done_title">Selesai</string>
+    <string name="plan_step_done">Selesai. Tak ada yang hilang.</string>
+    <string name="plan_reason_no_loss">Tak ada milikmu yang hilang.</string>
+    <string name="plan_reason_without_deleting">Dapat ruang tanpa menghapus; karena itu di awal.</string>
+    <string name="plan_reason_best_stays">Yang terbaik tiap grup tetap.</string>
+    <string name="plan_reason_you_delete">Sebagian besar kamu hapus; kutaruh di depan.</string>
+    <string name="plan_reason_you_keep">Sebagian besar kamu simpan; kutaruh di akhir.</string>
+    <string name="plan_reason_old">Lebih dari setahun; kamu putuskan tiap satu.</string>
+    <string name="plan_reason_your_call">Kamu putuskan tiap satu.</string>
+    <string name="plan_next">Langkah berikutnya: %1$s</string>
+    <string name="plan_reached">Target tercapai.</string>
+    <string name="plan_free_footer">Rencana terbuka untuk semua. Tanpa langkah PRO paling banyak %1$s.</string>
+    <string name="plan_free_enough">Targetmu tercapai tanpa PRO juga.</string>
+    <string name="plan_change">Ubah target</string>
+    <string name="filters_tools">Filter siap pakai</string>
+    <string name="filters_tools_sub">Jenis, sumber, tanggal, ukuran</string>
+    <string name="filters_label">FILTER SIAP PAKAI</string>
+    <string name="filters_pick">Pilih yang ingin dilihat.</string>
+    <string name="filters_counting">Menghitung…</string>
+    <string name="filters_shortcuts">PINTASAN</string>
+    <string name="filters_preset_screenshots">Tangkapan layar tahun lalu</string>
+    <string name="filters_preset_whatsapp">Video besar dari WhatsApp</string>
+    <string name="filters_preset_downloads">Unduhan lebih dari setahun</string>
+    <string name="filters_row_type">JENIS</string>
+    <string name="filters_row_source">SUMBER</string>
+    <string name="filters_row_date">TANGGAL</string>
+    <string name="filters_row_size">UKURAN</string>
+    <string name="filter_photo">Foto</string>
+    <string name="filter_video">Video</string>
+    <string name="filter_screenshot">Tangkapan layar</string>
+    <string name="filter_downloaded">Diunduh</string>
+    <string name="filter_audio">Audio</string>
+    <string name="filter_document">Dokumen</string>
+    <string name="filter_camera">Kamera</string>
+    <string name="filter_whatsapp">WhatsApp</string>
+    <string name="filter_other_apps">Aplikasi lain</string>
+    <string name="filter_downloads">Unduhan</string>
+    <string name="filter_this_year">Tahun ini</string>
+    <string name="filter_last_year">Tahun lalu</string>
+    <string name="filter_older_6m">Lebih dari 6 bulan</string>
+    <string name="filter_older_1y">Lebih dari setahun</string>
+    <string name="filters_footer">Menampilkan bukan menghapus; kamu memilih di layar berikutnya.</string>
+    <string name="learned_link">Yang kupelajari</string>
+    <string name="learned_title">Yang kupelajari dari keputusanmu</string>
+    <string name="learned_body">Hanya mengubah urutan. Tak pernah melewati persetujuan.</string>
+    <string name="learned_row">dihapus %1$d / %2$d</string>
+    <string name="learned_footer">Angka ini tetap di ponsel ini. Yang kamu hapus di depan, yang kamu simpan di akhir.</string>
+    <string name="learned_reset">Atur ulang yang kupelajari</string>
+    <plurals name="filters_match">
+        <item quantity="other">%d file cocok</item>
+    </plurals>
+    <plurals name="filters_show">
+        <item quantity="other">Tampilkan %d file</item>
+    </plurals>
+
+    <!-- Sales optimization -->
+    <!-- [ÇEVİRİ GEREKLİ] Sales optimization: draft translation, needs a native review -->
+    <string name="paywall_other_option">Opsi lain: sekali bayar</string>
+    <string name="offer_label">SEKALI SAJA</string>
+    <string name="offer_title">Tahun pertama %1$s. Lalu %2$s per tahun.</string>
+    <string name="offer_accept">Ambil Pro · %1$s</string>
+    <string name="offer_decline">Tidak, terima kasih</string>
+    <string name="trial_channel">Akun</string>
+    <string name="trial_reminder_title">Masa uji cobamu berakhir besok</string>
+    <string name="trial_reminder_body">Jika tak ingin lanjut, batalkan di Google Play > Langganan.</string>
+    <string name="pro_total_cleared">Sejauh ini: %1$s</string>
+    <!-- Faz 3C -->
+    <!-- [ÇEVİRİ GEREKLİ] Faz 3C: draft translation, needs a native review -->
+    <string name="plan_nothing_yet">Belum ada yang bisa dibersihkan. Pindai ponselmu dulu.</string>
+
+    <!-- Faz 3A-2 -->
+    <!-- [ÇEVİRİ GEREKLİ] Faz 3A-2: draft translation, needs a native review -->
+    <string name="video_progress_note_screen">Biarkan layar ini terbuka: keluar dari aplikasi akan menghentikannya, salinan yang selesai tetap ada. Aku juga berhenti jika ponsel panas atau baterai lemah.</string>
+
+    <!-- Faz 3A-1 -->
+    <!-- [ÇEVİRİ GEREKLİ] Faz 3A-1: draft translation, needs a native review -->
+    <string name="watch_kind_decreased">berkurang %s</string>
 </resources>

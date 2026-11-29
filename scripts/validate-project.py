@@ -524,9 +524,26 @@ if "moveShrunkOriginalToTrash" not in video_repo_src:
     errors.append("an approved original must go to the Trash (moveShrunkOriginalToTrash)")
 service_src = read("app/src/main/java/com/mrzekai/depoakilli/video/VideoCompressionService.kt")
 for expected in ("override fun onTimeout(startId: Int, fgsType: Int)", "FOREGROUND_SERVICE_TYPE_MEDIA_PROCESSING",
-                 "FOREGROUND_SERVICE_TYPE_DATA_SYNC", "fun startFromUserTap(", "VideoQueue.block("):
+                 "FOREGROUND_SERVICE_TYPE_DATA_SYNC", "fun startFromUserTap(", "ShrinkRound.run("):
     if expected not in service_src:
         errors.append(f"missing video service invariant: {expected}")
+if "VideoQueue.block(" not in read("app/src/main/java/com/mrzekai/depoakilli/video/ShrinkRound.kt"):
+    errors.append("a shrinking round must stop on low battery or a hot phone (VideoQueue.block)")
+# Task 2.4: VIDEO_COMPRESSION_FGS. Off: no service starts (the round runs only
+# on the open shrinking screen) and the manifest declares no foreground service.
+run_mode_src = read("app/src/main/java/com/mrzekai/depoakilli/video/VideoRunMode.kt")
+fgs_match = re.search(r"const val VIDEO_COMPRESSION_FGS = (true|false)", run_mode_src)
+if not fgs_match:
+    errors.append("VideoRunMode.VIDEO_COMPRESSION_FGS switch is missing")
+if "if (!VideoRunMode.VIDEO_COMPRESSION_FGS) {" not in service_src or service_src.index("if (!VideoRunMode.VIDEO_COMPRESSION_FGS) {") > service_src.index("ContextCompat.startForegroundService("):
+    errors.append("startFromUserTap must check VIDEO_COMPRESSION_FGS before starting the service")
+fgs_on = bool(fgs_match) and fgs_match.group(1) == "true"
+if fgs_on and 'android:foregroundServiceType="dataSync|mediaProcessing"' not in manifest:
+    errors.append("VIDEO_COMPRESSION_FGS is on: the video service must declare dataSync|mediaProcessing")
+if not fgs_on:
+    kept = [m for m in re.findall(r'<uses-permission[^>]*android\.permission\.FOREGROUND_SERVICE[^>]*>', manifest) if 'tools:node="remove"' not in m]
+    if kept or "VideoCompressionService" in manifest or 'android.permission.FOREGROUND_SERVICE" tools:node="remove"' not in manifest:
+        errors.append("VIDEO_COMPRESSION_FGS is off: no video service, and FOREGROUND_SERVICE removed with tools:node=\"remove\" (libraries add it)")
 starters = []
 for kt in (ROOT / "app/src/main/java").rglob("*.kt"):
     if "startFromUserTap(" in kt.read_text(encoding="utf-8") and kt.name != "VideoCompressionService.kt":
@@ -539,7 +556,7 @@ for expected in ("MIN_VIDEO_BYTES = 100_000_000L", "MIN_GAIN_RATIO = 0.40", "MAX
                  "MAX_OUTPUT_RATIO = 0.70", "EXPIRE_MILLIS = 7L * 24L * 60L * 60L * 1000L", "fun canApprove(playedSmallCopy: Boolean)"):
     if expected not in video_rules_src:
         errors.append(f"missing video shrinking rule: {expected}")
-if "com.mrzekai.depoakilli.video.VideoCompressionService" not in manifest and ".video.VideoCompressionService" not in manifest:
+if fgs_on and "com.mrzekai.depoakilli.video.VideoCompressionService" not in manifest and ".video.VideoCompressionService" not in manifest:
     errors.append("the video shrinking service must be declared")
 lossless = re.compile(r"(lossless|kayıpsız|kalite kaybı yok|no quality loss|without quality loss|yapay zek|\bAI\b)", re.IGNORECASE)
 for res_dir in (ROOT / "app/src/main/res").glob("values*"):
@@ -592,6 +609,14 @@ thresholds_src = read("app/src/main/java/com/mrzekai/depoakilli/data/CleaningThr
 for expected in ("const val SIMILAR_COSINE_MIN", "const val DHASH_MAX_DISTANCE", "const val WATCH_NEW_SIMILAR_COUNT = 20"):
     if expected not in thresholds_src:
         errors.append(f"missing similar-photo threshold: {expected}")
+# Faz 3B-2: face and label models come with Google Play services (small app);
+# a failed model call leaves the photo unmeasured instead of "no face".
+if 'android:name="com.google.mlkit.vision.DEPENDENCIES"' not in read("app/src/main/AndroidManifest.xml") or 'android:value="face,ica"' not in read("app/src/main/AndroidManifest.xml"):
+    errors.append("ML Kit models must be declared for Play services (com.google.mlkit.vision.DEPENDENCIES = face,ica)")
+if "play-services-mlkit-face-detection" not in read("gradle/libs.versions.toml") or "play-services-mlkit-image-labeling" not in read("gradle/libs.versions.toml"):
+    errors.append("use the Play services ML Kit models, not the bundled ones (~14 MB larger download)")
+if "!eyes.isNaN()" not in read("app/src/main/java/com/mrzekai/depoakilli/photo/SimilarFinder.kt"):
+    errors.append("a face model that could not run must not mark a photo as having no face")
 model = ROOT / "app/src/main/assets/models/similar_embedder.tflite"
 if not model.is_file():
     errors.append("the similar-photo model must be bundled (assets/models/similar_embedder.tflite)")
@@ -599,6 +624,54 @@ else:
     import hashlib
     if hashlib.sha256(model.read_bytes()).hexdigest() != "bbbb4c51a55a53905af1daec995ca1aae355046f8839bb8c9f5ce9271394bc40":
         errors.append("assets/models/similar_embedder.tflite is not the measured MediaPipe mobilenet_v3_small embedder")
+# Faz 3B-2: closed eyes only inside similar groups (never "delete the
+# closed-eye photo" on its own); bad shots and types only one by one, never in
+# a bulk approval, never a Pro gain row; each behind its switch.
+finder_src = read("app/src/main/java/com/mrzekai/depoakilli/photo/SimilarFinder.kt")
+if "for (i in clusters.flatten())" not in finder_src or finder_src.count("models.eyesOpen(") != 1:
+    errors.append("the face model runs only on photos inside similar groups")
+for expected in ("if (!BAD_SHOTS_ON) emptyList()", "if (!TYPES_ON) emptyList()", "PhotoReviewRules.TYPE_MIN_AGE_MILLIS"):
+    if expected not in finder_src:
+        errors.append(f"missing photo review invariant: {expected}")
+if "BAD_SHOTS_AVAILABLE" not in pro_gain_src or "PHOTO_TYPES_AVAILABLE" not in pro_gain_src:
+    errors.append("BAD_SHOTS_AVAILABLE and PHOTO_TYPES_AVAILABLE switches are required")
+if "BAD_SHOT" in pro_gain_src.split("enum class Kind")[1].split("}")[0] or "PHOTO_TYPE" in pro_gain_src.split("enum class Kind")[1].split("}")[0]:
+    errors.append("bad shots and photo types never add a Pro gain row")
+review_src = read("app/src/main/java/com/mrzekai/depoakilli/ui/photo/PhotoReviewScreens.kt")
+if "repo.trashReviewed(current)" not in review_src or "forEach" in review_src.split("fun PhotoReviewScreen")[1].split("fun reviewTitle")[0]:
+    errors.append("bad shots and typed photos are decided one at a time, never in bulk")
+
+# Faz 3C Personal Plan: open to everyone, rules and statistics only, never
+# deletes, never skips an approval, chips instead of free text, no "AI /
+# assistant" wording, no internet permission.
+plan_src = read("app/src/main/java/com/mrzekai/depoakilli/plan/PersonalPlan.kt")
+for expected in ("const val LEARN_MIN_DECISIONS = 20", "val learned: Boolean get() = totalDecisions >= PreferenceRules.LEARN_MIN_DECISIONS"):
+    if expected not in plan_src:
+        errors.append(f"missing Personal Plan rule: {expected}")
+for plan_file in (ROOT / "app/src/main/java/com/mrzekai/depoakilli/plan").rglob("*.kt"):
+    plan_file_src = plan_file.read_text(encoding="utf-8")
+    for forbidden in ("moveToTrash", "delete(", "emptyTrash", "TensorFlow", "mediapipe", "mlkit"):
+        if forbidden in plan_file_src:
+            errors.append(f"plan/{plan_file.name}: the plan only orders and explains ({forbidden})")
+for ui_file in (ROOT / "app/src/main/java/com/mrzekai/depoakilli/ui/plan").rglob("*.kt"):
+    if "TextField" in ui_file.read_text(encoding="utf-8"):
+        errors.append(f"ui/plan/{ui_file.name}: ready-made filters use chips, no free-text box")
+if "const val PERSONAL_PLAN_AVAILABLE" not in pro_gain_src:
+    errors.append("PERSONAL_PLAN_AVAILABLE switch is required")
+for surface in ("app/src/main/java/com/mrzekai/depoakilli/ui/DeviceCenterScreen.kt", "app/src/main/java/com/mrzekai/depoakilli/ui/SettingsScreen.kt"):
+    if "PERSONAL_PLAN_AVAILABLE" not in read(surface):
+        errors.append(f"{surface}: the Personal Plan entry must sit behind its switch")
+plan_words = re.compile(r"[Yy]apay zek|\bAI\b|\bIA\b|\bKI\b|\bИИ\b|الذكاء|kecerdasan|[Aa]sistan|[Aa]ssistant|[Aa]sistente|[Aa]ssistente|[Aa]ssistent|[Аа]ссистент|مساعد")
+for res_dir in (ROOT / "app/src/main/res").glob("values*"):
+    strings_file = res_dir / "strings.xml"
+    if not strings_file.exists():
+        continue
+    for match in re.finditer(r'<(string|plurals) name="((?:plan|filters?|learned)_[a-z_0-9]+)"[^>]*>(.*?)</\1>', strings_file.read_text(encoding="utf-8"), re.S):
+        if plan_words.search(match.group(3)):
+            errors.append(f"{res_dir.name}/{match.group(2)}: the Personal Plan is rules and statistics, not 'AI' or an assistant")
+if 'android.permission.INTERNET" tools:node="remove"' not in manifest:
+    errors.append("the app needs no internet: INTERNET must be removed from the merged manifest")
+
 # The app itself makes no network call (Faz 3B/3C).
 for kt in (ROOT / "app/src/main/java").rglob("*.kt"):
     kt_src = kt.read_text(encoding="utf-8")
@@ -606,7 +679,7 @@ for kt in (ROOT / "app/src/main/java").rglob("*.kt"):
         if forbidden in kt_src:
             errors.append(f"{kt.name}: no network library or call in the app ({forbidden})")
 ai_words = re.compile(r"[Yy]apay zek|\bAI\b|\bIA\b|\bKI\b|\bИИ\b|الذكاء الاصطناعي|kecerdasan buatan")
-AI_ALLOWED = {"similar_note_ai"}
+AI_ALLOWED = {"similar_note_ai", "types_note_ai"}
 for res_dir in (ROOT / "app/src/main/res").glob("values*"):
     strings_file = res_dir / "strings.xml"
     if not strings_file.exists():
@@ -615,9 +688,47 @@ for res_dir in (ROOT / "app/src/main/res").glob("values*"):
         if ai_words.search(match.group(3)) and match.group(2) not in AI_ALLOWED:
             errors.append(f"{res_dir.name}/{match.group(2)}: 'AI' only where a model really runs")
 
-# No paywall opens by itself: only the openPaywall() taps set it.
-if read("app/src/main/java/com/mrzekai/depoakilli/ui/CleanerApp.kt").count("paywallOpen = true") != 1:
-    errors.append("the paywall must open only through openPaywall() (user taps)")
+# The paywall opens through openPaywall() only: from the user's taps, plus
+# exactly one self-opening call (Sales S1) that checks the measured 2 GB gain
+# (Estimate.qualifies) and the once-only flag.
+cleaner_app_src = read("app/src/main/java/com/mrzekai/depoakilli/ui/CleanerApp.kt")
+if cleaner_app_src.count("paywallOpen = true") != 1:
+    errors.append("the paywall must open only through openPaywall()")
+# Fable review: the datatransport CCT backend (the only network sender of
+# Google's usage logs) is unregistered; INTERNET stays removed.
+manifest_src_dt = read("app/src/main/AndroidManifest.xml")
+if 'android:name="backend:com.google.android.datatransport.cct.CctBackendFactory"\n                tools:node="remove"' not in manifest_src_dt:
+    errors.append("unregister the datatransport CCT backend in the manifest (tools:node=remove)")
+if "bundled ML Kit" in manifest_src_dt:
+    errors.append("the manifest comment still says bundled ML Kit (models come from Play services)")
+# Fable review (Storage Watch): a crossed level is saved only after its notice
+# went out or was held; small kind rows hidden; a decrease is said in words.
+watch_worker_src = read("app/src/main/java/com/mrzekai/depoakilli/watch/WatchWorker.kt")
+if "WatchRules.committedThreshold(snapshot.threshold, nextThreshold, crossed, delivered)" not in watch_worker_src or "threshold = nextThreshold" in watch_worker_src:
+    errors.append("the watch must save a crossed level only once its notice was sent or deferred")
+if "WatchRules.visibleKindRows(growth)" not in read("app/src/main/java/com/mrzekai/depoakilli/ui/watch/WatchScreens.kt") or "R.string.watch_kind_decreased" not in read("app/src/main/java/com/mrzekai/depoakilli/ui/watch/WatchScreens.kt"):
+    errors.append("watch kind rows: hide rows under 50 MB and say a decrease in words")
+if ".setColor(BRAND_COLOR)" not in read("app/src/main/java/com/mrzekai/depoakilli/watch/WatchNotifier.kt") or "0xFF0B4A25" not in read("app/src/main/java/com/mrzekai/depoakilli/watch/WatchNotifier.kt"):
+    errors.append("watch notices use the brand colour #0B4A25")
+# Converted (Fable review): the once-only flag is set only when the paywall
+# really opens, checked after every successful cleanup, on the Pro-only gain.
+if (cleaner_app_src.count("SalesRules.autoPaywall(") != 1
+        or "alreadyShown = state.freeTier.autoPaywallShown" not in cleaner_app_src
+        or "proEstimate.proOnlyBytes" not in cleaner_app_src
+        or cleaner_app_src.count("viewModel.markAutoPaywallShown()") != 1):
+    errors.append("only one self-opening paywall (S1): once, after a successful cleanup, with 2 GB+ that only Pro can clear")
+sales_src = read("app/src/main/java/com/mrzekai/depoakilli/pro/SalesRules.kt")
+for expected in ("!isPro && proOnlyBytes >= ProGainEstimator.PRO_MIN_GAIN_BYTES && !alreadyShown", "!isPro && offerAvailable && trialEligible && !alreadyShown",
+                 "const val REMINDER_BEFORE_MILLIS = DAY_MILLIS", "autoRenewing && nowMillis < trialEndMillis"):
+    if expected not in sales_src:
+        errors.append(f"missing sales rule: {expected}")
+for sales_word in ("son şans", "yalnız bugün", "last chance", "only today", "CountDownTimer"):
+    if sales_word.lower() in read("app/src/main/java/com/mrzekai/depoakilli/ui/pro/SalesScreens.kt").lower():
+        errors.append(f"SalesScreens.kt: no countdown or 'last chance' ({sales_word})")
+for res_dir in (ROOT / "app/src/main/res").glob("values*"):
+    for match in re.finditer(r'<string name="(offer_[a-z_]+|trial_[a-z_]+)">(.*?)</string>', (res_dir / "strings.xml").read_text(encoding="utf-8")):
+        if re.search(r"(?i)son şans|yalnız bugün|last chance|only today|countdown|\d+:\d\d", match.group(2)):
+            errors.append(f"{res_dir.name}/{match.group(1)}: no countdown or 'last chance' wording")
 
 for billing_file in (ROOT / "app/src/main/java/com/mrzekai/depoakilli/billing").rglob("*.kt"):
     if re.search(r'"[^"]*(\$|USD|€|₺)\s?\d', billing_file.read_text(encoding="utf-8")):

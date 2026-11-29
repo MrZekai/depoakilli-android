@@ -962,10 +962,6 @@
         <item quantity="other">%1$d Tage Testzeitraum, dann %2$s pro Jahr. Verlängert sich automatisch.</item>
     </plurals>
     <!-- [ÇEVİRİ GEREKLİ] -->
-    <plurals name="paywall_anchor">
-        <item quantity="one">52 Wochen zum Preis von %d Wochenpass</item>
-        <item quantity="other">52 Wochen zum Preis von %d Wochenpässen</item>
-    </plurals>
     <!-- [ÇEVİRİ GEREKLİ] -->
     <plurals name="limit_body">
         <item quantity="one">Ohne Pro entscheiden Sie über %d Datei pro Tag. Der Zähler beginnt morgen neu; Aufräumen von Hand unter Werkzeuge ist immer möglich.</item>
@@ -1269,4 +1265,141 @@
         <item quantity="one">%d neues ähnliches Foto</item>
         <item quantity="other">%d neue ähnliche Fotos</item>
     </plurals>
+
+    <!-- Faz 3B-2 Bad shots and photo types -->
+    <!-- [ÇEVİRİ GEREKLİ] Faz 3B-2 Bad shots and photo types: draft translation, needs a native review -->
+    <string name="review_position">%1$d / %2$d Fotos</string>
+    <string name="review_keep">Behalten</string>
+    <string name="review_trash">In den Papierkorb</string>
+    <string name="review_keep_if_meant">Behalte es, wenn es Absicht war.</string>
+    <string name="review_keep_if_needed">Behalte es, wenn du es noch brauchst.</string>
+    <string name="review_important">Könnte ein wichtiges Dokument sein.</string>
+    <string name="review_blurry">Wirkt unscharf</string>
+    <string name="review_dark">Wirkt dunkel</string>
+    <string name="review_document">Dokument oder Beleg</string>
+    <string name="review_meme">Bildschirmfoto oder Meme</string>
+    <string name="review_no_bulk">Hier gibt es kein Sammellöschen; du entscheidest bei jedem Foto.</string>
+    <string name="review_all_done">Hier ist alles erledigt</string>
+    <string name="review_done">Fertig</string>
+    <string name="review_move_failed">Dieses Foto konnte nicht verschoben werden.</string>
+    <string name="review_bad_title">Unscharf und dunkel</string>
+    <string name="types_entry">Fotoarten</string>
+    <string name="types_title">Arbeit in deiner Galerie</string>
+    <string name="types_body">Keine Erinnerungen, sondern Fotos für etwas Erledigtes. Älter als 30 Tage.</string>
+    <string name="types_documents">Fotos von Dokumenten und Belegen</string>
+    <string name="types_screenshots">Screenshots</string>
+    <string name="types_memes">Bildschirmfotos und Memes</string>
+    <string name="types_important_note">evtl. wichtige Dokumente</string>
+    <string name="types_note_ai">Die Arten hat die KI auf dem Gerät sortiert. Ich zeige dir jedes Foto; bei allem, was wie ein Ausweis oder Geld aussieht, warne ich extra.</string>
+    <string name="types_show">Einzeln zeigen</string>
+    <string name="similar_eyes_closed">Augen zu</string>
+    <string name="similar_eyes_open">Augen offen</string>
+    <string name="plan_group_bad_shot">Unscharfe und dunkle Fotos</string>
+    <string name="reason_bad_shot">Wirkte unscharf oder dunkel</string>
+    <string name="plan_group_photo_type">Fotos von Dokumenten und Memes</string>
+    <string name="reason_photo_type">Sah aus wie ein Dokument oder Meme</string>
+    <plurals name="review_decisions_left">
+        <item quantity="one">Heute noch %d Entscheidung</item>
+        <item quantity="other">Heute noch %d Entscheidungen</item>
+    </plurals>
+    <plurals name="types_photo_count">
+        <item quantity="one">%d Foto</item>
+        <item quantity="other">%d Fotos</item>
+    </plurals>
+
+    <!-- Faz 3C Personal Plan -->
+    <!-- [ÇEVİRİ GEREKLİ] Faz 3C Personal Plan: draft translation, needs a native review -->
+    <string name="plan_title">Persönlicher Plan</string>
+    <string name="plan_tools_sub">Die schmerzloseste Reihenfolge zu deinem Ziel</string>
+    <string name="plan_question">Wie viel Platz brauchst du?</string>
+    <string name="plan_now">Jetzt %1$s voll, %2$s frei. Ich lege die schmerzloseste Reihenfolge fest.</string>
+    <string name="plan_below">Unter %1$s kommen</string>
+    <string name="plan_found_label">MIT DEM, WAS ICH FAND</string>
+    <string name="plan_enough">Reicht für %1$s</string>
+    <string name="plan_not_enough">Mit dem Gefundenen höchstens %1$s</string>
+    <string name="plan_total">Ich kann insgesamt %1$s freimachen, davon %2$s ohne zu löschen.</string>
+    <string name="plan_build">Plan erstellen</string>
+    <string name="plan_footer">Der Plan ist ein Vorschlag; du bestätigst jeden Schritt. Keine Daten verlassen dein Handy.</string>
+    <string name="plan_goal">Ziel %1$s</string>
+    <string name="plan_learning">Ich lerne noch: %1$d von %2$d Entscheidungen. Bis dahin ist die Reihenfolge für alle gleich.</string>
+    <string name="plan_step_no_loss">Reste und Kopien</string>
+    <string name="plan_step_done_title">Erledigt</string>
+    <string name="plan_step_done">Erledigt. Du hast nichts verloren.</string>
+    <string name="plan_reason_no_loss">Nichts von dir geht verloren.</string>
+    <string name="plan_reason_without_deleting">Du gewinnst ohne Löschen; darum kommt es früh.</string>
+    <string name="plan_reason_best_stays">Das beste jeder Gruppe bleibt.</string>
+    <string name="plan_reason_you_delete">Die meisten davon löschst du; ich habe sie nach vorn gestellt.</string>
+    <string name="plan_reason_you_keep">Die meisten behältst du; ich habe sie ans Ende gestellt.</string>
+    <string name="plan_reason_old">Älter als ein Jahr; du entscheidest jedes einzeln.</string>
+    <string name="plan_reason_your_call">Du entscheidest jedes einzeln.</string>
+    <string name="plan_next">Nächster Schritt: %1$s</string>
+    <string name="plan_reached">Ziel erreicht.</string>
+    <string name="plan_free_footer">Der Plan ist für alle offen. Ohne PRO-Schritte höchstens %1$s.</string>
+    <string name="plan_free_enough">Du erreichst dein Ziel auch ohne PRO.</string>
+    <string name="plan_change">Ziel ändern</string>
+    <string name="filters_tools">Fertige Filter</string>
+    <string name="filters_tools_sub">Art, Quelle, Datum, Größe</string>
+    <string name="filters_label">FERTIGE FILTER</string>
+    <string name="filters_pick">Wähle, was du sehen willst.</string>
+    <string name="filters_counting">Ich zähle…</string>
+    <string name="filters_shortcuts">KURZWAHL</string>
+    <string name="filters_preset_screenshots">Screenshots vom letzten Jahr</string>
+    <string name="filters_preset_whatsapp">Große Videos aus WhatsApp</string>
+    <string name="filters_preset_downloads">Downloads älter als ein Jahr</string>
+    <string name="filters_row_type">ART</string>
+    <string name="filters_row_source">QUELLE</string>
+    <string name="filters_row_date">DATUM</string>
+    <string name="filters_row_size">GRÖSSE</string>
+    <string name="filter_photo">Foto</string>
+    <string name="filter_video">Video</string>
+    <string name="filter_screenshot">Screenshot</string>
+    <string name="filter_downloaded">Heruntergeladen</string>
+    <string name="filter_audio">Audio</string>
+    <string name="filter_document">Dokument</string>
+    <string name="filter_camera">Kamera</string>
+    <string name="filter_whatsapp">WhatsApp</string>
+    <string name="filter_other_apps">Andere Apps</string>
+    <string name="filter_downloads">Downloads</string>
+    <string name="filter_this_year">Dieses Jahr</string>
+    <string name="filter_last_year">Letztes Jahr</string>
+    <string name="filter_older_6m">Älter als 6 Monate</string>
+    <string name="filter_older_1y">Älter als ein Jahr</string>
+    <string name="filters_footer">Zeigen ist nicht Löschen; du wählst auf dem nächsten Bildschirm.</string>
+    <string name="learned_link">Was ich gelernt habe</string>
+    <string name="learned_title">Was ich aus deinen Entscheidungen gelernt habe</string>
+    <string name="learned_body">Es ändert nur die Reihenfolge. Keine Bestätigung wird übersprungen.</string>
+    <string name="learned_row">gelöscht %1$d / %2$d</string>
+    <string name="learned_footer">Diese Zahlen bleiben auf diesem Handy. Was du löschst, kommt zuerst; was du behältst, zuletzt.</string>
+    <string name="learned_reset">Gelerntes zurücksetzen</string>
+    <plurals name="filters_match">
+        <item quantity="one">%d Datei passt</item>
+        <item quantity="other">%d Dateien passen</item>
+    </plurals>
+    <plurals name="filters_show">
+        <item quantity="one">%d Datei zeigen</item>
+        <item quantity="other">%d Dateien zeigen</item>
+    </plurals>
+
+    <!-- Sales optimization -->
+    <!-- [ÇEVİRİ GEREKLİ] Sales optimization: draft translation, needs a native review -->
+    <string name="paywall_other_option">Andere Option: Einmalzahlung</string>
+    <string name="offer_label">EINMALIG</string>
+    <string name="offer_title">Erstes Jahr %1$s. Danach %2$s pro Jahr.</string>
+    <string name="offer_accept">Pro holen · %1$s</string>
+    <string name="offer_decline">Nein, danke</string>
+    <string name="trial_channel">Konto</string>
+    <string name="trial_reminder_title">Dein Test endet morgen</string>
+    <string name="trial_reminder_body">Wenn du nicht weitermachen willst, kündige in Google Play > Abos.</string>
+    <string name="pro_total_cleared">Bisher: %1$s</string>
+    <!-- Faz 3C -->
+    <!-- [ÇEVİRİ GEREKLİ] Faz 3C: draft translation, needs a native review -->
+    <string name="plan_nothing_yet">Ich habe noch nichts zum Freimachen gefunden. Scanne zuerst dein Handy.</string>
+
+    <!-- Faz 3A-2 -->
+    <!-- [ÇEVİRİ GEREKLİ] Faz 3A-2: draft translation, needs a native review -->
+    <string name="video_progress_note_screen">Lass diesen Bildschirm offen: Verlässt du die App, stoppt es, fertige Kopien bleiben. Ich stoppe auch, wenn das Handy heiß wird oder der Akku schwach ist.</string>
+
+    <!-- Faz 3A-1 -->
+    <!-- [ÇEVİRİ GEREKLİ] Faz 3A-1: draft translation, needs a native review -->
+    <string name="watch_kind_decreased">%s weniger</string>
 </resources>

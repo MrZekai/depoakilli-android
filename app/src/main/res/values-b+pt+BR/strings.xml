@@ -971,10 +971,6 @@
         <item quantity="other">%1$d dias de teste, depois %2$s por ano. Renovação automática.</item>
     </plurals>
     <!-- [ÇEVİRİ GEREKLİ] -->
-    <plurals name="paywall_anchor">
-        <item quantity="one">52 semanas pelo preço de %d passe semanal</item>
-        <item quantity="other">52 semanas pelo preço de %d passes semanais</item>
-    </plurals>
     <!-- [ÇEVİRİ GEREKLİ] -->
     <plurals name="limit_body">
         <item quantity="one">Sem o Pro você decide sobre %d arquivo por dia. A contagem recomeça amanhã; limpar à mão em Ferramentas está sempre liberado.</item>
@@ -1288,4 +1284,145 @@
         <item quantity="many">%d de fotos parecidas novas</item>
         <item quantity="other">%d fotos parecidas novas</item>
     </plurals>
+
+    <!-- Faz 3B-2 Bad shots and photo types -->
+    <!-- [ÇEVİRİ GEREKLİ] Faz 3B-2 Bad shots and photo types: draft translation, needs a native review -->
+    <string name="review_position">%1$d / %2$d fotos</string>
+    <string name="review_keep">Manter</string>
+    <string name="review_trash">Para a Lixeira</string>
+    <string name="review_keep_if_meant">Mantenha se tirou de propósito.</string>
+    <string name="review_keep_if_needed">Mantenha se ainda precisa.</string>
+    <string name="review_important">Pode ser um documento importante.</string>
+    <string name="review_blurry">Parece desfocada</string>
+    <string name="review_dark">Parece escura</string>
+    <string name="review_document">Documento ou recibo</string>
+    <string name="review_meme">Captura ou meme</string>
+    <string name="review_no_bulk">Aqui não há exclusão em massa; você decide cada foto.</string>
+    <string name="review_all_done">Tudo pronto aqui</string>
+    <string name="review_done">Pronto</string>
+    <string name="review_move_failed">Não foi possível mover esta foto.</string>
+    <string name="review_bad_title">Desfocadas e escuras</string>
+    <string name="types_entry">Tipos de foto</string>
+    <string name="types_title">Trabalho escondido na sua galeria</string>
+    <string name="types_body">Não são lembranças, são fotos de tarefas. Com mais de 30 dias.</string>
+    <string name="types_documents">Fotos de documentos e recibos</string>
+    <string name="types_screenshots">Capturas de tela</string>
+    <string name="types_memes">Capturas e memes</string>
+    <string name="types_important_note">pode haver documentos importantes</string>
+    <string name="types_note_ai">Os tipos foram separados pela IA do aparelho. Mostro cada uma; se algo parecer documento de identidade ou dinheiro, aviso à parte.</string>
+    <string name="types_show">Mostrar uma a uma</string>
+    <string name="similar_eyes_closed">olhos fechados</string>
+    <string name="similar_eyes_open">olhos abertos</string>
+    <string name="plan_group_bad_shot">Fotos desfocadas e escuras</string>
+    <string name="reason_bad_shot">Parecia desfocada ou escura</string>
+    <string name="plan_group_photo_type">Fotos de documentos e memes</string>
+    <string name="reason_photo_type">Parecia um documento ou meme</string>
+    <plurals name="review_decisions_left">
+        <item quantity="one">Resta %d decisão hoje</item>
+        <item quantity="many">Restam %d de decisões hoje</item>
+        <item quantity="other">Restam %d decisões hoje</item>
+    </plurals>
+    <plurals name="types_photo_count">
+        <item quantity="one">%d foto</item>
+        <item quantity="many">%d de fotos</item>
+        <item quantity="other">%d fotos</item>
+    </plurals>
+
+    <!-- Faz 3C Personal Plan -->
+    <!-- [ÇEVİRİ GEREKLİ] Faz 3C Personal Plan: draft translation, needs a native review -->
+    <string name="plan_title">Plano pessoal</string>
+    <string name="plan_tools_sub">A ordem menos dolorosa até sua meta</string>
+    <string name="plan_question">De quanto espaço você precisa?</string>
+    <string name="plan_now">Agora %1$s cheio, %2$s livre. Monto a ordem menos dolorosa.</string>
+    <string name="plan_below">Ficar abaixo de %1$s</string>
+    <string name="plan_found_label">COM O QUE ENCONTREI</string>
+    <string name="plan_enough">Suficiente para %1$s</string>
+    <string name="plan_not_enough">Com o que encontrei, abrem no máximo %1$s</string>
+    <string name="plan_total">Posso liberar %1$s no total; %2$s sem apagar nada.</string>
+    <string name="plan_build">Montar meu plano</string>
+    <string name="plan_footer">O plano é uma sugestão; você aprova cada passo. Nenhum dado sai do celular.</string>
+    <string name="plan_goal">Meta %1$s</string>
+    <string name="plan_learning">Ainda aprendendo: %1$d de %2$d decisões. Até lá a ordem é igual para todos.</string>
+    <string name="plan_step_no_loss">Sobras e cópias</string>
+    <string name="plan_step_done_title">Feito</string>
+    <string name="plan_step_done">Feito. Você não perdeu nada.</string>
+    <string name="plan_reason_no_loss">Você não perde nada seu.</string>
+    <string name="plan_reason_without_deleting">Você ganha sem apagar; por isso vem cedo.</string>
+    <string name="plan_reason_best_stays">Fica a melhor de cada grupo.</string>
+    <string name="plan_reason_you_delete">Você apaga a maioria; coloquei antes.</string>
+    <string name="plan_reason_you_keep">Você mantém a maioria; deixei por último.</string>
+    <string name="plan_reason_old">Com mais de um ano; você decide cada um.</string>
+    <string name="plan_reason_your_call">Você decide cada um.</string>
+    <string name="plan_next">Próximo passo: %1$s</string>
+    <string name="plan_reached">Meta alcançada.</string>
+    <string name="plan_free_footer">O plano é aberto a todos. Sem passos PRO, abrem no máximo %1$s.</string>
+    <string name="plan_free_enough">Você alcança sua meta sem PRO também.</string>
+    <string name="plan_change">Mudar meta</string>
+    <string name="filters_tools">Filtros prontos</string>
+    <string name="filters_tools_sub">Tipo, origem, data, tamanho</string>
+    <string name="filters_label">FILTROS PRONTOS</string>
+    <string name="filters_pick">Escolha o que ver.</string>
+    <string name="filters_counting">Contando…</string>
+    <string name="filters_shortcuts">ATALHOS</string>
+    <string name="filters_preset_screenshots">Capturas do ano passado</string>
+    <string name="filters_preset_whatsapp">Vídeos grandes do WhatsApp</string>
+    <string name="filters_preset_downloads">Downloads com mais de um ano</string>
+    <string name="filters_row_type">TIPO</string>
+    <string name="filters_row_source">ORIGEM</string>
+    <string name="filters_row_date">DATA</string>
+    <string name="filters_row_size">TAMANHO</string>
+    <string name="filter_photo">Foto</string>
+    <string name="filter_video">Vídeo</string>
+    <string name="filter_screenshot">Captura</string>
+    <string name="filter_downloaded">Baixado</string>
+    <string name="filter_audio">Áudio</string>
+    <string name="filter_document">Documento</string>
+    <string name="filter_camera">Câmera</string>
+    <string name="filter_whatsapp">WhatsApp</string>
+    <string name="filter_other_apps">Outros apps</string>
+    <string name="filter_downloads">Downloads</string>
+    <string name="filter_this_year">Este ano</string>
+    <string name="filter_last_year">Ano passado</string>
+    <string name="filter_older_6m">Mais de 6 meses</string>
+    <string name="filter_older_1y">Mais de um ano</string>
+    <string name="filters_footer">Mostrar não é apagar; você escolhe na próxima tela.</string>
+    <string name="learned_link">O que aprendi</string>
+    <string name="learned_title">O que aprendi com suas decisões</string>
+    <string name="learned_body">Só muda a ordem. Nunca pula uma aprovação.</string>
+    <string name="learned_row">apagadas %1$d / %2$d</string>
+    <string name="learned_footer">Esses números ficam neste celular. O que você apaga vem antes; o que mantém, por último.</string>
+    <string name="learned_reset">Redefinir o que aprendi</string>
+    <plurals name="filters_match">
+        <item quantity="one">%d arquivo corresponde</item>
+        <item quantity="many">%d de arquivos correspondem</item>
+        <item quantity="other">%d arquivos correspondem</item>
+    </plurals>
+    <plurals name="filters_show">
+        <item quantity="one">Mostrar %d arquivo</item>
+        <item quantity="many">Mostrar %d de arquivos</item>
+        <item quantity="other">Mostrar %d arquivos</item>
+    </plurals>
+
+    <!-- Sales optimization -->
+    <!-- [ÇEVİRİ GEREKLİ] Sales optimization: draft translation, needs a native review -->
+    <string name="paywall_other_option">Outra opção: pagamento único</string>
+    <string name="offer_label">UMA ÚNICA VEZ</string>
+    <string name="offer_title">Primeiro ano %1$s. Depois %2$s por ano.</string>
+    <string name="offer_accept">Assinar Pro · %1$s</string>
+    <string name="offer_decline">Não, obrigado</string>
+    <string name="trial_channel">Conta</string>
+    <string name="trial_reminder_title">Seu teste termina amanhã</string>
+    <string name="trial_reminder_body">Se não quiser continuar, cancele em Google Play > Assinaturas.</string>
+    <string name="pro_total_cleared">Até agora: %1$s</string>
+    <!-- Faz 3C -->
+    <!-- [ÇEVİRİ GEREKLİ] Faz 3C: draft translation, needs a native review -->
+    <string name="plan_nothing_yet">Ainda não encontrei nada para liberar. Analise o celular primeiro.</string>
+
+    <!-- Faz 3A-2 -->
+    <!-- [ÇEVİRİ GEREKLİ] Faz 3A-2: draft translation, needs a native review -->
+    <string name="video_progress_note_screen">Mantenha esta tela aberta: se sair do app, para, e as cópias prontas ficam. Também paro se o celular esquentar ou a bateria ficar baixa.</string>
+
+    <!-- Faz 3A-1 -->
+    <!-- [ÇEVİRİ GEREKLİ] Faz 3A-1: draft translation, needs a native review -->
+    <string name="watch_kind_decreased">%s a menos</string>
 </resources>

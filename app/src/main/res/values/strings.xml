@@ -776,10 +776,6 @@
         <item quantity="one">%1$d-day trial, then %2$s per year. Renews automatically.</item>
         <item quantity="other">%1$d-day trial, then %2$s per year. Renews automatically.</item>
     </plurals>
-    <plurals name="paywall_anchor">
-        <item quantity="one">52 weeks for the price of %d week pass</item>
-        <item quantity="other">52 weeks for the price of %d week passes</item>
-    </plurals>
     <plurals name="limit_body">
         <item quantity="one">Without Pro you decide on %d file a day. The count starts over tomorrow; cleaning by hand in Tools is always open.</item>
         <item quantity="other">Without Pro you decide on %d files a day. The count starts over tomorrow; cleaning by hand in Tools is always open.</item>
@@ -1018,4 +1014,135 @@
         <item quantity="one">%d new similar photo</item>
         <item quantity="other">%d new similar photos</item>
     </plurals>
+
+    <!-- Faz 3B-2 Bad shots and photo types -->
+    <string name="review_position">%1$d / %2$d photos</string>
+    <string name="review_keep">Keep</string>
+    <string name="review_trash">To Trash</string>
+    <string name="review_keep_if_meant">Keep it if you meant it.</string>
+    <string name="review_keep_if_needed">Keep it if you still need it.</string>
+    <string name="review_important">Might be an important document.</string>
+    <string name="review_blurry">Looks blurry</string>
+    <string name="review_dark">Looks dark</string>
+    <string name="review_document">Document or receipt</string>
+    <string name="review_meme">Screen capture or meme</string>
+    <string name="review_no_bulk">No bulk delete here; you decide each photo.</string>
+    <string name="review_all_done">All done here</string>
+    <string name="review_done">Done</string>
+    <string name="review_move_failed">Couldn’t move this photo.</string>
+    <string name="review_bad_title">Blurry and dark</string>
+    <string name="types_entry">Photo types</string>
+    <string name="types_title">Work hidden in your gallery</string>
+    <string name="types_body">Not memories, taken for a task. Older than 30 days.</string>
+    <string name="types_documents">Document and receipt photos</string>
+    <string name="types_screenshots">Screenshots</string>
+    <string name="types_memes">Screen captures and memes</string>
+    <string name="types_important_note">may be important documents</string>
+    <string name="types_note_ai">Types were sorted by on-device AI. I show each one; for anything that looks like an ID or money I warn you separately.</string>
+    <string name="types_show">Show one by one</string>
+    <string name="similar_eyes_closed">eyes closed</string>
+    <string name="similar_eyes_open">eyes open</string>
+    <string name="plan_group_bad_shot">Blurry and dark photos</string>
+    <string name="reason_bad_shot">Looked blurry or dark</string>
+    <string name="plan_group_photo_type">Document and meme photos</string>
+    <string name="reason_photo_type">Looked like a document or a meme</string>
+    <plurals name="review_decisions_left">
+        <item quantity="one">%d decision left today</item>
+        <item quantity="other">%d decisions left today</item>
+    </plurals>
+    <plurals name="types_photo_count">
+        <item quantity="one">%d photo</item>
+        <item quantity="other">%d photos</item>
+    </plurals>
+
+    <!-- Faz 3C Personal Plan -->
+    <string name="plan_title">Personal plan</string>
+    <string name="plan_tools_sub">The least painful order to your goal</string>
+    <string name="plan_question">How much space do you need?</string>
+    <string name="plan_now">Now %1$s full, %2$s free. I’ll set the least painful order.</string>
+    <string name="plan_below">Get below %1$s</string>
+    <string name="plan_found_label">WITH WHAT I FOUND</string>
+    <string name="plan_enough">Enough for %1$s</string>
+    <string name="plan_not_enough">At most %1$s opens with what I found</string>
+    <string name="plan_total">I can free %1$s in total; %2$s of it without deleting anything.</string>
+    <string name="plan_build">Build my plan</string>
+    <string name="plan_footer">The plan is a suggestion; you approve each step. No data leaves your phone.</string>
+    <string name="plan_goal">Goal %1$s</string>
+    <string name="plan_learning">Still learning: %1$d of %2$d decisions so far. Until then the order is the same for everyone.</string>
+    <string name="plan_step_no_loss">Leftovers and copies</string>
+    <string name="plan_step_done_title">Done</string>
+    <string name="plan_step_done">Done. You lost nothing.</string>
+    <string name="plan_reason_no_loss">Nothing of yours is lost.</string>
+    <string name="plan_reason_without_deleting">You gain without deleting; that’s why it comes early.</string>
+    <string name="plan_reason_best_stays">The best of each group stays.</string>
+    <string name="plan_reason_you_delete">You delete most of these; I put them first.</string>
+    <string name="plan_reason_you_keep">You keep most of these; I left them for last.</string>
+    <string name="plan_reason_old">Older than a year; you decide each one.</string>
+    <string name="plan_reason_your_call">You decide each one.</string>
+    <string name="plan_next">Next step: %1$s</string>
+    <string name="plan_reached">Goal reached.</string>
+    <string name="plan_free_footer">The plan is open to everyone. Without PRO steps at most %1$s opens.</string>
+    <string name="plan_free_enough">You reach your goal without PRO too.</string>
+    <string name="plan_change">Change goal</string>
+    <string name="filters_tools">Ready-made filters</string>
+    <string name="filters_tools_sub">Type, source, date, size</string>
+    <string name="filters_label">READY-MADE FILTERS</string>
+    <string name="filters_pick">Pick what to look at.</string>
+    <string name="filters_counting">Counting…</string>
+    <string name="filters_shortcuts">SHORTCUTS</string>
+    <string name="filters_preset_screenshots">Last year’s screenshots</string>
+    <string name="filters_preset_whatsapp">Big videos from WhatsApp</string>
+    <string name="filters_preset_downloads">Downloads older than a year</string>
+    <string name="filters_row_type">TYPE</string>
+    <string name="filters_row_source">SOURCE</string>
+    <string name="filters_row_date">DATE</string>
+    <string name="filters_row_size">SIZE</string>
+    <string name="filter_photo">Photo</string>
+    <string name="filter_video">Video</string>
+    <string name="filter_screenshot">Screenshot</string>
+    <string name="filter_downloaded">Downloaded</string>
+    <string name="filter_audio">Audio</string>
+    <string name="filter_document">Document</string>
+    <string name="filter_camera">Camera</string>
+    <string name="filter_whatsapp">WhatsApp</string>
+    <string name="filter_other_apps">Other apps</string>
+    <string name="filter_downloads">Downloads</string>
+    <string name="filter_this_year">This year</string>
+    <string name="filter_last_year">Last year</string>
+    <string name="filter_older_6m">Older than 6 months</string>
+    <string name="filter_older_1y">Older than a year</string>
+    <string name="filters_footer">Showing isn’t deleting; you choose on the next screen.</string>
+    <string name="learned_link">What I learned</string>
+    <string name="learned_title">What I learned from your decisions</string>
+    <string name="learned_body">It only changes the order. It never skips an approval.</string>
+    <string name="learned_row">deleted %1$d / %2$d</string>
+    <string name="learned_footer">These numbers stay on this phone. What you delete comes first, what you keep comes last.</string>
+    <string name="learned_reset">Reset what I learned</string>
+    <plurals name="filters_match">
+        <item quantity="one">%d file matches this choice</item>
+        <item quantity="other">%d files match this choice</item>
+    </plurals>
+    <plurals name="filters_show">
+        <item quantity="one">Show %d file</item>
+        <item quantity="other">Show %d files</item>
+    </plurals>
+
+    <!-- Sales optimization -->
+    <string name="paywall_other_option">Other option: one payment</string>
+    <string name="offer_label">ONE TIME</string>
+    <string name="offer_title">First year %1$s. Then %2$s a year.</string>
+    <string name="offer_accept">Get Pro · %1$s</string>
+    <string name="offer_decline">No, thanks</string>
+    <string name="trial_channel">Account</string>
+    <string name="trial_reminder_title">Your trial ends tomorrow</string>
+    <string name="trial_reminder_body">If you don’t want to continue, cancel in Google Play > Subscriptions.</string>
+    <string name="pro_total_cleared">So far: %1$s</string>
+    <!-- Faz 3C -->
+    <string name="plan_nothing_yet">I haven’t found anything to clear yet. Scan your phone first.</string>
+
+    <!-- Faz 3A-2 -->
+    <string name="video_progress_note_screen">Keep this screen open: leaving the app stops it, and finished copies stay. I also stop if the phone gets hot or the battery runs low.</string>
+
+    <!-- Faz 3A-1 -->
+    <string name="watch_kind_decreased">%s less</string>
 </resources>
