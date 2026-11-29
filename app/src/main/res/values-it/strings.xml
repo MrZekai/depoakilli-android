@@ -1014,11 +1014,6 @@
         <item quantity="other">%1$d giorni di prova, poi %2$s all\'anno. Si rinnova automaticamente.</item>
     </plurals>
     <!-- [ÇEVİRİ GEREKLİ] -->
-    <plurals name="paywall_anchor">
-        <item quantity="one">52 settimane al prezzo di %d pass settimanale</item>
-        <item quantity="many">52 settimane al prezzo di %d pass settimanali</item>
-        <item quantity="other">52 settimane al prezzo di %d pass settimanali</item>
-    </plurals>
     <!-- [ÇEVİRİ GEREKLİ] -->
     <plurals name="limit_body">
         <item quantity="one">Senza Pro decidi su %d file al giorno. Il conteggio riparte domani; pulire a mano negli Strumenti è sempre possibile.</item>
@@ -1031,4 +1026,460 @@
         <item quantity="many">%d decisioni oggi; illimitate con Pro</item>
         <item quantity="other">%d decisioni oggi; illimitate con Pro</item>
     </plurals>
+    <!-- [ÇEVİRİ GEREKLİ] -->
+    <string name="watch_channel_storage">Avvisi di memoria piena</string>
+    <!-- [ÇEVİRİ GEREKLİ] -->
+    <string name="watch_channel_weekly">Riepilogo settimanale</string>
+    <!-- [ÇEVİRİ GEREKLİ] -->
+    <string name="watch_channel_growth">Crescita rapida</string>
+    <!-- [ÇEVİRİ GEREKLİ] -->
+    <string name="watch_notif_full_title">Memoria piena al %1$s</string>
+    <!-- [ÇEVİRİ GEREKLİ] -->
+    <string name="watch_notif_full_body">Restano %1$s. Vediamo cosa occupa spazio?</string>
+    <!-- [ÇEVİRİ GEREKLİ] -->
+    <string name="watch_notif_weekly_title">%1$s accumulati questa settimana</string>
+    <!-- [ÇEVİRİ GEREKLİ] -->
+    <string name="watch_notif_weekly_body">Cresciuto di più: %1$s +%2$s.</string>
+    <!-- [ÇEVİRİ GEREKLİ] -->
+    <string name="watch_notif_whatsapp_title">WhatsApp è cresciuto di %1$s questa settimana</string>
+    <!-- [ÇEVİRİ GEREKLİ] -->
+    <string name="watch_notif_whatsapp_body">Se vuoi, te li mostro uno alla volta.</string>
+    <!-- [ÇEVİRİ GEREKLİ] -->
+    <string name="watch_notif_videos_body">Posso liberare circa %1$s senza eliminare.</string>
+    <!-- [ÇEVİRİ GEREKLİ] -->
+    <string name="watch_kind_videos">Video</string>
+    <!-- [ÇEVİRİ GEREKLİ] -->
+    <string name="watch_kind_whatsapp">WhatsApp</string>
+    <!-- [ÇEVİRİ GEREKLİ] -->
+    <string name="watch_kind_photos">Foto</string>
+    <!-- [ÇEVİRİ GEREKLİ] -->
+    <string name="watch_kind_other">Altro</string>
+    <!-- [ÇEVİRİ GEREKLİ] -->
+    <string name="watch_screen_title">Sentinella</string>
+    <!-- [ÇEVİRİ GEREKLİ] -->
+    <string name="watch_settings_row">Sentinella della memoria</string>
+    <!-- [ÇEVİRİ GEREKLİ] -->
+    <string name="watch_intro_label">SENTINELLA DELLA MEMORIA</string>
+    <!-- [ÇEVİRİ GEREKLİ] -->
+    <string name="watch_intro_title">Ti avviso prima che il telefono si riempia.</string>
+    <!-- [ÇEVİRİ GEREKLİ] -->
+    <string name="watch_intro_point_look">Controllo regolarmente. Senza pesare sulla batteria.</string>
+    <!-- [ÇEVİRİ GEREKLİ] -->
+    <string name="watch_intro_point_measure">Misuro cosa si accumula e te lo dico.</string>
+    <!-- [ÇEVİRİ GEREKLİ] -->
+    <string name="watch_intro_point_never">Non elimino mai nulla da solo.</string>
+    <!-- [ÇEVİRİ GEREKLİ] -->
+    <string name="watch_turn_on">Attiva la sentinella</string>
+    <!-- [ÇEVİRİ GEREKLİ] -->
+    <string name="watch_turn_off">Disattiva la sentinella</string>
+    <!-- [ÇEVİRİ GEREKLİ] -->
+    <string name="watch_intro_note">Ti chiederò il permesso per le notifiche. Al massimo 1 avviso al giorno; silenzio dalle 21:00 alle 09:00. Se dici di no, lo mostro nella schermata principale.</string>
+    <!-- [ÇEVİRİ GEREKLİ] -->
+    <string name="watch_hibernation_title">Tieni sveglia la sentinella</string>
+    <!-- [ÇEVİRİ GEREKLİ] -->
+    <string name="watch_hibernation_body">Se non mi apri per molto tempo, Android mi mette in pausa. Puoi disattivarlo perché la sentinella continui.</string>
+    <!-- [ÇEVİRİ GEREKLİ] -->
+    <string name="watch_open_setting">Apri impostazione</string>
+    <!-- [ÇEVİRİ GEREKLİ] -->
+    <string name="watch_title_on">Sentinella attiva</string>
+    <!-- [ÇEVİRİ GEREKLİ] -->
+    <string name="watch_title_off">Sentinella spenta</string>
+    <!-- [ÇEVİRİ GEREKLİ] -->
+    <string name="watch_last_check">Ultimo controllo %1$s · %2$s pieno</string>
+    <!-- [ÇEVİRİ GEREKLİ] -->
+    <string name="watch_time_today">oggi %s</string>
+    <!-- [ÇEVİRİ GEREKLİ] -->
+    <string name="watch_time_yesterday">ieri %s</string>
+    <!-- [ÇEVİRİ GEREKLİ] -->
+    <string name="watch_no_check">Non ho ancora controllato</string>
+    <!-- [ÇEVİRİ GEREKLİ] -->
+    <string name="watch_stale_fix">Controlla le impostazioni di batteria e background</string>
+    <!-- [ÇEVİRİ GEREKLİ] -->
+    <string name="watch_week_label">QUESTA SETTIMANA</string>
+    <!-- [ÇEVİRİ GEREKLİ] -->
+    <string name="watch_home_label">SENTINELLA · QUESTA SETTIMANA</string>
+    <!-- [ÇEVİRİ GEREKLİ] -->
+    <string name="watch_week_added">%s accumulati</string>
+    <!-- [ÇEVİRİ GEREKLİ] -->
+    <string name="watch_week_freed">Spazio liberato questa settimana: %s</string>
+    <!-- [ÇEVİRİ GEREKLİ] -->
+    <string name="watch_week_pending">Lo mostrerò quando sarà passata la prima settimana.</string>
+    <!-- [ÇEVİRİ GEREKLİ] -->
+    <string name="watch_breakdown_pro">Vedi cosa si è accumulato</string>
+    <!-- [ÇEVİRİ GEREKLİ] -->
+    <string name="watch_toggle_threshold">Avvisami prima che si riempia</string>
+    <!-- [ÇEVİRİ GEREKLİ] -->
+    <string name="watch_toggle_threshold_sub">Al %1$s e al %2$s.</string>
+    <!-- [ÇEVİRİ GEREKLİ] -->
+    <string name="watch_toggle_weekly">Riepilogo settimanale</string>
+    <!-- [ÇEVİRİ GEREKLİ] -->
+    <string name="watch_toggle_weekly_sub">Cosa si è accumulato e quanto si può liberare.</string>
+    <!-- [ÇEVİRİ GEREKLİ] -->
+    <string name="watch_toggle_whatsapp">Se WhatsApp cresce in fretta</string>
+    <!-- [ÇEVİRİ GEREKLİ] -->
+    <string name="watch_toggle_whatsapp_sub">Se supera %s in una settimana.</string>
+    <!-- [ÇEVİRİ GEREKLİ] -->
+    <string name="watch_toggle_videos">Nuovi video grandi</string>
+    <!-- [ÇEVİRİ GEREKLİ] -->
+    <!-- [ÇEVİRİ GEREKLİ] -->
+    <string name="watch_notifications_off">Attiva le notifiche</string>
+    <!-- [ÇEVİRİ GEREKLİ] -->
+    <string name="watch_notifications_off_sub">Fino ad allora lo mostro nella schermata principale.</string>
+    <!-- [ÇEVİRİ GEREKLİ] -->
+    <string name="watch_hibernation_row">Android potrebbe mettermi in pausa</string>
+    <!-- [ÇEVİRİ GEREKLİ] -->
+    <string name="watch_footer">Al massimo 1 avviso al giorno. Non elimino mai nulla da solo; ti chiedo sempre.</string>
+    <!-- [ÇEVİRİ GEREKLİ] -->
+    <string name="watch_home_line">Sentinella attiva · ultimo controllo %s</string>
+    <!-- [ÇEVİRİ GEREKLİ] -->
+    <string name="watch_home_see_new">Guarda le novità</string>
+    <!-- [ÇEVİRİ GEREKLİ] -->
+    <string name="watch_home_details">Dettagli</string>
+    <!-- [ÇEVİRİ GEREKLİ] -->
+    <string name="watch_promo_title">Vuoi un avviso prima che si riempia?</string>
+    <!-- [ÇEVİRİ GEREKLİ] -->
+    <string name="watch_promo_open">Dimmi di più</string>
+    <!-- [ÇEVİRİ GEREKLİ] -->
+    <plurals name="watch_notif_videos_title">
+        <item quantity="one">%1$d nuovo video grande</item>
+        <item quantity="many">%1$d nuovi video grandi</item>
+        <item quantity="other">%1$d nuovi video grandi</item>
+    </plurals>
+    <!-- [ÇEVİRİ GEREKLİ] -->
+    <plurals name="watch_stale">
+        <item quantity="one">La sentinella non controlla da %1$d giorno</item>
+        <item quantity="many">La sentinella non controlla da %1$d giorni</item>
+        <item quantity="other">La sentinella non controlla da %1$d giorni</item>
+    </plurals>
+    <!-- [ÇEVİRİ GEREKLİ] -->
+    <plurals name="watch_week_days">
+        <item quantity="one">nell\'ultimo %1$d giorno</item>
+        <item quantity="many">negli ultimi %1$d giorni</item>
+        <item quantity="other">negli ultimi %1$d giorni</item>
+    </plurals>
+    <!-- [ÇEVİRİ GEREKLİ] -->
+    <plurals name="watch_pro_sent">
+        <item quantity="one">La sentinella ti ha avvisato %1$d volta questo mese</item>
+        <item quantity="many">La sentinella ti ha avvisato %1$d volte questo mese</item>
+        <item quantity="other">La sentinella ti ha avvisato %1$d volte questo mese</item>
+    </plurals>
+
+    <!-- Faz 3A-2 Video shrinking -->
+    <!-- [ÇEVİRİ GEREKLİ] Faz 3A-2 video shrinking: draft translation, needs a native review -->
+    <string name="video_title">Riduci video</string>
+    <string name="video_tools_detail">Fai spazio senza eliminare</string>
+    <string name="video_y7_card">Circa %1$s senza eliminare</string>
+    <string name="video_head_label">Circa, senza eliminare</string>
+    <string name="video_about">circa %1$s</string>
+    <string name="video_select_all">Seleziona tutto</string>
+    <string name="video_select_none">Tutto selezionato</string>
+    <string name="video_note_originals">Gli originali restano finché non vedi il risultato e approvi.</string>
+    <string name="video_note_backup">L’app di backup delle foto potrebbe caricare anche il nuovo file.</string>
+    <string name="video_try_one">Provane uno senza costi</string>
+    <string name="video_looking">Guardo i tuoi video grandi…</string>
+    <string name="video_none_title">Nessun video da ridurre</string>
+    <string name="video_none_body">Guardo i video da %1$s in su. I tuoi sono già compatti o di tipi che non tocco (HDR, rallentatore, 360°).</string>
+    <string name="video_no_room">Non c’è abbastanza spazio per ridurre in sicurezza. Libera un po’ prima; serve circa %1$s libero.</string>
+    <string name="video_low_battery">Batteria sotto il 20%. Collega il caricatore, poi inizia.</string>
+    <string name="video_too_hot">Il telefono è caldo. Lascialo raffreddare, poi riprova.</string>
+    <string name="video_pending_note">Le copie non approvate entro 7 giorni vengono rimosse; gli originali restano.</string>
+    <string name="video_pending_review">Guarda e approva</string>
+    <string name="video_progress_label">RIDUCO</string>
+    <string name="video_progress_so_far">%1$s in meno finora</string>
+    <string name="video_progress_remaining">Mancano circa %1$s</string>
+    <string name="video_progress_note">Puoi uscire dall’app; continua nella notifica. Mi fermo da solo se il telefono si scalda o la batteria scende sotto il 20%.</string>
+    <string name="video_stop">Ferma</string>
+    <string name="video_stop_note">Se ti fermi, le copie finite restano e nessun originale viene toccato.</string>
+    <string name="video_compare_label">NE MANCANO %1$d · %2$s</string>
+    <string name="video_compare_later">Dopo</string>
+    <string name="video_compare_title">Guardali entrambi e giudica tu.</string>
+    <string name="video_original">ORIGINALE</string>
+    <string name="video_smaller">RIDOTTO</string>
+    <string name="video_play">Riproduci %1$s</string>
+    <string name="video_fact_resolution">Risoluzione e frame rate</string>
+    <string name="video_fact_same">Uguale</string>
+    <string name="video_fact_gain">Guadagno</string>
+    <string name="video_compare_play_first">Riproduci quello ridotto almeno una volta per approvare.</string>
+    <string name="video_compare_failed">Impossibile spostare l’originale nel cestino. È ancora al suo posto.</string>
+    <string name="video_approve">OK, rimuovi l’originale</string>
+    <string name="video_keep_original">Tieni l’originale, elimina quello ridotto</string>
+    <string name="video_compare_note">L’originale rimosso resta 7 giorni nel cestino; puoi recuperarlo.</string>
+    <string name="video_result_title">guadagnati. Senza eliminare nemmeno un video.</string>
+    <string name="video_result_what">COSA È SUCCESSO</string>
+    <string name="video_skip_low_gain">Guadagno troppo basso</string>
+    <string name="video_skip_failed">Non è stato possibile ridurlo</string>
+    <string name="video_result_estimate">La mia stima</string>
+    <string name="video_result_trash_note">Gli originali sono nel cestino per 7 giorni. Lo spazio si libera quando il cestino si svuota.</string>
+    <string name="video_delete_now">Elimina ora gli originali per sempre</string>
+    <string name="video_delete_now_confirm">Gli originali (%1$s) verranno eliminati per sempre. Non si può annullare.</string>
+    <string name="video_done">Fatto</string>
+    <string name="video_duration_hm">%1$d h %2$d min</string>
+    <string name="video_duration_ms">%1$d min %2$d s</string>
+    <string name="video_duration_s">%1$d s</string>
+    <string name="video_channel">Riduzione video</string>
+    <string name="video_notif_progress_title">Riduco %1$d / %2$d</string>
+    <string name="video_notif_progress_body">%1$s in meno finora</string>
+    <string name="video_notif_done_body">Guarda e approva. Gli originali sono ancora al loro posto.</string>
+    <string name="watch_toggle_videos_sub">Quelli che posso ridurre senza eliminare.</string>
+    <plurals name="video_pending_title">
+        <item quantity="one">%d copia ridotta attende la tua approvazione</item>
+        <item quantity="many">%d copie ridotte attendono la tua approvazione</item>
+        <item quantity="other">%d copie ridotte attendono la tua approvazione</item>
+    </plurals>
+    <plurals name="video_head_body">
+        <item quantity="one">Riduco %d video. La risoluzione resta uguale.</item>
+        <item quantity="many">Riduco %d video. La risoluzione resta uguale.</item>
+        <item quantity="other">Riduco %d video. La risoluzione resta uguale.</item>
+    </plurals>
+    <plurals name="video_list_label">
+        <item quantity="one">%1$d VIDEO · %2$s</item>
+        <item quantity="many">%1$d VIDEO · %2$s</item>
+        <item quantity="other">%1$d VIDEO · %2$s</item>
+    </plurals>
+    <plurals name="video_shrink_button">
+        <item quantity="one">Riduci %d video</item>
+        <item quantity="many">Riduci %d video</item>
+        <item quantity="other">Riduci %d video</item>
+    </plurals>
+    <plurals name="video_apply_rest">
+        <item quantity="one">Applica all’altro %d video</item>
+        <item quantity="many">Applica agli altri %d video</item>
+        <item quantity="other">Applica agli altri %d video</item>
+    </plurals>
+    <plurals name="video_result_shrunk">
+        <item quantity="one">%d video ridotto</item>
+        <item quantity="many">%d video ridotti</item>
+        <item quantity="other">%d video ridotti</item>
+    </plurals>
+    <plurals name="video_result_skipped">
+        <item quantity="one">%d video saltato</item>
+        <item quantity="many">%d video saltati</item>
+        <item quantity="other">%d video saltati</item>
+    </plurals>
+    <plurals name="video_notif_done_title">
+        <item quantity="one">%d video ridotto</item>
+        <item quantity="many">%d video ridotti</item>
+        <item quantity="other">%d video ridotti</item>
+    </plurals>
+
+    <!-- Faz 3B-1 Similar photos -->
+    <!-- [ÇEVİRİ GEREKLİ] Faz 3B-1 Similar photos: draft translation, needs a native review -->
+    <string name="similar_title">Foto simili</string>
+    <string name="similar_tools_detail">Resta la migliore di ogni gruppo</string>
+    <string name="similar_looking">Guardo le tue foto…</string>
+    <string name="similar_paused">In pausa con l’app in background; riprende quando torni.</string>
+    <string name="similar_none_title">Nessuna foto simile</string>
+    <string name="similar_note_ai">Trovate con l’IA sul dispositivo. Le foto non lasciano il telefono.</string>
+    <string name="similar_model_missing">Il modello foto non si è avviato su questo telefono; nulla è stato raggruppato.</string>
+    <string name="similar_open_first">Apri il primo gruppo</string>
+    <string name="similar_approve_all">Approva tutti i gruppi</string>
+    <string name="similar_free_note">I primi %1$d gruppi sono aperti a tutti. Nulla si sposta senza la tua approvazione.</string>
+    <string name="similar_sub_pro">dal gruppo %1$d: Pro</string>
+    <string name="similar_sub_alike">si somigliano</string>
+    <string name="similar_within_seconds">scattate in %1$d s</string>
+    <string name="similar_within_minutes">scattate in %1$d min</string>
+    <string name="similar_keep_badge">RESTA</string>
+    <string name="similar_also_kept">resta anche</string>
+    <string name="similar_detail_position">%1$d / %2$d · %3$s</string>
+    <string name="similar_not_similar">Non simili</string>
+    <string name="similar_sharpest">La più nitida</string>
+    <string name="similar_skip">Salta questo gruppo</string>
+    <string name="similar_trash_note">Restano 7 giorni nel Cestino; puoi recuperarle.</string>
+    <string name="similar_y7_card">%1$s in foto simili</string>
+    <string name="similar_watch_toggle">Nuove foto simili</string>
+    <string name="similar_watch_toggle_sub">Contate dall’ultimo controllo nell’app</string>
+    <string name="watch_notif_similar_body">Resta la migliore di ogni gruppo; liberi %1$s.</string>
+    <string name="plan_group_similar_photo">Foto simili</string>
+    <string name="reason_similar_photo">È stato tenuto uno scatto simile e migliore</string>
+    <plurals name="similar_head_body">
+        <item quantity="one">%1$d scatto simile in %2$d gruppi. Resta il migliore di ogni gruppo.</item>
+        <item quantity="many">%1$d di scatti simili in %2$d gruppi. Resta il migliore di ogni gruppo.</item>
+        <item quantity="other">%1$d scatti simili in %2$d gruppi. Resta il migliore di ogni gruppo.</item>
+    </plurals>
+    <plurals name="similar_none_body">
+        <item quantity="one">Ho guardato %d foto e nessuna si somiglia.</item>
+        <item quantity="many">Ho guardato %d di foto e nessuna si somiglia.</item>
+        <item quantity="other">Ho guardato %d foto e nessuna si somiglia.</item>
+    </plurals>
+    <plurals name="similar_more">
+        <item quantity="one">Guarda anche %d foto più vecchia</item>
+        <item quantity="many">Guarda anche %d di foto più vecchie</item>
+        <item quantity="other">Guarda anche %d foto più vecchie</item>
+    </plurals>
+    <plurals name="similar_group_title">
+        <item quantity="one">%1$s · %2$d scatto</item>
+        <item quantity="many">%1$s · %2$d di scatti</item>
+        <item quantity="other">%1$s · %2$d scatti</item>
+    </plurals>
+    <plurals name="similar_to_trash_label">
+        <item quantity="one">%d scatto nel Cestino · tocca per tenerlo</item>
+        <item quantity="many">%d di scatti nel Cestino · tocca uno per tenerlo</item>
+        <item quantity="other">%d scatti nel Cestino · tocca uno per tenerlo</item>
+    </plurals>
+    <plurals name="similar_move_button">
+        <item quantity="one">Sposta %1$d scatto nel Cestino · %2$s</item>
+        <item quantity="many">Sposta %1$d di scatti nel Cestino · %2$s</item>
+        <item quantity="other">Sposta %1$d scatti nel Cestino · %2$s</item>
+    </plurals>
+    <plurals name="similar_moved">
+        <item quantity="one">%1$d scatto spostato nel Cestino · %2$s</item>
+        <item quantity="many">%1$d di scatti spostati nel Cestino · %2$s</item>
+        <item quantity="other">%1$d scatti spostati nel Cestino · %2$s</item>
+    </plurals>
+    <plurals name="similar_approve_all_locked">
+        <item quantity="one">Apri prima %d gruppo uno per uno</item>
+        <item quantity="many">Apri prima %d di gruppi uno per uno</item>
+        <item quantity="other">Apri prima %d gruppi uno per uno</item>
+    </plurals>
+    <plurals name="pro_gain_similar">
+        <item quantity="one">%d scatto simile va via</item>
+        <item quantity="many">%d di scatti simili vanno via</item>
+        <item quantity="other">%d scatti simili vanno via</item>
+    </plurals>
+    <plurals name="watch_notif_similar_title">
+        <item quantity="one">%d nuova foto simile</item>
+        <item quantity="many">%d di nuove foto simili</item>
+        <item quantity="other">%d nuove foto simili</item>
+    </plurals>
+
+    <!-- Faz 3B-2 Bad shots and photo types -->
+    <!-- [ÇEVİRİ GEREKLİ] Faz 3B-2 Bad shots and photo types: draft translation, needs a native review -->
+    <string name="review_position">%1$d / %2$d foto</string>
+    <string name="review_keep">Tieni</string>
+    <string name="review_trash">Nel Cestino</string>
+    <string name="review_keep_if_meant">Tienila se l’hai scattata apposta.</string>
+    <string name="review_keep_if_needed">Tienila se ti serve ancora.</string>
+    <string name="review_important">Potrebbe essere un documento importante.</string>
+    <string name="review_blurry">Sembra sfocata</string>
+    <string name="review_dark">Sembra scura</string>
+    <string name="review_document">Documento o scontrino</string>
+    <string name="review_meme">Cattura o meme</string>
+    <string name="review_no_bulk">Qui niente eliminazione in blocco; decidi tu ogni foto.</string>
+    <string name="review_all_done">Qui è tutto fatto</string>
+    <string name="review_done">Fatto</string>
+    <string name="review_move_failed">Impossibile spostare questa foto.</string>
+    <string name="review_bad_title">Sfocate e scure</string>
+    <string name="types_entry">Tipi di foto</string>
+    <string name="types_title">Lavoro nascosto nella galleria</string>
+    <string name="types_body">Non ricordi, ma foto per qualcosa da fare. Più vecchie di 30 giorni.</string>
+    <string name="types_documents">Foto di documenti e scontrini</string>
+    <string name="types_screenshots">Screenshot</string>
+    <string name="types_memes">Catture e meme</string>
+    <string name="types_important_note">possibili documenti importanti</string>
+    <string name="types_note_ai">I tipi li ha separati l’IA sul dispositivo. Ti mostro ogni foto; per ciò che sembra un documento d’identità o denaro ti avviso a parte.</string>
+    <string name="types_show">Mostra una alla volta</string>
+    <string name="similar_eyes_closed">occhi chiusi</string>
+    <string name="similar_eyes_open">occhi aperti</string>
+    <string name="plan_group_bad_shot">Foto sfocate e scure</string>
+    <string name="reason_bad_shot">Sembrava sfocata o scura</string>
+    <string name="plan_group_photo_type">Foto di documenti e meme</string>
+    <string name="reason_photo_type">Sembrava un documento o un meme</string>
+    <plurals name="review_decisions_left">
+        <item quantity="one">Oggi ti resta %d decisione</item>
+        <item quantity="many">Oggi ti restano %d di decisioni</item>
+        <item quantity="other">Oggi ti restano %d decisioni</item>
+    </plurals>
+    <plurals name="types_photo_count">
+        <item quantity="one">%d foto</item>
+        <item quantity="many">%d di foto</item>
+        <item quantity="other">%d foto</item>
+    </plurals>
+
+    <!-- Faz 3C Personal Plan -->
+    <!-- [ÇEVİRİ GEREKLİ] Faz 3C Personal Plan: draft translation, needs a native review -->
+    <string name="plan_title">Piano personale</string>
+    <string name="plan_tools_sub">L’ordine meno doloroso verso l’obiettivo</string>
+    <string name="plan_question">Quanto spazio ti serve?</string>
+    <string name="plan_now">Ora pieno al %1$s, %2$s liberi. Preparo l’ordine meno doloroso.</string>
+    <string name="plan_below">Scendere sotto il %1$s</string>
+    <string name="plan_found_label">CON QUELLO CHE HO TROVATO</string>
+    <string name="plan_enough">Basta per %1$s</string>
+    <string name="plan_not_enough">Con quello che ho trovato si liberano al massimo %1$s</string>
+    <string name="plan_total">Posso liberare %1$s in tutto; %2$s senza eliminare nulla.</string>
+    <string name="plan_build">Crea il mio piano</string>
+    <string name="plan_footer">Il piano è un suggerimento; approvi tu ogni passo. Nessun dato lascia il telefono.</string>
+    <string name="plan_goal">Obiettivo %1$s</string>
+    <string name="plan_learning">Sto ancora imparando: %1$d di %2$d decisioni. Fino ad allora l’ordine è uguale per tutti.</string>
+    <string name="plan_step_no_loss">Avanzi e copie</string>
+    <string name="plan_step_done_title">Fatto</string>
+    <string name="plan_step_done">Fatto. Non hai perso nulla.</string>
+    <string name="plan_reason_no_loss">Non perdi nulla di tuo.</string>
+    <string name="plan_reason_without_deleting">Guadagni senza eliminare; per questo è presto.</string>
+    <string name="plan_reason_best_stays">Resta la migliore di ogni gruppo.</string>
+    <string name="plan_reason_you_delete">Ne elimini la maggior parte; li ho messi prima.</string>
+    <string name="plan_reason_you_keep">Ne tieni la maggior parte; li ho lasciati per ultimi.</string>
+    <string name="plan_reason_old">Più vecchi di un anno; decidi tu ognuno.</string>
+    <string name="plan_reason_your_call">Decidi tu ognuno.</string>
+    <string name="plan_next">Prossimo passo: %1$s</string>
+    <string name="plan_reached">Obiettivo raggiunto.</string>
+    <string name="plan_free_footer">Il piano è aperto a tutti. Senza i passi PRO si liberano al massimo %1$s.</string>
+    <string name="plan_free_enough">Raggiungi l’obiettivo anche senza PRO.</string>
+    <string name="plan_change">Cambia obiettivo</string>
+    <string name="filters_tools">Filtri pronti</string>
+    <string name="filters_tools_sub">Tipo, origine, data, dimensione</string>
+    <string name="filters_label">FILTRI PRONTI</string>
+    <string name="filters_pick">Scegli cosa guardare.</string>
+    <string name="filters_counting">Conto…</string>
+    <string name="filters_shortcuts">SCORCIATOIE</string>
+    <string name="filters_preset_screenshots">Screenshot dell’anno scorso</string>
+    <string name="filters_preset_whatsapp">Video grandi da WhatsApp</string>
+    <string name="filters_preset_downloads">Download più vecchi di un anno</string>
+    <string name="filters_row_type">TIPO</string>
+    <string name="filters_row_source">ORIGINE</string>
+    <string name="filters_row_date">DATA</string>
+    <string name="filters_row_size">DIMENSIONE</string>
+    <string name="filter_photo">Foto</string>
+    <string name="filter_video">Video</string>
+    <string name="filter_screenshot">Screenshot</string>
+    <string name="filter_downloaded">Scaricato</string>
+    <string name="filter_audio">Audio</string>
+    <string name="filter_document">Documento</string>
+    <string name="filter_camera">Fotocamera</string>
+    <string name="filter_whatsapp">WhatsApp</string>
+    <string name="filter_other_apps">Altre app</string>
+    <string name="filter_downloads">Download</string>
+    <string name="filter_this_year">Quest’anno</string>
+    <string name="filter_last_year">L’anno scorso</string>
+    <string name="filter_older_6m">Più di 6 mesi</string>
+    <string name="filter_older_1y">Più di un anno</string>
+    <string name="filters_footer">Mostrare non è eliminare; scegli nella schermata successiva.</string>
+    <string name="learned_link">Cosa ho imparato</string>
+    <string name="learned_title">Cosa ho imparato dalle tue scelte</string>
+    <string name="learned_body">Cambia solo l’ordine. Non salta mai un’approvazione.</string>
+    <string name="learned_row">eliminati %1$d / %2$d</string>
+    <string name="learned_footer">Questi numeri restano sul telefono. Ciò che elimini viene prima, ciò che tieni per ultimo.</string>
+    <string name="learned_reset">Azzera ciò che ho imparato</string>
+    <plurals name="filters_match">
+        <item quantity="one">%d file corrisponde</item>
+        <item quantity="many">%d di file corrispondono</item>
+        <item quantity="other">%d file corrispondono</item>
+    </plurals>
+    <plurals name="filters_show">
+        <item quantity="one">Mostra %d file</item>
+        <item quantity="many">Mostra %d di file</item>
+        <item quantity="other">Mostra %d file</item>
+    </plurals>
+
+    <!-- Sales optimization -->
+    <!-- [ÇEVİRİ GEREKLİ] Sales optimization: draft translation, needs a native review -->
+    <string name="paywall_other_option">Altra opzione: pagamento unico</string>
+    <string name="offer_label">UNA SOLA VOLTA</string>
+    <string name="offer_title">Primo anno %1$s. Poi %2$s all’anno.</string>
+    <string name="offer_accept">Passa a Pro · %1$s</string>
+    <string name="offer_decline">No, grazie</string>
+    <string name="trial_channel">Account</string>
+    <string name="trial_reminder_title">La prova finisce domani</string>
+    <string name="trial_reminder_body">Se non vuoi continuare, annulla in Google Play > Abbonamenti.</string>
+    <string name="pro_total_cleared">Finora: %1$s</string>
+    <!-- Faz 3C -->
+    <!-- [ÇEVİRİ GEREKLİ] Faz 3C: draft translation, needs a native review -->
+    <string name="plan_nothing_yet">Non ho ancora trovato nulla da liberare. Prima analizza il telefono.</string>
+
+    <!-- Faz 3A-2 -->
+    <!-- [ÇEVİRİ GEREKLİ] Faz 3A-2: draft translation, needs a native review -->
+    <string name="video_progress_note_screen">Tieni aperta questa schermata: se esci dall’app si ferma e le copie finite restano. Mi fermo anche se il telefono si scalda o la batteria è bassa.</string>
+
+    <!-- Faz 3A-1 -->
+    <!-- [ÇEVİRİ GEREKLİ] Faz 3A-1: draft translation, needs a native review -->
+    <string name="watch_kind_decreased">%s in meno</string>
 </resources>

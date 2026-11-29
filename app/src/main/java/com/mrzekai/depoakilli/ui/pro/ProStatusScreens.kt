@@ -38,6 +38,7 @@ import com.mrzekai.depoakilli.ui.theme.Ink
 import com.mrzekai.depoakilli.ui.theme.InkSoft
 import com.mrzekai.depoakilli.ui.theme.Lime
 import com.mrzekai.depoakilli.ui.theme.OnBlack
+import com.mrzekai.depoakilli.ui.theme.OnBlackSoft
 
 /**
  * Y3 honest paywall: when Pro would clear less than 2 GB on this phone, the
@@ -94,11 +95,15 @@ internal fun HonestProScreen(gainBytes: Long, onOk: () -> Unit, onSeePlans: () -
 internal fun ProOnScreen(
     state: ProScreenState,
     monthBytes: Long,
+    /** S5: everything cleared with Pro since the start (measured). */
+    totalBytes: Long = 0L,
     onManageSubscription: () -> Unit,
     onRestore: () -> Unit,
     onAddTime: (ProPlanOption) -> Unit,
     onOpenLegalPage: (LegalPage) -> Unit,
     modifier: Modifier = Modifier,
+    /** Faz 3A-1: notices the watch really posted this month (shown only when > 0). */
+    watchNoticesThisMonth: Int = 0,
 ) {
     val owned = state.ownedPlan
     val weekPlan = state.plans.firstOrNull { it.kind == ProPlanKind.WEEK_PASS }
@@ -145,6 +150,15 @@ internal fun ProOnScreen(
                             fontWeight = AppWeights.Giant,
                             modifier = Modifier.padding(top = 6.dp),
                         )
+                        if (totalBytes > monthBytes) {
+                            Text(
+                                stringResource(R.string.pro_total_cleared, ByteFormatter.format(totalBytes)),
+                                color = OnBlackSoft,
+                                fontSize = 15.sp,
+                                fontWeight = AppWeights.Strong,
+                                modifier = Modifier.padding(top = 4.dp),
+                            )
+                        }
                     } else {
                         Text(
                             stringResource(R.string.pro_month_none),
@@ -162,6 +176,18 @@ internal fun ProOnScreen(
                                 modifier = Modifier.padding(top = 14.dp),
                             )
                         }
+                    }
+                }
+            }
+            if (watchNoticesThisMonth > 0) {
+                item(key = "pro-on-watch") {
+                    BlackCard(contentPadding = PaddingValues(18.dp)) {
+                        Text(
+                            androidx.compose.ui.res.pluralStringResource(R.plurals.watch_pro_sent, watchNoticesThisMonth, watchNoticesThisMonth),
+                            color = OnBlack,
+                            fontSize = 15.sp,
+                            fontWeight = AppWeights.Strong,
+                        )
                     }
                 }
             }

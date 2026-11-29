@@ -40,6 +40,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.mrzekai.depoakilli.R
@@ -47,6 +48,8 @@ import com.mrzekai.depoakilli.billing.ProPlanOption
 import com.mrzekai.depoakilli.billing.ProScreenState
 import com.mrzekai.depoakilli.data.CleaningThresholds
 import com.mrzekai.depoakilli.model.ScanFocus
+import com.mrzekai.depoakilli.model.ageDays
+import com.mrzekai.depoakilli.model.rowGroup
 import com.mrzekai.depoakilli.model.ToolSuggestion
 import com.mrzekai.depoakilli.model.SuggestionTool
 import com.mrzekai.depoakilli.ui.common.HubTabs
@@ -74,6 +77,14 @@ internal enum class DetailScreen(@StringRes val titleRes: Int) {
     TERMS(R.string.terms_of_service),
     ABOUT(R.string.about_app),
     PRO(R.string.pro_title),
+    WATCH(R.string.watch_screen_title),
+
+    /** Faz 3A-2 Z5–Z8: shrinking big videos without deleting. */
+    VIDEOS(R.string.video_title),
+    SIMILAR(R.string.similar_title),
+    PLAN(R.string.plan_title),
+    FILTERS(R.string.filters_tools),
+    LEARNED(R.string.learned_link),
 }
 
 internal enum class AccessDisclosure {
@@ -109,6 +120,8 @@ fun CleanerApp(
     onRateApp: () -> Unit,
     onSendFeedback: () -> Unit,
     onShareApp: () -> Unit,
+    /** Faz 3A-1 Storage Watch. */
+    watch: com.mrzekai.depoakilli.ui.watch.WatchHost = com.mrzekai.depoakilli.ui.watch.WatchHost(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     var selectedTabIndex by rememberSaveable { mutableIntStateOf(0) }
@@ -123,11 +136,75 @@ fun CleanerApp(
     var scrollToAppsRequested by rememberSaveable { mutableStateOf(false) }
     // Faz 2 Y2: the paywall opens only when the user taps (Y1 card, Y4, Y7, Settings).
     var paywallOpen by rememberSaveable { mutableStateOf(false) }
-    val proEstimate = remember(state.summary, state.freeTier.firstCleanupUsed, state.scanFocus) { state.proEstimate() }
+    // Sales S4: the one-time offer after the first "no" (not saved across process death: once is enough).
+    var leaveOffer by remember { mutableStateOf<com.mrzekai.depoakilli.billing.UpgradeOffer?>(null) }
+    // Faz 3A-2: video candidates (headers only, cached) feed the paywall's measured estimate.
+    val shrinkApp = androidx.compose.ui.platform.LocalContext.current.applicationContext as? com.mrzekai.depoakilli.DepoAkilliApplication
+    val videoFinder = shrinkApp?.videoShrink?.state?.collectAsStateWithLifecycle()?.value
+    val videoResult = (videoFinder as? com.mrzekai.depoakilli.video.VideoFinderState.Ready)?.result
+    LaunchedEffect(state.summary, state.hasAllFilesAccess) {
+        if (state.hasAllFilesAccess && com.mrzekai.depoakilli.pro.ProGainEstimator.VIDEO_COMPRESSION_AVAILABLE) shrinkApp?.videoShrink?.refresh()
+    }
+    // Faz 3B-1: similar photos, looked at only while the app is in front (no service).
+    val similarState = shrinkApp?.similarPhotos?.state?.collectAsStateWithLifecycle()?.value
+    val similarResult = (similarState as? com.mrzekai.depoakilli.photo.SimilarState.Ready)?.result
+    LaunchedEffect(state.summary, state.hasAllFilesAccess) {
+        if (state.hasAllFilesAccess && com.mrzekai.depoakilli.pro.ProGainEstimator.SIMILAR_PHOTOS_AVAILABLE &&
+            shrinkApp?.similarPhotos?.state?.value is com.mrzekai.depoakilli.photo.SimilarState.Idle && state.summary.scannedFileCount > 0
+        ) {
+            shrinkApp.similarPhotos.start()
+        }
+    }
+    val lifecycleOwner = androidx.lifecycle.compose.LocalLifecycleOwner.current
+    androidx.compose.runtime.DisposableEffect(lifecycleOwner, shrinkApp) {
+        val observer = androidx.lifecycle.LifecycleEventObserver { _, event ->
+            when (event) {
+                androidx.lifecycle.Lifecycle.Event.ON_STOP -> shrinkApp?.similarPhotos?.pause()
+                androidx.lifecycle.Lifecycle.Event.ON_START -> shrinkApp?.similarPhotos?.resume()
+                else -> Unit
+            }
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
+    }
+    val proEstimate = remember(state.summary, state.freeTier.firstCleanupUsed, state.scanFocus, videoResult, similarResult) {
+        state.proEstimate(videoResult, similarResult)
+    }
     fun openPaywall() {
         onOpenPro()
         onPaywallOpened()
         paywallOpen = true
+    }
+    // Faz 3A-1: Z2 before the watch is on; the hibernation note once after it.
+    var watchIntroOpen by rememberSaveable { mutableStateOf(false) }
+    var hibernationSheet by rememberSaveable { mutableStateOf(false) }
+    val watchContext = androidx.compose.ui.platform.LocalContext.current
+    fun afterWatchOn() {
+        if (watch.hibernationRestricted && !watch.snapshot.hibernationExplained) {
+            watch.markHibernationExplained()
+            hibernationSheet = true
+        }
+    }
+    val notificationLauncher = androidx.activity.compose.rememberLauncherForActivityResult(
+        androidx.activity.result.contract.ActivityResultContracts.RequestPermission(),
+    ) { _ -> afterWatchOn() }
+    fun turnWatchOn() {
+        watch.enable()
+        watchIntroOpen = false
+        detailScreen = DetailScreen.WATCH
+        // Android 13+: asked once, only now; after a "no" it is never asked again.
+        val needsAsk = android.os.Build.VERSION.SDK_INT >= 33 &&
+            !watch.snapshot.notificationAsked &&
+            !com.mrzekai.depoakilli.watch.WatchNotifier.canPost(watchContext)
+        if (needsAsk) {
+            watch.markNotificationAsked()
+            notificationLauncher.launch(android.Manifest.permission.POST_NOTIFICATIONS)
+        } else {
+            afterWatchOn()
+        }
+    }
+    fun openWatch() {
+        if (watch.snapshot.settings.enabled) detailScreen = DetailScreen.WATCH else watchIntroOpen = true
     }
     // A purchase that turned Pro on goes from the paywall to "Pro is on" (Y5).
     LaunchedEffect(pro.isPro) {
@@ -235,6 +312,62 @@ fun CleanerApp(
         }
     }
 
+    // Faz 3A-1: a tapped notice opens its screen; anything else starts from there by the user.
+    LaunchedEffect(watch.target) {
+        when (watch.target) {
+            com.mrzekai.depoakilli.watch.WatchNotifier.TARGET_WHATSAPP -> {
+                selectedTabIndex = AppTab.HOME.ordinal
+                detailScreen = DetailScreen.WHATSAPP
+            }
+            com.mrzekai.depoakilli.watch.WatchNotifier.TARGET_WATCH -> {
+                selectedTabIndex = AppTab.HOME.ordinal
+                detailScreen = DetailScreen.WATCH
+            }
+            // Faz 3A-2: the new-videos notice and the shrinking notification open the video screens.
+            com.mrzekai.depoakilli.watch.WatchNotifier.TARGET_SIMILAR -> {
+                if (com.mrzekai.depoakilli.pro.ProGainEstimator.SIMILAR_PHOTOS_AVAILABLE) detailScreen = DetailScreen.SIMILAR
+            }
+            com.mrzekai.depoakilli.watch.WatchNotifier.TARGET_VIDEOS,
+            com.mrzekai.depoakilli.video.VideoCompressionService.TARGET_SHRINK -> {
+                selectedTabIndex = AppTab.HOME.ordinal
+                detailScreen = DetailScreen.VIDEOS
+            }
+            // Debug builds only: open a screen directly for store screenshots.
+            "debug_plan" -> if (com.mrzekai.depoakilli.BuildConfig.DEBUG) detailScreen = DetailScreen.PLAN
+            "debug_filters" -> if (com.mrzekai.depoakilli.BuildConfig.DEBUG) detailScreen = DetailScreen.FILTERS
+            "debug_learned" -> if (com.mrzekai.depoakilli.BuildConfig.DEBUG) detailScreen = DetailScreen.LEARNED
+            "debug_paywall" -> if (com.mrzekai.depoakilli.BuildConfig.DEBUG) openPaywall()
+            else -> return@LaunchedEffect
+        }
+        watch.consumeTarget()
+    }
+    val watchUi = com.mrzekai.depoakilli.ui.watch.WatchUi(
+        snapshot = watch.snapshot,
+        isPro = pro.isPro,
+        notificationsOn = watch.notificationsOn,
+        hibernationRestricted = watch.hibernationRestricted,
+        nowMillis = System.currentTimeMillis(),
+    )
+    val watchActions = com.mrzekai.depoakilli.ui.watch.WatchActions(
+        turnOn = { watchIntroOpen = true },
+        turnOff = watch.disable,
+        setThreshold = { on -> watch.updateSettings { it.copy(thresholdAlerts = on) } },
+        setWeekly = { on -> watch.updateSettings { it.copy(weeklySummary = on) } },
+        setWhatsApp = { on -> watch.updateSettings { it.copy(whatsAppAlerts = on) } },
+        setNewVideos = { on -> watch.updateSettings { it.copy(newVideoAlerts = on) } },
+        setNewSimilar = { on -> watch.updateSettings { it.copy(newSimilarAlerts = on) } },
+        openPaywall = ::openPaywall,
+        openNotificationSettings = { watch.openSystem(com.mrzekai.depoakilli.watch.WatchNotifier.notificationSettingsIntent(watchContext)) },
+        openHibernationSettings = { watch.openSystem(com.mrzekai.depoakilli.watch.WatchHibernation.settingsIntent(watchContext)) },
+        openAppInfo = { watch.openSystem(com.mrzekai.depoakilli.watch.WatchNotifier.appInfoIntent(watchContext)) },
+        lookAtNew = {
+            detailScreen = null
+            selectedTabIndex = AppTab.HOME.ordinal
+            if (!state.hasAllFilesAccess) requestAllFilesWithDisclosure() else viewModel.scan(ScanFocus.SMART)
+        },
+        openDetails = { detailScreen = DetailScreen.WATCH },
+    )
+
     val hasInAppBackTarget =
         detailScreen != null ||
             state.storageReview.type != null ||
@@ -254,6 +387,25 @@ fun CleanerApp(
         darkNavigationIcons = detailScreen != null && !swipeVisible,
     )
 
+    // Faz 3A-2 Y7: the plan offers shrinking only while there are candidates and the switch is on.
+    val videoEntry = videoResult
+        ?.takeIf { com.mrzekai.depoakilli.pro.ProGainEstimator.VIDEO_COMPRESSION_AVAILABLE && it.candidates.isNotEmpty() }
+        ?.let { result ->
+            com.mrzekai.depoakilli.ui.smart.VideoShrinkEntry(result.totalSavingBytes, result.candidates.size) {
+                detailScreen = DetailScreen.VIDEOS
+            }
+        }
+    val similarEntry = similarResult
+        ?.takeIf { com.mrzekai.depoakilli.pro.ProGainEstimator.SIMILAR_PHOTOS_AVAILABLE && it.groups.isNotEmpty() }
+        ?.let { result ->
+            com.mrzekai.depoakilli.ui.smart.SimilarEntry(result.trashBytes, result.trashCount, result.groups.size) {
+                detailScreen = DetailScreen.SIMILAR
+            }
+        }
+    androidx.compose.runtime.CompositionLocalProvider(
+        com.mrzekai.depoakilli.ui.smart.LocalVideoShrinkEntry provides videoEntry,
+        com.mrzekai.depoakilli.ui.smart.LocalSimilarEntry provides similarEntry,
+    ) {
     Box(modifier = Modifier.fillMaxSize()) {
         Scaffold(
         containerColor = MaterialTheme.colorScheme.background,
@@ -483,6 +635,9 @@ fun CleanerApp(
                         onIncludeFolder = viewModel::includeFolder,
                         hasAllFilesAccess = state.hasAllFilesAccess,
                         hasUsageAccess = state.hasUsageAccess,
+                        watchOn = watch.snapshot.settings.enabled,
+                        onOpenWatch = ::openWatch,
+                        onOpenLearned = { detailScreen = DetailScreen.LEARNED },
                     )
 
                     DetailScreen.ACCESS -> SecurityCenterScreen(
@@ -512,6 +667,8 @@ fun CleanerApp(
                         pro.isPro -> com.mrzekai.depoakilli.ui.pro.ProOnScreen(
                             state = pro,
                             monthBytes = state.freeTier.monthBytes(),
+                            totalBytes = state.freeTier.totalProBytes,
+                            watchNoticesThisMonth = watch.snapshot.sentThisMonth(),
                             onManageSubscription = onManageSubscription,
                             onRestore = onRestorePurchases,
                             onAddTime = onBuyPlan,
@@ -529,6 +686,118 @@ fun CleanerApp(
                             navigateBackInApp()
                             openPaywall()
                         }
+                    }
+
+                    DetailScreen.WATCH -> com.mrzekai.depoakilli.ui.watch.WatchScreen(
+                        ui = watchUi,
+                        actions = watchActions,
+                        modifier = Modifier,
+                    )
+
+                    DetailScreen.VIDEOS -> if (shrinkApp != null) {
+                        com.mrzekai.depoakilli.ui.video.VideoShrinkFlow(
+                            repo = shrinkApp.videoShrink,
+                            actions = com.mrzekai.depoakilli.ui.video.VideoShrinkActions(
+                                isPro = pro.isPro,
+                                videoTrialUsed = state.freeTier.videoTrialUsed,
+                                freeBytes = { state.storage.availableBytes },
+                                onOpenPaywall = ::openPaywall,
+                                onTrialUsed = { viewModel.markVideoTrialUsed() },
+                                onProBytes = { bytes -> viewModel.addProBytes(bytes) },
+                                onDeleteOriginalsNow = { ids -> viewModel.emptyTrash(ids) },
+                                onDone = { navigateBackInApp() },
+                            ),
+                            modifier = Modifier,
+                        )
+                    }
+
+                    DetailScreen.SIMILAR -> if (shrinkApp != null) {
+                        com.mrzekai.depoakilli.ui.photo.SimilarPhotosFlow(
+                            repo = shrinkApp.similarPhotos,
+                            actions = com.mrzekai.depoakilli.ui.photo.SimilarActions(
+                                isPro = pro.isPro,
+                                freeGroupsUsed = state.freeTier.similarGroupsUsed,
+                                onOpenPaywall = ::openPaywall,
+                                onFreeGroupUsed = { viewModel.markSimilarGroupUsed() },
+                                onProBytes = { bytes -> viewModel.addProBytes(bytes) },
+                                decisionsLeft = com.mrzekai.depoakilli.ui.photo.decisionsLeft(pro.isPro, state.freeTier.decisionsToday()),
+                                onDecision = { kind, delete -> viewModel.countPhotoDecision(kind, delete) },
+                                screenshots = state.summary.items
+                                    .filter { it.assessment.group == com.mrzekai.depoakilli.model.CleanupGroup.SCREENSHOT }
+                                    .takeIf { it.isNotEmpty() }
+                                    ?.let { list -> list.size to list.sumOf { it.sizeBytes } },
+                                onOpenScreenshots = {
+                                    viewModel.openSwipeReview(com.mrzekai.depoakilli.model.CleanupGroup.SCREENSHOT)
+                                    detailScreen = DetailScreen.CLEAN_RESULTS
+                                },
+                            ),
+                            modifier = Modifier,
+                        )
+                    }
+
+                    DetailScreen.PLAN -> if (shrinkApp != null) {
+                        val learner by shrinkApp.preferences.state.collectAsStateWithLifecycle()
+                        val saved by shrinkApp.personalPlan.state.collectAsStateWithLifecycle()
+                        com.mrzekai.depoakilli.ui.plan.PersonalPlanFlow(
+                            inputs = com.mrzekai.depoakilli.ui.plan.PlanInputs(
+                                candidates = planCandidates(state, videoResult, similarResult, pro.isPro),
+                                totalBytes = state.storage.totalBytes,
+                                availableBytes = state.storage.availableBytes,
+                                isPro = pro.isPro,
+                                learner = learner,
+                                saved = saved,
+                                titleOf = { c -> planStepTitle(c.key) },
+                            ),
+                            actions = com.mrzekai.depoakilli.ui.plan.PlanActions(
+                                onStart = { shrinkApp.personalPlan.save(it) },
+                                onClear = { shrinkApp.personalPlan.clear() },
+                                onOpenStep = { c ->
+                                    when (c.key) {
+                                        com.mrzekai.depoakilli.ui.plan.NO_LOSS_KEY -> {
+                                            openSuggestionRequested = false
+                                            openFindings()
+                                        }
+                                        com.mrzekai.depoakilli.ui.plan.SHRINK_KEY -> detailScreen = DetailScreen.VIDEOS
+                                        com.mrzekai.depoakilli.ui.plan.SIMILAR_KEY -> detailScreen = DetailScreen.SIMILAR
+                                        else -> com.mrzekai.depoakilli.model.CleanupGroup.entries.firstOrNull { it.name == c.key }?.let { group ->
+                                            val items = state.summary.plan.askRows.firstOrNull { it.group == group }?.items
+                                                ?: state.summary.items.filter { it.assessment.group.rowGroup == group }
+                                            if (group in com.mrzekai.depoakilli.ui.review.SwipeReviewState.SWIPE_GROUPS) {
+                                                viewModel.openSwipeReview(group)
+                                            } else {
+                                                viewModel.openPlanGroupGrid(group, items)
+                                            }
+                                            detailScreen = DetailScreen.CLEAN_RESULTS
+                                        }
+                                    }
+                                },
+                                onOpenFilters = { detailScreen = DetailScreen.FILTERS },
+                                onOpenLearned = { detailScreen = DetailScreen.LEARNED },
+                            ),
+                            modifier = Modifier,
+                        )
+                    }
+
+                    DetailScreen.FILTERS -> com.mrzekai.depoakilli.ui.plan.FiltersScreen(
+                        count = { filter ->
+                            val files = viewModel.filterFiles(filter)
+                            com.mrzekai.depoakilli.ui.plan.FilterResult(files.size, files.sumOf { it.sizeBytes })
+                        },
+                        onShow = { filter, label ->
+                            viewModel.openFilterReview(filter, label)
+                            detailScreen = DetailScreen.CLEAN_RESULTS
+                        },
+                        modifier = Modifier,
+                    )
+
+                    DetailScreen.LEARNED -> if (shrinkApp != null) {
+                        val learner by shrinkApp.preferences.state.collectAsStateWithLifecycle()
+                        com.mrzekai.depoakilli.ui.plan.LearnedScreen(
+                            learner = learner,
+                            titleOf = { key -> planStepTitle(key) },
+                            onReset = { shrinkApp.preferences.reset() },
+                            modifier = Modifier,
+                        )
                     }
 
                     DetailScreen.PRIVACY,
@@ -605,6 +874,40 @@ fun CleanerApp(
                                 } else {
                                     null
                                 },
+                                // Faz 3A-1 Z1: the watch line, its week card or the one-time offer.
+                                watchLine = if (watch.snapshot.settings.enabled) {
+                                    { com.mrzekai.depoakilli.ui.watch.WatchHomeLine(watchUi, onOpen = ::openWatch) }
+                                } else {
+                                    null
+                                },
+                                watchCard = when {
+                                    // Sales S3 without notifications: the trial reminder on the last day.
+                                    shrinkApp != null && com.mrzekai.depoakilli.pro.SalesRules.showReminderCard(
+                                        System.currentTimeMillis(),
+                                        shrinkApp.billing.trialEndMillis,
+                                        shrinkApp.billing.autoRenewing,
+                                        com.mrzekai.depoakilli.watch.WatchNotifier.canPost(watchContext),
+                                    ) -> {
+                                        { com.mrzekai.depoakilli.ui.pro.TrialReminderCard(onManage = onManageSubscription, modifier = Modifier.padding(top = 14.dp)) }
+                                    }
+                                    watch.snapshot.settings.enabled && watch.snapshot.growth != null -> {
+                                        { com.mrzekai.depoakilli.ui.watch.WatchHomeCard(watchUi, watchActions, Modifier.padding(top = 14.dp)) }
+                                    }
+                                    !watch.snapshot.settings.enabled && !watch.snapshot.promoDone &&
+                                        (state.freeTier.firstCleanupUsed || state.trashEntries.isNotEmpty()) -> {
+                                        {
+                                            com.mrzekai.depoakilli.ui.watch.WatchPromoCard(
+                                                onOpen = {
+                                                    watch.markPromoDone()
+                                                    watchIntroOpen = true
+                                                },
+                                                onNotNow = watch.markPromoDone,
+                                                modifier = Modifier.padding(top = 14.dp),
+                                            )
+                                        }
+                                    }
+                                    else -> null
+                                },
                             )
                         }
 
@@ -620,6 +923,15 @@ fun CleanerApp(
                                 detailScreen = DetailScreen.APP_MANAGER
                                 viewModel.refreshInstalledApps()
                             },
+                            videoSavingBytes = videoResult?.totalSavingBytes,
+                            onOpenVideos = { detailScreen = DetailScreen.VIDEOS },
+                            onOpenPlan = { detailScreen = DetailScreen.PLAN },
+                            onOpenFilters = { detailScreen = DetailScreen.FILTERS },
+                            similarBytes = similarResult?.trashBytes,
+                            onOpenSimilar = {
+                                detailScreen = DetailScreen.SIMILAR
+                                if (shrinkApp?.similarPhotos?.state?.value is com.mrzekai.depoakilli.photo.SimilarState.Idle) shrinkApp.similarPhotos.start()
+                            },
                             modifier = Modifier,
                         )
 
@@ -634,6 +946,23 @@ fun CleanerApp(
                 }
             }
         }
+    }
+
+    // Faz 3A-1 Z2: over everything; "Not now" and Back close it.
+    if (watchIntroOpen) {
+        com.mrzekai.depoakilli.ui.watch.WatchIntroOverlay(
+            onTurnOn = ::turnWatchOn,
+            onNotNow = { watchIntroOpen = false },
+        )
+    }
+    if (hibernationSheet) {
+        com.mrzekai.depoakilli.ui.watch.WatchHibernationSheet(
+            onOpenSetting = {
+                hibernationSheet = false
+                watch.openSystem(com.mrzekai.depoakilli.watch.WatchHibernation.settingsIntent(watchContext))
+            },
+            onDismiss = { hibernationSheet = false },
+        )
     }
 
     // Y2: over everything (bottom bar included); ✕ and system Back close it.
@@ -652,7 +981,32 @@ fun CleanerApp(
                 paywallOpen = false
                 openLegalPage(page)
             },
-            onClose = { paywallOpen = false },
+            onClose = {
+                paywallOpen = false
+                // Sales S4: after the first "no", once, only with Play's offer and a trial-eligible user.
+                val upgrade = pro.upgrade
+                val trialEligible = pro.plans.any { it.kind == com.mrzekai.depoakilli.billing.ProPlanKind.YEARLY && it.trialDays != null }
+                if (upgrade != null && com.mrzekai.depoakilli.pro.SalesRules.leaveOffer(pro.isPro, true, trialEligible, state.freeTier.leaveOfferShown)) {
+                    viewModel.markLeaveOfferShown()
+                    leaveOffer = upgrade
+                }
+            },
+        )
+    }
+    leaveOffer?.let { offer ->
+        com.mrzekai.depoakilli.ui.pro.LeaveOfferScreen(
+            offer = offer,
+            onAccept = {
+                leaveOffer = null
+                onBuyPlan(
+                    com.mrzekai.depoakilli.billing.ProPlanOption(
+                        kind = com.mrzekai.depoakilli.billing.ProPlanKind.YEARLY,
+                        formattedPrice = offer.firstYearPrice,
+                        offerToken = offer.offerToken,
+                    ),
+                )
+            },
+            onClose = { leaveOffer = null },
         )
     }
 
@@ -769,11 +1123,25 @@ fun CleanerApp(
 
                     if (succeeded && result.failedCount == 0) onCleanupSucceeded()
                     if (succeeded) onCleanupResultDismissed()
+                    // Sales S1: the only self-opening paywall. Checked after every successful
+                    // cleanup's result; marked only when it really opens (once in the app's life),
+                    // and only when what Pro alone can clear is 2 GB+.
+                    if (succeeded &&
+                        com.mrzekai.depoakilli.pro.SalesRules.autoPaywall(
+                            pro.isPro,
+                            proEstimate.proOnlyBytes,
+                            alreadyShown = state.freeTier.autoPaywallShown,
+                        )
+                    ) {
+                        viewModel.markAutoPaywallShown()
+                        openPaywall()
+                    }
                 },
             )
         }
     }
 
+    }
     }
 }
 
@@ -806,4 +1174,67 @@ internal fun hubOf(detailScreen: DetailScreen?, state: CleanerUiState): HubSpec?
     detailScreen == DetailScreen.STORAGE_CHANGE ->
         HubSpec(HubKind.STORAGE, listOf(R.string.storage_analyzer_title, R.string.storage_change_title), 1)
     else -> null
+}
+
+/**
+ * Faz 3C: the measured sources of space for the Personal Plan. Bytes come
+ * from the current scans only; nothing here is a guess.
+ */
+private fun planCandidates(
+    state: CleanerUiState,
+    videos: com.mrzekai.depoakilli.video.VideoCandidateFinder.Result?,
+    similar: com.mrzekai.depoakilli.photo.SimilarFinder.Result?,
+    isPro: Boolean,
+): List<com.mrzekai.depoakilli.plan.PlanCandidate> {
+    val now = System.currentTimeMillis()
+    val plan = state.summary.plan
+    val out = mutableListOf<com.mrzekai.depoakilli.plan.PlanCandidate>()
+    val auto = plan.autoItems
+    if (auto.isNotEmpty()) {
+        out += com.mrzekai.depoakilli.plan.PlanCandidate(
+            com.mrzekai.depoakilli.ui.plan.NO_LOSS_KEY,
+            com.mrzekai.depoakilli.plan.StepKind.NO_LOSS,
+            auto.sumOf { it.sizeBytes },
+            auto.size,
+        )
+    }
+    if (com.mrzekai.depoakilli.pro.ProGainEstimator.VIDEO_COMPRESSION_AVAILABLE && videos != null && videos.candidates.isNotEmpty()) {
+        out += com.mrzekai.depoakilli.plan.PlanCandidate(
+            com.mrzekai.depoakilli.ui.plan.SHRINK_KEY,
+            com.mrzekai.depoakilli.plan.StepKind.SHRINK,
+            videos.totalSavingBytes,
+            videos.candidates.size,
+            proOnly = !isPro,
+            estimate = true,
+        )
+    }
+    if (com.mrzekai.depoakilli.pro.ProGainEstimator.SIMILAR_PHOTOS_AVAILABLE && similar != null && similar.groups.isNotEmpty()) {
+        out += com.mrzekai.depoakilli.plan.PlanCandidate(
+            com.mrzekai.depoakilli.ui.plan.SIMILAR_KEY,
+            com.mrzekai.depoakilli.plan.StepKind.SIMILAR,
+            similar.trashBytes,
+            similar.trashCount,
+            proOnly = !isPro,
+        )
+    }
+    // "My pick" and "I'll ask you" rows, one step per kind (each opens its own review).
+    plan.review.flatMap { it.items }.groupBy { it.assessment.group.rowGroup }.forEach { (group, items) ->
+        out += com.mrzekai.depoakilli.plan.PlanCandidate(
+            group.name,
+            com.mrzekai.depoakilli.plan.StepKind.ASK,
+            items.sumOf { it.sizeBytes },
+            items.size,
+            ageDays = items.map { it.ageDays(now) }.average().toLong(),
+        )
+    }
+    return out
+}
+
+@androidx.compose.runtime.Composable
+private fun planStepTitle(key: String): String = when (key) {
+    com.mrzekai.depoakilli.ui.plan.NO_LOSS_KEY -> androidx.compose.ui.res.stringResource(R.string.plan_step_no_loss)
+    com.mrzekai.depoakilli.ui.plan.SHRINK_KEY -> androidx.compose.ui.res.stringResource(R.string.video_title)
+    com.mrzekai.depoakilli.ui.plan.SIMILAR_KEY -> androidx.compose.ui.res.stringResource(R.string.similar_title)
+    else -> com.mrzekai.depoakilli.model.CleanupGroup.entries.firstOrNull { it.name == key }
+        ?.let { androidx.compose.ui.res.stringResource(it.titleRes) } ?: key
 }

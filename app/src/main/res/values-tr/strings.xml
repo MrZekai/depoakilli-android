@@ -776,10 +776,6 @@
         <item quantity="one">%1$d gün deneme, sonra yılda %2$s. Otomatik yenilenir.</item>
         <item quantity="other">%1$d gün deneme, sonra yılda %2$s. Otomatik yenilenir.</item>
     </plurals>
-    <plurals name="paywall_anchor">
-        <item quantity="one">%d haftalık geçiş fiyatına 52 hafta</item>
-        <item quantity="other">%d haftalık geçiş fiyatına 52 hafta</item>
-    </plurals>
     <plurals name="limit_body">
         <item quantity="one">Pro olmadan günde %d dosyaya karar verebilirsin. Sayaç yarın sıfırlanır; Araçlar\'da elle temizlik her zaman açık.</item>
         <item quantity="other">Pro olmadan günde %d dosyaya karar verebilirsin. Sayaç yarın sıfırlanır; Araçlar\'da elle temizlik her zaman açık.</item>
@@ -788,4 +784,365 @@
         <item quantity="one">Bugün %d karar; Pro\'da sınırsız</item>
         <item quantity="other">Bugün %d karar; Pro\'da sınırsız</item>
     </plurals>
+    <string name="watch_channel_storage">Depolama doluluk uyarıları</string>
+    <string name="watch_channel_weekly">Haftalık özet</string>
+    <string name="watch_channel_growth">Hızlı büyüme</string>
+    <string name="watch_notif_full_title">Depolama %1$s doldu</string>
+    <string name="watch_notif_full_body">%1$s boş kaldı. Neyin yer kapladığına bakalım mı?</string>
+    <string name="watch_notif_weekly_title">Bu hafta %1$s birikti</string>
+    <string name="watch_notif_weekly_body">En çok büyüyen: %1$s +%2$s.</string>
+    <string name="watch_notif_whatsapp_title">WhatsApp bu hafta %1$s büyüdü</string>
+    <string name="watch_notif_whatsapp_body">İstersen sırayla gösteririm.</string>
+    <string name="watch_notif_videos_body">Silmeden yaklaşık %1$s açabilirim.</string>
+    <string name="watch_kind_videos">Videolar</string>
+    <string name="watch_kind_whatsapp">WhatsApp</string>
+    <string name="watch_kind_photos">Fotoğraflar</string>
+    <string name="watch_kind_other">Diğer</string>
+    <string name="watch_screen_title">Nöbetçi</string>
+    <string name="watch_settings_row">Depolama Nöbetçisi</string>
+    <string name="watch_intro_label">DEPOLAMA NÖBETÇİSİ</string>
+    <string name="watch_intro_title">Telefonun dolmadan haber vereyim.</string>
+    <string name="watch_intro_point_look">Düzenli olarak bakarım. Pili yormam.</string>
+    <string name="watch_intro_point_measure">Neyin biriktiğini ölçer, sana söylerim.</string>
+    <string name="watch_intro_point_never">Hiçbir şeyi kendiliğinden silmem.</string>
+    <string name="watch_turn_on">Nöbetçi\'yi aç</string>
+    <string name="watch_turn_off">Nöbetçi\'yi kapat</string>
+    <string name="watch_intro_note">Bildirim izni isteyeceğim. Günde en çok 1 bildirim; 21:00–09:00 arası sessiz. İzin vermezsen aynı bilgiyi ana ekranda gösteririm.</string>
+    <string name="watch_hibernation_title">Nöbetçi uyumasın</string>
+    <string name="watch_hibernation_body">Uzun süre açmazsan Android beni duraklatır. Nöbetçi çalışsın diye bunu kapatabilirsin.</string>
+    <string name="watch_open_setting">Ayarı aç</string>
+    <string name="watch_title_on">Nöbetçi açık</string>
+    <string name="watch_title_off">Nöbetçi kapalı</string>
+    <string name="watch_last_check">Son kontrol %1$s · %2$s dolu</string>
+    <string name="watch_time_today">bugün %s</string>
+    <string name="watch_time_yesterday">dün %s</string>
+    <string name="watch_no_check">Henüz bakmadım</string>
+    <string name="watch_stale_fix">Pil ve arka plan ayarlarına bak</string>
+    <string name="watch_week_label">BU HAFTA</string>
+    <string name="watch_home_label">NÖBETÇİ · BU HAFTA</string>
+    <string name="watch_week_added">%s birikti</string>
+    <string name="watch_week_freed">Bu hafta yer açıldı: %s</string>
+    <string name="watch_week_pending">İlk hafta dolunca göstereceğim.</string>
+    <string name="watch_breakdown_pro">Neyin biriktiğini gör</string>
+    <string name="watch_toggle_threshold">Dolmadan haber ver</string>
+    <string name="watch_toggle_threshold_sub">%1$s ve %2$s dolunca.</string>
+    <string name="watch_toggle_weekly">Haftalık özet</string>
+    <string name="watch_toggle_weekly_sub">Ne birikti, ne kadarı açılır.</string>
+    <string name="watch_toggle_whatsapp">WhatsApp hızlı büyürse</string>
+    <string name="watch_toggle_whatsapp_sub">Bir haftada %s\'ı geçerse.</string>
+    <string name="watch_toggle_videos">Yeni büyük videolar</string>
+    <string name="watch_notifications_off">Bildirimleri aç</string>
+    <string name="watch_notifications_off_sub">O zamana kadar ana ekranda gösteririm.</string>
+    <string name="watch_hibernation_row">Android beni duraklatabilir</string>
+    <string name="watch_footer">Günde en çok 1 bildirim. Hiçbir şeyi kendiliğinden silmem; her zaman sana sorarım.</string>
+    <string name="watch_home_line">Nöbetçi açık · son kontrol %s</string>
+    <string name="watch_home_see_new">Yeni gelenlere bak</string>
+    <string name="watch_home_details">Ayrıntı</string>
+    <string name="watch_promo_title">Dolmadan haber vereyim mi?</string>
+    <string name="watch_promo_open">Anlat</string>
+    <plurals name="watch_notif_videos_title">
+        <item quantity="one">%1$d yeni büyük video</item>
+        <item quantity="other">%1$d yeni büyük video</item>
+    </plurals>
+    <plurals name="watch_stale">
+        <item quantity="one">Nöbetçi %1$d gündür bakamadı</item>
+        <item quantity="other">Nöbetçi %1$d gündür bakamadı</item>
+    </plurals>
+    <plurals name="watch_week_days">
+        <item quantity="one">son %1$d günde</item>
+        <item quantity="other">son %1$d günde</item>
+    </plurals>
+    <plurals name="watch_pro_sent">
+        <item quantity="one">Nöbetçi bu ay %1$d kez haber verdi</item>
+        <item quantity="other">Nöbetçi bu ay %1$d kez haber verdi</item>
+    </plurals>
+
+    <!-- Faz 3A-2 Video shrinking -->
+    <string name="video_title">Videoları küçült</string>
+    <string name="video_tools_detail">Silmeden yer aç</string>
+    <string name="video_y7_card">Silmeden yaklaşık %1$s</string>
+    <string name="video_head_label">Silmeden yaklaşık</string>
+    <string name="video_about">yaklaşık %1$s</string>
+    <string name="video_select_all">Hepsini seç</string>
+    <string name="video_select_none">Hepsi seçili</string>
+    <string name="video_note_originals">Özgünler, sen sonucu görüp onaylayana kadar yerinde durur.</string>
+    <string name="video_note_backup">Fotoğraf yedekleme uygulaman yeni dosyayı da yükleyebilir.</string>
+    <string name="video_try_one">Birini ücretsiz dene</string>
+    <string name="video_looking">Büyük videolarına bakıyorum…</string>
+    <string name="video_none_title">Küçültmeye değer video yok</string>
+    <string name="video_none_body">%1$s ve üstü videolara bakarım. Seninkiler zaten sıkı ya da dokunmadığım türden (HDR, ağır çekim, 360°).</string>
+    <string name="video_no_room">Güvenle küçültmek için boş yer az. Önce biraz yer aç; yaklaşık %1$s boş yer gerekiyor.</string>
+    <string name="video_low_battery">Pil %20’nin altında. Şarja tak, sonra başla.</string>
+    <string name="video_too_hot">Telefon ısınmış. Biraz soğusun, sonra yeniden başla.</string>
+    <string name="video_pending_note">7 gün içinde onaylamadığın kopyalar silinir; özgünler yerinde kalır.</string>
+    <string name="video_pending_review">İzle ve onayla</string>
+    <string name="video_progress_label">KÜÇÜLTÜYORUM</string>
+    <string name="video_progress_so_far">Şu ana kadar %1$s küçüldü</string>
+    <string name="video_progress_remaining">Yaklaşık %1$s kaldı</string>
+    <string name="video_progress_note">Uygulamadan çıkabilirsin; bildirimde sürer. Telefon ısınırsa ya da pil %20’nin altına inerse kendim dururum.</string>
+    <string name="video_stop">Durdur</string>
+    <string name="video_stop_note">Durdurursan bitenler kalır, özgünlerin hiçbirine dokunulmaz.</string>
+    <string name="video_compare_label">%1$d KALDI · %2$s</string>
+    <string name="video_compare_later">Sonra</string>
+    <string name="video_compare_title">İkisini de izle, farkı sen gör.</string>
+    <string name="video_original">ÖZGÜN</string>
+    <string name="video_smaller">KÜÇÜLTÜLMÜŞ</string>
+    <string name="video_play">%1$s oynat</string>
+    <string name="video_fact_resolution">Çözünürlük ve kare hızı</string>
+    <string name="video_fact_same">Aynı</string>
+    <string name="video_fact_gain">Kazanç</string>
+    <string name="video_compare_play_first">Onaylamak için küçültülmüşü en az bir kez oynat.</string>
+    <string name="video_compare_failed">Özgün Çöp’e taşınamadı. Yerinde duruyor.</string>
+    <string name="video_approve">Tamam, özgünü kaldır</string>
+    <string name="video_keep_original">Özgünü tut, küçültülmüşü sil</string>
+    <string name="video_compare_note">Kaldırılan özgün 7 gün Çöp’te bekler; geri alabilirsin.</string>
+    <string name="video_result_title">kazandın. Tek videonu silmeden.</string>
+    <string name="video_result_what">NE OLDU</string>
+    <string name="video_skip_low_gain">Kazanç azdı</string>
+    <string name="video_skip_failed">Küçültülemedi</string>
+    <string name="video_result_estimate">Tahminim</string>
+    <string name="video_result_trash_note">Özgünler 7 gün Çöp’te. Alan, Çöp boşalınca telefonda açılır.</string>
+    <string name="video_delete_now">Özgünleri şimdi kalıcı sil</string>
+    <string name="video_delete_now_confirm">Özgünler (%1$s) kalıcı olarak silinecek. Bu geri alınamaz.</string>
+    <string name="video_done">Tamam</string>
+    <string name="video_duration_hm">%1$d sa %2$d dk</string>
+    <string name="video_duration_ms">%1$d dk %2$d sn</string>
+    <string name="video_duration_s">%1$d sn</string>
+    <string name="video_channel">Video küçültme</string>
+    <string name="video_notif_progress_title">Küçültüyorum %1$d / %2$d</string>
+    <string name="video_notif_progress_body">Şu ana kadar %1$s küçüldü</string>
+    <string name="video_notif_done_body">Bakıp onaylaman yeterli. Özgünler yerinde duruyor.</string>
+    <string name="watch_toggle_videos_sub">Silmeden küçültülebilecekler.</string>
+    <plurals name="video_pending_title">
+        <item quantity="one">%d küçültülmüş kopya onayını bekliyor</item>
+        <item quantity="other">%d küçültülmüş kopya onayını bekliyor</item>
+    </plurals>
+    <plurals name="video_head_body">
+        <item quantity="one">%d videoyu küçültürüm. Çözünürlük aynı kalır.</item>
+        <item quantity="other">%d videoyu küçültürüm. Çözünürlük aynı kalır.</item>
+    </plurals>
+    <plurals name="video_list_label">
+        <item quantity="one">%1$d VİDEO · %2$s</item>
+        <item quantity="other">%1$d VİDEO · %2$s</item>
+    </plurals>
+    <plurals name="video_shrink_button">
+        <item quantity="one">%d videoyu küçült</item>
+        <item quantity="other">%d videoyu küçült</item>
+    </plurals>
+    <plurals name="video_apply_rest">
+        <item quantity="one">Kalan %d videoya da uygula</item>
+        <item quantity="other">Kalan %d videoya da uygula</item>
+    </plurals>
+    <plurals name="video_result_shrunk">
+        <item quantity="one">%d video küçüldü</item>
+        <item quantity="other">%d video küçüldü</item>
+    </plurals>
+    <plurals name="video_result_skipped">
+        <item quantity="one">%d video atlandı</item>
+        <item quantity="other">%d video atlandı</item>
+    </plurals>
+    <plurals name="video_notif_done_title">
+        <item quantity="one">%d video küçüldü</item>
+        <item quantity="other">%d video küçüldü</item>
+    </plurals>
+
+    <!-- Faz 3B-1 Similar photos -->
+    <string name="similar_title">Benzer fotoğraflar</string>
+    <string name="similar_tools_detail">Her grubun en iyisi kalır</string>
+    <string name="similar_looking">Fotoğraflarına bakıyorum…</string>
+    <string name="similar_paused">Uygulama arka plandayken durdu; geri gelince kaldığı yerden sürer.</string>
+    <string name="similar_none_title">Benzer fotoğraf yok</string>
+    <string name="similar_note_ai">Cihaz içi yapay zekâ ile bulundu. Fotoğrafların telefonundan çıkmaz.</string>
+    <string name="similar_model_missing">Fotoğraf modeli bu telefonda başlayamadı; bu yüzden hiçbir şey gruplanmadı.</string>
+    <string name="similar_open_first">İlk grubu aç</string>
+    <string name="similar_approve_all">Tüm grupları onayla</string>
+    <string name="similar_free_note">İlk %1$d grup herkese açık. Hiçbir şey sen onaylamadan taşınmaz.</string>
+    <string name="similar_sub_pro">%1$d. gruptan sonrası Pro</string>
+    <string name="similar_sub_alike">birbirine benziyor</string>
+    <string name="similar_within_seconds">%1$d sn içinde çekildi</string>
+    <string name="similar_within_minutes">%1$d dk içinde çekildi</string>
+    <string name="similar_keep_badge">KALSIN</string>
+    <string name="similar_also_kept">o da kalır</string>
+    <string name="similar_detail_position">%1$d / %2$d · %3$s</string>
+    <string name="similar_not_similar">Benzer değil</string>
+    <string name="similar_sharpest">En net</string>
+    <string name="similar_skip">Bu grubu geç</string>
+    <string name="similar_trash_note">Çöp’te 7 gün bekler; geri alabilirsin.</string>
+    <string name="similar_y7_card">Benzer fotoğraflarda %1$s</string>
+    <string name="similar_watch_toggle">Yeni benzer fotoğraflar</string>
+    <string name="similar_watch_toggle_sub">Uygulamadaki son bakıştan sayılır</string>
+    <string name="watch_notif_similar_body">Her grubun en iyisi kalır; %1$s yer açılır.</string>
+    <string name="plan_group_similar_photo">Benzer fotoğraflar</string>
+    <string name="reason_similar_photo">Benzer, daha iyi bir kare tutuldu</string>
+    <plurals name="similar_head_body">
+        <item quantity="one">%2$d grupta %1$d benzer kare. Her grubun en iyisi kalır.</item>
+        <item quantity="other">%2$d grupta %1$d benzer kare. Her grubun en iyisi kalır.</item>
+    </plurals>
+    <plurals name="similar_none_body">
+        <item quantity="one">%d fotoğrafa baktım; birbirine benzeyen yok.</item>
+        <item quantity="other">%d fotoğrafa baktım; birbirine benzeyen yok.</item>
+    </plurals>
+    <plurals name="similar_more">
+        <item quantity="one">%d eski fotoğrafa da bak</item>
+        <item quantity="other">%d eski fotoğrafa da bak</item>
+    </plurals>
+    <plurals name="similar_group_title">
+        <item quantity="one">%1$s · %2$d kare</item>
+        <item quantity="other">%1$s · %2$d kare</item>
+    </plurals>
+    <plurals name="similar_to_trash_label">
+        <item quantity="one">Çöp’e gidecek %d kare · başka birini tutmak için dokun</item>
+        <item quantity="other">Çöp’e gidecek %d kare · başka birini tutmak için dokun</item>
+    </plurals>
+    <plurals name="similar_move_button">
+        <item quantity="one">%1$d kareyi Çöp’e taşı · %2$s</item>
+        <item quantity="other">%1$d kareyi Çöp’e taşı · %2$s</item>
+    </plurals>
+    <plurals name="similar_moved">
+        <item quantity="one">%1$d kare Çöp’e taşındı · %2$s</item>
+        <item quantity="other">%1$d kare Çöp’e taşındı · %2$s</item>
+    </plurals>
+    <plurals name="similar_approve_all_locked">
+        <item quantity="one">Önce %d grubu tek tek aç</item>
+        <item quantity="other">Önce %d grubu tek tek aç</item>
+    </plurals>
+    <plurals name="pro_gain_similar">
+        <item quantity="one">%d benzer kare gider</item>
+        <item quantity="other">%d benzer kare gider</item>
+    </plurals>
+    <plurals name="watch_notif_similar_title">
+        <item quantity="one">%d yeni benzer fotoğraf</item>
+        <item quantity="other">%d yeni benzer fotoğraf</item>
+    </plurals>
+
+    <!-- Faz 3B-2 Bad shots and photo types -->
+    <string name="review_position">%1$d / %2$d fotoğraf</string>
+    <string name="review_keep">Kalsın</string>
+    <string name="review_trash">Çöp’e</string>
+    <string name="review_keep_if_meant">Bilerek çektiysen tut.</string>
+    <string name="review_keep_if_needed">Hâlâ gerekiyorsa tut.</string>
+    <string name="review_important">Önemli belge olabilir.</string>
+    <string name="review_blurry">Bulanık görünüyor</string>
+    <string name="review_dark">Karanlık görünüyor</string>
+    <string name="review_document">Belge ya da fiş</string>
+    <string name="review_meme">Ekran alıntısı ya da mem</string>
+    <string name="review_no_bulk">Bu grupta toplu silme yok; her fotoğrafa sen karar verirsin.</string>
+    <string name="review_all_done">Burada iş bitti</string>
+    <string name="review_done">Tamam</string>
+    <string name="review_move_failed">Bu fotoğraf taşınamadı.</string>
+    <string name="review_bad_title">Bulanık ve karanlık</string>
+    <string name="types_entry">Fotoğraf türleri</string>
+    <string name="types_title">Galerinde saklanmış işler</string>
+    <string name="types_body">Anı değil, iş için çekilenler. 30 günden eski olanlar.</string>
+    <string name="types_documents">Belge ve fiş fotoğrafları</string>
+    <string name="types_screenshots">Ekran görüntüleri</string>
+    <string name="types_memes">Ekran alıntıları ve mem</string>
+    <string name="types_important_note">önemli belge olabilir</string>
+    <string name="types_note_ai">Türler cihaz içi yapay zekâ ile ayrıldı. Hepsini tek tek gösteririm; kimlik ya da para gibi görünenlerde ayrıca uyarırım.</string>
+    <string name="types_show">Sırayla göster</string>
+    <string name="similar_eyes_closed">gözler kapalı</string>
+    <string name="similar_eyes_open">gözler açık</string>
+    <string name="plan_group_bad_shot">Bulanık ve karanlık fotoğraflar</string>
+    <string name="reason_bad_shot">Bulanık ya da karanlık görünüyordu</string>
+    <string name="plan_group_photo_type">Belge ve mem fotoğrafları</string>
+    <string name="reason_photo_type">Belge ya da mem gibi görünüyordu</string>
+    <plurals name="review_decisions_left">
+        <item quantity="one">Bugün %d karar kaldı</item>
+        <item quantity="other">Bugün %d karar kaldı</item>
+    </plurals>
+    <plurals name="types_photo_count">
+        <item quantity="one">%d fotoğraf</item>
+        <item quantity="other">%d fotoğraf</item>
+    </plurals>
+
+    <!-- Faz 3C Personal Plan -->
+    <string name="plan_title">Kişisel plan</string>
+    <string name="plan_tools_sub">Hedefine en az acıtan sıra</string>
+    <string name="plan_question">Ne kadar yer lazım?</string>
+    <string name="plan_now">Şu an %1$s dolu, %2$s boş. En az acıtan sırayı kurarım.</string>
+    <string name="plan_below">%1$s’in altına in</string>
+    <string name="plan_found_label">BULDUKLARIMLA</string>
+    <string name="plan_enough">%1$s için yeterli</string>
+    <string name="plan_not_enough">Bulduklarımla en fazla %1$s açılır</string>
+    <string name="plan_total">Toplam %1$s açabilirim. Bunun %2$s kadarı hiçbir şey silmeden.</string>
+    <string name="plan_build">Planımı kur</string>
+    <string name="plan_footer">Plan öneridir; her adımı sen onaylarsın. Hiçbir veri telefonundan çıkmaz.</string>
+    <string name="plan_goal">Hedef %1$s</string>
+    <string name="plan_learning">Henüz öğreniyorum: şimdiye kadar %2$d kararın %1$d tanesi. O zamana kadar sıra herkes için aynı.</string>
+    <string name="plan_step_no_loss">Artıklar ve kopyalar</string>
+    <string name="plan_step_done_title">Bitti</string>
+    <string name="plan_step_done">Bitti. Hiçbir şey kaybetmedin.</string>
+    <string name="plan_reason_no_loss">Senden hiçbir şey eksilmez.</string>
+    <string name="plan_reason_without_deleting">Silmeden kazanırsın; o yüzden erken sırada.</string>
+    <string name="plan_reason_best_stays">Her grubun en iyisi kalır.</string>
+    <string name="plan_reason_you_delete">Bunların çoğunu siliyorsun; öne aldım.</string>
+    <string name="plan_reason_you_keep">Çoğunu tutuyorsun; sona bıraktım.</string>
+    <string name="plan_reason_old">Bir yıldan eski; her birine sen karar verirsin.</string>
+    <string name="plan_reason_your_call">Her birine sen karar verirsin.</string>
+    <string name="plan_next">Sıradaki adım: %1$s</string>
+    <string name="plan_reached">Hedefe ulaştın.</string>
+    <string name="plan_free_footer">Plan herkese açık. PRO adımlar olmadan en fazla %1$s açılır.</string>
+    <string name="plan_free_enough">Hedefine PRO olmadan da ulaşırsın.</string>
+    <string name="plan_change">Hedefi değiştir</string>
+    <string name="filters_tools">Hazır filtreler</string>
+    <string name="filters_tools_sub">Tür, kaynak, tarih, boyut</string>
+    <string name="filters_label">HAZIR FİLTRELER</string>
+    <string name="filters_pick">Neye bakılacağını seç.</string>
+    <string name="filters_counting">Sayıyorum…</string>
+    <string name="filters_shortcuts">KISAYOLLAR</string>
+    <string name="filters_preset_screenshots">Geçen yılın ekran görüntüleri</string>
+    <string name="filters_preset_whatsapp">WhatsApp’tan gelen büyük videolar</string>
+    <string name="filters_preset_downloads">1 yıldan eski indirilenler</string>
+    <string name="filters_row_type">TÜR</string>
+    <string name="filters_row_source">KAYNAK</string>
+    <string name="filters_row_date">TARİH</string>
+    <string name="filters_row_size">BOYUT</string>
+    <string name="filter_photo">Fotoğraf</string>
+    <string name="filter_video">Video</string>
+    <string name="filter_screenshot">Ekran görüntüsü</string>
+    <string name="filter_downloaded">İndirilen</string>
+    <string name="filter_audio">Ses</string>
+    <string name="filter_document">Belge</string>
+    <string name="filter_camera">Kamera</string>
+    <string name="filter_whatsapp">WhatsApp</string>
+    <string name="filter_other_apps">Diğer uygulamalar</string>
+    <string name="filter_downloads">İndirilenler</string>
+    <string name="filter_this_year">Bu yıl</string>
+    <string name="filter_last_year">Geçen yıl</string>
+    <string name="filter_older_6m">6 aydan eski</string>
+    <string name="filter_older_1y">1 yıldan eski</string>
+    <string name="filters_footer">Göstermek silmek değildir; seçimi sonraki ekranda sen yaparsın.</string>
+    <string name="learned_link">Öğrendiklerim</string>
+    <string name="learned_title">Kararlarından öğrendiklerim</string>
+    <string name="learned_body">Yalnız sıralamayı değiştirir. Hiçbir onayı atlamam.</string>
+    <string name="learned_row">silinen %1$d / %2$d</string>
+    <string name="learned_footer">Bu sayılar yalnız bu telefonda durur. Sildiklerini öne, tuttuklarını sona alırım.</string>
+    <string name="learned_reset">Öğrendiklerimi sıfırla</string>
+    <plurals name="filters_match">
+        <item quantity="one">%d dosya bu seçime uyuyor</item>
+        <item quantity="other">%d dosya bu seçime uyuyor</item>
+    </plurals>
+    <plurals name="filters_show">
+        <item quantity="one">%d dosyayı göster</item>
+        <item quantity="other">%d dosyayı göster</item>
+    </plurals>
+
+    <!-- Sales optimization -->
+    <string name="paywall_other_option">Diğer seçenek: tek ödeme</string>
+    <string name="offer_label">BİR KERELİĞİNE</string>
+    <string name="offer_title">İlk yıl %1$s. Sonra yılda %2$s.</string>
+    <string name="offer_accept">Pro’ya geç · %1$s</string>
+    <string name="offer_decline">Hayır, teşekkürler</string>
+    <string name="trial_channel">Hesap</string>
+    <string name="trial_reminder_title">Denemen yarın bitiyor</string>
+    <string name="trial_reminder_body">Devam etmek istemiyorsan Google Play > Abonelikler’den iptal edebilirsin.</string>
+    <string name="pro_total_cleared">Bugüne kadar: %1$s</string>
+    <!-- Faz 3C -->
+    <string name="plan_nothing_yet">Henüz temizlenecek bir şey bulmadım. Önce telefonunu tara.</string>
+
+    <!-- Faz 3A-2 -->
+    <string name="video_progress_note_screen">Bu ekranı açık tut: uygulamadan çıkarsan durur, biten kopyalar kalır. Telefon ısınırsa ya da pil azalırsa da dururum.</string>
+
+    <!-- Faz 3A-1 -->
+    <string name="watch_kind_decreased">%s azaldı</string>
 </resources>
