@@ -7,6 +7,7 @@ import android.content.Context
 import android.content.Intent
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
+import androidx.work.BackoffPolicy
 import androidx.work.CoroutineWorker
 import androidx.work.ExistingWorkPolicy
 import androidx.work.OneTimeWorkRequestBuilder
@@ -18,9 +19,6 @@ import com.mrzekai.depoakilli.R
 import com.mrzekai.depoakilli.pro.SalesRules
 import com.mrzekai.depoakilli.watch.WatchNotifier
 import java.util.concurrent.TimeUnit
-import kotlinx.coroutines.flow.drop
-import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.withTimeoutOrNull
 
 /**
  * Sales S3: one local reminder a day before a trial ends ("cancel in Google
@@ -32,11 +30,13 @@ object TrialReminder {
     const val CHANNEL_ACCOUNT = "account"
     private const val WORK = "trial_reminder"
     private const val NOTIFICATION_ID = 7501
+    private const val RETRY_BACKOFF_MINUTES = 15L
 
     fun schedule(context: Context, trialEndMillis: Long) {
         val delay = (SalesRules.reminderAt(trialEndMillis) - System.currentTimeMillis()).coerceAtLeast(0L)
         val request = OneTimeWorkRequestBuilder<TrialReminderWorker>()
             .setInitialDelay(delay, TimeUnit.MILLISECONDS)
+            .setBackoffCriteria(BackoffPolicy.EXPONENTIAL, RETRY_BACKOFF_MINUTES, TimeUnit.MINUTES)
             .build()
         WorkManager.getInstance(context).enqueueUniqueWork(WORK, ExistingWorkPolicy.REPLACE, request)
     }
@@ -67,15 +67,38 @@ object TrialReminder {
     }
 }
 
+/**
+ * Audit item 5: the reminder is decided only on a fresh, complete answer from
+ * Play. Without one the job is retried (at most [MAX_ATTEMPTS] runs in all),
+ * then dropped; the last known state never decides it. Pure; unit-tested.
+ */
+object TrialReminderRules {
+    const val MAX_ATTEMPTS = 3
+
+    enum class Step { DECIDE, RETRY, GIVE_UP }
+
+    /** [runAttemptCount] is WorkManager's: 0 on the first run. */
+    fun afterRefresh(refreshed: Boolean, runAttemptCount: Int): Step = when {
+        refreshed -> Step.DECIDE
+        runAttemptCount + 1 < MAX_ATTEMPTS -> Step.RETRY
+        else -> Step.GIVE_UP
+    }
+}
+
 class TrialReminderWorker(context: Context, params: WorkerParameters) : CoroutineWorker(context, params) {
     override suspend fun doWork(): Result {
         val app = applicationContext as? DepoAkilliApplication ?: return Result.success()
         val end = app.billing.trialEndMillis ?: return Result.success()
-        app.billing.refreshPurchases()
-        withTimeoutOrNull(8_000L) { app.billing.state.drop(1).first { !it.loading } }
-        if (SalesRules.sendReminder(System.currentTimeMillis(), end, app.billing.autoRenewing)) {
-            TrialReminder.post(applicationContext)
+        val refreshed = app.billing.refreshNow()
+        return when (TrialReminderRules.afterRefresh(refreshed, runAttemptCount)) {
+            TrialReminderRules.Step.RETRY -> Result.retry()
+            TrialReminderRules.Step.GIVE_UP -> Result.success()
+            TrialReminderRules.Step.DECIDE -> {
+                if (SalesRules.sendReminder(System.currentTimeMillis(), end, app.billing.autoRenewing)) {
+                    TrialReminder.post(applicationContext)
+                }
+                Result.success()
+            }
         }
-        return Result.success()
     }
 }

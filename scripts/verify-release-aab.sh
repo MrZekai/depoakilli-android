@@ -123,6 +123,26 @@ audit_binary() {
   if grep -Fq "CctBackendFactory" "$manifest"; then
     fail "the datatransport CCT backend is still registered (would try the network)"
   fi
+  # Audit 2.0 item 1: no backup and no device transfer of any app data.
+  if ! grep -Eq 'android:allowBackup\([^)]*\)=\(type 0x12\)0x0$' "$manifest"; then
+    fail "$label must set android:allowBackup=false"
+  fi
+  local rules_found=0 rules_xml entry
+  while IFS= read -r entry; do
+    rules_xml="$("$AAPT" dump xmltree "$binary" "$entry" 2>/dev/null || true)"
+    if grep -Eq 'E: (data-extraction-rules|full-backup-content) ' <<<"$rules_xml"; then
+      rules_found=$((rules_found + 1))
+      if grep -Fq 'E: include ' <<<"$rules_xml"; then
+        fail "$label backup rules include data ($entry)"
+      fi
+      for domain in root file database sharedpref external device_root device_file device_database device_sharedpref; do
+        if [ "$(grep -c "A: domain=\"$domain\"" <<<"$rules_xml")" -lt "$(grep -cE 'E: (cloud-backup|device-transfer|full-backup-content) ' <<<"$rules_xml")" ]; then
+          fail "$label backup rules must exclude $domain in every section ($entry)"
+        fi
+      done
+    fi
+  done < <(unzip -Z1 "$binary" | grep -E '^res/.*\.xml$')
+  [ "$rules_found" -eq 2 ] || fail "$label backup rule files not found (found $rules_found)"
   # Faz 3C: the app needs no internet (Play Billing talks to the Play Store app).
   if grep -Eq 'android\.permission\.INTERNET([^_A-Z]|$)' "$perms"; then
     fail "$label still asks for the internet permission"

@@ -29,6 +29,8 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
 
 /** One-off results the UI turns into a short message. */
 enum class BillingEvent { PRO_ACTIVATED, PENDING, RESTORED, NOTHING_TO_RESTORE, RESTORE_FAILED, FAILED, UNAVAILABLE }
@@ -46,6 +48,9 @@ class BillingRepository(context: Context) : PurchasesUpdatedListener {
     private val appContext = context.applicationContext
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     private val connectMutex = Mutex()
+
+    /** Audit item 4: refreshes run one after another (Mutex is fair), so an older answer never lands last. */
+    private val refreshMutex = Mutex()
 
     val entitlement = Entitlement(appContext)
     private val prefs = appContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
@@ -81,27 +86,44 @@ class BillingRepository(context: Context) : PurchasesUpdatedListener {
         scope.launch {
             entitlement.isPro.collect { pro -> _state.update { it.copy(isPro = pro) } }
         }
+        scope.launch {
+            entitlement.paused.collect { paused -> _state.update { it.copy(unverified = paused) } }
+        }
     }
 
     /**
      * Re-reads what the user owns (app start, every resume, "Restore purchases").
-     * The entitlement changes only on a complete answer for both product types,
-     * so an offline start keeps the last known state.
+     * The entitlement changes only on a complete answer for both product types;
+     * without one the last answer stays, within the 7-day limit of [OfflineProRules].
      */
     fun refreshPurchases(userRequested: Boolean = false) {
-        scope.launch {
+        scope.launch { refreshNow(userRequested) }
+    }
+
+    /**
+     * The same refresh, awaited: true only when Play answered for both product
+     * types and the state now reflects that answer (audit item 5).
+     */
+    suspend fun refreshNow(userRequested: Boolean = false): Boolean = withContext(Dispatchers.Main.immediate) {
+        refreshMutex.withLock {
             if (!ensureConnected()) {
+                entitlement.recheck()
                 if (userRequested) _events.tryEmit(BillingEvent.UNAVAILABLE)
-                return@launch
+                return@withLock false
             }
+            // Audit item 2: acknowledgements that failed earlier are tried again on every start and resume.
+            retryFailedAcknowledgements()
             val subs = queryPurchases(BillingClient.ProductType.SUBS)
             val oneTime = queryPurchases(BillingClient.ProductType.INAPP)
             if (subs == null || oneTime == null) {
+                entitlement.recheck()
                 if (userRequested) _events.tryEmit(BillingEvent.RESTORE_FAILED)
-                return@launch
+                return@withLock false
             }
-            val owned = (subs + oneTime).map(::toOwned)
-            acknowledge(owned)
+            val all = subs + oneTime
+            val owned = all.map(::toOwned)
+            EntitlementRules.needingAcknowledge(owned).forEach { acknowledgeNow(it.token) }
+            forgetSettledAcknowledgements(owned)
             entitlement.update(owned)
             val lastWeekPass = prefs.getString(KEY_LAST_KIND, null) == ProPlanKind.WEEK_PASS.name
             _state.update {
@@ -115,6 +137,7 @@ class BillingRepository(context: Context) : PurchasesUpdatedListener {
                     if (EntitlementRules.isPro(owned)) BillingEvent.RESTORED else BillingEvent.NOTHING_TO_RESTORE,
                 )
             }
+            true
         }
     }
 
@@ -210,8 +233,18 @@ class BillingRepository(context: Context) : PurchasesUpdatedListener {
                     EntitlementRules.isPro(owned) -> _events.tryEmit(BillingEvent.PRO_ACTIVATED)
                     EntitlementRules.hasPending(owned) -> _events.tryEmit(BillingEvent.PENDING)
                 }
-                // Acknowledges and recomputes Pro from everything the user owns.
-                refreshPurchases()
+                scope.launch {
+                    // Audit item 2: every bought purchase is acknowledged right away, on its own,
+                    // not after the other product type's query. A failure is kept and retried.
+                    val toAcknowledge = EntitlementRules.needingAcknowledge(owned)
+                    if (toAcknowledge.isNotEmpty() && ensureConnected()) {
+                        toAcknowledge.forEach { acknowledgeNow(it.token) }
+                    } else {
+                        toAcknowledge.forEach { rememberFailedAcknowledgement(it.token) }
+                    }
+                    // Then Pro is recomputed from everything the user owns.
+                    refreshNow()
+                }
             }
             BillingClient.BillingResponseCode.USER_CANCELED -> Unit
             BillingClient.BillingResponseCode.ITEM_ALREADY_OWNED -> refreshPurchases(userRequested = true)
@@ -247,18 +280,21 @@ class BillingRepository(context: Context) : PurchasesUpdatedListener {
         })
     }
 
-    private suspend fun queryPurchases(type: String): List<Purchase>? = suspendCancellableCoroutine { continuation ->
-        val params = QueryPurchasesParams.newBuilder().setProductType(type).build()
-        client.queryPurchasesAsync(params) { result, purchases ->
-            if (continuation.isActive) {
-                continuation.resume(
-                    if (result.responseCode == BillingClient.BillingResponseCode.OK) purchases else null,
-                )
+    /** Null when Play fails or does not answer within [QUERY_TIMEOUT_MILLIS] (audit item 2). */
+    private suspend fun queryPurchases(type: String): List<Purchase>? = withTimeoutOrNull(QUERY_TIMEOUT_MILLIS) {
+        suspendCancellableCoroutine { continuation ->
+            val params = QueryPurchasesParams.newBuilder().setProductType(type).build()
+            client.queryPurchasesAsync(params) { result, purchases ->
+                if (continuation.isActive) {
+                    continuation.resume(
+                        if (result.responseCode == BillingClient.BillingResponseCode.OK) purchases else null,
+                    )
+                }
             }
         }
     }
 
-    private suspend fun queryProduct(type: String, productId: String): ProductDetails? =
+    private suspend fun queryProduct(type: String, productId: String): ProductDetails? = withTimeoutOrNull(QUERY_TIMEOUT_MILLIS) {
         suspendCancellableCoroutine { continuation ->
             val product = QueryProductDetailsParams.Product.newBuilder()
                 .setProductId(productId)
@@ -277,13 +313,56 @@ class BillingRepository(context: Context) : PurchasesUpdatedListener {
                 }
             }
         }
+    }
 
-    /** Play refunds a purchase that is not acknowledged within 3 days; never consumed (Pro is permanent or time-bound). */
-    private fun acknowledge(owned: List<OwnedPurchase>) {
-        EntitlementRules.needingAcknowledge(owned).forEach { purchase ->
-            val params = AcknowledgePurchaseParams.newBuilder().setPurchaseToken(purchase.token).build()
-            client.acknowledgePurchase(params) { /* re-checked on the next refresh */ }
+    /**
+     * Acknowledges one purchase and waits for Play's answer (at most
+     * [QUERY_TIMEOUT_MILLIS]). Play refunds a purchase that is not acknowledged
+     * within 3 days; a failed one is kept and tried again on every start and
+     * resume. Never consumed (Pro is permanent or time-bound).
+     */
+    private suspend fun acknowledgeNow(token: String): Boolean {
+        val params = AcknowledgePurchaseParams.newBuilder().setPurchaseToken(token).build()
+        val code = withTimeoutOrNull(QUERY_TIMEOUT_MILLIS) {
+            suspendCancellableCoroutine { continuation ->
+                client.acknowledgePurchase(params) { result ->
+                    if (continuation.isActive) continuation.resume(result.responseCode)
+                }
+            }
         }
+        return when (AcknowledgeRules.outcome(code)) {
+            AcknowledgeRules.Outcome.DONE -> {
+                forgetFailedAcknowledgement(token)
+                true
+            }
+            AcknowledgeRules.Outcome.RETRY_LATER -> {
+                rememberFailedAcknowledgement(token)
+                false
+            }
+        }
+    }
+
+    private suspend fun retryFailedAcknowledgements() {
+        failedAcknowledgements().forEach { acknowledgeNow(it) }
+    }
+
+    /** After a full answer: a kept token that Play no longer lists as unacknowledged needs nothing more. */
+    private fun forgetSettledAcknowledgements(owned: List<OwnedPurchase>) {
+        val stillNeeded = EntitlementRules.needingAcknowledge(owned).map { it.token }.toSet()
+        val kept = failedAcknowledgements()
+        if (kept.isEmpty()) return
+        prefs.edit().putStringSet(KEY_ACK_RETRY, kept.filter { it in stillNeeded }.toSet()).apply()
+    }
+
+    private fun failedAcknowledgements(): Set<String> = prefs.getStringSet(KEY_ACK_RETRY, emptySet()).orEmpty().toSet()
+
+    private fun rememberFailedAcknowledgement(token: String) {
+        prefs.edit().putStringSet(KEY_ACK_RETRY, failedAcknowledgements() + token).apply()
+    }
+
+    private fun forgetFailedAcknowledgement(token: String) {
+        val kept = failedAcknowledgements()
+        if (token in kept) prefs.edit().putStringSet(KEY_ACK_RETRY, kept - token).apply()
     }
 
     private fun toOwned(purchase: Purchase) = OwnedPurchase(
@@ -302,5 +381,7 @@ class BillingRepository(context: Context) : PurchasesUpdatedListener {
         const val PREFS = "pro_billing"
         const val KEY_LAST_KIND = "last_bought_kind"
         const val KEY_TRIAL_END = "trial_end_millis"
+        const val KEY_ACK_RETRY = "acknowledge_retry_tokens"
+        const val QUERY_TIMEOUT_MILLIS = 10_000L
     }
 }

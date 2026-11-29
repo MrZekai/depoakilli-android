@@ -168,7 +168,10 @@ class VideoRulesTest {
 
     @Test fun `names for the copy and the temp file`() {
         assertEquals("trip_sc.mp4", VideoRules.outputName("trip.mov"))
-        assertEquals(".trip.sc.tmp", VideoRules.tempName("trip.mov"))
+        assertEquals(".trip.3f9a1c07.sc.tmp", VideoRules.tempName("trip.mov", "3f9a1c07"))
+        assertTrue(VideoRules.isTempName(".trip.3f9a1c07.sc.tmp"))
+        assertFalse(VideoRules.isTempName("trip_sc.mp4"))
+        assertFalse(VideoRules.isTempName("trip.mov"))
         assertEquals("noext_sc.mp4", VideoRules.outputName("noext"))
         assertTrue(VideoRules.isOutputName("TRIP_SC.MP4"))
         assertFalse(VideoRules.isOutputName("disc.mp4"))

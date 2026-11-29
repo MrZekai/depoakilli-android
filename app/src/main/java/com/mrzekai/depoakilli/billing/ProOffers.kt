@@ -55,6 +55,8 @@ data class ProScreenState(
      */
     val passEndMillis: Long? = null,
     val renewalMillis: Long? = null,
+    /** Audit item 3: Play said Pro, but not in the last 7 days; Pro is paused until it answers. */
+    val unverified: Boolean = false,
 ) {
     val available: Boolean get() = plans.isNotEmpty()
 }
@@ -109,13 +111,16 @@ object ProOffers {
         val base = forPlan.firstOrNull { it.offerId == null } ?: return null
         // Play returns the trial offer only to users who never had one (plan §2.1 "Deneme uygunluğu").
         // The upgrade offer is developer-determined and is not shown here (Faz 2).
+        // Audit item 7: the trial's token and its days come from the same, checked offer.
+        // An offer with unexpected phases is not offered as a trial (no badge, base plan token).
         val trial = forPlan.firstOrNull { it.offerId == BillingProducts.OFFER_TRIAL }
-        val chosen = trial ?: base
-        val recurring = recurringPhase(chosen) ?: recurringPhase(base) ?: return null
+        val trialLength = trial?.let(::validTrialDays)
+        val chosen = if (trialLength != null) trial else base
+        val recurring = recurringPhase(chosen) ?: return null
         return ProPlanOption(
             kind = ProPlanKind.YEARLY,
             formattedPrice = recurring.formattedPrice,
-            trialDays = trial?.let(::trialDays),
+            trialDays = trialLength,
             offerToken = chosen.offerToken,
             priceMicros = recurring.priceMicros,
             currencyCode = recurring.currencyCode,
@@ -138,6 +143,22 @@ object ProOffers {
     /** The phase paid after any free phase: the last phase that costs money. */
     private fun recurringPhase(offer: SubscriptionOfferInfo): PricingPhaseInfo? =
         offer.phases.lastOrNull { it.priceMicros > 0L }
+
+    /**
+     * Days of a trial offer shaped as expected: exactly one free phase of whole
+     * days first, then one paid yearly phase. Anything else (a discounted phase,
+     * two free phases, a month-long free phase) is null.
+     */
+    fun validTrialDays(offer: SubscriptionOfferInfo): Int? {
+        val phases = offer.phases
+        if (phases.size != 2) return null
+        val (free, paid) = phases
+        if (free.priceMicros != 0L || paid.priceMicros <= 0L) return null
+        if (paid.billingPeriod != YEARLY_PERIOD) return null
+        return periodDays(free.billingPeriod)
+    }
+
+    private const val YEARLY_PERIOD = "P1Y"
 
     /** Length of the free phase in days; null when the offer has none. */
     fun trialDays(offer: SubscriptionOfferInfo): Int? =
