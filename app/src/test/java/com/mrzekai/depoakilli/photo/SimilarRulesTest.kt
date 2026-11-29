@@ -1,5 +1,6 @@
 package com.mrzekai.depoakilli.photo
 
+import java.io.File
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -156,7 +157,32 @@ class SimilarRulesTest {
         val started = System.nanoTime()
         val pairs = SimilarRules.candidatePairs(items, hashes, maxDistance = 10)
         val ms = (System.nanoTime() - started) / 1_000_000
-        println("candidatePairs 30000 photos: $ms ms, ${pairs.size} pairs")
+        // Two more shapes, and the old quadratic hash pass, for the PR report.
+        fun timed(block: () -> Set<Pair<Int, Int>>): Pair<Long, Int> {
+            val t = System.nanoTime()
+            val p = block()
+            return (System.nanoTime() - t) / 1_000_000 to p.size
+        }
+        val bursts = (0L until 30_000L).map { photo(it, taken = (it / 20) * 3_600_000L + (it % 20) * 1_000L) }
+        val burstHashes = (0 until 30_000).map { i -> java.util.Random((i / 20).toLong()).nextLong() xor (1L shl (i % 20)) }
+        val (burstMs, burstPairs) = timed { SimilarRules.candidatePairs(bursts, burstHashes, maxDistance = 10) }
+        val flat = hashes.mapIndexed { i, h -> if (i % 2 == 0) 0L else h }
+        val (flatMs, flatPairs) = timed { SimilarRules.candidatePairs(items, flat, maxDistance = 10) }
+        val oldStart = System.nanoTime()
+        var oldPairs = 0
+        for (i in hashes.indices) for (j in i + 1 until hashes.size) if (SimilarRules.hamming(hashes[i], hashes[j]) <= 10) oldPairs++
+        val oldMs = (System.nanoTime() - oldStart) / 1_000_000
+        val report = buildString {
+            appendLine("candidatePairs, 30000 photos (JVM unit test):")
+            appendLine("  random hashes, 2 min apart: $ms ms, ${pairs.size} pairs")
+            appendLine("  bursts of 20 in one folder: $burstMs ms, $burstPairs pairs")
+            appendLine("  half flat frames (hash 0): $flatMs ms, $flatPairs pairs")
+            appendLine("  old quadratic hash pass, same random set: $oldMs ms ($oldPairs pairs)")
+        }
+        print(report)
+        runCatching { File("build/reports/perf").apply { mkdirs() }.resolve("candidate-pairs-30k.txt").writeText(report) }
+        assertTrue("bursts took $burstMs ms", burstMs < 5_000)
+        assertTrue("flat frames took $flatMs ms", flatMs < 5_000)
         for (i in hashes.indices) if (i % 10 == 9) assertTrue(i - 1 to i in pairs)
         assertTrue("took $ms ms", ms < 5_000)
         // Same answer as the exact (quadratic) check on a smaller set.

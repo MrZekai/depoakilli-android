@@ -207,5 +207,7 @@ jobs:
           # All four variants compile here; give the Kotlin compiler room (runner has 16 GB).
           ./gradlew --stacktrace test "-Dorg.gradle.jvmargs=-Xmx4g -Xss768k" "-Pkotlin.daemon.jvmargs=-Xmx4g -Xss768k" -x validateRelease -x validateClosedTestConfiguration
           ./gradlew --stacktrace lint "-Dorg.gradle.jvmargs=-Xmx4g -Xss768k" "-Pkotlin.daemon.jvmargs=-Xmx4g -Xss768k" -x validateRelease -x validateClosedTestConfiguration
+      - name: Print the 30,000-photo pairing timing
+        run: cat app/build/reports/perf/candidate-pairs-30k.txt
       - name: Permission allowlist on every variant's merged manifest
         run: python3 scripts/validate-project.py --merged
