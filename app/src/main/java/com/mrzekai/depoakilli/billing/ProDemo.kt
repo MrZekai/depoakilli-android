@@ -10,7 +10,11 @@ import com.mrzekai.depoakilli.BuildConfig
  * always show Play's own prices.
  */
 object ProDemo {
-    /** "plans" = not Pro, plans shown; "on" = Pro is on (yearly). Set from the launch intent. */
+    /**
+     * "plans" = not Pro, plans shown; "on" = Pro is on (yearly); "loading" =
+     * not Pro, plans still loading from Play (store shots: no price on screen).
+     * Set from the launch intent.
+     */
     @Volatile
     var mode: String? = null
 
@@ -27,6 +31,7 @@ object ProDemo {
             ?.let { UpgradeOffer(firstYearPrice = it[0], laterYearPrice = it[1], offerToken = "demo") }
         return when (current) {
             "on" -> real.copy(isPro = true, plans = plans, loading = false, ownedPlan = OwnedPlan.YEARLY)
+            "loading" -> real.copy(isPro = false, plans = emptyList(), loading = true, ownedPlan = null, upgrade = null)
             else -> real.copy(isPro = false, plans = plans, loading = false, ownedPlan = null, upgrade = upgrade)
         }
     }
