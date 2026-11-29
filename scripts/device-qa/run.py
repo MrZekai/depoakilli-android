@@ -907,7 +907,11 @@ def main():
     if gear:
         tap(gear)
     for label, expected in (("Privacy Policy", r"no internet permission"), ("Terms of Service", r"Google Play > Subscriptions")):
-        row = scroll_to(rf"^{label}$", 10)
+        # Settings > "Privacy & terms" opens a sheet with the pages.
+        sheet = scroll_to(r"^Privacy & terms$", 10)
+        if sheet:
+            tap(sheet)
+        row = wait_for(rf"^{label}$", 8, dismiss=False)
         if row:
             tap(row)
         page = wait_for(expected, 10, dismiss=False) or scroll_to(expected, 6)
