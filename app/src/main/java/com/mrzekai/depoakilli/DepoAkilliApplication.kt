@@ -40,6 +40,8 @@ class DepoAkilliApplication : Application() {
         super.onCreate()
         ByteFormatter.install(this)
         AppDiagnostics.initialize(this)
+        // Audit 2.0 item 6: copies cut off by a killed process or a phone turned off, before any new work.
+        com.mrzekai.depoakilli.video.VideoTempJournal(this).cleanUp()
         TrashPurgeWorker.schedule(this)
         // Keeps the existing daily job; it is only ever enqueued after the user turned the watch on.
         if (watch.state.value.settings.enabled) WatchScheduler.schedule(this, restart = false)

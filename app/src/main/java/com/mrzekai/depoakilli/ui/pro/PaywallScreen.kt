@@ -138,6 +138,10 @@ internal fun PaywallScreen(
                     .padding(horizontal = 20.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
+                // Audit 2.0 item 3: Play has not confirmed the subscription for 7 days.
+                if (state.unverified) {
+                    Text(stringResource(R.string.pro_unverified), color = Lime, fontSize = 15.sp, fontWeight = AppWeights.Strong)
+                }
                 PaywallHeadline(gain, oneTapOnly = facts.estimate.oneTapOnly)
                 Text(
                     listOfNotNull(

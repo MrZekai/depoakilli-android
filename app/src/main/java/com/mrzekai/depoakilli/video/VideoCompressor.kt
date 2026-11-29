@@ -22,7 +22,6 @@ import androidx.media3.transformer.Transformer
 import androidx.media3.transformer.VideoEncoderSettings
 import java.io.File
 import kotlin.coroutines.resume
-import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.coroutineScope
@@ -33,7 +32,7 @@ import kotlinx.coroutines.withContext
 
 /**
  * Shrinks one video with Media3 Transformer, writing next to it:
- * ".<name>.sc.tmp" while it works, "<name>_sc.mp4" once the copy passed every
+ * ".<name>.<token>.sc.tmp" while it works, "<name>_sc.mp4" once the copy passed every
  * check. The original is only read. The copy keeps resolution, frame rate,
  * rotation, date and place; the sound is copied as it is.
  *
@@ -45,6 +44,7 @@ import kotlinx.coroutines.withContext
  */
 @OptIn(UnstableApi::class)
 class VideoCompressor(private val context: Context) {
+    private val journal = VideoTempJournal(context)
 
     sealed interface Outcome {
         data class Shrunk(val output: File, val outputBytes: Long) : Outcome
@@ -61,21 +61,36 @@ class VideoCompressor(private val context: Context) {
     ): Outcome {
         val original = File(candidate.meta.path)
         val folder = original.parentFile ?: return Outcome.Failed(null)
-        val temp = File(folder, VideoRules.tempName(original.name))
         val output = File(folder, VideoRules.outputName(original.name))
-        OutputFiles.deleteOutput(temp)
         if (output.exists()) return Outcome.Failed(null)
-
-        val result = try {
-            runTransformer(candidate, hevc, original, temp, onProgress)
-        } catch (cancelled: CancellationException) {
-            // Stopped: the unfinished file goes, the original is untouched.
-            withContext(NonCancellable + Dispatchers.IO) { OutputFiles.deleteOutput(temp) }
-            throw cancelled
+        // Audit 2.0 item 6: a new name every run; a file already there is never deleted or reused.
+        val temp = generateSequence { File(folder, VideoRules.tempName(original.name, newToken())) }
+            .take(TEMP_NAME_TRIES)
+            .firstOrNull { !it.exists() }
+            ?: return Outcome.Failed(null)
+        journal.record(temp)
+        try {
+            return compressInto(candidate, hevc, original, temp, output, onProgress)
+        } finally {
+            // Whatever happened, the unfinished copy goes and its note with it.
+            withContext(NonCancellable + Dispatchers.IO) {
+                if (temp.exists()) OutputFiles.deleteOutput(temp)
+                journal.forget(temp)
+            }
         }
+    }
+
+    private suspend fun compressInto(
+        candidate: Candidate,
+        hevc: Boolean,
+        original: File,
+        temp: File,
+        output: File,
+        onProgress: (Int) -> Unit,
+    ): Outcome {
+        val result = runTransformer(candidate, hevc, original, temp, onProgress)
         if (result != null) {
             Log.w(TAG, "export stopped: $result")
-            OutputFiles.deleteOutput(temp)
             return result
         }
         val facts = withContext(Dispatchers.IO) { VideoProbe.outputFacts(temp) }
@@ -102,12 +117,10 @@ class VideoCompressor(private val context: Context) {
         }
         if (failure != null) {
             Log.w(TAG, "check failed: $failure, ${temp.length()} bytes, $facts")
-            OutputFiles.deleteOutput(temp)
             return Outcome.Failed(failure)
         }
         return withContext(Dispatchers.IO) {
-            if (!temp.renameTo(output)) {
-                OutputFiles.deleteOutput(temp)
+            if (output.exists() || !temp.renameTo(output)) {
                 return@withContext Outcome.Failed(null)
             }
             // Same date as the original, so the gallery keeps its order.
@@ -194,6 +207,9 @@ class VideoCompressor(private val context: Context) {
 
     companion object {
         private const val PROGRESS_POLL_MS = 500L
+        private const val TEMP_NAME_TRIES = 5
+
+        private fun newToken(): String = java.util.UUID.randomUUID().toString().replace("-", "").take(8)
         private const val TAG = "SmartCleanerVideo"
 
         /** "+41.0082+028.9784/" → (41.0082, 28.9784). */
@@ -209,7 +225,7 @@ class VideoCompressor(private val context: Context) {
 
 /**
  * The only place in video/ that deletes a file, and only Smart Cleaner's own
- * copies: "<name>_sc.mp4" and ".<name>.sc.tmp". An original never passes.
+ * copies: "<name>_sc.mp4" and ".<name>.<token>.sc.tmp". An original never passes.
  */
 object OutputFiles {
     fun isOwnOutput(file: File): Boolean = VideoRules.isOutputName(file.name)

@@ -401,6 +401,11 @@ for expected in (
     "launchBillingFlow(",
     "BillingClient.ProductType.SUBS",
     "BillingClient.ProductType.INAPP",
+    # Audit 2.0 items 2 and 4: timed queries, acknowledgements retried, refreshes in order.
+    "withTimeoutOrNull(QUERY_TIMEOUT_MILLIS)",
+    "QUERY_TIMEOUT_MILLIS = 10_000L",
+    "retryFailedAcknowledgements()",
+    "refreshMutex.withLock",
 ):
     if expected not in billing_repo:
         errors.append(f"missing billing invariant: {expected}")
@@ -409,6 +414,9 @@ if "consumeAsync" in billing_repo or "consumePurchase" in billing_repo:
 for expected in (
     "OwnedPurchase.State.PURCHASED &&",
     "last_known_is_pro",
+    # Audit 2.0 item 3: an unconfirmed subscription pauses after 7 days; lifetime has no limit.
+    "MAX_UNVERIFIED_MILLIS = 7L * 24 * 60 * 60 * 1000",
+    "lifetime || nowMillis - lastVerifiedMillis <= MAX_UNVERIFIED_MILLIS",
 ):
     if expected not in entitlement_src:
         errors.append(f"missing entitlement invariant: {expected}")
@@ -1942,11 +1950,23 @@ if '"$progress%"' in read("app/src/main/java/com/mrzekai/depoakilli/ui/WhatsAppC
 if "unicodeWrap" not in read("app/src/main/java/com/mrzekai/depoakilli/ui/common/BidiText.kt"):
     errors.append("paths and sizes must be bidi-wrapped for right-to-left languages")
 
+# Audit 2.0 item 1 (was T3.6 "exclude device-specific state"): nothing is backed up or transferred.
+if 'android:allowBackup="false"' not in read("app/src/main/AndroidManifest.xml"):
+    errors.append('AndroidManifest must set android:allowBackup="false" (privacy policy: data stays on this device)')
+BACKUP_DOMAINS = ("root", "file", "database", "sharedpref", "external", "device_root", "device_file", "device_database", "device_sharedpref")
 for rules_name in ("backup_rules.xml", "data_extraction_rules.xml"):
-    rules = read(f"app/src/main/res/xml/{rules_name}")
-    for excluded in ("dashboard_snapshot_v1.xml", "storage_change_v1.xml", "cleanup_history_v1.xml", "trash_index.json", "kept_items_v1.xml", "excluded_folders_v1.xml"):
-        if f'path="{excluded}"' not in rules:
-            errors.append(f"{rules_name} must exclude device-specific state: {excluded}")
+    rules_root = ET.parse(ROOT / f"app/src/main/res/xml/{rules_name}").getroot()
+    sections = [rules_root] if rules_name == "backup_rules.xml" else [rules_root.find("cloud-backup"), rules_root.find("device-transfer")]
+    for section in sections:
+        if section is None:
+            errors.append(f"{rules_name} must have cloud-backup and device-transfer sections")
+            continue
+        if section.findall("include"):
+            errors.append(f"{rules_name} must not include anything in backups")
+        excluded = {(node.attrib.get("domain"), node.attrib.get("path")) for node in section.findall("exclude")}
+        for domain in BACKUP_DOMAINS:
+            if (domain, ".") not in excluded:
+                errors.append(f"{rules_name} ({section.tag}) must exclude every domain: {domain}")
 
 plural_sets = {}
 for strings_path in sorted((ROOT / "app/src/main/res").glob("values*/strings.xml")):

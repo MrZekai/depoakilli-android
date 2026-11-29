@@ -1,7 +1,5 @@
 package com.mrzekai.depoakilli.watch
 
-import com.mrzekai.depoakilli.video.VideoCandidateFinder
-import com.mrzekai.depoakilli.data.CleaningThresholds
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
@@ -16,14 +14,14 @@ import androidx.work.WorkManager
 import androidx.work.WorkerParameters
 import androidx.work.workDataOf
 import com.mrzekai.depoakilli.DepoAkilliApplication
+import com.mrzekai.depoakilli.data.CleaningThresholds
+import com.mrzekai.depoakilli.video.VideoCandidateFinder
 import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.ZonedDateTime
 import java.time.temporal.IsoFields
 import java.util.concurrent.TimeUnit
 import kotlin.random.Random
-import kotlinx.coroutines.flow.drop
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withTimeoutOrNull
 
 /**
@@ -134,9 +132,9 @@ class WatchWorker(context: Context, params: WorkerParameters) : CoroutineWorker(
     /** Google Play's answer if it comes quickly; otherwise the last known one. */
     private suspend fun currentPro(app: DepoAkilliApplication): Boolean {
         val cached = app.watch.state.value.lastKnownPro
-        app.billing.refreshPurchases()
-        val fresh = withTimeoutOrNull(BILLING_WAIT_MILLIS) { app.billing.state.drop(1).first { !it.loading } }
-        val isPro = fresh?.isPro ?: cached
+        val refreshed = withTimeoutOrNull(BILLING_WAIT_MILLIS) { app.billing.refreshNow() } == true
+        // Without a fresh answer the entitlement still applies its 7-day offline limit.
+        val isPro = if (refreshed) app.billing.state.value.isPro else cached && app.billing.entitlement.isPro.value
         app.watch.setPro(isPro)
         return isPro
     }

@@ -187,8 +187,16 @@ object VideoRules {
     /** "trip.mov" → "trip_sc.mp4" (always an MP4 container). */
     fun outputName(originalName: String): String = originalName.substringBeforeLast('.', originalName) + OUTPUT_SUFFIX
 
-    /** "trip.mov" → ".trip.sc.tmp" (hidden while it is written). */
-    fun tempName(originalName: String): String = "." + originalName.substringBeforeLast('.', originalName) + TEMP_SUFFIX
+    /**
+     * "trip.mov" + "3f9a1c07" → ".trip.3f9a1c07.sc.tmp" (hidden while it is written).
+     * The random [token] makes the name new for every run, so a file that was
+     * already there is never taken for the app's own (audit 2.0, item 6).
+     */
+    fun tempName(originalName: String, token: String): String =
+        "." + originalName.substringBeforeLast('.', originalName) + "." + token + TEMP_SUFFIX
+
+    /** An unfinished copy: the only kind of file the start-up clean-up may delete. */
+    fun isTempName(name: String): Boolean = name.startsWith(".") && name.endsWith(TEMP_SUFFIX, ignoreCase = true)
 }
 
 // ------------------------------------------------------------------ verification
