@@ -32,6 +32,7 @@ class WatchRulesTest {
         settings: WatchSettings = WatchSettings(enabled = true),
         lastWeeklyWeek: Int = 202647,
         now: Long = 20_000 * day,
+        similar: Int = 0,
     ) = WatchDecisionInput(
         nowMillis = now,
         localHour = hour,
@@ -44,7 +45,17 @@ class WatchRulesTest {
         newVideoBytes = 0L,
         history = history,
         lastWeeklyWeek = lastWeeklyWeek,
+        newSimilarFrames = similar,
     )
+
+    @Test
+    fun `new similar photos - Pro only, from 20 frames, after new videos`() {
+        assertEquals(emptyList<WatchTopic>(), WatchRules.candidates(input(similar = 19)))
+        assertEquals(listOf(WatchTopic.NEW_SIMILAR), WatchRules.candidates(input(similar = 20)))
+        assertEquals(emptyList<WatchTopic>(), WatchRules.candidates(input(similar = 50, isPro = false)))
+        val off = WatchSettings(enabled = true, newSimilarAlerts = false)
+        assertEquals(emptyList<WatchTopic>(), WatchRules.candidates(input(similar = 50, settings = off)))
+    }
 
     private fun growth(total: Long, whatsApp: Long = 0L) = WatchGrowth(
         days = 7,
@@ -219,5 +230,35 @@ class WatchRulesTest {
                 assertTrue(morning.isAfter(now))
             }
         }
+    }
+
+    @Test
+    fun `a crossed level is saved only when its notice went out or waits for the morning`() {
+        val before = ThresholdState()
+        val (next, crossed) = WatchRules.threshold(before, 91)
+        assertEquals(WatchTopic.THRESHOLD_90, crossed)
+        // Not delivered (daily limit, notices off, post failed): the 90% notice is not lost.
+        assertEquals(before, WatchRules.committedThreshold(before, next, crossed, delivered = null))
+        assertEquals(before, WatchRules.committedThreshold(before, next, crossed, delivered = WatchTopic.WEEKLY))
+        // Sent or held for the morning: now it counts as fired.
+        assertEquals(next, WatchRules.committedThreshold(before, next, crossed, delivered = WatchTopic.THRESHOLD_90))
+        // Re-arming below 85% is always kept.
+        val (rearmed, none) = WatchRules.threshold(ThresholdState(true, true), 80)
+        assertEquals(ThresholdState(), WatchRules.committedThreshold(ThresholdState(true, true), rearmed, none, delivered = null))
+    }
+
+    @Test
+    fun `kind rows under 50 MB either way are hidden`() {
+        val g = WatchGrowth(
+            days = 7,
+            totalBytes = 0L,
+            byKind = mapOf(
+                WatchKind.VIDEOS to 900_000_000L,
+                WatchKind.PHOTOS to -60_000_000L,
+                WatchKind.WHATSAPP to 49_999_999L,
+                WatchKind.OTHER to -10_000_000L,
+            ),
+        )
+        assertEquals(listOf(WatchKind.VIDEOS to 900_000_000L, WatchKind.PHOTOS to -60_000_000L), WatchRules.visibleKindRows(g))
     }
 }

@@ -1180,14 +1180,6 @@
         <item quantity="other">تجربة لمدة %1$d أيام، ثم %2$s سنويًا. يتجدد تلقائيًا.</item>
     </plurals>
     <!-- [ÇEVİRİ GEREKLİ] -->
-    <plurals name="paywall_anchor">
-        <item quantity="zero">52 أسبوعًا بسعر %d تصاريح أسبوعية</item>
-        <item quantity="one">52 أسبوعًا بسعر %d تصاريح أسبوعية</item>
-        <item quantity="two">52 أسبوعًا بسعر %d تصاريح أسبوعية</item>
-        <item quantity="few">52 أسبوعًا بسعر %d تصاريح أسبوعية</item>
-        <item quantity="many">52 أسبوعًا بسعر %d تصاريح أسبوعية</item>
-        <item quantity="other">52 أسبوعًا بسعر %d تصاريح أسبوعية</item>
-    </plurals>
     <!-- [ÇEVİRİ GEREKLİ] -->
     <plurals name="limit_body">
         <item quantity="zero">بدون Pro تقرر بشأن %d ملفات يوميًا. يبدأ العدّ من جديد غدًا؛ التنظيف اليدوي في الأدوات متاح دائمًا.</item>
@@ -1477,4 +1469,267 @@
         <item quantity="many">%d فيديو مصغّرًا</item>
         <item quantity="other">%d فيديو مصغّر</item>
     </plurals>
+
+    <!-- Faz 3B-1 Similar photos -->
+    <!-- [ÇEVİRİ GEREKLİ] Faz 3B-1 Similar photos: draft translation, needs a native review -->
+    <string name="similar_title">صور متشابهة</string>
+    <string name="similar_tools_detail">تبقى الأفضل من كل مجموعة</string>
+    <string name="similar_looking">أنظر في صورك…</string>
+    <string name="similar_paused">متوقف مؤقتًا والتطبيق في الخلفية؛ يتابع عند عودتك.</string>
+    <string name="similar_none_title">لا توجد صور متشابهة</string>
+    <string name="similar_note_ai">عُثر عليها بالذكاء الاصطناعي على الجهاز. لا تغادر صورك هاتفك.</string>
+    <string name="similar_model_missing">تعذّر تشغيل نموذج الصور على هذا الهاتف؛ لم يُجمَّع شيء.</string>
+    <string name="similar_open_first">افتح المجموعة الأولى</string>
+    <string name="similar_approve_all">وافق على كل المجموعات</string>
+    <string name="similar_free_note">أول %1$d مجموعات متاحة للجميع. لا يُنقل شيء دون موافقتك.</string>
+    <string name="similar_sub_pro">من المجموعة %1$d: Pro</string>
+    <string name="similar_sub_alike">متشابهة</string>
+    <string name="similar_within_seconds">التُقطت خلال %1$d ث</string>
+    <string name="similar_within_minutes">التُقطت خلال %1$d د</string>
+    <string name="similar_keep_badge">تبقى</string>
+    <string name="similar_also_kept">تبقى أيضًا</string>
+    <string name="similar_detail_position">%1$d / %2$d · %3$s</string>
+    <string name="similar_not_similar">غير متشابهة</string>
+    <string name="similar_sharpest">الأوضح</string>
+    <string name="similar_skip">تخطَّ هذه المجموعة</string>
+    <string name="similar_trash_note">تبقى 7 أيام في سلة المهملات؛ يمكنك استعادتها.</string>
+    <string name="similar_y7_card">%1$s في صور متشابهة</string>
+    <string name="similar_watch_toggle">صور متشابهة جديدة</string>
+    <string name="similar_watch_toggle_sub">تُحسب منذ آخر مرة نظرت فيها داخل التطبيق</string>
+    <string name="watch_notif_similar_body">تبقى الأفضل من كل مجموعة؛ تتحرر %1$s.</string>
+    <string name="plan_group_similar_photo">صور متشابهة</string>
+    <string name="reason_similar_photo">احتُفظ بلقطة مشابهة أفضل</string>
+    <plurals name="similar_head_body">
+        <item quantity="zero">%1$d صورة متشابهة في %2$d مجموعات. تبقى الأفضل من كل مجموعة.</item>
+        <item quantity="one">%1$d صورة متشابهة في %2$d مجموعات. تبقى الأفضل من كل مجموعة.</item>
+        <item quantity="two">%1$d صورتان متشابهتان في %2$d مجموعات. تبقى الأفضل من كل مجموعة.</item>
+        <item quantity="few">%1$d صور متشابهة في %2$d مجموعات. تبقى الأفضل من كل مجموعة.</item>
+        <item quantity="many">%1$d صورة متشابهة في %2$d مجموعات. تبقى الأفضل من كل مجموعة.</item>
+        <item quantity="other">%1$d صورة متشابهة في %2$d مجموعات. تبقى الأفضل من كل مجموعة.</item>
+    </plurals>
+    <plurals name="similar_none_body">
+        <item quantity="zero">نظرت في %d صورة ولا توجد صور متشابهة.</item>
+        <item quantity="one">نظرت في %d صورة ولا توجد صور متشابهة.</item>
+        <item quantity="two">نظرت في %d صورتين ولا توجد صور متشابهة.</item>
+        <item quantity="few">نظرت في %d صور ولا توجد صور متشابهة.</item>
+        <item quantity="many">نظرت في %d صورة ولا توجد صور متشابهة.</item>
+        <item quantity="other">نظرت في %d صورة ولا توجد صور متشابهة.</item>
+    </plurals>
+    <plurals name="similar_more">
+        <item quantity="zero">انظر أيضًا في %d صورة أقدم</item>
+        <item quantity="one">انظر أيضًا في %d صورة أقدم</item>
+        <item quantity="two">انظر أيضًا في %d صورتين أقدم</item>
+        <item quantity="few">انظر أيضًا في %d صور أقدم</item>
+        <item quantity="many">انظر أيضًا في %d صورة أقدم</item>
+        <item quantity="other">انظر أيضًا في %d صورة أقدم</item>
+    </plurals>
+    <plurals name="similar_group_title">
+        <item quantity="zero">%1$s · %2$d صورة</item>
+        <item quantity="one">%1$s · %2$d صورة</item>
+        <item quantity="two">%1$s · %2$d صورتان</item>
+        <item quantity="few">%1$s · %2$d صور</item>
+        <item quantity="many">%1$s · %2$d صورة</item>
+        <item quantity="other">%1$s · %2$d صورة</item>
+    </plurals>
+    <plurals name="similar_to_trash_label">
+        <item quantity="zero">%d صورة إلى السلة · المس واحدة لإبقائها</item>
+        <item quantity="one">%d صورة إلى السلة · المسها لإبقائها</item>
+        <item quantity="two">%d صورتان إلى السلة · المس واحدة لإبقائها</item>
+        <item quantity="few">%d صور إلى السلة · المس واحدة لإبقائها</item>
+        <item quantity="many">%d صورة إلى السلة · المس واحدة لإبقائها</item>
+        <item quantity="other">%d صورة إلى السلة · المس واحدة لإبقائها</item>
+    </plurals>
+    <plurals name="similar_move_button">
+        <item quantity="zero">انقل %1$d صورة إلى السلة · %2$s</item>
+        <item quantity="one">انقل %1$d صورة إلى السلة · %2$s</item>
+        <item quantity="two">انقل %1$d صورتين إلى السلة · %2$s</item>
+        <item quantity="few">انقل %1$d صور إلى السلة · %2$s</item>
+        <item quantity="many">انقل %1$d صورة إلى السلة · %2$s</item>
+        <item quantity="other">انقل %1$d صورة إلى السلة · %2$s</item>
+    </plurals>
+    <plurals name="similar_moved">
+        <item quantity="zero">نُقلت %1$d صورة إلى السلة · %2$s</item>
+        <item quantity="one">نُقلت %1$d صورة إلى السلة · %2$s</item>
+        <item quantity="two">نُقلت %1$d صورتان إلى السلة · %2$s</item>
+        <item quantity="few">نُقلت %1$d صور إلى السلة · %2$s</item>
+        <item quantity="many">نُقلت %1$d صورة إلى السلة · %2$s</item>
+        <item quantity="other">نُقلت %1$d صورة إلى السلة · %2$s</item>
+    </plurals>
+    <plurals name="similar_approve_all_locked">
+        <item quantity="zero">افتح أولًا %d مجموعة واحدة تلو الأخرى</item>
+        <item quantity="one">افتح أولًا %d مجموعة واحدة تلو الأخرى</item>
+        <item quantity="two">افتح أولًا %d مجموعتين واحدة تلو الأخرى</item>
+        <item quantity="few">افتح أولًا %d مجموعات واحدة تلو الأخرى</item>
+        <item quantity="many">افتح أولًا %d مجموعة واحدة تلو الأخرى</item>
+        <item quantity="other">افتح أولًا %d مجموعة واحدة تلو الأخرى</item>
+    </plurals>
+    <plurals name="pro_gain_similar">
+        <item quantity="zero">تذهب %d صورة متشابهة</item>
+        <item quantity="one">تذهب %d صورة متشابهة</item>
+        <item quantity="two">تذهب %d صورتان متشابهتان</item>
+        <item quantity="few">تذهب %d صور متشابهة</item>
+        <item quantity="many">تذهب %d صورة متشابهة</item>
+        <item quantity="other">تذهب %d صورة متشابهة</item>
+    </plurals>
+    <plurals name="watch_notif_similar_title">
+        <item quantity="zero">%d صورة متشابهة جديدة</item>
+        <item quantity="one">%d صورة متشابهة جديدة</item>
+        <item quantity="two">%d صورتان متشابهتان جديدتان</item>
+        <item quantity="few">%d صور متشابهة جديدة</item>
+        <item quantity="many">%d صورة متشابهة جديدة</item>
+        <item quantity="other">%d صورة متشابهة جديدة</item>
+    </plurals>
+
+    <!-- Faz 3B-2 Bad shots and photo types -->
+    <!-- [ÇEVİRİ GEREKLİ] Faz 3B-2 Bad shots and photo types: draft translation, needs a native review -->
+    <string name="review_position">%1$d / %2$d صور</string>
+    <string name="review_keep">إبقاء</string>
+    <string name="review_trash">إلى السلة</string>
+    <string name="review_keep_if_meant">احتفظ بها إن التقطتها عمدًا.</string>
+    <string name="review_keep_if_needed">احتفظ بها إن كنت ما زلت تحتاجها.</string>
+    <string name="review_important">قد تكون وثيقة مهمة.</string>
+    <string name="review_blurry">تبدو ضبابية</string>
+    <string name="review_dark">تبدو مظلمة</string>
+    <string name="review_document">مستند أو إيصال</string>
+    <string name="review_meme">لقطة شاشة أو ميم</string>
+    <string name="review_no_bulk">لا حذف جماعي هنا؛ أنت تقرر في كل صورة.</string>
+    <string name="review_all_done">انتهى كل شيء هنا</string>
+    <string name="review_done">تم</string>
+    <string name="review_move_failed">تعذّر نقل هذه الصورة.</string>
+    <string name="review_bad_title">ضبابية ومظلمة</string>
+    <string name="types_entry">أنواع الصور</string>
+    <string name="types_title">أعمال مخبأة في معرضك</string>
+    <string name="types_body">ليست ذكريات بل صور لمهام. أقدم من 30 يومًا.</string>
+    <string name="types_documents">صور المستندات والإيصالات</string>
+    <string name="types_screenshots">لقطات الشاشة</string>
+    <string name="types_memes">لقطات وميمات</string>
+    <string name="types_important_note">قد تكون وثائق مهمة</string>
+    <string name="types_note_ai">فرز الذكاء الاصطناعي على الجهاز الأنواع. أعرض كل صورة؛ وأنبّهك على ما يشبه الهوية أو النقود.</string>
+    <string name="types_show">اعرض واحدة تلو الأخرى</string>
+    <string name="similar_eyes_closed">عينان مغمضتان</string>
+    <string name="similar_eyes_open">عينان مفتوحتان</string>
+    <string name="plan_group_bad_shot">صور ضبابية ومظلمة</string>
+    <string name="reason_bad_shot">بدت ضبابية أو مظلمة</string>
+    <string name="plan_group_photo_type">صور مستندات وميمات</string>
+    <string name="reason_photo_type">بدت مثل مستند أو ميم</string>
+    <plurals name="review_decisions_left">
+        <item quantity="zero">تبقّى %d قرار اليوم</item>
+        <item quantity="one">تبقّى %d قرار اليوم</item>
+        <item quantity="two">تبقّى %d قراران اليوم</item>
+        <item quantity="few">تبقّت %d قرارات اليوم</item>
+        <item quantity="many">تبقّى %d قرارًا اليوم</item>
+        <item quantity="other">تبقّى %d قرار اليوم</item>
+    </plurals>
+    <plurals name="types_photo_count">
+        <item quantity="zero">%d صورة</item>
+        <item quantity="one">%d صورة</item>
+        <item quantity="two">%d صورتان</item>
+        <item quantity="few">%d صور</item>
+        <item quantity="many">%d صورة</item>
+        <item quantity="other">%d صورة</item>
+    </plurals>
+
+    <!-- Faz 3C Personal Plan -->
+    <!-- [ÇEVİRİ GEREKLİ] Faz 3C Personal Plan: draft translation, needs a native review -->
+    <string name="plan_title">خطة شخصية</string>
+    <string name="plan_tools_sub">أقل ترتيب إزعاجًا نحو هدفك</string>
+    <string name="plan_question">كم مساحة تحتاج؟</string>
+    <string name="plan_now">الآن ممتلئ %1$s، والفارغ %2$s. سأرتب أقل ترتيب إزعاجًا.</string>
+    <string name="plan_below">النزول تحت %1$s</string>
+    <string name="plan_found_label">بما وجدته</string>
+    <string name="plan_enough">يكفي لـ %1$s</string>
+    <string name="plan_not_enough">بما وجدته تتحرر %1$s على الأكثر</string>
+    <string name="plan_total">يمكنني تحرير %1$s إجمالًا؛ منها %2$s دون حذف أي شيء.</string>
+    <string name="plan_build">أنشئ خطتي</string>
+    <string name="plan_footer">الخطة اقتراح؛ أنت توافق على كل خطوة. لا تغادر أي بيانات هاتفك.</string>
+    <string name="plan_goal">الهدف %1$s</string>
+    <string name="plan_learning">ما زلت أتعلم: %1$d من %2$d قرارًا. حتى ذلك الحين الترتيب نفسه للجميع.</string>
+    <string name="plan_step_no_loss">البقايا والنسخ</string>
+    <string name="plan_step_done_title">تم</string>
+    <string name="plan_step_done">تم. لم تخسر شيئًا.</string>
+    <string name="plan_reason_no_loss">لا تخسر شيئًا من ملفاتك.</string>
+    <string name="plan_reason_without_deleting">تكسب دون حذف؛ لذلك يأتي مبكرًا.</string>
+    <string name="plan_reason_best_stays">تبقى الأفضل من كل مجموعة.</string>
+    <string name="plan_reason_you_delete">تحذف معظمها؛ فوضعتها أولًا.</string>
+    <string name="plan_reason_you_keep">تحتفظ بمعظمها؛ فتركتها للنهاية.</string>
+    <string name="plan_reason_old">أقدم من سنة؛ تقرر في كل واحد.</string>
+    <string name="plan_reason_your_call">تقرر في كل واحد.</string>
+    <string name="plan_next">الخطوة التالية: %1$s</string>
+    <string name="plan_reached">بلغت الهدف.</string>
+    <string name="plan_free_footer">الخطة متاحة للجميع. دون خطوات PRO تتحرر %1$s على الأكثر.</string>
+    <string name="plan_free_enough">تبلغ هدفك دون PRO أيضًا.</string>
+    <string name="plan_change">غيّر الهدف</string>
+    <string name="filters_tools">فلاتر جاهزة</string>
+    <string name="filters_tools_sub">النوع، المصدر، التاريخ، الحجم</string>
+    <string name="filters_label">فلاتر جاهزة</string>
+    <string name="filters_pick">اختر ما تريد رؤيته.</string>
+    <string name="filters_counting">أعدّ…</string>
+    <string name="filters_shortcuts">اختصارات</string>
+    <string name="filters_preset_screenshots">لقطات شاشة العام الماضي</string>
+    <string name="filters_preset_whatsapp">فيديوهات كبيرة من WhatsApp</string>
+    <string name="filters_preset_downloads">تنزيلات أقدم من سنة</string>
+    <string name="filters_row_type">النوع</string>
+    <string name="filters_row_source">المصدر</string>
+    <string name="filters_row_date">التاريخ</string>
+    <string name="filters_row_size">الحجم</string>
+    <string name="filter_photo">صورة</string>
+    <string name="filter_video">فيديو</string>
+    <string name="filter_screenshot">لقطة شاشة</string>
+    <string name="filter_downloaded">مُنزَّل</string>
+    <string name="filter_audio">صوت</string>
+    <string name="filter_document">مستند</string>
+    <string name="filter_camera">الكاميرا</string>
+    <string name="filter_whatsapp">WhatsApp</string>
+    <string name="filter_other_apps">تطبيقات أخرى</string>
+    <string name="filter_downloads">التنزيلات</string>
+    <string name="filter_this_year">هذا العام</string>
+    <string name="filter_last_year">العام الماضي</string>
+    <string name="filter_older_6m">أقدم من 6 أشهر</string>
+    <string name="filter_older_1y">أقدم من سنة</string>
+    <string name="filters_footer">العرض ليس حذفًا؛ تختار في الشاشة التالية.</string>
+    <string name="learned_link">ما تعلمته</string>
+    <string name="learned_title">ما تعلمته من قراراتك</string>
+    <string name="learned_body">يغيّر الترتيب فقط. لا يتخطى أي موافقة أبدًا.</string>
+    <string name="learned_row">محذوف %1$d / %2$d</string>
+    <string name="learned_footer">تبقى هذه الأرقام على هذا الهاتف. ما تحذفه يأتي أولًا وما تحتفظ به أخيرًا.</string>
+    <string name="learned_reset">إعادة تعيين ما تعلمته</string>
+    <plurals name="filters_match">
+        <item quantity="zero">%d ملف يطابق</item>
+        <item quantity="one">%d ملف يطابق</item>
+        <item quantity="two">%d ملفان يطابقان</item>
+        <item quantity="few">%d ملفات تطابق</item>
+        <item quantity="many">%d ملفًا يطابق</item>
+        <item quantity="other">%d ملف يطابق</item>
+    </plurals>
+    <plurals name="filters_show">
+        <item quantity="zero">اعرض %d ملف</item>
+        <item quantity="one">اعرض %d ملف</item>
+        <item quantity="two">اعرض %d ملفين</item>
+        <item quantity="few">اعرض %d ملفات</item>
+        <item quantity="many">اعرض %d ملفًا</item>
+        <item quantity="other">اعرض %d ملف</item>
+    </plurals>
+
+    <!-- Sales optimization -->
+    <!-- [ÇEVİRİ GEREKLİ] Sales optimization: draft translation, needs a native review -->
+    <string name="paywall_other_option">خيار آخر: دفعة واحدة</string>
+    <string name="offer_label">لمرة واحدة</string>
+    <string name="offer_title">السنة الأولى %1$s. ثم %2$s سنويًا.</string>
+    <string name="offer_accept">احصل على Pro · %1$s</string>
+    <string name="offer_decline">لا، شكرًا</string>
+    <string name="trial_channel">الحساب</string>
+    <string name="trial_reminder_title">تنتهي تجربتك غدًا</string>
+    <string name="trial_reminder_body">إن لم ترغب في المتابعة فألغِ من Google Play > الاشتراكات.</string>
+    <string name="pro_total_cleared">حتى الآن: %1$s</string>
+    <!-- Faz 3C -->
+    <!-- [ÇEVİRİ GEREKLİ] Faz 3C: draft translation, needs a native review -->
+    <string name="plan_nothing_yet">لم أجد بعد ما يمكن تحريره. افحص هاتفك أولًا.</string>
+
+    <!-- Faz 3A-2 -->
+    <!-- [ÇEVİRİ GEREKLİ] Faz 3A-2: draft translation, needs a native review -->
+    <string name="video_progress_note_screen">أبقِ هذه الشاشة مفتوحة: مغادرة التطبيق توقف العمل، وتبقى النسخ المكتملة. أتوقف أيضًا إذا سخن الهاتف أو ضعفت البطارية.</string>
+
+    <!-- Faz 3A-1 -->
+    <!-- [ÇEVİRİ GEREKLİ] Faz 3A-1: draft translation, needs a native review -->
+    <string name="watch_kind_decreased">انخفض %s</string>
 </resources>
