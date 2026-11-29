@@ -97,7 +97,7 @@ class SimilarRulesTest {
             }
         }
         for (s in 0 until 60 step 2) {
-            embeddings += unit(DoubleArray(dim) { centres[s][it] + centres[s + 1][it] })
+            embeddings += unit(DoubleArray(dim) { centres[s][it].toDouble() + centres[s + 1][it] })
             scene += null
         }
         val n = embeddings.size
