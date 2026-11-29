@@ -58,6 +58,16 @@ for locale in ("en", "tr", "es", "pt-BR", "de", "fr", "it", "ru", "id", "ar"):
             errors.append(f"listing-{locale}: title changed")
     print(f"listing-{locale}: title={counts[0]}, short={counts[1]}, full={counts[2]}")
 
+# Faz 4.3: the 2.0 release note, TR and EN: under 500 characters, no "free"
+# and no price.
+for locale in ("en-US", "tr-TR"):
+    note = (ROOT / f"store-assets/whatsnew-2.0-{locale}.txt").read_text(encoding="utf-8").strip()
+    if len(note) >= 500:
+        errors.append(f"whatsnew-2.0-{locale}: {len(note)} characters (limit 500)")
+    if re.search(r"\bfree\b|ücretsiz|bedava|gratis|[$€£₺]|\bprice\b|fiyat", note, re.I):
+        errors.append(f"whatsnew-2.0-{locale}: no 'free' and no price")
+    print(f"whatsnew-2.0-{locale}: {len(note)} characters")
+
 if errors:
     raise SystemExit("\n".join(errors))
 print("Translation and listing validation: PASS")

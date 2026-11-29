@@ -150,13 +150,19 @@ internal fun PaywallScreen(
                     fontSize = 15.sp,
                     lineHeight = 21.sp,
                 )
-                if (facts.estimate.rows.isNotEmpty()) {
-                    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                        facts.estimate.rows.take(3).forEach { row ->
-                            Row(verticalAlignment = Alignment.CenterVertically) {
-                                Text(gainRowLabel(row), color = OnBlack, fontSize = 15.sp, fontWeight = AppWeights.Strong, modifier = Modifier.weight(1f))
-                                Text(gainRowValue(row), color = Lime, fontSize = 15.sp, fontWeight = AppWeights.Title)
-                            }
+                // Faz 4.1/2: measured rows first (biggest gain on top), then the
+                // benefits without a size; only features whose switch is on.
+                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    facts.estimate.rows.forEach { row ->
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Text(gainRowLabel(row), color = OnBlack, fontSize = 15.sp, fontWeight = AppWeights.Strong, modifier = Modifier.weight(1f))
+                            Text(gainRowValue(row), color = Lime, fontSize = 15.sp, fontWeight = AppWeights.Title)
+                        }
+                    }
+                    ProGainEstimator.benefits(facts.estimate).forEach { benefit ->
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Text("✓", color = Lime, fontSize = 15.sp, fontWeight = AppWeights.Title, modifier = Modifier.padding(end = 8.dp))
+                            Text(benefitLabel(benefit), color = OnBlack, fontSize = 15.sp, fontWeight = AppWeights.Strong)
                         }
                     }
                 }

@@ -357,8 +357,8 @@ internal fun FeedbackDialog(
 @Composable
 internal fun LegalDetailScreen(page: LegalPage, info: DeviceInfoSnapshot, modifier: Modifier = Modifier) {
     val policyBody = when (page) {
-        LegalPage.PRIVACY -> stringResource(R.string.privacy_policy_body_v050)
-        LegalPage.TERMS -> stringResource(R.string.terms_of_service_body_v050)
+        LegalPage.PRIVACY -> stringResource(R.string.privacy_policy_body_v200)
+        LegalPage.TERMS -> stringResource(R.string.terms_of_service_body_v200)
         LegalPage.ABOUT -> stringResource(R.string.about_app_body_v050, info.appVersion)
     }
     val supportEmail = BuildConfig.SUPPORT_EMAIL.trim()

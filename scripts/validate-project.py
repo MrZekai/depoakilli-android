@@ -1175,8 +1175,9 @@ default_strings = default_strings_path.read_text(encoding="utf-8")
 tr_strings = tr_strings_path.read_text(encoding="utf-8")
 
 for required_name in (
-    "privacy_policy_body_v050",
-    "terms_of_service_body_v050",
+    # Faz 4: in-app legal texts for 2.0 (no ads, no internet, Google Play purchases).
+    "privacy_policy_body_v200",
+    "terms_of_service_body_v200",
     "about_app_body_v050",
 
 
@@ -1277,17 +1278,23 @@ if "RAM Optimization releases" in default_strings or "RAM Optimizasyonu" in tr_s
     errors.append("Terms/resources must not describe the removed RAM Optimizer feature")
 for expected in (
     'name="legal_contact"',
-    "aggregate scan/cleanup history",
-    # The privacy text must describe the 7-day Trash truthfully.
-    "can be restored there for 7 days",
-    "cannot be restored.",
+    # Converted (Faz 4): the 2.0 privacy text — local history, the 7-day Trash,
+    # no internet, purchases through Google Play.
+    "Settings and history stay in local app storage",
+    "Most cleaned files wait 7 days in the app’s Trash",
+    "cannot be restored",
+    "has no internet permission",
+    "Google Play > Subscriptions",
 ):
     if expected not in default_strings:
         errors.append(f"missing English privacy/contact invariant: {expected}")
 for expected in (
     'name="legal_contact"',
-    "toplu tarama/temizlik geçmişini",
-    "geri getirilemez",
+    "Ayarlar ve geçmiş",
+    "7 gün uygulamanın Çöp kutusunda bekler",
+    "geri alınamaz",
+    "internet izni yoktur",
+    "Google Play > Abonelikler",
 ):
     if expected not in tr_strings:
         errors.append(f"missing Turkish privacy/contact invariant: {expected}")
@@ -1308,6 +1315,19 @@ for legal_document in (
     for expected in ("MrZekai", "{{SUPPORT_EMAIL}}"):
         if expected not in legal_body:
             errors.append(f"{legal_document} is missing publication invariant: {expected}")
+# Faz 4.2: 2.0 legal documents — no ad SDK wording; Google Play purchases and cancel path.
+for legal_document, cancel_path in (
+    ("PRIVACY_POLICY_EN.md", "Google Play > Subscriptions"),
+    ("PRIVACY_POLICY_TR.md", "Google Play > Abonelikler"),
+    ("TERMS_OF_SERVICE_EN.md", "Google Play > Subscriptions"),
+    ("TERMS_OF_SERVICE_TR.md", "Google Play > Abonelikler"),
+):
+    legal_body = read(legal_document)
+    for banned in ("AdMob", "Mobile Ads", "advertising ID", "Advertising ID", "reklam kimliği", "User Messaging Platform"):
+        if banned in legal_body:
+            errors.append(f"{legal_document} still mentions ads: {banned}")
+    if cancel_path not in legal_body:
+        errors.append(f"{legal_document} must give the cancel path: {cancel_path}")
 for privacy_document in ("PRIVACY_POLICY_EN.md", "PRIVACY_POLICY_TR.md"):
     privacy_body = read(privacy_document)
     if "retention" not in privacy_body.lower() and "saklama" not in privacy_body.lower():

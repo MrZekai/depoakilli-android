@@ -1,73 +1,44 @@
-# Smart Cleaner — Play Release Checklist
+# Smart Cleaner 2.0 — Play Release Checklist
 
-## Required before signed release AAB
-- Configure GitHub secret `SUPPORT_EMAIL` with the public privacy/support address.
-- Keep the upload keystore backed up offline.
-- Configure the existing Android signing secrets.
-- Set the production Native AdMob unit in `ADMOB_RESULT_NATIVE_ID` if Native inventory is desired; blank intentionally falls back to MREC.
+Smart Cleaner 2.0 shows no ads, has no internet permission and sells Pro through Google Play Billing.
+
+## Required before the signed release AAB
+- GitHub secret `SUPPORT_EMAIL` holds the public privacy/support address.
+- The upload keystore stays backed up offline; the existing Android signing secrets are configured. Never change `applicationId`, the keystore or the upload certificate.
+- Run the `Release AAB` workflow; `scripts/verify-release-aab.sh` must pass (package, not debuggable, no INTERNET, no datatransport CCT backend, foreground-service permissions as declared, R8 + resource shrinking).
+
+## Play Console — in this order
+1. **In-app products.** Subscription `pro` with base plans `yearly` (auto-renewing, 1 year) and `week-pass` (prepaid, 1 week); offers `trial-3d` (on `yearly`, new customers) and `upgrade-yearly` (on `yearly`, eligibility **Developer determined**); one-time product `pro_lifetime`. Set prices and activate.
+2. **App content > Ads:** "No, my app does not contain ads".
+3. **App content > Advertising ID:** the app does not use the advertising ID.
+4. **App content > Data safety:** see `docs/release-2.0/DATA_SAFETY_2.0.md` for every box.
+5. **App content > Foreground service permissions:** declare `mediaProcessing` and `dataSync` for video shrinking that the user starts (show the shrinking screen and its Stop notification in the video). If refused, set `VIDEO_COMPRESSION_FGS = false`, remove the service and mark `FOREGROUND_SERVICE` `tools:node="remove"` (validator-checked) and upload a new build.
+6. **App content > All files access (MANAGE_EXTERNAL_STORAGE):** keep the existing declaration (file management is the core feature); add video shrinking to the description.
+7. **Privacy policy URL:** publish `docs/site/privacy.html` (and `terms.html`) at the same public HTTPS address used in Play Console.
+8. **Content rating:** answer again (no ads, no user-generated content shared).
+9. **Target audience:** 13+.
+10. **Store listing:** texts come from the owner; `store-assets/whatsnew-2.0-en-US.txt` and `store-assets/whatsnew-2.0-tr-TR.txt` hold the 2.0 release note. No "free", no prices, no RAM/CPU/battery claims.
+11. **Release:** upload the 2.0 AAB to the closed test first; check purchases with license testers; then production.
 
 ## MANAGE_EXTERNAL_STORAGE declaration
 Use only the real core storage-manager reasons:
-- exact duplicate discovery across accessible shared storage (size → sampled SHA-256 → full SHA-256),
-- large-file review across file types,
+- exact duplicate discovery across accessible shared storage,
+- large-file review and video shrinking across shared storage,
 - APK installer and old-download management,
 - Storage Analyzer / user-controlled file management across accessible shared volumes.
 
-Do **not** justify All Files Access with WhatsApp Cleaner, RAM boosting, generic system optimization, CPU cooling, battery boosting, or private app-data claims.
-
-Prepare a short declaration video showing the in-app disclosure, Android permission screen, and Duplicate/Large Files/APK/Downloads/Storage Analyzer flows with explicit review before deletion.
-
-## Data Safety / privacy
-Declare, as applicable:
-- Advertising ID / advertising data used by Google Mobile Ads.
-- Diagnostics remain on-device; Smart Cleaner does not upload file names, paths, content, fingerprints, or crash logs to a third-party crash-reporting service.
-- Usage Access is optional and used for Android-reported app/cache/last-use metadata.
-- Target audience: 13+ unless the store strategy changes.
-
-Publish the resolved `PRIVACY_POLICY_EN.md` / `PRIVACY_POLICY_TR.md` content at a public, non-geofenced HTTPS webpage used in Play Console. Google Play does not accept a PDF as the policy URL. Keep the in-app contact, Play developer contact and policy address consistent.
-
-## Play closed-test binary gate
-Run the manual `Play Closed Test AAB + APK` workflow. It must show:
-- package `com.mrzekai.depoakilli`, version `0.5.18-closedtest1` / `39`,
-- AAB and APK signed by the same existing Play upload certificate,
-- non-debuggable R8/resource-shrunk binaries,
-- Google sample Banner, Interstitial, Native and App Open IDs,
-- no production AdMob publisher ID,
-- no `FOREGROUND_SERVICE`, WorkManager `SystemForegroundService`, or debug `PreviewActivity`.
-
-Upload only `SmartCleaner-ClosedTest-v39.aab` from `SmartCleaner-PLAY-CLOSED-TEST-AAB-v39`. The APK and diagnostics artifacts are not Play uploads.
-
-## Play Console
-- Complete Content Rating.
-- Confirm "contains ads".
-- Confirm Advertising ID use.
-- Join/retain Play App Signing and preserve the upload key.
-- Finish the required closed-test period before production access.
-- Store listing must not use misleading RAM/CPU/battery/AI-optimization claims.
+Do **not** justify All files access with WhatsApp Cleaner, RAM boosting, generic optimization, CPU cooling, battery boosting or private app-data claims.
 
 ## Release binary gate
-The release workflow must pass `scripts/verify-release-aab.sh` and show:
-- package `com.mrzekai.depoakilli`,
-- release not debuggable,
-- no `.qa`,
-- no Google sample AdMob IDs,
-- no `FOREGROUND_SERVICE`, WorkManager `SystemForegroundService`, or debug `PreviewActivity`,
-- measured AAB/universal APK size.
+`scripts/verify-release-aab.sh` shows: package `com.mrzekai.depoakilli`, release not debuggable, no `.qa`, no INTERNET, no CCT backend, the video service and its foreground-service permissions only when `VIDEO_COMPRESSION_FGS` is on, measured AAB/universal APK size.
 
 ## Closed-test device priorities
-1. Result Back: no Interstitial. Explicit Done may show one only when eligible.
-2. Ads: Banner, result Native/fallback and Interstitial only; returning to the foreground must never be ad-gated.
-3. Turkish/English `İndirilenler` / `INDIRILENLER`.
-4. 100k+ files: Analyzer → category review should reuse the recent index.
-5. SD card / secondary shared volume: Analyzer, Large Files, APK/Downloads and duplicates should see accessible files.
-6. Delete hundreds of media files, open Gallery, and check for stale entries/thumbnails.
-7. Storage Change must show live file/folder counters.
-8. Screenshots: recent and old accessible screenshots are visible; all remain review-only and not preselected.
-9. Verify Android Vitals after the first Play closed-test sessions.
+1. First scan, cleanup, Trash restore.
+2. Video shrinking: approve a copy, keep the original, Stop.
+3. Similar photos, blurry/dark shots, photo types (models from Play services; a phone with old receipts/documents).
+4. Storage Watch: 90 %/95 % notices, weekly summary.
+5. Purchases with a license tester: trial, week pass, lifetime, restore, Manage subscription.
+6. Android Vitals after the first sessions.
 
 ## Slim QA APK
-The external tester APK is `assembleQa`, not `assembleDebug`.
-It is non-debuggable, uses the stable QA signing key and Google sample AdMob IDs,
-and runs R8 + resource shrinking like release. Debug-only Compose tooling/test
-manifest components must not be packaged. `scripts/verify-qa-apk.sh` is the gate.
-Media3/ExoPlayer is intentionally retained because real video preview screens use it.
+The external tester APK is `assembleQa`: non-debuggable, stable QA signing key, R8 + resource shrinking like release. `scripts/verify-qa-apk.sh` is the gate.

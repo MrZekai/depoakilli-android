@@ -126,7 +126,6 @@
     <string name="message_all_files_required_for_cache">Deep cache cleanup requires Android All files access first.</string>
     <string name="message_cache_system_unavailable">Cache clearing could not be confirmed. Select an app below and open its Android settings to clear its cache.</string>
     <string name="message_whatsapp_not_found">No supported WhatsApp or WhatsApp Business Media folder was found in shared storage.</string>
-    <string name="privacy_policy_body_v050">Smart Cleaner analyzes accessible shared-storage file metadata and, when needed for duplicate detection, on-device content fingerprints. These cleaner-engine fingerprints and personal files are not uploaded by Smart Cleaner.\n\nAll files access is requested because file management and maintenance are core features: scanning and managing junk, duplicates, large files, downloads, APK installers and WhatsApp media across shared storage. Android continues to block other apps’ protected private data directories.\n\nUsage Access is optional and is used to read app storage/cache statistics and last-used timestamps. App Cache Manager invokes Android’s official cache-cleaning system action and Android controls the required confirmation.\n\nFiles are removed only after user selection or an Android system confirmation.\n\nSmart Cleaner does not include a third-party crash-reporting service. File names, paths, file contents and duplicate fingerprints are not uploaded for crash reporting.\n\nSmart Cleaner keeps preferences and aggregate scan/cleanup history only in local app storage until you clear app data or uninstall the app. Most files you clean first move to Smart Cleaner’s Trash on this device and can be restored there for 7 days; files deleted permanently, and Trash once it is emptied, cannot be restored. Google retains data it processes under its published policies.</string>
     <plurals name="reason_large_file">
         <item quantity="one">Large file • Age in days: %1$d</item>
         <item quantity="other">Large file • Age in days: %1$d</item>
@@ -152,7 +151,6 @@
     <string name="storage_type_images">Images</string>
     <string name="storage_type_other">Other files</string>
     <string name="storage_type_videos">Videos</string>
-    <string name="terms_of_service_body_v050">Smart Cleaner provides on-device storage analysis and file-management tools. Scan results are recommendations, not backups. Review selected user files before deleting them.\n\nSmart Cleaner can manage accessible shared-storage files after Android grants All files access. Android still protects other apps’ private internal data. App Cache Manager uses Android’s official system action and may display a required Android confirmation.\n\nSmart Cleaner does not claim to kill protected third-party apps, boost device-wide RAM, cool the CPU, or create fictional performance gains. Availability can vary by Android version and device manufacturer.\n\nYou are responsible for reviewing selections before deletion. Deleted files may not be recoverable.</string>
     <string name="uninstall">Uninstall</string>
     <string name="whatsapp_category_statuses">Statuses</string>
     <string name="whatsapp_category_statuses_description">Temporary WhatsApp status media stored in shared storage</string>
@@ -1145,4 +1143,14 @@
 
     <!-- Faz 3A-1 -->
     <string name="watch_kind_decreased">%s less</string>
+
+    <!-- Faz 4 -->
+    <string name="paywall_benefit_pick">My picks cleared with one tap</string>
+    <string name="paywall_benefit_decisions">No daily limit on photo decisions</string>
+    <string name="paywall_benefit_watch">Every Watch alert: WhatsApp, new videos, weekly summary</string>
+    <string name="paywall_benefit_plan">Every step of your personal plan</string>
+
+    <!-- Faz 4: in-app legal texts 2.0 -->
+    <string name="privacy_policy_body_v200">Smart Cleaner has no internet permission and sends no data off this phone. It shows no ads and has no analytics or crash reporting.\n\nScans, video shrinking and photo analysis happen on this phone. Similar photos, blurry or dark shots, closed eyes and photo types are found with on-device models. There is no face recognition and no face data is kept. Photos never leave the phone.\n\nAll files access is used for storage management: junk, duplicates, large files, downloads, APKs, WhatsApp media and video shrinking. Usage Access is optional and only reads app storage and cache statistics.\n\nStorage Watch checks storage sizes in the background about once a day and notifies you only if you turned it on. The personal plan counts your keep and delete choices on this phone only; you can reset them in What I learned.\n\nPurchases are processed by Google Play; the app never receives payment details. Subscriptions renew until you cancel in Google Play > Subscriptions. A trial is charged when it ends unless you cancel before.\n\nMost cleaned files wait 7 days in the app’s Trash; files deleted permanently cannot be restored. Settings and history stay in local app storage until you clear app data or uninstall the app.</string>
+    <string name="terms_of_service_body_v200">Smart Cleaner provides on-device storage analysis, file management, video shrinking, photo review and storage alerts. Results are recommendations, not backups; review selections before deleting.\n\nAndroid still protects other apps’ private data. Smart Cleaner does not claim to boost RAM, cool the CPU or create fictional performance gains.\n\nMost cleaned files wait 7 days in Trash; files deleted permanently cannot be restored. A shrunk video replaces the original only after you approve it.\n\nPro is sold through Google Play. Subscriptions renew automatically until you cancel in Google Play > Subscriptions; the week pass and the one-time purchase do not renew. Refunds follow Google Play’s policies. Basic cleaning works without Pro.</string>
 </resources>

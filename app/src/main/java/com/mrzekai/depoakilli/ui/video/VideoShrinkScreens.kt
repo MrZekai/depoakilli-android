@@ -116,6 +116,8 @@ internal data class VideoShrinkActions(
     val onProBytes: (Long) -> Unit,
     val onDeleteOriginalsNow: (List<String>) -> Unit,
     val onDone: () -> Unit,
+    /** Faz 4.1/6: the result of at least one approved copy was closed (review moment). */
+    val onVideosApproved: () -> Unit = {},
 )
 
 /**
@@ -184,12 +186,14 @@ internal fun VideoShrinkFlow(repo: VideoShrinkRepository, actions: VideoShrinkAc
                 },
                 canDeleteNow = approvedIds.isNotEmpty(),
                 onDone = {
+                    val approved = approvedCount > 0
                     showResult = false
                     approvedBytes = 0L
                     approvedCount = 0
                     ShrinkJobs.reset()
                     repo.refresh()
                     actions.onDone()
+                    if (approved) actions.onVideosApproved()
                 },
             )
             else -> CandidatesScreen(
