@@ -352,7 +352,8 @@ if "setContent {" in main_activity and "import androidx.activity.compose.setCont
 diagnostics = read("app/src/main/java/com/mrzekai/depoakilli/diagnostics/AppDiagnostics.kt")
 for expected in (
     "Local-only diagnostic logging",
-    'Log.e(TAG, if (details.isBlank()) stage else "$stage [$details]", throwable)',
+    # Audit 2.0 v64 item 7 (was: Log.e(..., throwable)): an error code, no stack trace.
+    'val code = "code=" + throwable.javaClass.simpleName',
 ):
     if expected not in diagnostics:
         errors.append(f"missing local-only diagnostics invariant: {expected}")
@@ -593,7 +594,8 @@ for photo_file in photo_dir.rglob("*.kt"):
         if forbidden in photo_src:
             errors.append(f"photo/{photo_file.name}: similar photos run only while the app is in front, no service")
 similar_repo_src = read("app/src/main/java/com/mrzekai/depoakilli/photo/SimilarRepository.kt")
-if "moveToTrash(chosen.map(PhotoItem::path), CleanupGroup.SIMILAR_PHOTO)" not in similar_repo_src:
+# Audit 2.0 v64 items 3-4 (was: moveToTrash(chosen.map(PhotoItem::path), ...)): checked move, keeper never moves.
+if "moveCheckedToTrash(safe.map(::scanned), CleanupGroup.SIMILAR_PHOTO)" not in similar_repo_src or "chosen.filter { it.id != group.keeper.id }" not in similar_repo_src:
     errors.append("similar frames must go to the app's Trash as SIMILAR_PHOTO")
 if "SIMILAR_PHOTO(" not in read("app/src/main/java/com/mrzekai/depoakilli/model/CleanModels.kt"):
     errors.append("CleanupGroup.SIMILAR_PHOTO is required")
@@ -2003,6 +2005,95 @@ for workflow in (".github/workflows/android-ci.yml", ".github/workflows/closed-t
         errors.append(f"{workflow} must read the version from app/build.gradle.kts")
 if "validate-translations.py" not in read(".github/workflows/android-ci.yml"):
     errors.append("android-ci.yml must run scripts/validate-translations.py")
+
+# Audit 2.0 v64 item 7: logs never carry a file name or path, in any build;
+# exceptions are logged as an error code, never their message or stack trace.
+LOG_FORBIDDEN = re.compile(r"\b(path|absolutePath|canonicalPath|filePath|fileName|displayName|uri|Uri|message|localizedMessage|stackTrace|stackTraceToString)\b|\b(?:file|item|photo|original|output|temp|target|source|entry)\.name\b|File\(")
+def _calls(text, opener):
+    for m in re.finditer(opener, text):
+        depth, i = 0, m.end() - 1
+        while i < len(text):
+            if text[i] == "(":
+                depth += 1
+            elif text[i] == ")":
+                depth -= 1
+                if depth == 0:
+                    break
+            i += 1
+        yield m.start(), text[m.end():i]
+def _top_level_commas(args):
+    depth, count, quote = 0, 0, False
+    for ch in args:
+        if ch == '"':
+            quote = not quote
+        elif not quote and ch in "([{":
+            depth += 1
+        elif not quote and ch in ")]}":
+            depth -= 1
+        elif not quote and ch == "," and depth == 0:
+            count += 1
+    return count
+for source in sorted((ROOT / "app/src").glob("*/java/**/*.kt")):
+    if "/test/" in source.as_posix() or "/androidTest/" in source.as_posix():
+        continue
+    text = source.read_text(encoding="utf-8")
+    rel = source.relative_to(ROOT).as_posix()
+    for pos, args in _calls(text, r"\b(?:android\.util\.)?Log\.[vdiwe]\("):
+        line = text.count("\n", 0, pos) + 1
+        if LOG_FORBIDDEN.search(args):
+            errors.append(f"{rel}:{line} log must not contain file names, paths or exception messages")
+        if _top_level_commas(args.strip().rstrip(",")) >= 2:
+            errors.append(f"{rel}:{line} log must not pass a throwable (log an error code instead)")
+    for pos, args in _calls(text, r"\bAppDiagnostics\.\w+\("):
+        if LOG_FORBIDDEN.search(args):
+            errors.append(f"{rel}:{text.count(chr(10), 0, pos) + 1} diagnostics must not contain file names or paths")
+    for banned in ("printStackTrace(", "println(", "System.out.", "System.err."):
+        if banned in text:
+            errors.append(f"{rel} must not print ({banned}); use counts and error codes in Log")
+
+# Audit 2.0 v64 item 8: an explicit permission allowlist (scripts/allowed-permissions.txt),
+# checked on the source manifest and, with --merged, on every merged manifest of a build.
+def _allowlist():
+    allowed, required = {}, set()
+    for raw in read("scripts/allowed-permissions.txt").splitlines():
+        line = raw.strip()
+        if not line or line.startswith("#"):
+            continue
+        kind, name = line.split()
+        allowed[name] = kind
+        if kind == "required":
+            required.add(name)
+    return allowed, required
+ALLOWED_PERMISSIONS, REQUIRED_PERMISSIONS = _allowlist()
+for must in ("android.permission.WAKE_LOCK", "android.permission.ACCESS_NETWORK_STATE", "android.permission.RECEIVE_BOOT_COMPLETED", "com.android.vending.BILLING"):
+    if must not in ALLOWED_PERMISSIONS:
+        errors.append(f"allowed-permissions.txt must list {must}")
+ANDROID_NS = "{http://schemas.android.com/apk/res/android}"
+TOOLS_NS = "{http://schemas.android.com/tools}"
+def _check_manifest_permissions(label, manifest_path, merged):
+    root_el = ET.parse(manifest_path).getroot()
+    package = root_el.attrib.get("package", "com.mrzekai.depoakilli")
+    allowed = {name.replace("${applicationId}", package) for name in ALLOWED_PERMISSIONS}
+    used = set()
+    for tag in ("uses-permission", "uses-permission-sdk-23"):
+        for node in root_el.findall(tag):
+            if node.attrib.get(TOOLS_NS + "node") == "remove":
+                continue
+            used.add(node.attrib.get(ANDROID_NS + "name", ""))
+    for name in sorted(used - allowed):
+        errors.append(f"{label} asks for a permission outside the allowlist: {name}")
+    if merged:
+        for name in sorted(n.replace("${applicationId}", package) for n in REQUIRED_PERMISSIONS):
+            if name not in used:
+                errors.append(f"{label} is missing the required permission: {name}")
+_check_manifest_permissions("source AndroidManifest.xml", ROOT / "app/src/main/AndroidManifest.xml", merged=False)
+if "--merged" in sys.argv:
+    merged_manifests = sorted(p for p in (ROOT / "app/build/intermediates").glob("merged_manifest*/**/AndroidManifest.xml") if "AndroidTest" not in p.as_posix() and "UnitTest" not in p.as_posix())
+    if not merged_manifests:
+        errors.append("--merged: no merged manifest under app/build/intermediates (build first)")
+    for merged_path in merged_manifests:
+        _check_manifest_permissions("merged " + merged_path.relative_to(ROOT).as_posix(), merged_path, merged=True)
+        print("checked merged manifest:", merged_path.relative_to(ROOT).as_posix())
 
 if errors:
     print("Project validation failed:", file=sys.stderr)

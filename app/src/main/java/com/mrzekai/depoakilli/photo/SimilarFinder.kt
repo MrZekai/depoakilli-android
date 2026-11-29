@@ -11,6 +11,9 @@ import com.mrzekai.depoakilli.data.ExcludedFoldersStore
 import com.mrzekai.depoakilli.data.KeptItemsStore
 import com.mrzekai.depoakilli.data.TrashStore
 import java.io.File
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 
 /**
  * Faz 3B-1: finds similar photos on this phone.
@@ -19,7 +22,8 @@ import java.io.File
  * 2. Per photo a small thumbnail only (ContentResolver.loadThumbnail; the file
  *    itself is not opened): 9x8 dHash, sharpness, brightness. Cached.
  * 3. Candidate pairs (same folder within a minute, or close hashes) are
- *    embedded with the bundled model; transitive groups above the cosine.
+ *    embedded with the bundled model; a frame joins a group only when it is
+ *    above the cosine with every frame of it (no chaining).
  *
  * Nothing is moved here. Stops between photos when [shouldStop] says so; the
  * cache keeps the work, so the next run continues where this one stopped.
@@ -57,7 +61,12 @@ class SimilarFinder(private val context: Context) {
         val trashCount: Int get() = groups.sumOf { it.others.size }
     }
 
-    fun find(
+    /** Thrown by the checkpoint when [find]'s `shouldStop` asks to pause. */
+    private class Paused : RuntimeException() {
+        override fun fillInStackTrace(): Throwable = this
+    }
+
+    suspend fun find(
         all: Boolean,
         dismissed: Set<String>,
         /** Photos the user kept in a one-by-one review: not asked again. */
@@ -66,10 +75,17 @@ class SimilarFinder(private val context: Context) {
         shouldStop: () -> Boolean = { false },
     ): Result {
         if (!Environment.isExternalStorageManager()) return Result(emptyList(), 0, 0, stopped = false)
+        // Audit 2.0 v64, item 6: the long pure loops stop on cancel (ensureActive) and on pause.
+        val job = currentCoroutineContext()[Job]
+        val checkpoint = {
+            job?.ensureActive()
+            if (shouldStop()) throw Paused()
+        }
         val (photos, totalOnPhone) = query(if (all) Int.MAX_VALUE else SimilarRules.FIRST_RUN_PHOTOS)
         val features = ArrayList<PhotoCacheView>(photos.size)
         val steps = photos.size * 2
         for ((i, item) in photos.withIndex()) {
+            job?.ensureActive()
             if (shouldStop()) {
                 cache.save()
                 return Result(emptyList(), i, totalOnPhone - i, stopped = true)
@@ -81,12 +97,18 @@ class SimilarFinder(private val context: Context) {
         val usable = features.filter { it.entry != null }
         val items = usable.map { it.item }
         val hashes = usable.map { it.entry!!.dHash }
-        val pairs = SimilarRules.candidatePairs(items, hashes)
+        val pairs = try {
+            SimilarRules.candidatePairs(items, hashes, checkpoint = checkpoint)
+        } catch (_: Paused) {
+            cache.save()
+            return Result(emptyList(), photos.size, totalOnPhone - photos.size, stopped = true)
+        }
         val needed = pairs.flatMap { listOf(it.first, it.second) }.toSortedSet()
         val embedder = if (needed.any { usable[it].entry!!.embedding == null }) PhotoEmbedder.create(context) else null
         val missingModel = embedder == null && needed.any { usable[it].entry!!.embedding == null }
         try {
             for ((n, i) in needed.withIndex()) {
+                job?.ensureActive()
                 if (shouldStop()) {
                     cache.save()
                     return Result(emptyList(), photos.size, totalOnPhone - photos.size, stopped = true)
@@ -106,13 +128,18 @@ class SimilarFinder(private val context: Context) {
             cache.save()
         }
         val embeddings = usable.map { v -> v.entry!!.embedding?.let(PhotoMath::dequantize) }
-        val clusters = SimilarRules.cluster(items.size, pairs, embeddings)
+        val clusters = try {
+            SimilarRules.cluster(items.size, pairs, embeddings, checkpoint = checkpoint)
+        } catch (_: Paused) {
+            return Result(emptyList(), photos.size, totalOnPhone - photos.size, stopped = true)
+        }
         val now = System.currentTimeMillis()
         val models = if (BAD_SHOTS_ON || TYPES_ON) PhotoModels() else null
         try {
             // Faz 3B-2: eyes only inside similar groups (choosing the best frame).
             if (BAD_SHOTS_ON && models != null) {
                 for (i in clusters.flatten()) {
+                    job?.ensureActive()
                     if (shouldStop()) {
                         cache.save()
                         return Result(emptyList(), photos.size, totalOnPhone - photos.size, stopped = true)
@@ -133,6 +160,7 @@ class SimilarFinder(private val context: Context) {
             // Faz 3B-2: types for photos of 30 days or more (cached).
             if (TYPES_ON && models != null) {
                 for (v in usable) {
+                    job?.ensureActive()
                     if (shouldStop()) {
                         cache.save()
                         return Result(emptyList(), photos.size, totalOnPhone - photos.size, stopped = true)
@@ -262,6 +290,7 @@ class SimilarFinder(private val context: Context) {
                     val name = c.getString(nameI) ?: file.name
                     val modified = c.getLong(modI) * 1000L
                     val taken = c.getLong(takenI).takeIf { it > 0L } ?: modified
+                    val fileModified = file.lastModified()
                     val item = PhotoItem(
                         id = c.getLong(idI),
                         path = path,
@@ -272,13 +301,15 @@ class SimilarFinder(private val context: Context) {
                         takenMillis = taken,
                         width = c.getInt(wI),
                         height = c.getInt(hI),
+                        scannedBytes = file.length(),
+                        scannedModifiedMillis = fileModified,
                     )
                     val volumeRoot = runCatching { storage?.getStorageVolume(file)?.directory?.absolutePath }.getOrNull()
                         ?: Environment.getExternalStorageDirectory().absolutePath
                     val skip = SimilarRules.excluded(
                         item,
                         inTrash = relative.split('/').any { it.equals(TrashStore.TRASH_DIRECTORY, ignoreCase = true) },
-                        kept = KeptItemsStore.keyOf(volumeRoot, relative, name, item.sizeBytes, file.lastModified()) in kept,
+                        kept = KeptItemsStore.keyOf(volumeRoot, relative, name, item.sizeBytes, fileModified) in kept,
                         excludedFolder = excluded.any { it.contains(volumeRoot, relative) },
                     )
                     if (!skip) out += item

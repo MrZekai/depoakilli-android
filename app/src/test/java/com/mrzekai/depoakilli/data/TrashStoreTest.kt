@@ -134,14 +134,96 @@ class TrashStoreTest {
     }
 
     @Test
-    fun `lost index is recovered on the next purge`() {
+    fun `a missing index is rebuilt from the sidecars at once`() {
+        // Audit 2.0 v64 item 2: like a damaged index, a deleted one is rebuilt.
         val trash = store()
-        val file = write("Movies/clip.mp4", "abc")
-        trash.moveToTrash(file, volume, CleanupGroup.LARGE_VIDEO)
+        val clip = write("Movies/clip.mp4", "abc")
+        val photo = write("DCIM/Camera/IMG_1.jpg", "jpeg")
+        trash.moveToTrash(clip, volume, CleanupGroup.LARGE_VIDEO)
+        trash.moveToTrash(photo, volume, CleanupGroup.SIMILAR_PHOTO)
         indexFile.delete()
+        val rebuilt = trash.entries()
+        assertEquals(setOf(clip.absolutePath, photo.absolutePath), rebuilt.map { it.originalPath }.toSet())
+        assertTrue(indexFile.isFile)
+        // A new store over the same files (app restarted) sees the same entries and can restore.
+        val result = store().restore(rebuilt.map(TrashEntry::id))
+        assertEquals(2, result.restoredIds.size)
+        assertEquals("abc", clip.readText())
+        assertEquals("jpeg", photo.readText())
+    }
+
+    @Test
+    fun `a missing index with an empty trash stays empty`() {
+        assertTrue(store().entries().isEmpty())
+    }
+
+    @Test
+    fun `two stores on one index never lose an entry under concurrent move, purge and restore`() {
+        // Audit 2.0 v64 item 1: each DeviceRepository builds its own TrashStore on
+        // the same index file; the lock is per index file, for the whole process.
+        val a = store()
+        val b = store()
+        val files = (0 until 120).map { write("DCIM/Camera/IMG_$it.jpg", "photo-$it") }
+        val restoredIds = java.util.Collections.synchronizedSet(HashSet<String>())
+        val movedIds = java.util.Collections.synchronizedSet(HashSet<String>())
+        val pool = java.util.concurrent.Executors.newFixedThreadPool(6)
+        val start = java.util.concurrent.CountDownLatch(1)
+        val jobs = ArrayList<java.util.concurrent.Future<*>>()
+        files.chunked(20).forEachIndexed { n, chunk ->
+            val trash = if (n % 2 == 0) a else b
+            jobs += pool.submit {
+                start.await()
+                chunk.forEach { file -> trash.moveToTrash(file, volume, CleanupGroup.SIMILAR_PHOTO)?.let { movedIds += it.id } }
+            }
+        }
+        jobs += pool.submit {
+            start.await()
+            repeat(40) { a.purgeExpired() }
+        }
+        jobs += pool.submit {
+            start.await()
+            repeat(40) {
+                val some = b.entries().take(2).map(TrashEntry::id)
+                restoredIds += b.restore(some).restoredIds
+            }
+        }
+        start.countDown()
+        jobs.forEach { it.get(60, TimeUnit.SECONDS) }
+        pool.shutdown()
+        val fresh = store().entries()
+        // No file lost: everything moved is either restored or listed exactly once.
+        assertEquals(movedIds.size, files.size)
+        assertEquals(movedIds - restoredIds, fresh.map(TrashEntry::id).toSet())
+        assertEquals(fresh.size, fresh.map(TrashEntry::id).toSet().size)
+        assertTrue(fresh.all { it.originalPath.isNotBlank() && File(it.trashPath).isFile })
+        val trashFiles = File(volume, ".SmartCleanerTrash").listFiles()!!.filter { it.isFile && !it.name.endsWith(".entry") && it.name !in setOf(".nomedia", "README.txt") }
+        assertEquals(fresh.size, trashFiles.size)
+        files.forEachIndexed { i, file ->
+            val inTrash = fresh.any { it.originalPath == file.absolutePath }
+            assertTrue("file $i is neither in place nor in the trash", inTrash xor file.isFile)
+        }
+    }
+
+    @Test
+    fun `a file changed since the scan is not moved`() {
+        // Audit 2.0 v64 item 3.
+        val file = write("DCIM/Camera/IMG_9.jpg", "original")
+        file.setLastModified(1_700_000_000_000L)
+        val trash = store()
+        val scannedBytes = file.length()
+        val scannedModified = file.lastModified()
+        file.writeText("edited, longer")
+        file.setLastModified(1_700_000_000_000L)
+        assertEquals(TrashMove.Changed, trash.moveToTrashIfUnchanged(file, volume, CleanupGroup.SIMILAR_PHOTO, scannedBytes, scannedModified))
+        file.writeText("original")
+        file.setLastModified(1_700_000_500_000L)
+        assertEquals(TrashMove.Changed, trash.moveToTrashIfUnchanged(file, volume, CleanupGroup.SIMILAR_PHOTO, scannedBytes, scannedModified))
+        assertTrue(file.isFile)
         assertTrue(trash.entries().isEmpty())
-        trash.purgeExpired()
-        assertEquals(file.absolutePath, trash.entries().single().originalPath)
+        file.setLastModified(scannedModified)
+        val moved = trash.moveToTrashIfUnchanged(file, volume, CleanupGroup.SIMILAR_PHOTO, scannedBytes, scannedModified)
+        assertTrue(moved is TrashMove.Moved)
+        assertFalse(file.exists())
     }
 
     @Test

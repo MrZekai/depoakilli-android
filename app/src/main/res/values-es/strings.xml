@@ -1437,4 +1437,8 @@
 
     <!-- pro_pending -->
     <string name="pro_unverified">No pude verificar Pro. Abre Google Play y vuelve a intentarlo.</string>
+
+    <!-- similar_eyes_open -->
+    <string name="similar_tap_to_keep">Toca otra foto para quedarte con ella.</string>
+    <string name="photo_changed_rescan">Esta foto ha cambiado. Vuelve a buscar.</string>
 </resources>

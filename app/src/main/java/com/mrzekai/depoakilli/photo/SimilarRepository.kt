@@ -111,9 +111,6 @@ class SimilarRepository(private val appContext: Context) {
                 "similar: looked=${result.photosLooked} groups=${result.groups.size} frames=${result.trashCount} " +
                     "bytes=${result.trashBytes} ms=${android.os.SystemClock.elapsedRealtime() - started} model=${!result.modelMissing}",
             )
-            if (com.mrzekai.depoakilli.BuildConfig.DEBUG) {
-                result.groups.forEach { g -> android.util.Log.w(TAG, "similar group: " + g.members.joinToString(",") { it.name }) }
-            }
             publish(result)
         }
     }
@@ -146,12 +143,22 @@ class SimilarRepository(private val appContext: Context) {
         drop(group)
     }
 
-    /** Moves the chosen frames to the app's Trash (7 days, restorable). Returns the moved bytes. */
-    suspend fun moveToTrash(group: SimilarGroup, chosen: List<PhotoItem>): Long = withContext(Dispatchers.IO) {
-        val entries = DeviceRepository(appContext).moveToTrash(chosen.map(PhotoItem::path), CleanupGroup.SIMILAR_PHOTO)
-        if (entries.isNotEmpty()) drop(group)
-        entries.sumOf { it.sizeBytes }
+    /** Bytes moved, and how many chosen photos changed since the scan and stayed (audit 2.0 v64, item 3). */
+    data class PhotoMove(val movedBytes: Long, val changed: Int)
+
+    /**
+     * Moves the chosen frames to the app's Trash (7 days, restorable). The
+     * group's keeper never goes, whatever is passed in (item 4). Each photo is
+     * checked against the scan right before it moves.
+     */
+    suspend fun moveToTrash(group: SimilarGroup, chosen: List<PhotoItem>): PhotoMove = withContext(Dispatchers.IO) {
+        val safe = chosen.filter { it.id != group.keeper.id }
+        val result = DeviceRepository(appContext).moveCheckedToTrash(safe.map(::scanned), CleanupGroup.SIMILAR_PHOTO)
+        if (result.entries.isNotEmpty() || result.changed > 0) drop(group)
+        PhotoMove(result.movedBytes, result.changed)
     }
+
+    private fun scanned(item: PhotoItem) = DeviceRepository.ScannedFile(item.path, item.scannedBytes, item.scannedModifiedMillis)
 
     private fun drop(group: SimilarGroup) {
         val ready = _state.value as? SimilarState.Ready ?: return
@@ -165,11 +172,11 @@ class SimilarRepository(private val appContext: Context) {
     }
 
     /** Faz 3B-2: one photo to the app's Trash (7 days). Returns the moved bytes. */
-    suspend fun trashReviewed(photo: ReviewPhoto): Long = withContext(Dispatchers.IO) {
+    suspend fun trashReviewed(photo: ReviewPhoto): PhotoMove = withContext(Dispatchers.IO) {
         val group = if (photo.badKind != null) CleanupGroup.BAD_SHOT else CleanupGroup.PHOTO_TYPE
-        val entries = DeviceRepository(appContext).moveToTrash(listOf(photo.item.path), group)
-        if (entries.isNotEmpty()) dropReview(photo)
-        entries.sumOf { it.sizeBytes }
+        val result = DeviceRepository(appContext).moveCheckedToTrash(listOf(scanned(photo.item)), group)
+        if (result.entries.isNotEmpty() || result.changed > 0) dropReview(photo)
+        PhotoMove(result.movedBytes, result.changed)
     }
 
     private fun dropReview(photo: ReviewPhoto) {

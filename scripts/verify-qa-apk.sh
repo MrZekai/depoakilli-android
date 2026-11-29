@@ -9,6 +9,8 @@ fail() {
   echo "QA APK VERIFY FAILED: $*" >&2
   exit 1
 }
+# Audit 2.0 v64 item 8: one explicit permission allowlist for every build.
+source "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/permission-allowlist.sh"
 
 [ -f "$APK" ] || fail "APK missing: $APK"
 
@@ -25,6 +27,7 @@ REPORT="$OUT/summary.txt"
 
 "$AAPT" dump badging "$APK" > "$BADGING"
 "$AAPT" dump permissions "$APK" > "$PERMS"
+check_permission_allowlist "QA APK" "$PERMS" com.mrzekai.depoakilli.qa
 "$AAPT" dump xmltree "$APK" AndroidManifest.xml > "$MANIFEST"
 unzip -l "$APK" > "$ZIP_LIST"
 

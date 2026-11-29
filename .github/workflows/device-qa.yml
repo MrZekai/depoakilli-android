@@ -38,6 +38,10 @@ jobs:
       - name: Build debug APK (stand-in big app)
         run: ./gradlew --stacktrace assembleDebug "-Dorg.gradle.jvmargs=-Xmx4g -Xss768k" "-Pkotlin.daemon.jvmargs=-Xmx4g -Xss768k"
 
+      # Audit 2.0 v64 item 1: the instrumented two-repository Trash test (debug app).
+      - name: Build debug instrumentation test APK
+        run: ./gradlew --stacktrace assembleDebugAndroidTest "-Dorg.gradle.jvmargs=-Xmx4g -Xss768k" "-Pkotlin.daemon.jvmargs=-Xmx4g -Xss768k"
+
       # Faz 3A-2: a real >= 100 MB, >= 10 s video for the shrink check. Made
       # here (never stored in the repo): 480p30, 20 s, ~45 Mbps H.264 High@4.2 + AAC,
       # with a capture date.
@@ -72,6 +76,9 @@ jobs:
             adb install -r -g app/build/outputs/apk/qa/app-qa.apk
             adb install -r app/build/outputs/apk/debug/app-debug.apk
             python3 scripts/device-qa/run.py
+            adb install -r -t app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
+            adb shell am instrument -w -e class com.mrzekai.depoakilli.data.DeviceRepositoryTrashTest com.mrzekai.depoakilli.debug.test/androidx.test.runner.AndroidJUnitRunner | tee instrumentation.txt
+            grep -q "^OK (1 test)" instrumentation.txt
 
       - name: Upload screenshots and report
         if: always()

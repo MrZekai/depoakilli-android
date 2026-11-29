@@ -48,11 +48,137 @@ class SimilarRulesTest {
     }
 
     @Test
-    fun `clusters are transitive and need the cosine`() {
-        val e = listOf(vec(1f, 0f), vec(0.99f, 0.1f), vec(0.97f, 0.2f), vec(0f, 1f))
+    fun `clusters need the cosine with every member`() {
+        val e = listOf(vec(1f, 0f), vec(0.995f, 0.1f), vec(0.98f, 0.12f), vec(0f, 1f))
         val pairs = listOf(0 to 1, 1 to 2, 2 to 3)
         val groups = SimilarRules.cluster(4, pairs, e, minCosine = 0.98)
         assertEquals(listOf(listOf(0, 1, 2)), groups)
+    }
+
+    @Test
+    fun `a chain A~B, B~C with A not like C never puts A and C together`() {
+        // Audit 2.0 v64 item 5. cos(A,B) and cos(B,C) above 0.98, cos(A,C) below.
+        val a = vec(1f, 0f)
+        val b = vec(0.99f, 0.14f)
+        val c = vec(0.96f, 0.28f)
+        assertTrue(SimilarRules.cosine(a, b) >= 0.98 && SimilarRules.cosine(b, c) >= 0.98)
+        assertTrue(SimilarRules.cosine(a, c) < 0.98)
+        val groups = SimilarRules.cluster(3, listOf(0 to 1, 1 to 2), listOf(a, b, c), minCosine = 0.98)
+        assertEquals(listOf(listOf(0, 1)), groups)
+        groups.forEach { g -> assertFalse(0 in g && 2 in g) }
+    }
+
+    @Test
+    fun `synthetic scenes - no group holds two unrelated photos`() {
+        // Audit 2.0 v64 item 5: 60 scenes of 2-8 frames, plus "bridge" frames
+        // halfway between two scenes (similar to both, which used to chain them).
+        val rnd = java.util.Random(42)
+        val dim = 32
+        fun unit(v: DoubleArray): FloatArray {
+            val n = Math.sqrt(v.sumOf { it * it })
+            return FloatArray(v.size) { (v[it] / n).toFloat() }
+        }
+        // Scenes come in pairs: the two centres of a pair are related (cosine
+        // about 0.7) but their frames are not similar (below 0.82); a bridge
+        // frame halfway is similar to both, which used to chain the two scenes.
+        val centres = ArrayList<FloatArray>()
+        repeat(30) {
+            val a = unit(DoubleArray(dim) { rnd.nextGaussian() })
+            val r = unit(DoubleArray(dim) { rnd.nextGaussian() })
+            centres += a
+            centres += unit(DoubleArray(dim) { 0.7 * a[it] + 0.714 * r[it] })
+        }
+        val embeddings = ArrayList<FloatArray>()
+        val scene = ArrayList<Int?>()
+        centres.forEachIndexed { s, c ->
+            repeat(2 + rnd.nextInt(7)) {
+                embeddings += unit(DoubleArray(dim) { c[it] + rnd.nextGaussian() * 0.04 })
+                scene += s
+            }
+        }
+        for (s in 0 until 60 step 2) {
+            embeddings += unit(DoubleArray(dim) { centres[s][it] + centres[s + 1][it] })
+            scene += null
+        }
+        val n = embeddings.size
+        val all = (0 until n).flatMap { i -> (i + 1 until n).map { j -> i to j } }
+        val min = 0.82
+        val groups = SimilarRules.cluster(n, all, embeddings, minCosine = min)
+        var mixed = 0
+        groups.forEach { g ->
+            g.forEach { i -> g.forEach { j -> assertTrue(SimilarRules.cosine(embeddings[i], embeddings[j]) >= min - 1e-9) } }
+            if (g.mapNotNull { scene[it] }.toSet().size > 1) mixed++
+        }
+        // The old transitive grouping would have chained the scene pairs here.
+        val chained = SimilarRules.cosine(embeddings[scene.indexOf(0)], embeddings[scene.indexOf(1)]) < min
+        assertTrue(chained)
+        assertEquals("unrelated photos in one group", 0, mixed)
+        assertTrue("scenes are still grouped", groups.size >= 50)
+    }
+
+    @Test
+    fun `tapping another frame makes it the keeper and it never goes to the Trash`() {
+        // Audit 2.0 v64 item 4.
+        val items = listOf(photo(1), photo(2), photo(3), photo(4, name = "IMG_1-edited.jpg"))
+        val f = listOf(PhotoFeatures(0, sharpness = 99.0), PhotoFeatures(0, sharpness = 1.0), PhotoFeatures(0, sharpness = 1.0), PhotoFeatures(0, sharpness = 1.0))
+        val found = SimilarRules.groups(items, f, listOf(listOf(0, 1, 2, 3))).single()
+        assertEquals(items[0], found.keeper)
+        for (member in found.members) {
+            val g = SimilarRules.withKeeper(found, member.id)
+            assertEquals(member, g.keeper)
+            assertEquals(found.key, g.key)
+            assertEquals(found.members.toSet(), g.members.toSet())
+            for (keptToo in listOf(emptyList(), listOf(items[1].id), found.members.map { it.id })) {
+                val chosen = SimilarRules.chosenForTrash(g, keptToo)
+                assertFalse("keeper ${member.id} offered", chosen.any { it.id == g.keeper.id })
+            }
+        }
+        val second = SimilarRules.withKeeper(found, items[2].id)
+        assertEquals(listOf(items[0], items[1]), second.others.sortedBy { it.id })
+        assertEquals(listOf(items[0], items[1]), SimilarRules.chosenForTrash(second, emptyList()).sortedBy { it.id })
+        // An edited copy chosen as keeper leaves the kept-too list.
+        val edited = SimilarRules.withKeeper(found, items[3].id)
+        assertTrue(edited.alsoKept.isEmpty())
+        assertEquals(found, SimilarRules.withKeeper(found, 999L))
+    }
+
+    @Test
+    fun `candidate pairs on 30,000 photos are not quadratic and match the exact pairs`() {
+        // Audit 2.0 v64 item 6: hash buckets instead of comparing every pair.
+        val rnd = java.util.Random(7)
+        val items = (0L until 30_000L).map { photo(it, taken = it * 120_000L, folder = if (it % 3 == 0L) "DCIM/Camera" else "Pictures/App$it") }
+        val hashes = items.map { i ->
+            // Every 10th photo is a near-copy of the one before it (3 bits flipped).
+            if (i.id % 10 == 9L) 0L else rnd.nextLong()
+        }.toMutableList()
+        for (i in hashes.indices) if (i % 10 == 9) hashes[i] = hashes[i - 1] xor 0b10101L
+        SimilarRules.candidatePairs(items.take(2_000), hashes.take(2_000)) // warm-up
+        val started = System.nanoTime()
+        val pairs = SimilarRules.candidatePairs(items, hashes, maxDistance = 10)
+        val ms = (System.nanoTime() - started) / 1_000_000
+        println("candidatePairs 30000 photos: $ms ms, ${pairs.size} pairs")
+        for (i in hashes.indices) if (i % 10 == 9) assertTrue(i - 1 to i in pairs)
+        assertTrue("took $ms ms", ms < 5_000)
+        // Same answer as the exact (quadratic) check on a smaller set.
+        val small = items.take(3_000)
+        val smallHashes = hashes.take(3_000)
+        val exact = HashSet<Pair<Int, Int>>()
+        for (i in small.indices) for (j in i + 1 until small.size) {
+            if (SimilarRules.hamming(smallHashes[i], smallHashes[j]) <= 10) exact += i to j
+        }
+        val fast = SimilarRules.candidatePairs(small, smallHashes, maxDistance = 10)
+        assertTrue(fast.containsAll(exact))
+    }
+
+    @Test
+    fun `the checkpoint stops a long pass`() {
+        val items = (0L until 5_000L).map { photo(it) }
+        var calls = 0
+        val stop = RuntimeException("stop")
+        val thrown = runCatching {
+            SimilarRules.candidatePairs(items, items.map { it.id }, checkpoint = { if (++calls > 3) throw stop })
+        }.exceptionOrNull()
+        assertEquals(stop, thrown)
     }
 
     @Test

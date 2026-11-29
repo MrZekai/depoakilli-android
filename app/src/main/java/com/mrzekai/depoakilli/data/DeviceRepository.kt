@@ -531,6 +531,35 @@ class DeviceRepository(
         moved
     }
 
+    /** A file and what the scan saw of it (audit 2.0 v64, item 3). */
+    data class ScannedFile(val path: String, val bytes: Long, val modifiedMillis: Long)
+
+    data class CheckedMove(val entries: List<TrashEntry>, val changed: Int) {
+        val movedBytes: Long get() = entries.sumOf(TrashEntry::sizeBytes)
+    }
+
+    /**
+     * Photos the user chose: each is moved only if its size and modified time
+     * still match the scan, checked right before the move. A changed file stays
+     * where it is and is counted in [CheckedMove.changed].
+     */
+    suspend fun moveCheckedToTrash(files: List<ScannedFile>, group: CleanupGroup): CheckedMove = withContext(Dispatchers.IO) {
+        val roots = sharedStorageRoots()
+        val moved = ArrayList<TrashEntry>()
+        var changed = 0
+        files.forEach { scanned ->
+            val file = File(scanned.path)
+            val root = roots.firstOrNull { file.absolutePath.startsWith(it.absolutePath + File.separator) } ?: return@forEach
+            when (val result = trashStore.moveToTrashIfUnchanged(file, root, group, scanned.bytes, scanned.modifiedMillis)) {
+                is TrashMove.Moved -> moved += result.entry
+                TrashMove.Changed -> changed++
+                TrashMove.Failed -> Unit
+            }
+        }
+        if (moved.isNotEmpty()) invalidateStorageIndex()
+        CheckedMove(moved, changed)
+    }
+
     fun trashEntries(): List<TrashEntry> = trashStore.entries()
 
     fun trashBytes(): Long = trashStore.trashBytes()
