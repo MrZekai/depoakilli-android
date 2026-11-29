@@ -285,6 +285,34 @@ class DeviceRepository(
         )
     }
 
+    /**
+     * Faz 3C ready-made filters: files of the storage index that match, biggest
+     * first (showing only; nothing is selected or moved).
+     */
+    suspend fun filterFiles(filter: com.mrzekai.depoakilli.plan.FileFilter): List<IndexedFile> = withContext(Dispatchers.IO) {
+        if (!hasAllFilesAccess() || filter.isEmpty) return@withContext emptyList()
+        val indexed = cachedSharedIndex() ?: indexSharedStorage { _, _ -> }.also(::cacheSharedIndex)
+        val now = System.currentTimeMillis()
+        indexed.asSequence()
+            .filter { !StoragePathRules.isSystemMarkerFile(it.name) }
+            .filter { !it.relativePath.split('/').any { part -> part.equals(TrashStore.TRASH_DIRECTORY, ignoreCase = true) } }
+            .filter { f ->
+                filter.matches(com.mrzekai.depoakilli.plan.FilterFile(f.name, f.relativePath, f.mimeType, f.sizeBytes, f.modifiedAtMillis), now)
+            }
+            .sortedByDescending(IndexedFile::sizeBytes)
+            .toList()
+    }
+
+    /** The filter result as a review list (same limit as the other reviews). */
+    fun filterReview(files: List<IndexedFile>, label: String): StorageReviewSummary = StorageReviewSummary(
+        type = StorageFileType.OTHER,
+        folder = FolderSize(volumeRoot = "", relativePath = FILTER_FOLDER_PATH, name = label, bytes = files.sumOf(IndexedFile::sizeBytes), fileCount = files.size),
+        items = files.take(storageReviewItemLimit()).map { StorageReviewItem(file = it, selected = false) },
+        scannedFileCount = files.size,
+        scanLimitReached = files.size > storageReviewItemLimit(),
+        loading = false,
+    )
+
     suspend fun scanStorageReview(
         type: StorageFileType,
         excludeWhatsAppMedia: Boolean = false,
@@ -476,6 +504,33 @@ class DeviceRepository(
 
     fun includeFolder(folder: ExcludedFolder) = excludedFolders.remove(folder)
 
+    /**
+     * Faz 3A-2: the user approved a shrunk copy; the original goes to the
+     * app's Trash (7 days, restorable), never deleted here. Null when it could
+     * not be moved (the original then stays where it was).
+     */
+    suspend fun moveShrunkOriginalToTrash(path: String): TrashEntry? = withContext(Dispatchers.IO) {
+        val file = File(path)
+        val root = sharedStorageRoots().firstOrNull { file.absolutePath.startsWith(it.absolutePath + File.separator) }
+            ?: return@withContext null
+        trashStore.moveToTrash(file, root, CleanupGroup.LARGE_VIDEO)?.also { invalidateStorageIndex() }
+    }
+
+    /**
+     * Faz 3B: frames the user chose (similar photos, one by one) go to the
+     * app's Trash, 7 days, restorable. Only after the user's tap.
+     */
+    suspend fun moveToTrash(paths: List<String>, group: CleanupGroup): List<TrashEntry> = withContext(Dispatchers.IO) {
+        val roots = sharedStorageRoots()
+        val moved = paths.mapNotNull { path ->
+            val file = File(path)
+            val root = roots.firstOrNull { file.absolutePath.startsWith(it.absolutePath + File.separator) } ?: return@mapNotNull null
+            trashStore.moveToTrash(file, root, group)
+        }
+        if (moved.isNotEmpty()) invalidateStorageIndex()
+        moved
+    }
+
     fun trashEntries(): List<TrashEntry> = trashStore.entries()
 
     fun trashBytes(): Long = trashStore.trashBytes()
@@ -651,6 +706,9 @@ class DeviceRepository(
     }
 
     companion object {
+        /** Marks a review that shows a filter result (Faz 3C), not a real folder. */
+        const val FILTER_FOLDER_PATH = "\u0000filter"
+
         private const val APK_MIME = "application/vnd.android.package-archive"
         private const val TRASH_INDEX_FILE = "trash_index.json"
         private const val MAX_INDEXED_FILES = 200_000

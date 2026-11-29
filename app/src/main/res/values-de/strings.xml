@@ -962,10 +962,6 @@
         <item quantity="other">%1$d Tage Testzeitraum, dann %2$s pro Jahr. Verlängert sich automatisch.</item>
     </plurals>
     <!-- [ÇEVİRİ GEREKLİ] -->
-    <plurals name="paywall_anchor">
-        <item quantity="one">52 Wochen zum Preis von %d Wochenpass</item>
-        <item quantity="other">52 Wochen zum Preis von %d Wochenpässen</item>
-    </plurals>
     <!-- [ÇEVİRİ GEREKLİ] -->
     <plurals name="limit_body">
         <item quantity="one">Ohne Pro entscheiden Sie über %d Datei pro Tag. Der Zähler beginnt morgen neu; Aufräumen von Hand unter Werkzeuge ist immer möglich.</item>
@@ -1071,7 +1067,6 @@
     <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_toggle_videos">Neue große Videos</string>
     <!-- [ÇEVİRİ GEREKLİ] -->
-    <string name="watch_toggle_videos_soon">Kommt mit dem Verkleinern von Videos.</string>
     <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_notifications_off">Mitteilungen einschalten</string>
     <!-- [ÇEVİRİ GEREKLİ] -->
@@ -1110,4 +1105,301 @@
         <item quantity="one">Der Wächter hat dich diesen Monat %1$d Mal informiert</item>
         <item quantity="other">Der Wächter hat dich diesen Monat %1$d Mal informiert</item>
     </plurals>
+
+    <!-- Faz 3A-2 Video shrinking -->
+    <!-- [ÇEVİRİ GEREKLİ] Faz 3A-2 video shrinking: draft translation, needs a native review -->
+    <string name="video_title">Videos verkleinern</string>
+    <string name="video_tools_detail">Platz schaffen ohne Löschen</string>
+    <string name="video_y7_card">Etwa %1$s ohne Löschen</string>
+    <string name="video_head_label">Etwa, ohne zu löschen</string>
+    <string name="video_about">etwa %1$s</string>
+    <string name="video_select_all">Alle auswählen</string>
+    <string name="video_select_none">Alle ausgewählt</string>
+    <string name="video_note_originals">Die Originale bleiben, bis du das Ergebnis gesehen und bestätigt hast.</string>
+    <string name="video_note_backup">Deine Foto-Backup-App lädt die neue Datei eventuell auch hoch.</string>
+    <string name="video_try_one">Eines ohne Kosten testen</string>
+    <string name="video_looking">Ich sehe mir deine großen Videos an…</string>
+    <string name="video_none_title">Kein Video lohnt das Verkleinern</string>
+    <string name="video_none_body">Ich prüfe Videos ab %1$s. Deine sind schon kompakt oder von einer Art, die ich nicht anfasse (HDR, Zeitlupe, 360°).</string>
+    <string name="video_no_room">Zu wenig freier Speicher zum sicheren Verkleinern. Erst etwas Platz schaffen; ich brauche etwa %1$s frei.</string>
+    <string name="video_low_battery">Akku unter 20 %. Schließ das Ladegerät an, dann starte.</string>
+    <string name="video_too_hot">Das Handy ist heiß. Lass es abkühlen, dann neu starten.</string>
+    <string name="video_pending_note">Nicht bestätigte Kopien werden nach 7 Tagen entfernt; die Originale bleiben.</string>
+    <string name="video_pending_review">Ansehen und bestätigen</string>
+    <string name="video_progress_label">VERKLEINERE</string>
+    <string name="video_progress_so_far">Bisher %1$s kleiner</string>
+    <string name="video_progress_remaining">Noch etwa %1$s</string>
+    <string name="video_progress_note">Du kannst die App verlassen; es läuft in der Benachrichtigung weiter. Ich stoppe von selbst, wenn das Handy zu heiß wird oder bei einem Akku unter 20 %.</string>
+    <string name="video_stop">Stoppen</string>
+    <string name="video_stop_note">Wenn du stoppst, bleiben fertige Kopien und kein Original wird angefasst.</string>
+    <string name="video_compare_label">NOCH %1$d · %2$s</string>
+    <string name="video_compare_later">Später</string>
+    <string name="video_compare_title">Sieh dir beide an und entscheide selbst.</string>
+    <string name="video_original">ORIGINAL</string>
+    <string name="video_smaller">VERKLEINERT</string>
+    <string name="video_play">%1$s abspielen</string>
+    <string name="video_fact_resolution">Auflösung und Bildrate</string>
+    <string name="video_fact_same">Gleich</string>
+    <string name="video_fact_gain">Gewinn</string>
+    <string name="video_compare_play_first">Spiel die kleinere Version mindestens einmal ab, um zu bestätigen.</string>
+    <string name="video_compare_failed">Das Original ließ sich nicht in den Papierkorb verschieben. Es ist noch da.</string>
+    <string name="video_approve">OK, Original entfernen</string>
+    <string name="video_keep_original">Original behalten, kleinere Version löschen</string>
+    <string name="video_compare_note">Das entfernte Original bleibt 7 Tage im Papierkorb; du kannst es zurückholen.</string>
+    <string name="video_result_title">gewonnen. Ohne ein einziges Video zu löschen.</string>
+    <string name="video_result_what">WAS PASSIERT IST</string>
+    <string name="video_skip_low_gain">Zu wenig Gewinn</string>
+    <string name="video_skip_failed">Ließ sich nicht verkleinern</string>
+    <string name="video_result_estimate">Meine Schätzung</string>
+    <string name="video_result_trash_note">Die Originale liegen 7 Tage im Papierkorb. Der Platz wird frei, wenn er geleert wird.</string>
+    <string name="video_delete_now">Originale jetzt endgültig löschen</string>
+    <string name="video_delete_now_confirm">Die Originale (%1$s) werden endgültig gelöscht. Das kann nicht rückgängig gemacht werden.</string>
+    <string name="video_done">Fertig</string>
+    <string name="video_duration_hm">%1$d Std. %2$d Min.</string>
+    <string name="video_duration_ms">%1$d Min. %2$d Sek.</string>
+    <string name="video_duration_s">%1$d Sek.</string>
+    <string name="video_channel">Videos verkleinern</string>
+    <string name="video_notif_progress_title">Verkleinere %1$d / %2$d</string>
+    <string name="video_notif_progress_body">Bisher %1$s kleiner</string>
+    <string name="video_notif_done_body">Ansehen und bestätigen. Die Originale sind noch da.</string>
+    <string name="watch_toggle_videos_sub">Solche, die ich ohne Löschen verkleinern kann.</string>
+    <plurals name="video_pending_title">
+        <item quantity="one">%d verkleinerte Kopie wartet auf deine Bestätigung</item>
+        <item quantity="other">%d verkleinerte Kopien warten auf deine Bestätigung</item>
+    </plurals>
+    <plurals name="video_head_body">
+        <item quantity="one">Ich verkleinere %d Video. Die Auflösung bleibt gleich.</item>
+        <item quantity="other">Ich verkleinere %d Videos. Die Auflösung bleibt gleich.</item>
+    </plurals>
+    <plurals name="video_list_label">
+        <item quantity="one">%1$d VIDEO · %2$s</item>
+        <item quantity="other">%1$d VIDEOS · %2$s</item>
+    </plurals>
+    <plurals name="video_shrink_button">
+        <item quantity="one">%d Video verkleinern</item>
+        <item quantity="other">%d Videos verkleinern</item>
+    </plurals>
+    <plurals name="video_apply_rest">
+        <item quantity="one">Auch auf das andere Video anwenden (%d)</item>
+        <item quantity="other">Auch auf die anderen %d Videos anwenden</item>
+    </plurals>
+    <plurals name="video_result_shrunk">
+        <item quantity="one">%d Video verkleinert</item>
+        <item quantity="other">%d Videos verkleinert</item>
+    </plurals>
+    <plurals name="video_result_skipped">
+        <item quantity="one">%d Video übersprungen</item>
+        <item quantity="other">%d Videos übersprungen</item>
+    </plurals>
+    <plurals name="video_notif_done_title">
+        <item quantity="one">%d Video verkleinert</item>
+        <item quantity="other">%d Videos verkleinert</item>
+    </plurals>
+
+    <!-- Faz 3B-1 Similar photos -->
+    <!-- [ÇEVİRİ GEREKLİ] Faz 3B-1 Similar photos: draft translation, needs a native review -->
+    <string name="similar_title">Ähnliche Fotos</string>
+    <string name="similar_tools_detail">Das beste jeder Gruppe bleibt</string>
+    <string name="similar_looking">Ich sehe mir deine Fotos an…</string>
+    <string name="similar_paused">Pausiert, solange die App im Hintergrund ist; geht weiter, wenn du zurückkommst.</string>
+    <string name="similar_none_title">Keine ähnlichen Fotos</string>
+    <string name="similar_note_ai">Mit KI auf dem Gerät gefunden. Deine Fotos verlassen dein Handy nicht.</string>
+    <string name="similar_model_missing">Das Fotomodell konnte auf diesem Handy nicht starten; nichts wurde gruppiert.</string>
+    <string name="similar_open_first">Erste Gruppe öffnen</string>
+    <string name="similar_approve_all">Alle Gruppen bestätigen</string>
+    <string name="similar_free_note">Die ersten %1$d Gruppen sind für alle offen. Nichts wird ohne deine Bestätigung verschoben.</string>
+    <string name="similar_sub_pro">ab Gruppe %1$d: Pro</string>
+    <string name="similar_sub_alike">sehen gleich aus</string>
+    <string name="similar_within_seconds">in %1$d s aufgenommen</string>
+    <string name="similar_within_minutes">in %1$d Min. aufgenommen</string>
+    <string name="similar_keep_badge">BLEIBT</string>
+    <string name="similar_also_kept">bleibt auch</string>
+    <string name="similar_detail_position">%1$d / %2$d · %3$s</string>
+    <string name="similar_not_similar">Nicht ähnlich</string>
+    <string name="similar_sharpest">Am schärfsten</string>
+    <string name="similar_skip">Diese Gruppe überspringen</string>
+    <string name="similar_trash_note">Sie bleiben 7 Tage im Papierkorb; du kannst sie zurückholen.</string>
+    <string name="similar_y7_card">%1$s in ähnlichen Fotos</string>
+    <string name="similar_watch_toggle">Neue ähnliche Fotos</string>
+    <string name="similar_watch_toggle_sub">Gezählt ab deinem letzten Blick in der App</string>
+    <string name="watch_notif_similar_body">Das beste jeder Gruppe bleibt; %1$s werden frei.</string>
+    <string name="plan_group_similar_photo">Ähnliche Fotos</string>
+    <string name="reason_similar_photo">Ein ähnliches, besseres Bild wurde behalten</string>
+    <plurals name="similar_head_body">
+        <item quantity="one">%1$d ähnliches Bild in %2$d Gruppen. Das beste jeder Gruppe bleibt.</item>
+        <item quantity="other">%1$d ähnliche Bilder in %2$d Gruppen. Das beste jeder Gruppe bleibt.</item>
+    </plurals>
+    <plurals name="similar_none_body">
+        <item quantity="one">Ich habe %d Foto angesehen; keine ähnlichen.</item>
+        <item quantity="other">Ich habe %d Fotos angesehen; keine ähnlichen.</item>
+    </plurals>
+    <plurals name="similar_more">
+        <item quantity="one">Auch %d älteres Foto ansehen</item>
+        <item quantity="other">Auch %d ältere Fotos ansehen</item>
+    </plurals>
+    <plurals name="similar_group_title">
+        <item quantity="one">%1$s · %2$d Bild</item>
+        <item quantity="other">%1$s · %2$d Bilder</item>
+    </plurals>
+    <plurals name="similar_to_trash_label">
+        <item quantity="one">%d Bild in den Papierkorb · tippe, um es zu behalten</item>
+        <item quantity="other">%d Bilder in den Papierkorb · tippe eines an, um es zu behalten</item>
+    </plurals>
+    <plurals name="similar_move_button">
+        <item quantity="one">%1$d Bild in den Papierkorb · %2$s</item>
+        <item quantity="other">%1$d Bilder in den Papierkorb · %2$s</item>
+    </plurals>
+    <plurals name="similar_moved">
+        <item quantity="one">%1$d Bild im Papierkorb · %2$s</item>
+        <item quantity="other">%1$d Bilder im Papierkorb · %2$s</item>
+    </plurals>
+    <plurals name="similar_approve_all_locked">
+        <item quantity="one">Öffne zuerst %d Gruppe einzeln</item>
+        <item quantity="other">Öffne zuerst %d Gruppen einzeln</item>
+    </plurals>
+    <plurals name="pro_gain_similar">
+        <item quantity="one">%d ähnliches Bild geht</item>
+        <item quantity="other">%d ähnliche Bilder gehen</item>
+    </plurals>
+    <plurals name="watch_notif_similar_title">
+        <item quantity="one">%d neues ähnliches Foto</item>
+        <item quantity="other">%d neue ähnliche Fotos</item>
+    </plurals>
+
+    <!-- Faz 3B-2 Bad shots and photo types -->
+    <!-- [ÇEVİRİ GEREKLİ] Faz 3B-2 Bad shots and photo types: draft translation, needs a native review -->
+    <string name="review_position">%1$d / %2$d Fotos</string>
+    <string name="review_keep">Behalten</string>
+    <string name="review_trash">In den Papierkorb</string>
+    <string name="review_keep_if_meant">Behalte es, wenn es Absicht war.</string>
+    <string name="review_keep_if_needed">Behalte es, wenn du es noch brauchst.</string>
+    <string name="review_important">Könnte ein wichtiges Dokument sein.</string>
+    <string name="review_blurry">Wirkt unscharf</string>
+    <string name="review_dark">Wirkt dunkel</string>
+    <string name="review_document">Dokument oder Beleg</string>
+    <string name="review_meme">Bildschirmfoto oder Meme</string>
+    <string name="review_no_bulk">Hier gibt es kein Sammellöschen; du entscheidest bei jedem Foto.</string>
+    <string name="review_all_done">Hier ist alles erledigt</string>
+    <string name="review_done">Fertig</string>
+    <string name="review_move_failed">Dieses Foto konnte nicht verschoben werden.</string>
+    <string name="review_bad_title">Unscharf und dunkel</string>
+    <string name="types_entry">Fotoarten</string>
+    <string name="types_title">Arbeit in deiner Galerie</string>
+    <string name="types_body">Keine Erinnerungen, sondern Fotos für etwas Erledigtes. Älter als 30 Tage.</string>
+    <string name="types_documents">Fotos von Dokumenten und Belegen</string>
+    <string name="types_screenshots">Screenshots</string>
+    <string name="types_memes">Bildschirmfotos und Memes</string>
+    <string name="types_important_note">evtl. wichtige Dokumente</string>
+    <string name="types_note_ai">Die Arten hat die KI auf dem Gerät sortiert. Ich zeige dir jedes Foto; bei allem, was wie ein Ausweis oder Geld aussieht, warne ich extra.</string>
+    <string name="types_show">Einzeln zeigen</string>
+    <string name="similar_eyes_closed">Augen zu</string>
+    <string name="similar_eyes_open">Augen offen</string>
+    <string name="plan_group_bad_shot">Unscharfe und dunkle Fotos</string>
+    <string name="reason_bad_shot">Wirkte unscharf oder dunkel</string>
+    <string name="plan_group_photo_type">Fotos von Dokumenten und Memes</string>
+    <string name="reason_photo_type">Sah aus wie ein Dokument oder Meme</string>
+    <plurals name="review_decisions_left">
+        <item quantity="one">Heute noch %d Entscheidung</item>
+        <item quantity="other">Heute noch %d Entscheidungen</item>
+    </plurals>
+    <plurals name="types_photo_count">
+        <item quantity="one">%d Foto</item>
+        <item quantity="other">%d Fotos</item>
+    </plurals>
+
+    <!-- Faz 3C Personal Plan -->
+    <!-- [ÇEVİRİ GEREKLİ] Faz 3C Personal Plan: draft translation, needs a native review -->
+    <string name="plan_title">Persönlicher Plan</string>
+    <string name="plan_tools_sub">Die schmerzloseste Reihenfolge zu deinem Ziel</string>
+    <string name="plan_question">Wie viel Platz brauchst du?</string>
+    <string name="plan_now">Jetzt %1$s voll, %2$s frei. Ich lege die schmerzloseste Reihenfolge fest.</string>
+    <string name="plan_below">Unter %1$s kommen</string>
+    <string name="plan_found_label">MIT DEM, WAS ICH FAND</string>
+    <string name="plan_enough">Reicht für %1$s</string>
+    <string name="plan_not_enough">Mit dem Gefundenen höchstens %1$s</string>
+    <string name="plan_total">Ich kann insgesamt %1$s freimachen, davon %2$s ohne zu löschen.</string>
+    <string name="plan_build">Plan erstellen</string>
+    <string name="plan_footer">Der Plan ist ein Vorschlag; du bestätigst jeden Schritt. Keine Daten verlassen dein Handy.</string>
+    <string name="plan_goal">Ziel %1$s</string>
+    <string name="plan_learning">Ich lerne noch: %1$d von %2$d Entscheidungen. Bis dahin ist die Reihenfolge für alle gleich.</string>
+    <string name="plan_step_no_loss">Reste und Kopien</string>
+    <string name="plan_step_done_title">Erledigt</string>
+    <string name="plan_step_done">Erledigt. Du hast nichts verloren.</string>
+    <string name="plan_reason_no_loss">Nichts von dir geht verloren.</string>
+    <string name="plan_reason_without_deleting">Du gewinnst ohne Löschen; darum kommt es früh.</string>
+    <string name="plan_reason_best_stays">Das beste jeder Gruppe bleibt.</string>
+    <string name="plan_reason_you_delete">Die meisten davon löschst du; ich habe sie nach vorn gestellt.</string>
+    <string name="plan_reason_you_keep">Die meisten behältst du; ich habe sie ans Ende gestellt.</string>
+    <string name="plan_reason_old">Älter als ein Jahr; du entscheidest jedes einzeln.</string>
+    <string name="plan_reason_your_call">Du entscheidest jedes einzeln.</string>
+    <string name="plan_next">Nächster Schritt: %1$s</string>
+    <string name="plan_reached">Ziel erreicht.</string>
+    <string name="plan_free_footer">Der Plan ist für alle offen. Ohne PRO-Schritte höchstens %1$s.</string>
+    <string name="plan_free_enough">Du erreichst dein Ziel auch ohne PRO.</string>
+    <string name="plan_change">Ziel ändern</string>
+    <string name="filters_tools">Fertige Filter</string>
+    <string name="filters_tools_sub">Art, Quelle, Datum, Größe</string>
+    <string name="filters_label">FERTIGE FILTER</string>
+    <string name="filters_pick">Wähle, was du sehen willst.</string>
+    <string name="filters_counting">Ich zähle…</string>
+    <string name="filters_shortcuts">KURZWAHL</string>
+    <string name="filters_preset_screenshots">Screenshots vom letzten Jahr</string>
+    <string name="filters_preset_whatsapp">Große Videos aus WhatsApp</string>
+    <string name="filters_preset_downloads">Downloads älter als ein Jahr</string>
+    <string name="filters_row_type">ART</string>
+    <string name="filters_row_source">QUELLE</string>
+    <string name="filters_row_date">DATUM</string>
+    <string name="filters_row_size">GRÖSSE</string>
+    <string name="filter_photo">Foto</string>
+    <string name="filter_video">Video</string>
+    <string name="filter_screenshot">Screenshot</string>
+    <string name="filter_downloaded">Heruntergeladen</string>
+    <string name="filter_audio">Audio</string>
+    <string name="filter_document">Dokument</string>
+    <string name="filter_camera">Kamera</string>
+    <string name="filter_whatsapp">WhatsApp</string>
+    <string name="filter_other_apps">Andere Apps</string>
+    <string name="filter_downloads">Downloads</string>
+    <string name="filter_this_year">Dieses Jahr</string>
+    <string name="filter_last_year">Letztes Jahr</string>
+    <string name="filter_older_6m">Älter als 6 Monate</string>
+    <string name="filter_older_1y">Älter als ein Jahr</string>
+    <string name="filters_footer">Zeigen ist nicht Löschen; du wählst auf dem nächsten Bildschirm.</string>
+    <string name="learned_link">Was ich gelernt habe</string>
+    <string name="learned_title">Was ich aus deinen Entscheidungen gelernt habe</string>
+    <string name="learned_body">Es ändert nur die Reihenfolge. Keine Bestätigung wird übersprungen.</string>
+    <string name="learned_row">gelöscht %1$d / %2$d</string>
+    <string name="learned_footer">Diese Zahlen bleiben auf diesem Handy. Was du löschst, kommt zuerst; was du behältst, zuletzt.</string>
+    <string name="learned_reset">Gelerntes zurücksetzen</string>
+    <plurals name="filters_match">
+        <item quantity="one">%d Datei passt</item>
+        <item quantity="other">%d Dateien passen</item>
+    </plurals>
+    <plurals name="filters_show">
+        <item quantity="one">%d Datei zeigen</item>
+        <item quantity="other">%d Dateien zeigen</item>
+    </plurals>
+
+    <!-- Sales optimization -->
+    <!-- [ÇEVİRİ GEREKLİ] Sales optimization: draft translation, needs a native review -->
+    <string name="paywall_other_option">Andere Option: Einmalzahlung</string>
+    <string name="offer_label">EINMALIG</string>
+    <string name="offer_title">Erstes Jahr %1$s. Danach %2$s pro Jahr.</string>
+    <string name="offer_accept">Pro holen · %1$s</string>
+    <string name="offer_decline">Nein, danke</string>
+    <string name="trial_channel">Konto</string>
+    <string name="trial_reminder_title">Dein Test endet morgen</string>
+    <string name="trial_reminder_body">Wenn du nicht weitermachen willst, kündige in Google Play > Abos.</string>
+    <string name="pro_total_cleared">Bisher: %1$s</string>
+    <!-- Faz 3C -->
+    <!-- [ÇEVİRİ GEREKLİ] Faz 3C: draft translation, needs a native review -->
+    <string name="plan_nothing_yet">Ich habe noch nichts zum Freimachen gefunden. Scanne zuerst dein Handy.</string>
+
+    <!-- Faz 3A-2 -->
+    <!-- [ÇEVİRİ GEREKLİ] Faz 3A-2: draft translation, needs a native review -->
+    <string name="video_progress_note_screen">Lass diesen Bildschirm offen: Verlässt du die App, stoppt es, fertige Kopien bleiben. Ich stoppe auch, wenn das Handy heiß wird oder der Akku schwach ist.</string>
+
+    <!-- Faz 3A-1 -->
+    <!-- [ÇEVİRİ GEREKLİ] Faz 3A-1: draft translation, needs a native review -->
+    <string name="watch_kind_decreased">%s weniger</string>
 </resources>
