@@ -188,6 +188,7 @@ private fun ListScreen(
     onMode: (String) -> Unit,
 ) {
     val context = LocalContext.current
+    val changedText = stringResource(R.string.photo_changed_rescan)
     val scope = rememberCoroutineScope()
     var confirmAll by remember { mutableStateOf(false) }
     val viewed = repo.store.groupsViewed
@@ -323,7 +324,7 @@ private fun ListScreen(
                         }
                         actions.onProBytes(moved)
                         Toast.makeText(context, context.resources.getQuantityString(R.plurals.similar_moved, count, count, ByteFormatter.format(moved)), Toast.LENGTH_SHORT).show()
-                        if (changed > 0) Toast.makeText(context, context.getString(R.string.photo_changed_rescan), Toast.LENGTH_LONG).show()
+                        if (changed > 0) Toast.makeText(context, changedText, Toast.LENGTH_LONG).show()
                     }
                 }) { Text(pluralStringResource(R.plurals.similar_move_button, count, count, ByteFormatter.format(bytes))) }
             },
@@ -454,6 +455,7 @@ private fun GroupScreen(
     eyesClosed: Set<Long> = emptySet(),
 ) {
     val context = LocalContext.current
+    val changedText = stringResource(R.string.photo_changed_rescan)
     val scope = rememberCoroutineScope()
     // Frames the user chose to keep too (unchecked).
     val keep = remember(found.key) { mutableStateListOf<Long>() }
@@ -575,7 +577,7 @@ private fun GroupScreen(
                         busy = false
                         if (result.changed > 0) {
                             // Audit 2.0 v64, item 3: a photo is not what the scan saw; it stays.
-                            Toast.makeText(context, context.getString(R.string.photo_changed_rescan), Toast.LENGTH_LONG).show()
+                            Toast.makeText(context, changedText, Toast.LENGTH_LONG).show()
                         }
                         if (moved > 0L) {
                             if (actions.isPro) actions.onProBytes(moved) else actions.onFreeGroupUsed()
