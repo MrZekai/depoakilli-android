@@ -56,6 +56,17 @@ internal fun gainRowLabel(row: ProGainEstimator.Row): String = when (row.kind) {
     ProGainEstimator.Kind.SIMILAR_PHOTOS -> pluralStringResource(R.plurals.pro_gain_similar, row.count, row.count)
 }
 
+/** A paywall benefit line without a size (Faz 4.1/2). */
+@Composable
+internal fun benefitLabel(benefit: ProGainEstimator.Benefit): String = stringResource(
+    when (benefit) {
+        ProGainEstimator.Benefit.ONE_TAP_PICK -> R.string.paywall_benefit_pick
+        ProGainEstimator.Benefit.UNLIMITED_DECISIONS -> R.string.paywall_benefit_decisions
+        ProGainEstimator.Benefit.WATCH_ALERTS -> R.string.paywall_benefit_watch
+        ProGainEstimator.Benefit.FULL_PLAN -> R.string.paywall_benefit_plan
+    },
+)
+
 /** A gain row's value; estimates say "about". */
 @Composable
 internal fun gainRowValue(row: ProGainEstimator.Row): String =

@@ -898,6 +898,32 @@ def main():
     check("Arapça (sağdan sola): Home açılıyor", len(texts()) > 3, screenshot=shot("home-arabic"))
     sh(f"cmd locale set-app-locales {PKG} --locales en 2>/dev/null")
 
+    # Faz 4.1/5: Settings links — Privacy and Terms open the 2.0 texts in the
+    # app, and the Manage subscription address opens in Play or a browser.
+    sh(f"am force-stop {PKG}")
+    launch()
+    to_home()
+    gear = wait_for(r"^Settings$", 15)
+    if gear:
+        tap(gear)
+    for label, expected in (("Privacy Policy", r"no internet permission"), ("Terms of Service", r"Google Play > Subscriptions")):
+        # Settings > "Privacy & terms" opens a sheet with the pages.
+        sheet = scroll_to(r"^Privacy & terms$", 10)
+        if sheet:
+            tap(sheet)
+        row = wait_for(rf"^{label}$", 8, dismiss=False)
+        if row:
+            tap(row)
+        page = wait_for(expected, 10, dismiss=False) or scroll_to(expected, 6)
+        check(f"Ayarlar: '{label}' 2.0 metnini açıyor", page, screenshot=shot(f"legal-{label.split()[0].lower()}"))
+        if row:
+            back()
+            time.sleep(1)
+    manage = "https://play.google.com/store/account/subscriptions?sku=pro&package=com.mrzekai.depoakilli"
+    resolved = sh(f"cmd package resolve-activity --brief -a android.intent.action.VIEW -d '{manage}'")
+    check("Ayarlar: 'Aboneliği yönet' adresini açan bir uygulama var (ölü bağlantı yok)",
+          "No activity found" not in resolved and "/" in resolved.strip().splitlines()[-1], note=resolved.strip()[-160:])
+
     # Crash check.
     crashes = adb("logcat", "-d", "-b", "crash")
     crashed = PKG in crashes

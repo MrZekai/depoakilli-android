@@ -41,6 +41,25 @@ object ProGainEstimator {
      */
     const val PERSONAL_PLAN_AVAILABLE = true
 
+    /**
+     * Faz 4.1/2: the paywall's benefit lines without a measured size, only for
+     * features whose switch is on, shown under the measured rows (those come
+     * first, biggest gain on top). "My pick" in one tap is listed here only
+     * while it has no measured row yet.
+     */
+    enum class Benefit { ONE_TAP_PICK, UNLIMITED_DECISIONS, WATCH_ALERTS, FULL_PLAN }
+
+    fun benefits(
+        estimate: Estimate,
+        photoDecisionsAvailable: Boolean = SIMILAR_PHOTOS_AVAILABLE || BAD_SHOTS_AVAILABLE || PHOTO_TYPES_AVAILABLE,
+        planAvailable: Boolean = PERSONAL_PLAN_AVAILABLE,
+    ): List<Benefit> = buildList {
+        if (estimate.rows.none { it.kind == Kind.ONE_TAP_PICK }) add(Benefit.ONE_TAP_PICK)
+        if (photoDecisionsAvailable) add(Benefit.UNLIMITED_DECISIONS)
+        add(Benefit.WATCH_ALERTS)
+        if (planAvailable) add(Benefit.FULL_PLAN)
+    }
+
     enum class Kind {
         /** "My pick" cleaned with one tap (after the first, free cleanup). */
         ONE_TAP_PICK,

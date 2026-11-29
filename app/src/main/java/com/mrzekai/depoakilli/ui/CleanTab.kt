@@ -329,12 +329,14 @@ private fun PlanHome(
     }
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
         if (safeBytes > 0L) {
+            val askBytes = (potentialBytes - safeBytes).coerceAtLeast(0L)
             Text(
-                stringResource(
-                    R.string.home_plan_split,
-                    ByteFormatter.format(safeBytes),
-                    ByteFormatter.format((potentialBytes - safeBytes).coerceAtLeast(0L)),
-                ),
+                // Nothing left to ask about: no "the other 0 B" (Faz 4 store shots).
+                if (askBytes > 0L) {
+                    stringResource(R.string.home_plan_split, ByteFormatter.format(safeBytes), ByteFormatter.format(askBytes))
+                } else {
+                    stringResource(R.string.home_plan_all_now, ByteFormatter.format(safeBytes))
+                },
                 color = Ink,
                 fontSize = 15.sp,
                 lineHeight = 21.sp,

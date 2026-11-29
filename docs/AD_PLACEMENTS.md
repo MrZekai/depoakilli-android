@@ -1,3 +1,5 @@
+> **Obsolete since 2.0:** Smart Cleaner shows no ads; the ad SDK and this placement logic are removed. Kept only as history.
+
 # Ad placements (Faz 5 "Make Room", Faz 5B, Faz 5C, Faz 5D)
 
 All limits live in `app/src/main/java/com/mrzekai/depoakilli/ads/AdPolicy.kt`

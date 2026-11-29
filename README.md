@@ -1,6 +1,6 @@
 # Smart Cleaner / Akıllı Temizleyici
 
-Android 11+ storage-management and file-maintenance app. Current version: **1.0.4 (versionCode 50)**.
+Android 11+ storage-management and file-maintenance app. Current version: **2.0.0** (Pro through Google Play Billing; no ads, no internet permission).
 
 ## Product scope
 
@@ -16,14 +16,12 @@ Android 11+ storage-management and file-maintenance app. Current version: **1.0.
 
 User-created files remain review-first. Smart Cleaner does not claim silent private-cache deletion, protected third-party app termination, device-wide RAM boosting, CPU cooling, or fabricated performance gains.
 
-## Ads and local diagnostics
+## Pro, privacy and diagnostics (2.0)
 
-- anchored adaptive Banner ads
-- Native cleanup-result ad with MREC fallback
-- Interstitial after a cleanup result is closed with Done, or after 20 s on a tool screen when returning to Clean (2 min apart, at most 8 per day)
-- App Open ad on the loading cover from the first launch (after consent), and after the user left the app for 30 s via Home/Recents; never after Android settings, permission, cache, uninstall, review or share screens
-- UMP consent and in-app advertising privacy options where required
-- local-only Android logging; no third-party crash-reporting service is included
+- Smart Cleaner Pro through Google Play Billing (yearly subscription with a trial where offered, one-week pass, one-time purchase)
+- no ads, no analytics, no crash reporting; the INTERNET permission is removed and the build gate checks it
+- video shrinking, similar/blurry photos, photo types and the personal plan run on the device
+- local-only Android logging
 
 ## Build environment
 
@@ -45,12 +43,12 @@ root-cause analysis: `docs/BUILD_ENVIRONMENT_JDK17.md`.
 
 ## Build identities
 
-| Variant | Package | Ads | Signing | Purpose |
+| Variant | Package | Billing | Signing | Purpose |
 |---|---|---|---|---|
-| `debug` | `com.mrzekai.depoakilli.debug` | Google sample | Stable repository QA key | Local development only |
-| `qa` | `com.mrzekai.depoakilli.qa` | Google sample | Stable repository QA key | Installable smoke-test APK |
-| `closedTest` | `com.mrzekai.depoakilli` | Google sample | Play upload key | Google Play closed testing |
-| `release` | `com.mrzekai.depoakilli` | Production | Play upload key | Production rollout |
+| `debug` | `com.mrzekai.depoakilli.debug` | Demo plans (debug only) | Stable repository QA key | Local development only |
+| `qa` | `com.mrzekai.depoakilli.qa` | Play test | Stable repository QA key | Installable smoke-test APK |
+| `closedTest` | `com.mrzekai.depoakilli` | Play (license testers) | Play upload key | Google Play closed testing |
+| `release` | `com.mrzekai.depoakilli` | Play | Play upload key | Production rollout |
 
 All release-like variants are non-debuggable and use R8 plus resource shrinking.
 

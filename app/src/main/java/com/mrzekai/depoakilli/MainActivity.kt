@@ -24,10 +24,11 @@ import com.mrzekai.depoakilli.billing.BillingEvent
 import com.mrzekai.depoakilli.billing.BillingProducts
 import com.mrzekai.depoakilli.billing.ProDemo
 import com.mrzekai.depoakilli.billing.ProPlanOption
-import com.mrzekai.depoakilli.pro.CleanupOrigin
-import com.mrzekai.depoakilli.pro.PhotoStats
 import com.mrzekai.depoakilli.data.DeviceRepository
 import com.mrzekai.depoakilli.diagnostics.AppDiagnostics
+import com.mrzekai.depoakilli.pro.CleanupOrigin
+import com.mrzekai.depoakilli.pro.PhotoStats
+import com.mrzekai.depoakilli.pro.ReviewRules
 import com.mrzekai.depoakilli.ui.CleanerApp
 import com.mrzekai.depoakilli.ui.CleanerViewModel
 import com.mrzekai.depoakilli.ui.theme.DepoAkilliTheme
@@ -151,7 +152,7 @@ class MainActivity : ComponentActivity() {
                     onPrepareStorageCleanup = ::cleanStorage,
                     onPrepareWhatsAppCleanup = ::cleanWhatsApp,
                     onCleanupResultDismissed = ::onCleanupResultDismissed,
-                    onCleanupSucceeded = ::onCleanupSucceeded,
+                    onReviewMoment = ::onReviewMoment,
                     onDeepDuplicateCheck = cleanerViewModel::runDeepDuplicateCheck,
                     onUninstallApp = ::uninstallApp,
                     onOpenAppInfo = ::openAppInfo,
@@ -297,18 +298,15 @@ class MainActivity : ComponentActivity() {
     }
 
     /**
-     * Google Play in-app review, requested right after a successful cleanup.
-     * Play decides whether the sheet is actually shown (its own quota); this
-     * app additionally asks at most once every [REVIEW_PROMPT_INTERVAL_MILLIS].
+     * Google Play in-app review (Faz 4.1/6): only after a successful cleanup or
+     * an approved video copy, at most once every 90 days, never right after a
+     * paywall, an error or a cancel ([ReviewRules]). Play still decides
+     * whether the sheet is actually shown (its own quota).
      */
-    private fun onCleanupSucceeded() {
-        maybeAskForReview()
-    }
-
-    private fun maybeAskForReview() {
+    private fun onReviewMoment(moment: ReviewRules.Moment, paywallOpeningNow: Boolean) {
         val prefs = getSharedPreferences("review_prompt", MODE_PRIVATE)
         val now = System.currentTimeMillis()
-        if (now - prefs.getLong("last_asked", 0L) < REVIEW_PROMPT_INTERVAL_MILLIS) return
+        if (!ReviewRules.mayAsk(moment, now, prefs.getLong("last_asked", 0L), paywallOpeningNow)) return
         val manager = ReviewManagerFactory.create(this)
         manager.requestReviewFlow().addOnCompleteListener { request ->
             if (request.isSuccessful && !isFinishing && !isDestroyed) {
@@ -512,6 +510,5 @@ class MainActivity : ComponentActivity() {
         const val WATCH_SAMPLE_GAP_MILLIS = 60L * 60L * 1000L
         const val PLAY_PACKAGE_NAME = "com.mrzekai.depoakilli"
         const val PLAY_STORE_PACKAGE = "com.android.vending"
-        const val REVIEW_PROMPT_INTERVAL_MILLIS = 30L * 24L * 60L * 60L * 1000L
     }
 }

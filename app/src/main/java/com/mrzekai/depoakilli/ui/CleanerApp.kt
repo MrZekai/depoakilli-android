@@ -105,7 +105,7 @@ fun CleanerApp(
     onPrepareStorageCleanup: () -> Unit,
     onPrepareWhatsAppCleanup: ((Boolean) -> Unit) -> Unit,
     onCleanupResultDismissed: () -> Unit,
-    onCleanupSucceeded: () -> Unit,
+    onReviewMoment: (com.mrzekai.depoakilli.pro.ReviewRules.Moment, Boolean) -> Unit,
     onDeepDuplicateCheck: () -> Unit = {},
     onUninstallApp: (String) -> Unit,
     onOpenAppInfo: (String) -> Unit,
@@ -706,6 +706,9 @@ fun CleanerApp(
                                 onProBytes = { bytes -> viewModel.addProBytes(bytes) },
                                 onDeleteOriginalsNow = { ids -> viewModel.emptyTrash(ids) },
                                 onDone = { navigateBackInApp() },
+                                onVideosApproved = {
+                                    onReviewMoment(com.mrzekai.depoakilli.pro.ReviewRules.Moment.VIDEO_APPROVED, false)
+                                },
                             ),
                             modifier = Modifier,
                         )
@@ -1121,21 +1124,29 @@ fun CleanerApp(
 
                     dismissResultAndReturn()
 
-                    if (succeeded && result.failedCount == 0) onCleanupSucceeded()
                     if (succeeded) onCleanupResultDismissed()
                     // Sales S1: the only self-opening paywall. Checked after every successful
                     // cleanup's result; marked only when it really opens (once in the app's life),
                     // and only when what Pro alone can clear is 2 GB+.
-                    if (succeeded &&
+                    val autoPaywall = succeeded &&
                         com.mrzekai.depoakilli.pro.SalesRules.autoPaywall(
                             pro.isPro,
                             proEstimate.proOnlyBytes,
                             alreadyShown = state.freeTier.autoPaywallShown,
                         )
-                    ) {
+                    if (autoPaywall) {
                         viewModel.markAutoPaywallShown()
                         openPaywall()
                     }
+                    // Faz 4.1/6: a review request never follows a paywall, an error or a cancel.
+                    onReviewMoment(
+                        if (succeeded && result.failedCount == 0) {
+                            com.mrzekai.depoakilli.pro.ReviewRules.Moment.CLEANUP_SUCCEEDED
+                        } else {
+                            com.mrzekai.depoakilli.pro.ReviewRules.Moment.ERROR
+                        },
+                        autoPaywall,
+                    )
                 },
             )
         }

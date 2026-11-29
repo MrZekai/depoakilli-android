@@ -148,6 +148,11 @@ audit_binary "AAB universal APK" "$UNIVERSAL" "universal"
   echo "AAB: $AAB ($(wc -c < "$AAB" | tr -d ' ') bytes)"
   echo "APK: $APK ($(wc -c < "$APK" | tr -d ' ') bytes)"
   echo "AAB universal APK: $UNIVERSAL ($(wc -c < "$UNIVERSAL" | tr -d ' ') bytes)"
+  # Faz 4.4: what one phone downloads, per ABI (bundletool, compressed).
+  java -jar "$BUNDLETOOL" build-apks --bundle="$AAB" --output="$TMP_DIR/default.apks" --overwrite >/dev/null 2>&1 \
+    && echo "Download size per ABI (bytes, MIN,MAX):" \
+    && java -jar "$BUNDLETOOL" get-size total --apks="$TMP_DIR/default.apks" --dimensions=ABI | sed 's/^/  /' \
+    || echo "Download size per ABI: not measured"
   echo "Merged manifest permissions (release APK):"
   grep -oP "name='\K[^']+" "$OUT/apk-permissions.txt" | sed 's/^/  - /'
 } | tee "$OUT/release-verification.txt"

@@ -135,7 +135,6 @@
     <string name="message_all_files_required_for_cache">La pulizia approfondita della cache richiede Android Prima l\'accesso a tutti i file.</string>
     <string name="message_cache_system_unavailable">Impossibile confermare la cancellazione della cache. Seleziona un\'app di seguito e apri le relative impostazioni Android per svuotarne la cache.</string>
     <string name="message_whatsapp_not_found">Nessuna cartella multimediale WhatsApp o WhatsApp Business supportata trovata nell\'archivio condiviso.</string>
-    <string name="privacy_policy_body_v050">Smart Cleaner analizza i metadati dei file di archiviazione condivisa accessibili e, quando necessario per il rilevamento dei duplicati, le impronte digitali dei contenuti sul dispositivo. Queste impronte digitali e file personali più puliti non vengono caricati da Smart Cleaner.\n\nA è richiesto l\'accesso a tutti i file perché la gestione e la manutenzione dei file sono funzionalità fondamentali: scansione e gestione di posta indesiderata, duplicati, file di grandi dimensioni, download, programmi di installazione APK e supporti WhatsApp nello spazio di archiviazione condiviso. Android continua a bloccare le directory dei dati privati ​​protetti di altre app. \n\nUsage Access è facoltativo e viene utilizzato per leggere le statistiche di archiviazione/cache delle app e i timestamp dell\'ultimo utilizzo. App Cache Manager richiama l\'azione ufficiale del sistema di pulizia della cache di Android e Android controlla la conferma richiesta.\n\nI file vengono rimossi solo dopo la selezione dell\'utente o la conferma del sistema Android.\n\nSmart Cleaner non include un servizio di segnalazione di arresti anomali di terze parti. I nomi dei file, i percorsi, i contenuti dei file e le impronte digitali duplicate non vengono caricati per la segnalazione degli arresti anomali. \n\nSmart Cleaner mantiene le preferenze e aggrega la cronologia di scansione/pulizia solo nell\'archivio locale dell\'app finché non cancelli i dati dell\'app o non disinstalli l\'app. La maggior parte dei file che pulisci passa prima nel Cestino di Smart Cleaner su questo dispositivo e può essere ripristinata lì per 7 giorni; i file eliminati definitivamente e il Cestino già svuotato non possono essere ripristinati. Google conserva i dati che elabora in base alle norme pubblicate.</string>
     <plurals name="reason_large_file">
         <item quantity="one">File di grandi dimensioni • Età in giorni: %1$d</item>
         <item quantity="many">File di grandi dimensioni • Età in giorni: %1$d</item>
@@ -164,7 +163,6 @@
     <string name="storage_type_images">Immagini</string>
     <string name="storage_type_other">Altri file</string>
     <string name="storage_type_videos">Video</string>
-    <string name="terms_of_service_body_v050">Smart Cleaner fornisce strumenti di analisi dell\'archiviazione e di gestione dei file sul dispositivo. I risultati della scansione sono consigli, non backup. Esamina i file utente selezionati prima di eliminarli. \n\nSmart Cleaner può gestire i file di archiviazione condivisa accessibili dopo che Android ha concesso l\'accesso a tutti i file. Android protegge comunque i dati interni privati ​​di altre app. App Cache Manager utilizza l\'azione di sistema ufficiale di Android e potrebbe visualizzare una conferma Android richiesta. \n\nSmart Cleaner non promette interventi sulle app protette di terze parti, sulla RAM di sistema o sulla temperatura della CPU, né risultati di prestazioni inventati. La disponibilità dipende dalla versione Android e dal produttore.\n\nSei responsabile della revisione delle selezioni prima dell\'eliminazione. I file eliminati potrebbero non essere recuperabili.</string>
     <string name="uninstall">Disinstalla</string>
     <string name="whatsapp_category_statuses">Stati</string>
     <string name="whatsapp_category_statuses_description">Media temporanei degli stati WhatsApp nella memoria condivisa</string>
@@ -582,6 +580,7 @@
     <string name="home_cta_hint_tap">un tocco</string>
     <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="home_plan_split">%1$s di file inutili vengono puliti subito. Per gli altri %2$s ti chiedo.</string>
+    <string name="home_plan_all_now">%1$s di file inutili vengono puliti subito.</string>
     <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="home_scan_label">Trovato finora</string>
     <!-- [ÇEVİRİ GEREKLİ] -->
@@ -1482,4 +1481,14 @@
     <!-- Faz 3A-1 -->
     <!-- [ÇEVİRİ GEREKLİ] Faz 3A-1: draft translation, needs a native review -->
     <string name="watch_kind_decreased">%s in meno</string>
+
+    <!-- Faz 4 -->
+    <string name="paywall_benefit_pick">I miei consigli puliti con un tocco</string>
+    <string name="paywall_benefit_decisions">Nessun limite giornaliero alle decisioni sulle foto</string>
+    <string name="paywall_benefit_watch">Tutti gli avvisi della Sentinella: WhatsApp, nuovi video, riepilogo settimanale</string>
+    <string name="paywall_benefit_plan">Tutti i passaggi del tuo piano personale</string>
+
+    <!-- Faz 4: in-app legal texts 2.0 -->
+    <string name="privacy_policy_body_v200">Smart Cleaner non ha l’autorizzazione a internet e non invia alcun dato fuori da questo telefono. Non mostra pubblicità e non include analisi o segnalazioni di arresti anomali.\n\nScansioni, riduzione dei video e analisi delle foto avvengono su questo telefono. Foto simili, scatti mossi o scuri, occhi chiusi e tipi di foto vengono trovati con modelli sul dispositivo. Non c’è riconoscimento facciale e nessun dato del volto viene conservato. Le foto non lasciano mai il telefono.\n\nL’accesso a tutti i file serve alla gestione dello spazio: file inutili, duplicati, file grandi, download, APK, contenuti di WhatsApp e riduzione dei video. L’accesso ai dati di utilizzo è facoltativo e legge solo le statistiche di spazio e cache delle app.\n\nLa Sentinella controlla le dimensioni dello spazio in background circa una volta al giorno e ti avvisa solo se l’hai attivata. Il piano personale conta cosa tieni e cosa elimini solo su questo telefono; puoi azzerarlo in Cosa ho imparato.\n\nGli acquisti sono gestiti da Google Play; l’app non riceve mai i dati di pagamento. Gli abbonamenti si rinnovano finché non li annulli in Google Play > Abbonamenti. Una prova viene addebitata alla fine se non la annulli prima.\n\nLa maggior parte dei file puliti resta 7 giorni nel Cestino dell’app; i file eliminati definitivamente non si possono recuperare. Impostazioni e cronologia restano nella memoria locale dell’app finché non ne cancelli i dati o la disinstalli.</string>
+    <string name="terms_of_service_body_v200">Smart Cleaner offre analisi dello spazio sul dispositivo, gestione dei file, riduzione dei video, revisione delle foto e avvisi sullo spazio. I risultati sono consigli, non backup; controlla la selezione prima di eliminare.\n\nAndroid continua a proteggere i dati privati delle altre app. Smart Cleaner non dichiara di velocizzare la RAM, raffreddare la CPU o creare miglioramenti di prestazioni fittizi.\n\nLa maggior parte dei file puliti resta 7 giorni nel Cestino; i file eliminati definitivamente non si possono recuperare. Un video ridotto sostituisce l’originale solo dopo la tua approvazione.\n\nPro è venduto tramite Google Play. Gli abbonamenti si rinnovano automaticamente finché non li annulli in Google Play > Abbonamenti; il pass settimanale e l’acquisto una tantum non si rinnovano. I rimborsi seguono le norme di Google Play. La pulizia di base funziona senza Pro.</string>
 </resources>
