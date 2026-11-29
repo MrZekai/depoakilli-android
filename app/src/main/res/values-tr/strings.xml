@@ -538,6 +538,7 @@
     <string name="home_cta_clean">TEMİZLE</string>
     <string name="home_cta_hint_tap">tek dokunuş</string>
     <string name="home_plan_split">%1$s gereksiz dosya hemen temizlenir. Kalan %2$s için sana tek tek sorarım.</string>
+    <string name="home_plan_all_now">%1$s gereksiz dosya hemen temizlenir.</string>
     <string name="home_scan_label">Şu ana kadar buldum</string>
     <string name="home_scan_now">%1$s inceleniyor…</string>
     <string name="home_hard_title">Kolay kısım bitti. Yeri asıl bunlar tutuyor:</string>

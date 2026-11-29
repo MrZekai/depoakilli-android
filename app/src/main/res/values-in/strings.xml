@@ -517,6 +517,7 @@
     <string name="home_cta_hint_tap">sekali ketuk</string>
     <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="home_plan_split">%1$s sampah langsung dibersihkan. Untuk %2$s sisanya aku tanya dulu.</string>
+    <string name="home_plan_all_now">%1$s sampah langsung dibersihkan.</string>
     <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="home_scan_label">Ditemukan sejauh ini</string>
     <!-- [ÇEVİRİ GEREKLİ] -->

@@ -548,6 +548,7 @@
     <string name="home_cta_hint_tap">ein Tipp</string>
     <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="home_plan_split">%1$s Datenmüll wird sofort bereinigt. Bei den übrigen %2$s frage ich dich.</string>
+    <string name="home_plan_all_now">%1$s Datenmüll wird sofort bereinigt.</string>
     <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="home_scan_label">Bisher gefunden</string>
     <!-- [ÇEVİRİ GEREKLİ] -->

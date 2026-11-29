@@ -686,6 +686,7 @@
     <string name="home_cta_hint_tap">بلمسة واحدة</string>
     <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="home_plan_split">يُنظَّف %1$s من الملفات غير الضرورية فورًا. وسأسألك عن الـ %2$s الباقية.</string>
+    <string name="home_plan_all_now">يُنظَّف %1$s من الملفات غير الضرورية فورًا.</string>
     <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="home_scan_label">ما وجدته حتى الآن</string>
     <!-- [ÇEVİRİ GEREKLİ] -->

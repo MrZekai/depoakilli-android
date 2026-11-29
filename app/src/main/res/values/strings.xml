@@ -538,6 +538,7 @@
     <string name="home_cta_clean">CLEAN UP</string>
     <string name="home_cta_hint_tap">one tap</string>
     <string name="home_plan_split">%1$s of junk gets cleaned right away. I’ll ask you about the other %2$s.</string>
+    <string name="home_plan_all_now">%1$s of junk gets cleaned right away.</string>
     <string name="home_scan_label">Found so far</string>
     <string name="home_scan_now">Checking %1$s…</string>
     <string name="home_hard_title">The easy part is done. Here’s what’s taking space:</string>

@@ -557,6 +557,7 @@
     <string name="home_cta_hint_tap">um toque</string>
     <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="home_plan_split">%1$s de lixo é limpo agora. Sobre os outros %2$s eu te pergunto.</string>
+    <string name="home_plan_all_now">%1$s de lixo é limpo agora.</string>
     <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="home_scan_label">Encontrado até agora</string>
     <!-- [ÇEVİRİ GEREKLİ] -->

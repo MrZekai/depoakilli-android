@@ -580,6 +580,7 @@
     <string name="home_cta_hint_tap">un tocco</string>
     <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="home_plan_split">%1$s di file inutili vengono puliti subito. Per gli altri %2$s ti chiedo.</string>
+    <string name="home_plan_all_now">%1$s di file inutili vengono puliti subito.</string>
     <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="home_scan_label">Trovato finora</string>
     <!-- [ÇEVİRİ GEREKLİ] -->

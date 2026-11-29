@@ -580,6 +580,7 @@
     <string name="home_cta_hint_tap">un seul geste</string>
     <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="home_plan_split">%1$s de fichiers inutiles sont nettoyés tout de suite. Pour les %2$s restants, je te demande.</string>
+    <string name="home_plan_all_now">%1$s de fichiers inutiles sont nettoyés tout de suite.</string>
     <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="home_scan_label">Trouvé jusqu’ici</string>
     <!-- [ÇEVİRİ GEREKLİ] -->

@@ -614,6 +614,7 @@
     <string name="home_cta_hint_tap">одно касание</string>
     <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="home_plan_split">%1$s мусора очистится сразу. Про остальные %2$s я спрошу.</string>
+    <string name="home_plan_all_now">%1$s мусора очистится сразу.</string>
     <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="home_scan_label">Найдено пока</string>
     <!-- [ÇEVİRİ GEREKLİ] -->
