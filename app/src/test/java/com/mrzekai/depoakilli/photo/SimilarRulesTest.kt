@@ -185,15 +185,20 @@ class SimilarRulesTest {
         assertTrue("flat frames took $flatMs ms", flatMs < 5_000)
         for (i in hashes.indices) if (i % 10 == 9) assertTrue(i - 1 to i in pairs)
         assertTrue("took $ms ms", ms < 5_000)
-        // Same answer as the exact (quadratic) check on a smaller set.
+        // Same answer as the exact check for what the passes promise: distance <= 10
+        // within the time window, distance <= 3 at any distance in time.
         val small = items.take(3_000)
-        val smallHashes = hashes.take(3_000)
-        val exact = HashSet<Pair<Int, Int>>()
+        val smallHashes = hashes.toMutableList().take(3_000).toMutableList()
+        // Far-apart near-copies: photo 5 again as photo 2_900 (2 bits off).
+        smallHashes[2_900] = smallHashes[5] xor 0b11L
+        val expected = HashSet<Pair<Int, Int>>()
         for (i in small.indices) for (j in i + 1 until small.size) {
-            if (SimilarRules.hamming(smallHashes[i], smallHashes[j]) <= 10) exact += i to j
+            val d = SimilarRules.hamming(smallHashes[i], smallHashes[j])
+            if ((j - i <= SimilarRules.HASH_WINDOW && d <= 10) || d <= SimilarRules.FAR_MAX_DISTANCE) expected += i to j
         }
         val fast = SimilarRules.candidatePairs(small, smallHashes, maxDistance = 10)
-        assertTrue(fast.containsAll(exact))
+        assertTrue(5 to 2_900 in fast)
+        assertTrue(fast.containsAll(expected))
     }
 
     @Test

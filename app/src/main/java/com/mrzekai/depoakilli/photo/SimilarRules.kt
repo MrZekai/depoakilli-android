@@ -126,10 +126,21 @@ object SimilarRules {
     const val MAX_PAIRS = 40_000
 
     /**
-     * A hash bucket bigger than this is skipped in the look pass: thousands of
-     * photos sharing one hash block are flat or dark frames, not a signal, and
-     * comparing them all is what made the pass slow (audit 2.0 v64, item 6).
+     * Look pass, near in time: each photo's hash is compared with the next
+     * [HASH_WINDOW] photos in time order (audit 2.0 v64, item 6: linear, not
+     * every pair).
      */
+    const val HASH_WINDOW = 512
+
+    /**
+     * Look pass, far apart in time: near-copies (dHash distance at most
+     * [FAR_MAX_DISTANCE], e.g. the same picture saved again) are found through
+     * 16-bit hash buckets: two hashes that close share at least one of the four
+     * 16-bit blocks exactly (pigeonhole).
+     */
+    const val FAR_MAX_DISTANCE = 3
+
+    /** A far-pass bucket bigger than this (flat or dark frames sharing a block) is skipped. */
     const val MAX_BUCKET = 512
 
     /** How often (items) the long loops call `checkpoint` (cancel / pause). */
@@ -137,14 +148,11 @@ object SimilarRules {
 
     /**
      * Candidate pairs (indices into [items], smaller index first): same folder
-     * and taken within a minute, or dHash distance at most [maxDistance].
-     * Only these are embedded.
-     *
-     * The look pass is not quadratic: the 64 bits are cut into
-     * [maxDistance] + 1 blocks, and two hashes within [maxDistance] share at
-     * least one block exactly (pigeonhole), so only photos in the same block
-     * bucket are compared. [checkpoint] runs every [CHECK_EVERY] photos and may
-     * throw to stop (cancelled coroutine, app in the background).
+     * and taken within a minute; or dHash distance at most [maxDistance]
+     * among the [HASH_WINDOW] photos nearest in time; or, at any distance in
+     * time, dHash distance at most [FAR_MAX_DISTANCE]. Only these are embedded.
+     * [checkpoint] runs every [CHECK_EVERY] photos and may throw to stop
+     * (cancelled coroutine, app in the background).
      */
     fun candidatePairs(
         items: List<PhotoItem>,
@@ -153,14 +161,17 @@ object SimilarRules {
         checkpoint: () -> Unit = {},
     ): Set<Pair<Int, Int>> {
         val pairs = LinkedHashSet<Pair<Int, Int>>()
+        val n = items.size
+        val hash = LongArray(n) { hashes[it] }
         // Each photo is paired with its next few neighbours only: thousands of
         // photos with the same time (a restored backup) do not make millions of pairs.
-        val byTime = items.indices.sortedBy { items[it].takenMillis }
-        for ((p, i) in byTime.withIndex()) {
+        val byTime = items.indices.sortedBy { items[it].takenMillis }.toIntArray()
+        for (p in byTime.indices) {
             if (p % CHECK_EVERY == 0) checkpoint()
+            val i = byTime[p]
             var q = p + 1
             var added = 0
-            while (q < byTime.size && added < MAX_NEIGHBOURS && items[byTime[q]].takenMillis - items[i].takenMillis <= BURST_WINDOW_MILLIS) {
+            while (q < n && added < MAX_NEIGHBOURS && items[byTime[q]].takenMillis - items[i].takenMillis <= BURST_WINDOW_MILLIS) {
                 val j = byTime[q]
                 if (items[i].folder.equals(items[j].folder, ignoreCase = true)) {
                     pairs += ordered(i, j)
@@ -170,56 +181,57 @@ object SimilarRules {
             }
             if (pairs.size >= MAX_PAIRS) return pairs
         }
-        val blocks = hashBlocks(maxDistance)
-        val buckets = HashMap<Long, MutableList<Int>>()
-        for (i in items.indices) {
-            for ((b, block) in blocks.withIndex()) {
-                buckets.getOrPut(bucketKey(b, hashes[i], block)) { ArrayList() } += i
+        val lookAdded = IntArray(n)
+        // Near in time: a sliding window over the time order.
+        for (p in byTime.indices) {
+            if (p % CHECK_EVERY == 0) checkpoint()
+            val i = byTime[p]
+            val last = minOf(n - 1, p + HASH_WINDOW)
+            for (q in p + 1..last) {
+                if (lookAdded[i] >= MAX_NEIGHBOURS) break
+                val j = byTime[q]
+                if (hamming(hash[i], hash[j]) <= maxDistance && pairs.add(ordered(i, j))) {
+                    lookAdded[i]++
+                    if (pairs.size >= MAX_PAIRS) return pairs
+                }
             }
         }
-        val seen = IntArray(items.size) { -1 }
-        val near = ArrayList<Int>()
-        for (i in items.indices) {
-            if (i % CHECK_EVERY == 0) checkpoint()
-            near.clear()
-            for ((b, block) in blocks.withIndex()) {
-                val bucket = buckets[bucketKey(b, hashes[i], block)] ?: continue
-                if (bucket.size > MAX_BUCKET) continue
-                for (j in bucket) {
-                    if (j > i && seen[j] != i) {
-                        seen[j] = i
-                        near += j
+        // Far apart in time: near-copies through 16-bit buckets.
+        val far = minOf(maxDistance, FAR_MAX_DISTANCE)
+        val buckets = HashMap<Long, IntArrayList>()
+        for (i in 0 until n) {
+            for (b in 0 until 4) buckets.getOrPut((b.toLong() shl 16) or ((hash[i] ushr (16 * b)) and 0xFFFF)) { IntArrayList() }.add(i)
+        }
+        for ((n2, bucket) in buckets.values.withIndex()) {
+            if (n2 % CHECK_EVERY == 0) checkpoint()
+            if (bucket.size < 2 || bucket.size > MAX_BUCKET) continue
+            for (x in 0 until bucket.size) {
+                val i = bucket[x]
+                for (y in x + 1 until bucket.size) {
+                    val j = bucket[y]
+                    if (lookAdded[i] >= MAX_NEIGHBOURS) break
+                    if (hamming(hash[i], hash[j]) <= far && pairs.add(ordered(i, j))) {
+                        lookAdded[i]++
+                        if (pairs.size >= MAX_PAIRS) return pairs
                     }
                 }
             }
-            near.sort()
-            var added = 0
-            for (j in near) {
-                if (hamming(hashes[i], hashes[j]) <= maxDistance && pairs.add(ordered(i, j))) {
-                    if (++added >= MAX_NEIGHBOURS || pairs.size >= MAX_PAIRS) break
-                }
-            }
-            if (pairs.size >= MAX_PAIRS) return pairs
         }
         return pairs
     }
 
-    /** [distance] + 1 bit ranges covering all 64 bits, as (shift, width). */
-    private fun hashBlocks(distance: Int): List<Pair<Int, Int>> {
-        val count = (distance + 1).coerceIn(1, 64)
-        val base = 64 / count
-        val extra = 64 % count
-        var shift = 0
-        return List(count) { b ->
-            val width = base + if (b < extra) 1 else 0
-            (shift to width).also { shift += width }
-        }
-    }
+    /** A small growable int list (no boxing in the bucket pass). */
+    private class IntArrayList {
+        private var data = IntArray(2)
+        var size = 0
+            private set
 
-    private fun bucketKey(block: Int, hash: Long, range: Pair<Int, Int>): Long {
-        val (shift, width) = range
-        val mask = if (width >= 64) -1L else (1L shl width) - 1
-        return (block.toLong() shl 56) or ((hash ushr shift) and mask)
+        fun add(v: Int) {
+            if (size == data.size) data = data.copyOf(size * 2)
+            data[size++] = v
+        }
+
+        operator fun get(index: Int): Int = data[index]
     }
 
     private fun ordered(i: Int, j: Int) = if (i < j) i to j else j to i
