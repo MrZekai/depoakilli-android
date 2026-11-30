@@ -3,6 +3,7 @@ package com.mrzekai.depoakilli.data
 import com.mrzekai.depoakilli.model.CleanupGroup
 import java.io.File
 import java.util.UUID
+import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.TimeUnit
 
 data class TrashEntry(
@@ -16,6 +17,16 @@ data class TrashEntry(
 ) {
     fun expiresAtMillis(): Long =
         deletedAtMillis + TimeUnit.DAYS.toMillis(CleaningThresholds.TRASH_RETENTION_DAYS.toLong())
+}
+
+/** Audit 2.0 v64, item 3: a move that first checks the file is still the one the scan saw. */
+sealed interface TrashMove {
+    data class Moved(val entry: TrashEntry) : TrashMove
+
+    /** Size or modified time differ from the scan: not moved ("this photo changed, scan again"). */
+    data object Changed : TrashMove
+
+    data object Failed : TrashMove
 }
 
 data class RestoreResult(
@@ -43,10 +54,38 @@ class TrashStore(
     private val rescan: (String) -> Unit = {},
     private val nowMillis: () -> Long = System::currentTimeMillis,
 ) {
-    private val lock = Any()
+    /**
+     * Audit 2.0 v64, item 1: one lock per index file for the whole process, so
+     * two stores (two DeviceRepository objects) never interleave their
+     * read-change-write of the same index.
+     */
+    private val lock: Any = lockFor(indexFile)
 
-    fun moveToTrash(file: File, volumeRoot: File, group: CleanupGroup): TrashEntry? = synchronized(lock) {
-        if (!file.isFile || !isAllowed(file)) return null
+    fun moveToTrash(file: File, volumeRoot: File, group: CleanupGroup): TrashEntry? =
+        (moveToTrashIfUnchanged(file, volumeRoot, group, expectedBytes = null, expectedModifiedMillis = null) as? TrashMove.Moved)?.entry
+
+    /**
+     * Moves [file] only when its size and modified time still match the scan
+     * (checked right before the move, under the index lock). Null expectations
+     * skip the check.
+     */
+    fun moveToTrashIfUnchanged(
+        file: File,
+        volumeRoot: File,
+        group: CleanupGroup,
+        expectedBytes: Long?,
+        expectedModifiedMillis: Long?,
+    ): TrashMove = synchronized(lock) {
+        if (!file.isFile || !isAllowed(file)) return TrashMove.Failed
+        if ((expectedBytes != null && file.length() != expectedBytes) ||
+            (expectedModifiedMillis != null && file.lastModified() != expectedModifiedMillis)
+        ) {
+            return TrashMove.Changed
+        }
+        moveLocked(file, volumeRoot, group)?.let { TrashMove.Moved(it) } ?: TrashMove.Failed
+    }
+
+    private fun moveLocked(file: File, volumeRoot: File, group: CleanupGroup): TrashEntry? {
         val directory = trashDirectory(volumeRoot) ?: return null
         val size = file.length()
         val modified = file.lastModified()
@@ -81,7 +120,7 @@ class TrashStore(
         // The trash clock starts now, also for files adopted after a lost index.
         runCatching { target.setLastModified(nowMillis()) }
         removeFromMediaStore(file.absolutePath)
-        entry
+        return entry
     }
 
     fun restore(ids: Collection<String>): RestoreResult = synchronized(lock) {
@@ -208,7 +247,13 @@ class TrashStore(
      * becomes unrestorable or is overwritten by the next save.
      */
     private fun load(): List<TrashEntry> {
-        if (!indexFile.isFile) return emptyList()
+        // Audit 2.0 v64, item 2: a missing index is rebuilt from the sidecars too
+        // (app data cleared, index deleted); files are never left unlisted.
+        if (!indexFile.isFile) {
+            val rebuilt = orphanEntries(emptyList())
+            if (rebuilt.isNotEmpty()) save(rebuilt)
+            return rebuilt
+        }
         val text = runCatching { indexFile.readText() }.getOrNull()
         val decoded = text?.let { runCatching { TrashIndexCodec.decode(it) }.getOrNull() }
         if (decoded != null) return decoded
@@ -259,6 +304,13 @@ class TrashStore(
     }
 
     companion object {
+        private val locks = ConcurrentHashMap<String, Any>()
+
+        private fun lockFor(indexFile: File): Any {
+            val key = runCatching { indexFile.canonicalPath }.getOrDefault(indexFile.absolutePath)
+            return locks.computeIfAbsent(key) { Any() }
+        }
+
         const val TRASH_DIRECTORY = ".SmartCleanerTrash"
         private const val NO_MEDIA = ".nomedia"
         private const val README = "README.txt"

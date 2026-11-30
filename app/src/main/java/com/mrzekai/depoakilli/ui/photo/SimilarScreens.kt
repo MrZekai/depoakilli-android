@@ -156,7 +156,7 @@ internal fun SimilarPhotosFlow(repo: SimilarRepository, actions: SimilarActions,
             )
         } else if (open != null && index >= 0) {
             GroupScreen(
-                group = groups[index],
+                found = groups[index],
                 position = index + 1,
                 total = groups.size,
                 repo = repo,
@@ -188,6 +188,7 @@ private fun ListScreen(
     onMode: (String) -> Unit,
 ) {
     val context = LocalContext.current
+    val changedText = stringResource(R.string.photo_changed_rescan)
     val scope = rememberCoroutineScope()
     var confirmAll by remember { mutableStateOf(false) }
     val viewed = repo.store.groupsViewed
@@ -315,9 +316,15 @@ private fun ListScreen(
                     confirmAll = false
                     scope.launch {
                         var moved = 0L
-                        groups.forEach { g -> moved += repo.moveToTrash(g, g.others) }
+                        var changed = 0
+                        groups.forEach { g ->
+                            val result = repo.moveToTrash(g, SimilarRules.chosenForTrash(g, emptyList()))
+                            moved += result.movedBytes
+                            changed += result.changed
+                        }
                         actions.onProBytes(moved)
                         Toast.makeText(context, context.resources.getQuantityString(R.plurals.similar_moved, count, count, ByteFormatter.format(moved)), Toast.LENGTH_SHORT).show()
+                        if (changed > 0) Toast.makeText(context, changedText, Toast.LENGTH_LONG).show()
                     }
                 }) { Text(pluralStringResource(R.plurals.similar_move_button, count, count, ByteFormatter.format(bytes))) }
             },
@@ -439,7 +446,7 @@ private fun PhotoTile(
 
 @Composable
 private fun GroupScreen(
-    group: SimilarGroup,
+    found: SimilarGroup,
     position: Int,
     total: Int,
     repo: SimilarRepository,
@@ -448,12 +455,16 @@ private fun GroupScreen(
     eyesClosed: Set<Long> = emptySet(),
 ) {
     val context = LocalContext.current
+    val changedText = stringResource(R.string.photo_changed_rescan)
     val scope = rememberCoroutineScope()
     // Frames the user chose to keep too (unchecked).
-    val keep = remember(group.key) { mutableStateListOf<Long>() }
+    val keep = remember(found.key) { mutableStateListOf<Long>() }
+    // Audit 2.0 v64, item 4 (design W2): tap any frame to keep it instead.
+    var keeperId by remember(found.key) { mutableStateOf(found.keeper.id) }
+    val group = SimilarRules.withKeeper(found, keeperId)
     var busy by remember { mutableStateOf(false) }
-    LaunchedEffect(group.key) { repo.markViewed() }
-    val chosen = group.others.filter { it.id !in keep }
+    LaunchedEffect(found.key) { repo.markViewed() }
+    val chosen = SimilarRules.chosenForTrash(group, keep)
     val bytes = chosen.sumOf(PhotoItem::sizeBytes)
     BlackCard(modifier = Modifier.fillMaxSize(), contentPadding = PaddingValues(20.dp)) {
         Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
@@ -480,7 +491,7 @@ private fun GroupScreen(
                 PhotoTile(group.keeper, Modifier.fillMaxWidth().aspectRatio(1f), keeper = true)
                 Text(
                     listOfNotNull(
-                        stringResource(R.string.similar_sharpest),
+                        stringResource(R.string.similar_sharpest).takeIf { group.keeper.id == found.keeper.id },
                         stringResource(R.string.similar_eyes_open).takeIf { group.keeper.id !in eyesClosed && group.members.any { it.id in eyesClosed } },
                         ByteFormatter.format(group.keeper.sizeBytes),
                     ).joinToString(" · "),
@@ -494,7 +505,13 @@ private fun GroupScreen(
                         .padding(horizontal = 8.dp, vertical = 4.dp),
                 )
             }
-            Spacer(Modifier.height(14.dp))
+            Text(
+                stringResource(R.string.similar_tap_to_keep),
+                color = OnBlackSoft,
+                fontSize = 12.sp,
+                modifier = Modifier.padding(top = 6.dp),
+            )
+            Spacer(Modifier.height(10.dp))
             Text(
                 pluralStringResource(R.plurals.similar_to_trash_label, chosen.size, chosen.size),
                 color = OnBlackSoft,
@@ -509,23 +526,38 @@ private fun GroupScreen(
                     row.forEach { (item, edited) ->
                         val checked = !edited && item.id !in keep
                         val desc = if (checked) stringResource(R.string.similar_keep_badge) else ""
-                        PhotoTile(
-                            item,
-                            Modifier
-                                .weight(1f)
-                                .aspectRatio(1f)
-                                .clickable(enabled = !edited, role = Role.Checkbox) {
-                                    if (item.id in keep) keep.remove(item.id) else keep.add(item.id)
-                                }
-                                .semantics { stateDescription = desc },
-                            checked = checked,
-                            small = true,
-                            label = when {
-                                edited || !checked -> stringResource(R.string.similar_also_kept)
-                                item.id in eyesClosed -> stringResource(R.string.similar_eyes_closed)
-                                else -> null
-                            },
-                        )
+                        val keepThis = stringResource(R.string.similar_tap_to_keep)
+                        Box(Modifier.weight(1f).aspectRatio(1f)) {
+                            // Tap the frame: it becomes the one that stays (the old keeper is offered instead).
+                            PhotoTile(
+                                item,
+                                Modifier
+                                    .fillMaxSize()
+                                    .clickable(onClickLabel = keepThis) {
+                                        keep.remove(item.id)
+                                        keeperId = item.id
+                                    },
+                                checked = checked,
+                                small = true,
+                                label = when {
+                                    edited || !checked -> stringResource(R.string.similar_also_kept)
+                                    item.id in eyesClosed -> stringResource(R.string.similar_eyes_closed)
+                                    else -> null
+                                },
+                            )
+                            // Tap the corner tick: keep this frame too (unchecked) or offer it again.
+                            if (!edited) {
+                                Box(
+                                    Modifier
+                                        .align(Alignment.TopEnd)
+                                        .size(44.dp)
+                                        .clickable(role = Role.Checkbox) {
+                                            if (item.id in keep) keep.remove(item.id) else keep.add(item.id)
+                                        }
+                                        .semantics { stateDescription = desc },
+                                )
+                            }
+                        }
                     }
                     repeat(4 - row.size) { Spacer(Modifier.weight(1f)) }
                 }
@@ -540,8 +572,13 @@ private fun GroupScreen(
                     }
                     busy = true
                     scope.launch {
-                        val moved = repo.moveToTrash(group, chosen)
+                        val result = repo.moveToTrash(group, chosen)
+                        val moved = result.movedBytes
                         busy = false
+                        if (result.changed > 0) {
+                            // Audit 2.0 v64, item 3: a photo is not what the scan saw; it stays.
+                            Toast.makeText(context, changedText, Toast.LENGTH_LONG).show()
+                        }
                         if (moved > 0L) {
                             if (actions.isPro) actions.onProBytes(moved) else actions.onFreeGroupUsed()
                             Toast.makeText(
@@ -550,7 +587,7 @@ private fun GroupScreen(
                                 Toast.LENGTH_SHORT,
                             ).show()
                         }
-                        onNext(moved > 0L, moved > 0L && !actions.isPro)
+                        onNext(moved > 0L || result.changed > 0, moved > 0L && !actions.isPro)
                     }
                 },
                 style = PillStyle.LIME,

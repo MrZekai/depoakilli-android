@@ -1744,4 +1744,8 @@
 
     <!-- pro_pending -->
     <string name="pro_unverified">تعذّر عليّ التحقق من Pro. افتح Google Play وحاول مرة أخرى.</string>
+
+    <!-- similar_eyes_open -->
+    <string name="similar_tap_to_keep">اضغط على صورة أخرى للاحتفاظ بها بدلاً منها.</string>
+    <string name="photo_changed_rescan">تغيّرت هذه الصورة. ابحث مرة أخرى.</string>
 </resources>

@@ -83,6 +83,7 @@ internal fun PhotoReviewScreen(
     val current = photos.firstOrNull()
     val left = actions.decisionsLeft
     val failedText = stringResource(R.string.review_move_failed)
+    val changedText = stringResource(R.string.photo_changed_rescan)
     Column(Modifier.fillMaxSize().padding(horizontal = 20.dp)) {
         Row(Modifier.fillMaxWidth().padding(vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
             Text(
@@ -148,11 +149,16 @@ internal fun PhotoReviewScreen(
                     }
                     busy = true
                     scope.launch {
-                        val moved = repo.trashReviewed(current)
+                        val result = repo.trashReviewed(current)
+                        val moved = result.movedBytes
                         busy = false
                         if (moved > 0L) {
                             actions.onDecision(learnKey(current), true)
                             if (actions.isPro) actions.onProBytes(moved)
+                            index++
+                        } else if (result.changed > 0) {
+                            // Audit 2.0 v64, item 3: the file is not what the scan saw; it stays.
+                            Toast.makeText(context, changedText, Toast.LENGTH_LONG).show()
                             index++
                         } else {
                             Toast.makeText(context, failedText, Toast.LENGTH_SHORT).show()

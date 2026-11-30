@@ -1157,4 +1157,8 @@
 
     <!-- pro_pending -->
     <string name="pro_unverified">Pro’yu doğrulayamadım. Google Play’i açıp tekrar dene.</string>
+
+    <!-- similar_eyes_open -->
+    <string name="similar_tap_to_keep">Başka birini tutmak için ona dokun.</string>
+    <string name="photo_changed_rescan">Bu fotoğraf değişmiş, yeniden tara.</string>
 </resources>

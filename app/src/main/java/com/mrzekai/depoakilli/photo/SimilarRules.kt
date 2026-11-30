@@ -15,6 +15,9 @@ data class PhotoItem(
     val takenMillis: Long,
     val width: Int,
     val height: Int,
+    /** Audit 2.0 v64, item 3: the file's size and modified time at scan time (checked before a move). */
+    val scannedBytes: Long = sizeBytes,
+    val scannedModifiedMillis: Long = modifiedMillis,
 ) {
     val pixels: Long get() = width.toLong() * height.toLong()
     val camera: Boolean get() = SimilarRules.isCameraFolder(folder)
@@ -116,30 +119,59 @@ object SimilarRules {
         return if (na == 0.0 || nb == 0.0) 0.0 else dot / Math.sqrt(na * nb)
     }
 
-    /**
-     * Candidate pairs (indices into [items]): same folder and taken within a
-     * minute, or dHash distance at most [maxDistance]. Only these are embedded.
-     */
-    /** Pairs per photo, each way (time and look); enough to chain a burst. */
+    /** Pairs per photo, each way (time and look). */
     const val MAX_NEIGHBOURS = 6
 
     /** Upper bound for one run (memory); 3,000 photos x 6 stays far below it. */
     const val MAX_PAIRS = 40_000
 
+    /**
+     * Look pass, near in time: each photo's hash is compared with the next
+     * [HASH_WINDOW] photos in time order (audit 2.0 v64, item 6: linear, not
+     * every pair).
+     */
+    const val HASH_WINDOW = 512
+
+    /**
+     * Look pass, far apart in time: near-copies (dHash distance at most
+     * [FAR_MAX_DISTANCE], e.g. the same picture saved again) are found through
+     * 16-bit hash buckets: two hashes that close share at least one of the four
+     * 16-bit blocks exactly (pigeonhole).
+     */
+    const val FAR_MAX_DISTANCE = 3
+
+    /** A far-pass bucket bigger than this (flat or dark frames sharing a block) is skipped. */
+    const val MAX_BUCKET = 512
+
+    /** How often (items) the long loops call `checkpoint` (cancel / pause). */
+    private const val CHECK_EVERY = 256
+
+    /**
+     * Candidate pairs (indices into [items], smaller index first): same folder
+     * and taken within a minute; or dHash distance at most [maxDistance]
+     * among the [HASH_WINDOW] photos nearest in time; or, at any distance in
+     * time, dHash distance at most [FAR_MAX_DISTANCE]. Only these are embedded.
+     * [checkpoint] runs every [CHECK_EVERY] photos and may throw to stop
+     * (cancelled coroutine, app in the background).
+     */
     fun candidatePairs(
         items: List<PhotoItem>,
         hashes: List<Long>,
         maxDistance: Int = CleaningThresholds.DHASH_MAX_DISTANCE,
+        checkpoint: () -> Unit = {},
     ): Set<Pair<Int, Int>> {
         val pairs = LinkedHashSet<Pair<Int, Int>>()
-        // Each photo is paired with its next few neighbours only: a burst still
-        // chains into one group (union-find), and thousands of photos with the
-        // same time (a restored backup) no longer make millions of pairs.
-        val byTime = items.indices.sortedBy { items[it].takenMillis }
-        for ((p, i) in byTime.withIndex()) {
+        val n = items.size
+        val hash = LongArray(n) { hashes[it] }
+        // Each photo is paired with its next few neighbours only: thousands of
+        // photos with the same time (a restored backup) do not make millions of pairs.
+        val byTime = items.indices.sortedBy { items[it].takenMillis }.toIntArray()
+        for (p in byTime.indices) {
+            if (p % CHECK_EVERY == 0) checkpoint()
+            val i = byTime[p]
             var q = p + 1
             var added = 0
-            while (q < byTime.size && added < MAX_NEIGHBOURS && items[byTime[q]].takenMillis - items[i].takenMillis <= BURST_WINDOW_MILLIS) {
+            while (q < n && added < MAX_NEIGHBOURS && items[byTime[q]].takenMillis - items[i].takenMillis <= BURST_WINDOW_MILLIS) {
                 val j = byTime[q]
                 if (items[i].folder.equals(items[j].folder, ignoreCase = true)) {
                     pairs += ordered(i, j)
@@ -149,29 +181,81 @@ object SimilarRules {
             }
             if (pairs.size >= MAX_PAIRS) return pairs
         }
-        for (i in items.indices) {
-            var added = 0
-            for (j in i + 1 until items.size) {
-                if (hamming(hashes[i], hashes[j]) <= maxDistance && pairs.add(ordered(i, j))) {
-                    if (++added >= MAX_NEIGHBOURS || pairs.size >= MAX_PAIRS) break
+        val lookAdded = IntArray(n)
+        // Near in time: a sliding window over the time order.
+        for (p in byTime.indices) {
+            if (p % CHECK_EVERY == 0) checkpoint()
+            val i = byTime[p]
+            val last = minOf(n - 1, p + HASH_WINDOW)
+            for (q in p + 1..last) {
+                if (lookAdded[i] >= MAX_NEIGHBOURS) break
+                val j = byTime[q]
+                if (hamming(hash[i], hash[j]) <= maxDistance && pairs.add(ordered(i, j))) {
+                    lookAdded[i]++
+                    if (pairs.size >= MAX_PAIRS) return pairs
                 }
             }
-            if (pairs.size >= MAX_PAIRS) return pairs
+        }
+        // Far apart in time: near-copies through 16-bit buckets.
+        val far = minOf(maxDistance, FAR_MAX_DISTANCE)
+        val buckets = HashMap<Long, IntArrayList>()
+        for (i in 0 until n) {
+            for (b in 0 until 4) buckets.getOrPut((b.toLong() shl 16) or ((hash[i] ushr (16 * b)) and 0xFFFF)) { IntArrayList() }.add(i)
+        }
+        for ((n2, bucket) in buckets.values.withIndex()) {
+            if (n2 % CHECK_EVERY == 0) checkpoint()
+            if (bucket.size < 2 || bucket.size > MAX_BUCKET) continue
+            for (x in 0 until bucket.size) {
+                val i = bucket[x]
+                for (y in x + 1 until bucket.size) {
+                    val j = bucket[y]
+                    if (lookAdded[i] >= MAX_NEIGHBOURS) break
+                    if (hamming(hash[i], hash[j]) <= far && pairs.add(ordered(i, j))) {
+                        lookAdded[i]++
+                        if (pairs.size >= MAX_PAIRS) return pairs
+                    }
+                }
+            }
         }
         return pairs
     }
 
+    /** A small growable int list (no boxing in the bucket pass). */
+    private class IntArrayList {
+        private var data = IntArray(2)
+        var size = 0
+            private set
+
+        fun add(v: Int) {
+            if (size == data.size) data = data.copyOf(size * 2)
+            data[size++] = v
+        }
+
+        operator fun get(index: Int): Int = data[index]
+    }
+
     private fun ordered(i: Int, j: Int) = if (i < j) i to j else j to i
 
+    /** Frames in one group at most; a longer run of look-alikes becomes several groups. */
+    const val MAX_GROUP = 40
+
+    /** How many open groups a frame is tried against (the most recent ones). */
+    private const val OPEN_GROUPS = 8
+
     /**
-     * Transitive groups of pairs whose embeddings are at least [minCosine]
-     * apart (union-find). Returns index groups of two or more.
+     * Groups of two or more (index lists). Audit 2.0 v64, item 5: no chaining.
+     * Pairs above [minCosine] only say which photos may meet (connected parts);
+     * inside a part a frame joins a group only when its cosine to every frame
+     * already in that group reaches [minCosine] (A~B and B~C with A not like C
+     * never puts A and C together). Frames are taken in index order (newest
+     * first), each into the first open group it fits.
      */
     fun cluster(
         size: Int,
         pairs: Collection<Pair<Int, Int>>,
         embeddings: List<FloatArray?>,
         minCosine: Double = CleaningThresholds.SIMILAR_COSINE_MIN,
+        checkpoint: () -> Unit = {},
     ): List<List<Int>> {
         val parent = IntArray(size) { it }
         fun find(x: Int): Int {
@@ -185,12 +269,28 @@ object SimilarRules {
             }
             return r
         }
-        pairs.forEach { (i, j) ->
-            val a = embeddings[i] ?: return@forEach
-            val b = embeddings[j] ?: return@forEach
+        for ((n, pair) in pairs.withIndex()) {
+            if (n % CHECK_EVERY == 0) checkpoint()
+            val (i, j) = pair
+            val a = embeddings[i] ?: continue
+            val b = embeddings[j] ?: continue
             if (cosine(a, b) >= minCosine) parent[find(i)] = find(j)
         }
-        return (0 until size).groupBy(::find).values.filter { it.size >= 2 }
+        val parts = (0 until size).groupBy(::find).values.filter { it.size >= 2 }
+        val out = ArrayList<List<Int>>()
+        for (part in parts) {
+            val groups = ArrayList<MutableList<Int>>()
+            for ((n, i) in part.sorted().withIndex()) {
+                if (n % CHECK_EVERY == 0) checkpoint()
+                val e = embeddings[i] ?: continue
+                val home = groups.asReversed().take(OPEN_GROUPS).firstOrNull { g ->
+                    g.size < MAX_GROUP && g.all { m -> cosine(e, embeddings[m]!!) >= minCosine }
+                }
+                if (home != null) home += i else groups += mutableListOf(i)
+            }
+            groups.filterTo(out) { it.size >= 2 }
+        }
+        return out
     }
 
     /**
@@ -243,6 +343,23 @@ object SimilarRules {
         val group = SimilarGroup(keeper, offered.sortedBy(PhotoItem::takenMillis), edited)
         group.takeIf { it.others.isNotEmpty() && it.key !in dismissed }
     }.sortedByDescending(SimilarGroup::takenMillis)
+
+    /**
+     * Audit 2.0 v64, item 4: the user taps another frame to keep it instead.
+     * The new keeper leaves the offered and edited lists; the old keeper is
+     * offered for the Trash like the others (the user can still uncheck it).
+     * An id that is not a member changes nothing.
+     */
+    fun withKeeper(group: SimilarGroup, keeperId: Long): SimilarGroup {
+        if (keeperId == group.keeper.id) return group
+        val next = group.members.firstOrNull { it.id == keeperId } ?: return group
+        val others = (group.others.filter { it.id != keeperId } + group.keeper).sortedBy(PhotoItem::takenMillis)
+        return SimilarGroup(next, others, group.alsoKept.filter { it.id != keeperId })
+    }
+
+    /** What goes to the Trash: offered frames the user did not uncheck; never the keeper. */
+    fun chosenForTrash(group: SimilarGroup, keptToo: Collection<Long>): List<PhotoItem> =
+        group.others.filter { it.id !in keptToo && it.id != group.keeper.id }
 
     /** Free: the first [FREE_GROUPS] groups (lifetime); Pro: all. */
     fun canClean(isPro: Boolean, groupsCleaned: Int): Boolean = isPro || groupsCleaned < FREE_GROUPS

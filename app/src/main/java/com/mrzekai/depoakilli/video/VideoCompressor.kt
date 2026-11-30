@@ -90,7 +90,7 @@ class VideoCompressor(private val context: Context) {
     ): Outcome {
         val result = runTransformer(candidate, hevc, original, temp, onProgress)
         if (result != null) {
-            Log.w(TAG, "export stopped: $result")
+            Log.w(TAG, "export stopped: ${(result as? Outcome.Failed)?.reason ?: result.javaClass.simpleName}")
             return result
         }
         val facts = withContext(Dispatchers.IO) { VideoProbe.outputFacts(temp) }
@@ -163,7 +163,7 @@ class VideoCompressor(private val context: Context) {
                     }
 
                     override fun onError(composition: Composition, exportResult: ExportResult, exportException: ExportException) {
-                        Log.w(TAG, "export failed: ${exportException.errorCodeName}", exportException)
+                        Log.w(TAG, "export failed: code=${exportException.errorCode} ${exportException.errorCodeName}")
                         if (continuation.isActive) continuation.resume(Outcome.Failed(null))
                     }
                 }

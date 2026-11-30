@@ -93,6 +93,13 @@ jobs:
         shell: bash
         run: bash scripts/verify-qa-apk.sh app/build/outputs/apk/qa/app-qa.apk
 
+      # Audit 2.0 v64 item 8: the permission allowlist on the merged manifest too.
+      - name: Verify merged-manifest permissions
+        id: merged_perms
+        if: steps.assemble.outcome == 'success'
+        continue-on-error: true
+        run: python3 scripts/validate-project.py --merged
+
       - name: Prepare separated QA artifacts
         if: steps.assemble.outcome == 'success'
         shell: bash
@@ -152,6 +159,7 @@ jobs:
           ASSEMBLE_OUTCOME: ${{ steps.assemble.outcome }}
           SIGNING_OUTCOME: ${{ steps.signing.outcome }}
           QA_BINARY_OUTCOME: ${{ steps.qa_binary.outcome }}
+          MERGED_PERMS_OUTCOME: ${{ steps.merged_perms.outcome }}
         run: |
           failed=0
           if [[ "$LINT_OUTCOME" != "success" ]]; then
@@ -168,6 +176,10 @@ jobs:
           fi
           if [[ "$QA_BINARY_OUTCOME" != "success" && "$QA_BINARY_OUTCOME" != "skipped" ]]; then
             echo "QA packaged-binary verification outcome: $QA_BINARY_OUTCOME"
+            failed=1
+          fi
+          if [[ "$MERGED_PERMS_OUTCOME" != "success" && "$MERGED_PERMS_OUTCOME" != "skipped" ]]; then
+            echo "Merged-manifest permission check outcome: $MERGED_PERMS_OUTCOME"
             failed=1
           fi
           if [[ "$failed" -ne 0 ]]; then
@@ -195,3 +207,7 @@ jobs:
           # All four variants compile here; give the Kotlin compiler room (runner has 16 GB).
           ./gradlew --stacktrace test "-Dorg.gradle.jvmargs=-Xmx4g -Xss768k" "-Pkotlin.daemon.jvmargs=-Xmx4g -Xss768k" -x validateRelease -x validateClosedTestConfiguration
           ./gradlew --stacktrace lint "-Dorg.gradle.jvmargs=-Xmx4g -Xss768k" "-Pkotlin.daemon.jvmargs=-Xmx4g -Xss768k" -x validateRelease -x validateClosedTestConfiguration
+      - name: Print the 30,000-photo pairing timing
+        run: cat app/build/reports/perf/candidate-pairs-30k.txt
+      - name: Permission allowlist on every variant's merged manifest
+        run: python3 scripts/validate-project.py --merged

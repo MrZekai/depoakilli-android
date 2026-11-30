@@ -1335,4 +1335,8 @@
 
     <!-- pro_pending -->
     <string name="pro_unverified">Aku tidak bisa memverifikasi Pro. Buka Google Play lalu coba lagi.</string>
+
+    <!-- similar_eyes_open -->
+    <string name="similar_tap_to_keep">Ketuk foto lain untuk menyimpannya.</string>
+    <string name="photo_changed_rescan">Foto ini sudah berubah. Pindai lagi.</string>
 </resources>

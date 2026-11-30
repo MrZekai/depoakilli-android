@@ -1,0 +1,16 @@
+# Audit 2.0 v64 item 8: the complete list of permissions the app may ask for,
+# checked on the merged manifest (validate-project.py --merged) and on every
+# built APK (verify-*.sh). One name per line; "required" ones must be there.
+# ${applicationId} stands for the package name of the build being checked.
+required android.permission.POST_NOTIFICATIONS
+required android.permission.MANAGE_EXTERNAL_STORAGE
+required android.permission.PACKAGE_USAGE_STATS
+required com.android.vending.BILLING
+required android.permission.WAKE_LOCK
+required android.permission.ACCESS_NETWORK_STATE
+required android.permission.RECEIVE_BOOT_COMPLETED
+required ${applicationId}.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+# Video shrinking in a foreground service (absent when VIDEO_COMPRESSION_FGS = false).
+allowed android.permission.FOREGROUND_SERVICE
+allowed android.permission.FOREGROUND_SERVICE_MEDIA_PROCESSING
+allowed android.permission.FOREGROUND_SERVICE_DATA_SYNC

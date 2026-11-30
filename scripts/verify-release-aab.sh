@@ -17,6 +17,8 @@ fail() {
   echo "RELEASE VERIFY FAILED: $*" >&2
   exit 1
 }
+# Audit 2.0 v64 item 8: one explicit permission allowlist for every build.
+source "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/permission-allowlist.sh"
 
 # Version comes from app/build.gradle.kts so a version bump needs no script edit.
 EXPECTED_VERSION_CODE="$(grep -oP 'versionCode = \K\d+' app/build.gradle.kts)"
@@ -68,6 +70,7 @@ audit_binary() {
 
   "$AAPT" dump badging "$binary" > "$badging"
   "$AAPT" dump permissions "$binary" > "$perms"
+  check_permission_allowlist "$label" "$perms" com.mrzekai.depoakilli
   "$AAPT" dump xmltree "$binary" AndroidManifest.xml > "$manifest"
   : > "$dex_strings"
   while IFS= read -r dex; do
