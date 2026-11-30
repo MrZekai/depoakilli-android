@@ -912,8 +912,8 @@
         <item quantity="other">Reduciré %d videos. La resolución no cambia.</item>
     </plurals>
     <plurals name="video_list_label">
-        <item quantity="one">%1$d VÍDEO · %2$s</item>
-        <item quantity="other">%1$d VÍDEOS · %2$s</item>
+        <item quantity="one">%1$d VIDEO · %2$s</item>
+        <item quantity="other">%1$d VIDEOS · %2$s</item>
     </plurals>
     <plurals name="video_shrink_button">
         <item quantity="one">Reducir %d video</item>

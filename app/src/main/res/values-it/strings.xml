@@ -110,7 +110,7 @@
     <string name="share_app_message">Smart Cleaner analizza l\'archiviazione in modo sicuro sul tuo dispositivo: %1$s</string>
     <string name="about_app_body_v050">Smart Cleaner %1$s\n\nSmart Cleaner è un\'app per la gestione e la manutenzione dell\'archiviazione. Esegue la scansione dell\'archiviazione condivisa sul dispositivo alla ricerca di posta indesiderata, duplicati esatti, file di grandi dimensioni, vecchi download, programmi di installazione APK, elementi di revisione multimediale e supporti WhatsApp. App Cache Manager utilizza il flusso di pulizia della cache di sistema ufficiale di Android; Android potrebbe richiedere una conferma del sistema.\n\nPacchetto: com.mrzekai.depoakilli</string>
     <string name="all_files_access_clean_screen">Smart Cleaner necessita di Android Accesso a tutti i file per eseguire la scansione completa dell\'archivio condiviso senza dover scegliere le cartelle una per una.</string>
-    <string name="all_files_access_description">Necessario per il motore principale di gestione e manutenzione dei file: posta indesiderata, duplicati, file di grandi dimensioni, download, APK e supporti condivisi WhatsApp.</string>
+    <string name="all_files_access_description">Necessario per il motore principale di gestione e manutenzione dei file: file inutili, duplicati, file di grandi dimensioni, download, APK e contenuti multimediali condivisi di WhatsApp.</string>
     <string name="all_files_access_title">Accesso completo alla gestione dello spazio di archiviazione</string>
     <string name="app_manager_subtitle">Esamina le app avviabili, le dimensioni di archiviazione, la cache e le opzioni di disinstallazione Android</string>
     <string name="app_manager_title">Gestione app</string>
