@@ -25,6 +25,11 @@ def compare(source, target, label):
     if re.search(r"ZX[KQ]\d", target):
         errors.append(f"{label}: unresolved translation marker")
 
+# Owner's review (ceviri-duzeltme-2.0.json) is applied: no draft marker may remain, in any language.
+for strings_file in sorted(RES.glob("values*/strings.xml")):
+    if "ÇEVİRİ GEREKLİ" in strings_file.read_text(encoding="utf-8"):
+        errors.append(f"{strings_file.parent.name}: [ÇEVİRİ GEREKLİ] marker must not remain")
+
 for locale, quantities in QUANTITIES.items():
     nodes = list(ET.parse(RES / f"values-{locale}/strings.xml").getroot())
     if [(n.tag, n.get("name")) for n in nodes] != [(n.tag, n.get("name")) for n in SOURCE]:
