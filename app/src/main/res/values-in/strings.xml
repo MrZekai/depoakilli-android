@@ -18,7 +18,6 @@
     <string name="cache_own_app_subtitle">%1$s dapat dilepas secara langsung dan aman</string>
     <string name="scan_focus_smart">Hasil pembersihan cerdas</string>
     <string name="scan_focus_junk">Pembersih File Sampah</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="scan_focus_duplicates">Duplikat</string>
     <string name="scan_focus_large">File Besar</string>
     <string name="language_settings">Bahasa aplikasi</string>
@@ -27,7 +26,6 @@
     <string name="message_cache_already_empty">Cache aplikasi sudah kosong.</string>
     <string name="message_whatsapp_scan_failed">Pemindaian WhatsApp tidak dapat diselesaikan. Sambungkan kembali folder Media dan coba lagi.</string>
     <string name="message_screen_unavailable">Layar ini tidak dapat dibuka di perangkat Anda.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="category_duplicates">Duplikat</string>
     <string name="category_duplicates_description">Salinan yang tidak diperlukan dengan konten yang sama</string>
     <string name="category_screenshots">Tangkapan layar</string>
@@ -207,7 +205,6 @@
     <string name="storage_review_limit_note">Kategori yang sangat besar mencapai batas tampilan keamanan. Perbaiki folder atau jalankan analisis lagi setelah dibersihkan.</string>
     <string name="whatsapp_scanning_short">Pemindaian media cerdas</string>
     <string name="whatsapp_local_processing_note">Media dianalisis di perangkat ini.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="whatsapp_total_media">Media WhatsApp</string>
     <string name="whatsapp_filter_incoming">Masuk</string>
     <string name="whatsapp_filter_sent">Terkirim</string>
@@ -217,9 +214,7 @@
     <string name="whatsapp_group_documents_more">Dokumen &amp; Lainnya</string>
     <string name="whatsapp_view_all">Lihat semuanya</string>
     <string name="whatsapp_card_hint">Ketuk file untuk dipratinjau • centang kotak untuk menambahkannya ke pembersihan</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="whatsapp_sort_largest">Terbesar</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="whatsapp_sort_newest">Terbaru</string>
     <string name="whatsapp_no_files_for_filter">Tidak ada file yang cocok dengan filter ini.</string>
     <string name="whatsapp_preview_title">Pratinjau</string>
@@ -230,11 +225,8 @@
     <string name="whatsapp_audio_preview_error">File audio ini tidak dapat diputar di perangkat ini.</string>
     <string name="premium_tool_nothing_found">Tidak ada yang perlu ditinjau</string>
     <string name="premium_tool_nothing_found_detail">Tidak ditemukan file yang cocok di penyimpanan bersama yang dapat diakses.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="premium_sort_largest">Terbesar</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="premium_sort_newest">Terbaru</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="premium_sort_selected">Dipilih</string>
     <string name="premium_duplicates_subtitle">Konten yang sama persis dikelompokkan sehingga Anda dapat menyimpan yang asli dan hanya menghapus salinan tambahan.</string>
     <string name="premium_large_subtitle">Tinjau file yang menggunakan penyimpanan paling banyak sebelum memutuskan apa yang harus dihapus.</string>
@@ -243,7 +235,6 @@
     <string name="premium_junk_subtitle">Tinjau file sementara dan artefak thumbnail di luar Unduhan. Sisa unduhan tetap berada di Unduhan.</string>
     <string name="premium_downloads_subtitle">Tinjau unduhan lama dan artefak unduhan yang tidak lengkap tanpa memilih file pribadi secara otomatis.</string>
     <string name="premium_deep_subtitle">Tinjauan sekali jalan yang luas di seluruh kategori penyimpanan utama. File pribadi dengan tingkat kepercayaan lebih rendah tetap hanya untuk ditinjau.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="premium_duplicates_original_safe">File asli tidak pernah dipilih.</string>
     <string name="premium_duplicate_unknown_original">asli dilindungi</string>
     <string name="premium_apk_installer_note">Menghapus APK di sini hanya akan menghapus file penginstal. Itu tidak menghapus instalasi aplikasi yang sudah terpasang di ponsel Anda.</string>
@@ -310,7 +301,6 @@
     <string name="permissions_manage_android">Kelola di Android</string>
     <string name="permissions_on_device_badge">DI PERANGKAT</string>
     <string name="permissions_privacy_policy_title">Kebijakan privasi</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="permissions_privacy_policy_subtitle">Lihat cara file, izin, dan pemrosesan di perangkat ditangani.</string>
     <string name="storage_change_title">Perubahan penyimpanan</string>
     <string name="storage_change_hero_label">APA YANG BERUBAH?</string>
@@ -346,7 +336,6 @@
     <string name="tools_storage_change_subtitle">Lihat peningkatan dan penurunan penyimpanan terukur antara dua analisis nyata</string>
     <string name="storage_analyzer_scanning_subtitle">Mengklasifikasikan file penyimpanan bersama yang dapat diakses berdasarkan jenis…</string>
     <string name="storage_analyzer_empty_subtitle">Lihat bagaimana gambar, video, audio, dokumen, arsip, APK, dan file lain yang dapat diakses menggunakan ruang.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="storage_analyzer_indexed_label">File yang dipindai</string>
     <string name="storage_analyzer_indexed_summary">File diindeks: %1$d • Ruang kosong: %2$s</string>
     <string name="storage_analyzer_types_title">Jenis berkas</string>
@@ -370,16 +359,13 @@
     <string name="feedback_open_email">Buka aplikasi email</string>
     <string name="feedback_address_copied">Alamat disalin</string>
     <string name="plan_group_apk_installed">Penginstal aplikasi yang sudah terpasang</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="plan_group_duplicate_safe">Duplikat</string>
     <string name="plan_group_thumbnails">Cache pratinjau</string>
     <string name="plan_group_temp_files">Sisa file sementara</string>
     <string name="plan_group_partial_downloads">Unduhan yang belum selesai</string>
     <string name="plan_group_apk_old_version">Versi penginstal lama</string>
     <string name="plan_group_apk_other">Penginstal lainnya</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="plan_group_duplicate_personal">Duplikat</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="plan_group_duplicate_unverified">Kemungkinan duplikat</string>
     <string name="plan_group_large_video">Video lama berukuran besar</string>
     <string name="plan_group_screen_recording">Rekaman layar</string>
@@ -387,7 +373,7 @@
     <string name="plan_group_download_file">Unduhan lama</string>
     <string name="plan_group_download_document">Dokumen dan foto unduhan lama</string>
     <string name="plan_group_large_other">File besar</string>
-    <string name="plan_group_whatsapp_sent">Media WhatsApp yang Anda kirim</string>
+    <string name="plan_group_whatsapp_sent">Media WhatsApp yang kamu kirim</string>
     <string name="plan_group_whatsapp_video">Video WhatsApp berukuran besar</string>
     <string name="plan_group_whatsapp_voice">Pesan suara WhatsApp lama</string>
     <string name="plan_group_whatsapp_status">Status WhatsApp lama</string>
@@ -446,22 +432,17 @@
     <plurals name="swipe_marked">
         <item quantity="other">Ditandai: %1$d file · %2$s</item>
     </plurals>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="deep_check_action">Verifikasi</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="deep_check_running">Memeriksa kemungkinan duplikat…</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <plurals name="deep_check_row">
         <item quantity="other">File besar yang tampak identik: %1$d · hingga %2$s. Ketuk Verifikasi untuk memeriksanya.</item>
     </plurals>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <plurals name="trash_full_body">
         <item quantity="other">%1$d file tidak dapat dipindahkan ke Sampah; penyimpanan mungkin penuh. Hapus permanen? Tindakan ini tidak dapat diurungkan.</item>
     </plurals>
     <string name="cache_none_found">Cache aplikasi tidak ditemukan</string>
     <string name="access_not_granted">Akses tidak diberikan. Anda dapat mengizinkannya di Setelan.</string>
     <string name="open_settings">Buka setelan</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <plurals name="trash_folder_missing_body">
         <item quantity="other">Perangkat ini tidak mengizinkan Smart Cleaner membuat folder Sampah, jadi %1$d file tidak dapat disimpan untuk diurungkan. Hapus permanen? Tindakan ini tidak dapat diurungkan.</item>
     </plurals>
@@ -486,7 +467,7 @@
     <string name="result_next_group">Berikutnya: %1$s · %2$s</string>
     <string name="result_review_next">Tinjau</string>
     <plurals name="plan_preview_camera">
-        <item quantity="other">%1$d file berasal dari kamera Anda. Cadangan cloud tidak diperiksa.</item>
+        <item quantity="other">%1$d file berasal dari kameramu. Cadangan cloud tidak diperiksa.</item>
     </plurals>
     <string name="settings_kept_files">File yang Anda pilih untuk disimpan: %1$d</string>
     <string name="settings_kept_reset">Sarankan lagi</string>
@@ -497,559 +478,309 @@
     <string name="message_folder_excluded">File dari %1$s tidak akan disarankan.</string>
     <string name="message_excluded_folders_full">Anda dapat mengecualikan hingga 50 folder. Hapus satu di Pengaturan terlebih dahulu.</string>
     <string name="plan_kept_hidden">File yang disimpan dan disembunyikan dari rencana ini: %1$d</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="home_first_label">Ponselmu</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="home_first_sub">penuh · sisa %1$s</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="home_cta_make_room">KOSONGKAN</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="home_cta_hint_find">biar kucari berapa</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="home_trust_line">Tanpa akun. Tanpa langganan. Tak ada yang keluar dari ponselmu.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="home_plan_label">Hingga</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="home_plan_sub">bisa dikosongkan</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="home_cta_clean">BERSIHKAN</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="home_cta_hint_tap">sekali ketuk</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="home_plan_split">%1$s sampah langsung dibersihkan. Untuk %2$s sisanya aku tanya dulu.</string>
     <string name="home_plan_all_now">%1$s sampah langsung dibersihkan.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="home_scan_label">Ditemukan sejauh ini</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="home_scan_now">Memeriksa %1$s…</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="home_hard_title">Bagian mudah sudah beres. Ini yang makan tempat:</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="home_hard_sub">Ponselmu masih penuh %1$d%%.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="home_tidy_title">Saat ini tak ada yang perlu dihapus.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="home_check_again">Periksa lagi</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="disclosure_title_v2">Untuk mengosongkan ruang, perlu akses penyimpanan</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="disclosure_promise_1">File-mu tak pernah diunggah</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="disclosure_promise_2">Tanpa akun atau pendaftaran</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="disclosure_promise_3">Tak ada yang dihapus tanpa persetujuanmu</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="disclosure_note_v2">Berikutnya Android akan meminta “Akses semua file”. Akses ini hanya untuk menemukan file besar, lama, dan duplikat.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="action_continue">Lanjutkan</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="action_not_now">Nanti saja</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="confirm_trash_title">Pindahkan %1$s ke Sampah?</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="confirm_yes_clean">Ya, bersihkan</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="confirm_permanent_flag">Tidak bisa dibatalkan</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="confirm_permanent_title">Hapus %1$s selamanya?</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="confirm_permanent_action">Hapus permanen</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="plan_found_title">lagi yang bisa kukosongkan. Ini temuanku:</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="swipe_title">Simpan yang ini?</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="swipe_undo_last">Urungkan pilihan terakhir</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="swipe_selected_note">%1$s dipilih · konfirmasi di akhir</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="swipe_list">Daftar</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="result_moved_to_trash">dipindahkan ke Sampah</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="result_space_note">Ruang kosong setelah Sampah dikosongkan: otomatis dalam 7 hari, atau sekarang.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="result_done">Selesai</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="trash_waiting">menunggu di Sampah</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="trash_note_v2">Ruang ini baru kosong setelah Sampah dikosongkan. File bisa dipulihkan selama 7 hari.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="trash_restore_all">Pulihkan semua</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="trash_empty_v2">Kosongkan Sampah dan bebaskan %1$s</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="tool_move_to_trash">Pindahkan ke Sampah</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="home_review_rest">Lihat temuan lainnya</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="home_hard_photos">Foto &amp; video</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="home_hard_apps">Aplikasi</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="result_freed_for_good">%1$s dikosongkan</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="confirm_permanent_body">File ini tak bisa masuk Sampah, jadi akan langsung dihapus.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <plurals name="confirm_trash_body">
         <item quantity="other">%1$d file: %2$s.</item>
     </plurals>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <plurals name="confirm_see_files">
         <item quantity="other">Lihat semua %1$d file</item>
     </plurals>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <plurals name="home_scan_files_count">
         <item quantity="other">%1$d file</item>
     </plurals>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="tool_app_cache">Cache aplikasi</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="settings_status_on">Aktif</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="settings_status_off">Nonaktif</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="settings_privacy_terms">Privasi &amp; ketentuan</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="settings_kept_row">File yang kusimpan</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="settings_excluded_row">Folder yang tidak disarankan</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="confirm_clean_title">Bersihkan %1$s?</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="confirm_split_permanent">%1$s cache dan file sementara dihapus permanen.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="app_manager_cache_line">cache %1$s</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="disclosure_xiaomi_warning">Ponselmu akan menampilkan peringatan dan hitung mundur singkat. Itu normal untuk izin ini.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <plurals name="confirm_split_trash">
         <item quantity="other">%1$s masuk Sampah dan bisa dipulihkan selama %2$d hari.</item>
     </plurals>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <plurals name="scan_files_checking">
         <item quantity="other">Memeriksa %1$d file…</item>
     </plurals>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <plurals name="premium_duplicate_copies">
         <item quantity="other">%1$d salinan · %2$s</item>
     </plurals>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="plan_suggest_title">Saranku: kemungkinan besar kamu tidak butuh ini</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="plan_suggest_action">Pindahkan %1$s ke Sampah</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="plan_suggest_see">Lihat file</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="plan_ask_title">Untuk yang ini aku akan bertanya</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="tool_select_suggested">Pilih saranku</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="tool_other_header">File lain · %1$d</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="tool_total_note">dari %1$s</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="tool_no_suggestion">Tidak ada yang kusarankan dihapus di sini.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="trash_empty_hint">File yang kamu hapus menunggu di sini selama 7 hari.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="tool_storage">Penyimpanan</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="result_cache_cleared">cache dibersihkan</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <plurals name="tool_suggest_header">
         <item quantity="other">Saranku · %1$d file · %2$s</item>
     </plurals>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <plurals name="plan_camera_videos">
         <item quantity="other">%1$d video · dari Kamera</item>
     </plurals>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <plurals name="plan_camera_files">
         <item quantity="other">%1$d file · dari Kamera</item>
     </plurals>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="plan_group_download_media">Video &amp; foto di Unduhan</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="verify_select_progress">Memverifikasi… %1$d%%</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="verify_not_a_copy">Bukan salinan</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="verify_not_verified">Belum diverifikasi</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="verify_none_exact">Tidak ada yang merupakan salinan persis.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="tools_row_large_sub">File terbesar di ponselmu</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="tools_row_downloads_sub">Unduhan lama dan installer</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="tools_row_whatsapp_sub">Foto, video, dan pesan suara</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="tools_row_duplicates_sub">File yang sama tersimpan dua kali</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="tools_row_apps_sub">Aplikasi tak terpakai dan cache</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="tools_row_storage_sub">Apa yang memakan ruangmu</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="tools_storage_full">%1$s penuh</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <plurals name="confirm_camera_files">
         <item quantity="other">%1$d file dari kameramu</item>
     </plurals>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <plurals name="tools_apps_unused">
         <item quantity="other">%1$d tak terpakai</item>
     </plurals>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <plurals name="result_files_moved">
         <item quantity="other">%1$d file dipindahkan</item>
     </plurals>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="plan_apps_title">Aplikasi memakan ruang terbanyak</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="plan_app_data_heavy">Sebagian besar data tersimpan · Buka setelan penyimpanan</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="plan_app_big">Buka setelan penyimpanan</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="plan_apps_note">Aku tidak bisa menghapus di dalam aplikasi lain. Kuantar ke layar yang tepat.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="plan_apps_need_access">Lihat aplikasi mana yang memakan ruang terbanyak</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="home_apps_line">Aplikasi memakan %1$s lagi. Lihat yang bisa kamu lakukan.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="result_free_now_bytes">Kosongkan %1$s sekarang</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="result_freed">dikosongkan</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="result_free_space_change">Ruang kosong: %1$s → %2$s</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="home_trash_chip">Sampah: %1$s · Kosongkan</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <plurals name="plan_app_unused">
         <item quantity="other">Tidak dibuka %1$d hari · Copot</item>
     </plurals>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <plurals name="verify_selected_exact">
         <item quantity="other">%1$d salinan persis dipilih</item>
     </plurals>
     <string name="pro_title">Smart Cleaner Pro</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="pro_loading">Memuat paket…</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="pro_coming_soon_title">Segera hadir</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="pro_coming_soon_body">Paket Pro belum tersedia. Semua di aplikasi tetap berfungsi seperti sebelumnya.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="pro_active_title">Pro aktif</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
-    <string name="pro_pending">Pembelian Anda menunggu pembayaran. Pro aktif setelah Google Play menyelesaikannya.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
+    <string name="pro_pending">Pembelianmu menunggu pembayaran. Pro aktif setelah Google Play menyelesaikannya.</string>
     <string name="pro_plan_yearly">%s / tahun</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="pro_plan_week">%s / 1 minggu</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="pro_plan_week_detail">Prabayar. Berakhir sendiri, tidak diperpanjang.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="pro_plan_lifetime">%s sekali bayar</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="pro_plan_lifetime_detail">Satu kali bayar. Tanpa perpanjangan.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="pro_buy_yearly">Mulai %s per tahun</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="pro_buy_week">1 minggu %s · tidak diperpanjang</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="pro_buy_lifetime">Bayar %s sekali</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="pro_restore">Pulihkan pembelian</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="pro_manage">Kelola langganan</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="pro_message_activated">Pro aktif. Terima kasih!</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="pro_message_pending">Pembelian tertunda. Pro aktif setelah pembayaran selesai.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="pro_message_restored">Pembelian dipulihkan. Pro aktif.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="pro_message_nothing_to_restore">Tidak ada pembelian Pro di akun Google ini.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="pro_message_failed">Pembelian tidak dapat diselesaikan. Coba lagi.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="pro_message_unavailable">Penagihan Google Play sedang tidak tersedia.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <plurals name="pro_buy_trial">
         <item quantity="other">Coba %1$d hari, lalu %2$s/tahun</item>
     </plurals>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="pro_message_restore_failed">Pembelian tidak dapat diperiksa. Coba lagi.</string>
     <string name="pro_badge">PRO</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
-    <string name="home_plan_sub_ready">bisa saya kosongkan. %s pertama siap:</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
+    <string name="home_plan_sub_ready">bisa kukosongkan. %s pertama siap:</string>
     <string name="pro_card_title">%s lagi dengan Pro</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="pro_card_title_about">Sekitar %s lagi dengan Pro</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="pro_value_about">sekitar %s</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="pro_card_see">Lihat Pro</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="pro_fill_now">SEKARANG</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="pro_fill_with_pro">DENGAN PRO</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="pro_fill_full">%s penuh</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="pro_fill_note">Diukur di ponsel ini.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="pro_fill_note_estimate">Diukur di ponsel ini. Hemat video bersifat perkiraan.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="paywall_close">Tutup</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="paywall_title">Kosongkan %s lagi</string>
-    <!-- [ÇEVİRİ GEREKLİ] paywall_title_one_tap -->
     <string name="paywall_title_one_tap">Kosongkan %s sekali ketuk</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="paywall_title_unknown">Kosongkan ruang lebih cepat</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
-    <string name="paywall_sub">Diukur di ponsel ini. Foto Anda tidak pernah keluar darinya.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
-    <string name="paywall_chip_undo">Batal 7 hari</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
+    <string name="paywall_sub">Diukur di ponsel ini. Fotomu tidak pernah keluar darinya.</string>
+    <string name="paywall_chip_undo">Bisa diurungkan 7 hari</string>
     <string name="paywall_chip_on_phone">Tetap di ponsel</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="paywall_chip_cancel">Batalkan kapan saja</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="paywall_plan_yearly">TAHUNAN</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="paywall_plan_week">PASS 1 MINGGU</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="paywall_plan_lifetime">SEUMUR HIDUP</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="pro_plan_yearly_renews">%s per tahun. Diperpanjang otomatis.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="paywall_weekly_equivalent">sekitar %s per minggu</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="paywall_first_charge">Tidak ada biaya hari ini. Pembayaran pertama %s.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="paywall_legal">Batalkan kapan saja di Google Play &gt; Langganan. Pembersihan dasar berfungsi tanpa langganan.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
-    <string name="honest_title">Anda belum butuh Pro sekarang.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
-    <string name="honest_body">Pro hanya akan mengosongkan %s lagi di ponsel ini. Saya tidak akan membuang uang Anda.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
-    <string name="honest_body_zero">Saat ini Pro tidak akan mengosongkan ruang tambahan di ponsel ini; pembersihan besar pertama Anda dari kami. Saya tidak akan membuang uang Anda.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
+    <string name="honest_title">Kamu belum butuh Pro sekarang.</string>
+    <string name="honest_body">Pro hanya akan mengosongkan %s lagi di ponsel ini. Aku tidak akan membuang uangmu.</string>
+    <string name="honest_body_zero">Saat ini Pro tidak akan mengosongkan ruang tambahan di ponsel ini; pembersihan besar pertamamu dari kami. Aku tidak akan membuang uangmu.</string>
     <string name="honest_ok">Oke</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="honest_see_plans">Tetap lihat paket</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="limit_header">HARI INI %1$d / %2$d KEPUTUSAN</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
-    <string name="limit_title">Cukup untuk hari ini. Anda menandai %s.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
+    <string name="limit_title">Cukup untuk hari ini. Kamu menandai %s.</string>
     <string name="limit_title_none">Cukup untuk hari ini.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="limit_clear">Bersihkan %s</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="limit_pro">Lanjut tanpa batas</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="limit_tomorrow">Lanjut besok</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="pro_owned_yearly">Paket tahunan</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="pro_owned_week">Pass 1 minggu</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="pro_owned_lifetime">Seumur hidup</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="pro_owned_not_renewing">Langganan · tidak diperpanjang</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="pro_month_label">BULAN INI DENGAN PRO</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="pro_month_cleared">Mengosongkan %s</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
-    <string name="pro_month_none">Bulan ini Anda belum mengosongkan apa pun dengan Pro.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
+    <string name="pro_month_none">Bulan ini kamu belum mengosongkan apa pun dengan Pro.</string>
     <string name="pro_add_time">Tambah seminggu · %s</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
-    <string name="pro_on_cancel_note">Anda dapat membatalkan kapan saja di Google Play &gt; Langganan. Pro tetap aktif hingga akhir periode.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
+    <string name="pro_on_cancel_note">Kamu bisa membatalkan kapan saja di Google Play &gt; Langganan. Pro tetap aktif hingga akhir periode.</string>
     <string name="plan_tier_now_title">Siap dibersihkan</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="plan_tier_now_body">Sisa aplikasi, APK lama, salinan persis.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="plan_tier_now_action">Bersihkan</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
-    <string name="plan_tier_pick_title">Pilihan saya</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
-    <string name="plan_tier_pick_locked">Pembersihan besar pertama Anda dari kami. Pembersihan sekali ketuk ada di Pro; memilih file sendiri selalu terbuka.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
+    <string name="plan_tier_pick_title">Pilihanku</string>
+    <string name="plan_tier_pick_locked">Pembersihan besar pertamamu dari kami. Pembersihan sekali ketuk ada di Pro; memilih file sendiri selalu bisa.</string>
     <string name="plan_tier_pick_by_hand">Pilih satu per satu</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="plan_tier_pick_one_tap">Bersihkan sekali ketuk</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="plan_ask_one_by_one">Tampilkan satu per satu</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <plurals name="pro_gain_pick">
-        <item quantity="other">%d file pilihan saya, sekali ketuk</item>
+        <item quantity="other">%d file pilihanku, sekali ketuk</item>
     </plurals>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <plurals name="pro_gain_video">
         <item quantity="other">%d video besar diperkecil</item>
     </plurals>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <plurals name="pro_card_try">
         <item quantity="other">Coba Pro %d hari</item>
     </plurals>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <plurals name="paywall_photos">
         <item quantity="other">Ruang untuk sekitar %,d foto.</item>
     </plurals>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <plurals name="pro_plan_yearly_trial_renews">
         <item quantity="other">Uji coba %1$d hari, lalu %2$s per tahun. Diperpanjang otomatis.</item>
     </plurals>
-    <!-- [ÇEVİRİ GEREKLİ] -->
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <plurals name="limit_body">
-        <item quantity="other">Tanpa Pro Anda memutuskan %d file per hari. Hitungan mulai lagi besok; pembersihan manual di Alat selalu terbuka.</item>
+        <item quantity="other">Tanpa Pro kamu memutuskan %d file per hari. Hitungan mulai lagi besok; pembersihan manual di Alat selalu bisa.</item>
     </plurals>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <plurals name="plan_ask_daily">
         <item quantity="other">%d keputusan hari ini; tanpa batas dengan Pro</item>
     </plurals>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_channel_storage">Peringatan penyimpanan penuh</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_channel_weekly">Ringkasan mingguan</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_channel_growth">Pertumbuhan cepat</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_notif_full_title">Penyimpanan %1$s penuh</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_notif_full_body">Tersisa %1$s. Mau lihat apa yang makan tempat?</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_notif_weekly_title">Minggu ini bertambah %1$s</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_notif_weekly_body">Paling bertambah: %1$s +%2$s.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_notif_whatsapp_title">WhatsApp bertambah %1$s minggu ini</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_notif_whatsapp_body">Kalau mau, aku tunjukkan satu per satu.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_notif_videos_body">Aku bisa mengosongkan sekitar %1$s tanpa menghapus.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_kind_videos">Video</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_kind_whatsapp">WhatsApp</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_kind_photos">Foto</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_kind_other">Lainnya</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_screen_title">Penjaga</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_settings_row">Penjaga penyimpanan</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_intro_label">PENJAGA PENYIMPANAN</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_intro_title">Aku kabari sebelum ponselmu penuh.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_intro_point_look">Aku memeriksa secara rutin. Hemat baterai.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_intro_point_measure">Aku ukur apa yang menumpuk dan memberitahumu.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_intro_point_never">Aku tidak pernah menghapus apa pun sendiri.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_turn_on">Nyalakan penjaga</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_turn_off">Matikan penjaga</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_intro_note">Aku akan meminta izin notifikasi. Paling banyak 1 per hari; senyap 21:00–09:00. Jika tidak diizinkan, aku tampilkan di layar utama.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_hibernation_title">Jaga penjaga tetap aktif</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_hibernation_body">Jika lama tidak dibuka, Android menjedaku. Kamu bisa mematikannya agar penjaga tetap bekerja.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_open_setting">Buka setelan</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_title_on">Penjaga aktif</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_title_off">Penjaga mati</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_last_check">Cek terakhir %1$s · %2$s penuh</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_time_today">hari ini %s</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_time_yesterday">kemarin %s</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_no_check">Belum diperiksa</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_stale_fix">Periksa setelan baterai dan latar belakang</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_week_label">MINGGU INI</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_home_label">PENJAGA · MINGGU INI</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_week_added">Bertambah %s</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_week_freed">Ruang yang lega minggu ini: %s</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_week_pending">Akan kutampilkan setelah minggu pertama lewat.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_breakdown_pro">Lihat apa yang menumpuk</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_toggle_threshold">Beri tahu sebelum penuh</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_toggle_threshold_sub">Saat %1$s dan %2$s penuh.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_toggle_weekly">Ringkasan mingguan</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_toggle_weekly_sub">Apa yang menumpuk dan berapa yang bisa dilegakan.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_toggle_whatsapp">Jika WhatsApp cepat membesar</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_toggle_whatsapp_sub">Jika lebih dari %s dalam seminggu.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_toggle_videos">Video besar baru</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_notifications_off">Nyalakan notifikasi</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_notifications_off_sub">Sampai saat itu aku tampilkan di layar utama.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_hibernation_row">Android bisa menjedaku</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_footer">Paling banyak 1 notifikasi per hari. Aku tidak pernah menghapus sendiri; selalu bertanya.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_home_line">Penjaga aktif · cek terakhir %s</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_home_see_new">Lihat yang baru</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_home_details">Detail</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_promo_title">Mau kukabari sebelum penuh?</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
-    <string name="watch_promo_open">Ceritakan</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
+    <string name="watch_promo_open">Selengkapnya</string>
     <plurals name="watch_notif_videos_title">
         <item quantity="other">%1$d video besar baru</item>
     </plurals>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <plurals name="watch_stale">
         <item quantity="other">Penjaga tidak bisa memeriksa selama %1$d hari</item>
     </plurals>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <plurals name="watch_week_days">
         <item quantity="other">dalam %1$d hari terakhir</item>
     </plurals>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <plurals name="watch_pro_sent">
         <item quantity="other">Penjaga memberi tahu %1$d kali bulan ini</item>
     </plurals>
 
     <!-- Faz 3A-2 Video shrinking -->
-    <!-- [ÇEVİRİ GEREKLİ] Faz 3A-2 video shrinking: draft translation, needs a native review -->
     <string name="video_title">Perkecil video</string>
     <string name="video_tools_detail">Kosongkan ruang tanpa menghapus</string>
     <string name="video_y7_card">Sekitar %1$s tanpa menghapus</string>
@@ -1131,7 +862,6 @@
     </plurals>
 
     <!-- Faz 3B-1 Similar photos -->
-    <!-- [ÇEVİRİ GEREKLİ] Faz 3B-1 Similar photos: draft translation, needs a native review -->
     <string name="similar_title">Foto mirip</string>
     <string name="similar_tools_detail">Yang terbaik tiap grup tetap</string>
     <string name="similar_looking">Melihat fotomu…</string>
@@ -1191,7 +921,6 @@
     </plurals>
 
     <!-- Faz 3B-2 Bad shots and photo types -->
-    <!-- [ÇEVİRİ GEREKLİ] Faz 3B-2 Bad shots and photo types: draft translation, needs a native review -->
     <string name="review_position">%1$d / %2$d foto</string>
     <string name="review_keep">Simpan</string>
     <string name="review_trash">Ke Sampah</string>
@@ -1230,7 +959,6 @@
     </plurals>
 
     <!-- Faz 3C Personal Plan -->
-    <!-- [ÇEVİRİ GEREKLİ] Faz 3C Personal Plan: draft translation, needs a native review -->
     <string name="plan_title">Rencana pribadi</string>
     <string name="plan_tools_sub">Urutan paling ringan menuju targetmu</string>
     <string name="plan_question">Butuh ruang berapa?</string>
@@ -1301,7 +1029,6 @@
     </plurals>
 
     <!-- Sales optimization -->
-    <!-- [ÇEVİRİ GEREKLİ] Sales optimization: draft translation, needs a native review -->
     <string name="paywall_other_option">Opsi lain: sekali bayar</string>
     <string name="offer_label">SEKALI SAJA</string>
     <string name="offer_title">Tahun pertama %1$s. Lalu %2$s per tahun.</string>
@@ -1312,19 +1039,16 @@
     <string name="trial_reminder_body">Jika tak ingin lanjut, batalkan di Google Play > Langganan.</string>
     <string name="pro_total_cleared">Sejauh ini: %1$s</string>
     <!-- Faz 3C -->
-    <!-- [ÇEVİRİ GEREKLİ] Faz 3C: draft translation, needs a native review -->
     <string name="plan_nothing_yet">Belum ada yang bisa dibersihkan. Pindai ponselmu dulu.</string>
 
     <!-- Faz 3A-2 -->
-    <!-- [ÇEVİRİ GEREKLİ] Faz 3A-2: draft translation, needs a native review -->
     <string name="video_progress_note_screen">Biarkan layar ini terbuka: keluar dari aplikasi akan menghentikannya, salinan yang selesai tetap ada. Aku juga berhenti jika ponsel panas atau baterai lemah.</string>
 
     <!-- Faz 3A-1 -->
-    <!-- [ÇEVİRİ GEREKLİ] Faz 3A-1: draft translation, needs a native review -->
     <string name="watch_kind_decreased">berkurang %s</string>
 
     <!-- Faz 4 -->
-    <string name="paywall_benefit_pick">Pilihan saya dibersihkan sekali ketuk</string>
+    <string name="paywall_benefit_pick">Pilihanku dibersihkan sekali ketuk</string>
     <string name="paywall_benefit_decisions">Tanpa batas harian untuk keputusan foto</string>
     <string name="paywall_benefit_watch">Semua peringatan Penjaga: WhatsApp, video baru, ringkasan mingguan</string>
     <string name="paywall_benefit_plan">Semua langkah rencana pribadimu</string>

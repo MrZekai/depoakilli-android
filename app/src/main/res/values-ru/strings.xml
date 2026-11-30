@@ -18,7 +18,6 @@
     <string name="cache_own_app_subtitle">%1$s можно удалить напрямую и безопасно.</string>
     <string name="scan_focus_smart">Результат умной очистки</string>
     <string name="scan_focus_junk">Очистка мусора</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="scan_focus_duplicates">Дубликаты</string>
     <string name="scan_focus_large">Большие файлы</string>
     <string name="language_settings">Язык приложения</string>
@@ -27,7 +26,6 @@
     <string name="message_cache_already_empty">Кэш приложения уже пуст.</string>
     <string name="message_whatsapp_scan_failed">Сканирование WhatsApp не удалось завершить. Подключите папку Media и повторите попытку.</string>
     <string name="message_screen_unavailable">Этот экран не удалось открыть на вашем устройстве.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="category_duplicates">Дубликаты</string>
     <string name="category_duplicates_description">Ненужные копии с идентичным содержанием</string>
     <string name="category_screenshots">Скриншоты</string>
@@ -237,7 +235,6 @@
     <string name="storage_review_limit_note">Очень большая категория достигла безопасного предела отображения. Уточните папку или запустите анализ еще раз после очистки.</string>
     <string name="whatsapp_scanning_short">Умное сканирование мультимедиа</string>
     <string name="whatsapp_local_processing_note">Медиафайлы анализируются на этом устройстве.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="whatsapp_total_media">Медиа WhatsApp</string>
     <string name="whatsapp_filter_incoming">Входящие</string>
     <string name="whatsapp_filter_sent">Отправлено</string>
@@ -247,9 +244,7 @@
     <string name="whatsapp_group_documents_more">Документы и многое другое</string>
     <string name="whatsapp_view_all">Посмотреть все</string>
     <string name="whatsapp_card_hint">Коснитесь файла для предварительного просмотра. • Установите флажок, чтобы добавить его в очистку.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="whatsapp_sort_largest">Крупные</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="whatsapp_sort_newest">Новые</string>
     <string name="whatsapp_no_files_for_filter">Нет файлов, соответствующих этому фильтру.</string>
     <string name="whatsapp_preview_title">Предварительный просмотр</string>
@@ -260,11 +255,8 @@
     <string name="whatsapp_audio_preview_error">Этот аудиофайл не удалось воспроизвести на этом устройстве.</string>
     <string name="premium_tool_nothing_found">Нечего проверять</string>
     <string name="premium_tool_nothing_found_detail">В доступном общем хранилище не найдено соответствующих файлов.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="premium_sort_largest">Крупные</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="premium_sort_newest">Новые</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="premium_sort_selected">Выбранные</string>
     <string name="premium_duplicates_subtitle">Точные совпадения по содержанию сгруппированы, поэтому вы можете сохранить оригинал и удалить только лишние копии.</string>
     <string name="premium_large_subtitle">Прежде чем решить, что следует удалить, просмотрите файлы, занимающие больше всего места.</string>
@@ -273,7 +265,6 @@
     <string name="premium_junk_subtitle">Просматривайте временные файлы и миниатюры изображений вне загрузок. Остатки загрузок остаются в разделе «Загрузки».</string>
     <string name="premium_downloads_subtitle">Просматривайте старые загрузки и неполные артефакты загрузки без автоматического выбора личных файлов.</string>
     <string name="premium_deep_subtitle">Широкий однопроходный обзор основных категорий хранилищ. Личные файлы с низким уровнем конфиденциальности остаются только для просмотра.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="premium_duplicates_original_safe">Оригиналы никогда не выбираются.</string>
     <string name="premium_duplicate_unknown_original">защищенный оригинал</string>
     <string name="premium_apk_installer_note">Удаление APK здесь удаляет только файл установщика. Приложение, уже установленное на вашем телефоне, не удаляется.</string>
@@ -355,7 +346,6 @@
     <string name="permissions_manage_android">Управление в Android</string>
     <string name="permissions_on_device_badge">НА УСТРОЙСТВЕ</string>
     <string name="permissions_privacy_policy_title">Политика конфиденциальности</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="permissions_privacy_policy_subtitle">Посмотрите, как обрабатываются файлы, разрешения и данные на устройстве.</string>
     <string name="storage_change_title">Изменение хранилища</string>
     <string name="storage_change_hero_label">ЧТО ИЗМЕНИЛОСЬ?</string>
@@ -391,7 +381,6 @@
     <string name="tools_storage_change_subtitle">См. измеренное увеличение и уменьшение объема памяти между двумя реальными анализами.</string>
     <string name="storage_analyzer_scanning_subtitle">Классификация доступных файлов общего хранилища по типу…</string>
     <string name="storage_analyzer_empty_subtitle">Посмотрите, как изображения, видео, аудио, документы, архивы, APK и другие доступные файлы используют пространство.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="storage_analyzer_indexed_label">Проверенные файлы</string>
     <string name="storage_analyzer_indexed_summary">Проиндексировано файлов: %1$d • Свободно: %2$s</string>
     <string name="storage_analyzer_types_title">Типы файлов</string>
@@ -418,16 +407,13 @@
     <string name="feedback_open_email">Открыть почтовое приложение</string>
     <string name="feedback_address_copied">Адрес скопирован</string>
     <string name="plan_group_apk_installed">Установщики уже установленных приложений</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="plan_group_duplicate_safe">Дубликаты</string>
     <string name="plan_group_thumbnails">Кэш миниатюр</string>
     <string name="plan_group_temp_files">Оставшиеся временные файлы</string>
     <string name="plan_group_partial_downloads">Незавершённые загрузки</string>
     <string name="plan_group_apk_old_version">Старые версии установщиков</string>
     <string name="plan_group_apk_other">Другие установщики</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="plan_group_duplicate_personal">Дубликаты</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="plan_group_duplicate_unverified">Возможные дубликаты</string>
     <string name="plan_group_large_video">Большие старые видео</string>
     <string name="plan_group_screen_recording">Записи экрана</string>
@@ -524,18 +510,14 @@
         <item quantity="many">Отмечено: %1$d · %2$s</item>
         <item quantity="other">Отмечено: %1$d · %2$s</item>
     </plurals>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="deep_check_action">Проверить</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="deep_check_running">Проверка возможных дубликатов…</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <plurals name="deep_check_row">
         <item quantity="one">Большие похожие файлы: %1$d · до %2$s. Нажмите «Проверить», чтобы сверить их.</item>
         <item quantity="few">Большие похожие файлы: %1$d · до %2$s. Нажмите «Проверить», чтобы сверить их.</item>
         <item quantity="many">Большие похожие файлы: %1$d · до %2$s. Нажмите «Проверить», чтобы сверить их.</item>
         <item quantity="other">Большие похожие файлы: %1$d · до %2$s. Нажмите «Проверить», чтобы сверить их.</item>
     </plurals>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <plurals name="trash_full_body">
         <item quantity="one">Не удалось переместить в корзину (файлов: %1$d); возможно, память заполнена. Удалить навсегда? Это нельзя отменить.</item>
         <item quantity="few">Не удалось переместить в корзину (файлов: %1$d); возможно, память заполнена. Удалить навсегда? Это нельзя отменить.</item>
@@ -545,7 +527,6 @@
     <string name="cache_none_found">Кэш приложений не найден</string>
     <string name="access_not_granted">Доступ не предоставлен. Его можно разрешить в настройках.</string>
     <string name="open_settings">Открыть настройки</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <plurals name="trash_folder_missing_body">
         <item quantity="one">Это устройство не позволяет Smart Cleaner создать папку Корзины, поэтому файлов: %1$d — нельзя сохранить для отмены. Удалить их навсегда? Это действие нельзя отменить.</item>
         <item quantity="few">Это устройство не позволяет Smart Cleaner создать папку Корзины, поэтому файлов: %1$d — нельзя сохранить для отмены. Удалить их навсегда? Это действие нельзя отменить.</item>
@@ -568,7 +549,6 @@
     <string name="plan_group_raw_copy">RAW-копии фотографий</string>
     <string name="reason_raw_copy">Это фото также есть в той же папке как %1$s. RAW-файл нужен только для продвинутой обработки.</string>
     <string name="plan_group_other_app_media">Фото и видео других приложений</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <plurals name="reason_other_app_media">
         <item quantity="one">Сохранено другим приложением (дней назад: %1$d). После удаления приложение может показать файл как отсутствующий.</item>
         <item quantity="few">Сохранено другим приложением (дней назад: %1$d). После удаления приложение может показать файл как отсутствующий.</item>
@@ -594,278 +574,174 @@
     <string name="message_folder_excluded">Файлы из %1$s больше не будут предлагаться.</string>
     <string name="message_excluded_folders_full">Можно исключить до 50 папок. Сначала уберите одну в Настройках.</string>
     <string name="plan_kept_hidden">Оставленные файлы, скрытые из плана: %1$d</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="home_first_label">Память телефона</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="home_first_sub">занято · свободно %1$s</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="home_cta_make_room">ОСВОБОДИТЬ</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="home_cta_hint_find">посмотрю, сколько</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="home_trust_line">Без аккаунта. Без подписки. Файлы не покидают телефон.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="home_plan_label">До</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="home_plan_sub">можно освободить</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="home_cta_clean">ОЧИСТИТЬ</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="home_cta_hint_tap">одно касание</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="home_plan_split">%1$s мусора очистится сразу. Про остальные %2$s я спрошу.</string>
     <string name="home_plan_all_now">%1$s мусора очистится сразу.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="home_scan_label">Найдено пока</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="home_scan_now">Проверяю: %1$s…</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="home_hard_title">Простое уже сделано. Вот что занимает место:</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="home_hard_sub">Память всё ещё занята на %1$d%%.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="home_tidy_title">Сейчас удалять нечего.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="home_check_again">Проверить снова</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="disclosure_title_v2">Чтобы освободить место, нужен доступ к памяти</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="disclosure_promise_1">Файлы никуда не загружаются</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="disclosure_promise_2">Без аккаунта и регистрации</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="disclosure_promise_3">Без вашего согласия ничего не удаляется</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="disclosure_note_v2">Далее Android запросит «Доступ ко всем файлам». Он нужен только для поиска больших, старых и повторяющихся файлов.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="action_continue">Продолжить</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="action_not_now">Не сейчас</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="confirm_trash_title">Переместить %1$s в корзину?</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="confirm_yes_clean">Да, очистить</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="confirm_permanent_flag">Это нельзя отменить</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="confirm_permanent_title">Удалить %1$s навсегда?</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="confirm_permanent_action">Удалить навсегда</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="plan_found_title">ещё можно освободить. Вот что я нашёл:</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="swipe_title">Оставить?</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="swipe_undo_last">Отменить последнее</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="swipe_selected_note">Выбрано %1$s · подтверждение в конце</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="swipe_list">Список</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="result_moved_to_trash">перемещено в корзину</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="result_space_note">Место освободится после очистки корзины: сама через 7 дней или сейчас.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="result_done">Готово</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="trash_waiting">ждёт в корзине</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="trash_note_v2">Место освободится только после очистки корзины. Файлы можно восстановить в течение 7 дней.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="trash_restore_all">Восстановить всё</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="trash_empty_v2">Очистить корзину и освободить %1$s</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="tool_move_to_trash">В корзину</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="home_review_rest">Что ещё я нашёл</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="home_hard_photos">Фото и видео</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="home_hard_apps">Приложения</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="result_freed_for_good">Освобождено %1$s</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="confirm_permanent_body">Эти файлы нельзя переместить в корзину, поэтому они будут удалены сразу.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <plurals name="confirm_trash_body">
         <item quantity="one">%1$d файл: %2$s.</item>
         <item quantity="few">%1$d файла: %2$s.</item>
         <item quantity="many">%1$d файлов: %2$s.</item>
         <item quantity="other">%1$d файла: %2$s.</item>
     </plurals>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <plurals name="confirm_see_files">
         <item quantity="one">Показать все файлы (%1$d)</item>
         <item quantity="few">Показать все файлы (%1$d)</item>
         <item quantity="many">Показать все файлы (%1$d)</item>
         <item quantity="other">Показать все файлы (%1$d)</item>
     </plurals>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <plurals name="home_scan_files_count">
         <item quantity="one">%1$d файл</item>
         <item quantity="few">%1$d файла</item>
         <item quantity="many">%1$d файлов</item>
         <item quantity="other">%1$d файла</item>
     </plurals>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="tool_app_cache">Кеш приложений</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="settings_status_on">Вкл.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="settings_status_off">Выкл.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="settings_privacy_terms">Конфиденциальность и условия</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="settings_kept_row">Оставленные файлы</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="settings_excluded_row">Папки без рекомендаций</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="confirm_clean_title">Очистить %1$s?</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="confirm_split_permanent">%1$s кеша и временных файлов удаляется навсегда.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="app_manager_cache_line">кеш %1$s</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="disclosure_xiaomi_warning">Телефон покажет предупреждение и короткий обратный отсчёт. Для этого разрешения это нормально.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <plurals name="confirm_split_trash">
         <item quantity="one">%1$s уйдёт в корзину, восстановить можно в течение %2$d дня.</item>
         <item quantity="few">%1$s уйдёт в корзину, восстановить можно в течение %2$d дней.</item>
         <item quantity="many">%1$s уйдёт в корзину, восстановить можно в течение %2$d дней.</item>
         <item quantity="other">%1$s уйдёт в корзину, восстановить можно в течение %2$d дней.</item>
     </plurals>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <plurals name="scan_files_checking">
         <item quantity="one">Проверяется %1$d файл…</item>
         <item quantity="few">Проверяется %1$d файла…</item>
         <item quantity="many">Проверяется %1$d файлов…</item>
         <item quantity="other">Проверяется %1$d файлов…</item>
     </plurals>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <plurals name="premium_duplicate_copies">
         <item quantity="one">%1$d копия · %2$s</item>
         <item quantity="few">%1$d копии · %2$s</item>
         <item quantity="many">%1$d копий · %2$s</item>
         <item quantity="other">%1$d копий · %2$s</item>
     </plurals>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="plan_suggest_title">Мой выбор: скорее всего, это вам не нужно</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="plan_suggest_action">Переместить %1$s в корзину</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="plan_suggest_see">Показать файлы</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="plan_ask_title">Об этих я спрошу вас</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="tool_select_suggested">Выбрать рекомендованные</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="tool_other_header">Другие файлы · %1$d</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="tool_total_note">из %1$s</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="tool_no_suggestion">Здесь нечего советовать удалить.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="trash_empty_hint">Удалённое хранится здесь 7 дней.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="tool_storage">Хранилище</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="result_cache_cleared">кеша очищено</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <plurals name="tool_suggest_header">
         <item quantity="one">Мой выбор · %1$d файл · %2$s</item>
         <item quantity="few">Мой выбор · %1$d файла · %2$s</item>
         <item quantity="many">Мой выбор · %1$d файлов · %2$s</item>
         <item quantity="other">Мой выбор · %1$d файлов · %2$s</item>
     </plurals>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <plurals name="plan_camera_videos">
         <item quantity="one">%1$d видео · с камеры</item>
         <item quantity="few">%1$d видео · с камеры</item>
         <item quantity="many">%1$d видео · с камеры</item>
         <item quantity="other">%1$d видео · с камеры</item>
     </plurals>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <plurals name="plan_camera_files">
         <item quantity="one">%1$d файл · с камеры</item>
         <item quantity="few">%1$d файла · с камеры</item>
         <item quantity="many">%1$d файлов · с камеры</item>
         <item quantity="other">%1$d файлов · с камеры</item>
     </plurals>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="plan_group_download_media">Видео и фото в «Загрузках»</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="verify_select_progress">Проверка… %1$d%%</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="verify_not_a_copy">Не копия</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="verify_not_verified">Не проверено</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="verify_none_exact">Ни один из них не является точной копией.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="tools_row_large_sub">Самые большие файлы на телефоне</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="tools_row_downloads_sub">Старые загрузки и установщики</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="tools_row_whatsapp_sub">Фото, видео и голосовые</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="tools_row_duplicates_sub">Один файл, сохранённый дважды</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="tools_row_apps_sub">Неиспользуемые приложения и кеш</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="tools_row_storage_sub">Что занимает место</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="tools_storage_full">%1$s занято</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <plurals name="confirm_camera_files">
         <item quantity="one">%1$d файл с камеры</item>
         <item quantity="few">%1$d файла с камеры</item>
         <item quantity="many">%1$d файлов с камеры</item>
         <item quantity="other">%1$d файлов с камеры</item>
     </plurals>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <plurals name="tools_apps_unused">
         <item quantity="one">%1$d не используется</item>
         <item quantity="few">%1$d не используются</item>
         <item quantity="many">%1$d не используются</item>
         <item quantity="other">%1$d не используются</item>
     </plurals>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <plurals name="result_files_moved">
         <item quantity="one">%1$d файл перемещён</item>
         <item quantity="few">%1$d файла перемещены</item>
         <item quantity="many">%1$d файлов перемещено</item>
         <item quantity="other">%1$d файлов перемещено</item>
     </plurals>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="plan_apps_title">Больше всего места занимают приложения</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="plan_app_data_heavy">В основном данные · Открыть настройки хранилища</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="plan_app_big">Открыть настройки хранилища</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="plan_apps_note">Я не могу удалять внутри других приложений. Открою нужный экран.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="plan_apps_need_access">Посмотреть, какие приложения занимают больше всего места</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="home_apps_line">Приложения занимают ещё %1$s. Посмотрите, что можно сделать.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="result_free_now_bytes">Освободить %1$s сейчас</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="result_freed">освобождено</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="result_free_space_change">Свободно: %1$s → %2$s</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="home_trash_chip">Корзина: %1$s · Очистить</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <plurals name="plan_app_unused">
         <item quantity="one">Не открывалось %1$d день · Удалить</item>
         <item quantity="few">Не открывалось %1$d дня · Удалить</item>
         <item quantity="many">Не открывалось %1$d дней · Удалить</item>
         <item quantity="other">Не открывалось %1$d дней · Удалить</item>
     </plurals>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <plurals name="verify_selected_exact">
         <item quantity="one">Выбрана %1$d точная копия</item>
         <item quantity="few">Выбрано %1$d точные копии</item>
@@ -873,349 +749,204 @@
         <item quantity="other">Выбрано %1$d точных копий</item>
     </plurals>
     <string name="pro_title">Smart Cleaner Pro</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="pro_loading">Загрузка тарифов…</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="pro_coming_soon_title">Скоро</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="pro_coming_soon_body">Тарифы Pro пока недоступны. Всё в приложении работает как раньше.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="pro_active_title">Pro включён</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="pro_pending">Покупка ожидает оплаты. Pro включится, когда Google Play её завершит.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="pro_plan_yearly">%s / год</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="pro_plan_week">%s / 1 неделя</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="pro_plan_week_detail">Предоплата. Заканчивается сам, не продлевается.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="pro_plan_lifetime">%s один раз</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="pro_plan_lifetime_detail">Один платёж. Без продления.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="pro_buy_yearly">Начать за %s в год</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="pro_buy_week">1 неделя за %s · без продления</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="pro_buy_lifetime">Оплатить %s один раз</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="pro_restore">Восстановить покупки</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="pro_manage">Управлять подпиской</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="pro_message_activated">Pro включён. Спасибо!</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="pro_message_pending">Покупка ожидает. Pro включится после оплаты.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="pro_message_restored">Покупки восстановлены. Pro включён.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="pro_message_nothing_to_restore">Покупка Pro в этом аккаунте Google не найдена.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="pro_message_failed">Не удалось завершить покупку. Попробуйте ещё раз.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="pro_message_unavailable">Оплата через Google Play сейчас недоступна.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <plurals name="pro_buy_trial">
         <item quantity="one">Попробовать %1$d день, затем %2$s/год</item>
         <item quantity="few">Попробовать %1$d дня, затем %2$s/год</item>
         <item quantity="many">Попробовать %1$d дней, затем %2$s/год</item>
         <item quantity="other">Попробовать %1$d дней, затем %2$s/год</item>
     </plurals>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="pro_message_restore_failed">Не удалось проверить покупки. Попробуйте ещё раз.</string>
     <string name="pro_badge">PRO</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="home_plan_sub_ready">могу освободить. Первые %s готовы:</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="pro_card_title">Ещё %s с Pro</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="pro_card_title_about">Ещё около %s с Pro</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="pro_value_about">около %s</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="pro_card_see">Посмотреть Pro</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="pro_fill_now">СЕЙЧАС</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="pro_fill_with_pro">С PRO</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="pro_fill_full">занято %s</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="pro_fill_note">Измерено на этом телефоне.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="pro_fill_note_estimate">Измерено на этом телефоне. Выигрыш на видео приблизительный.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="paywall_close">Закрыть</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="paywall_title">Освободить ещё %s</string>
-    <!-- [ÇEVİRİ GEREKLİ] paywall_title_one_tap -->
     <string name="paywall_title_one_tap">Освободить %s одним касанием</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="paywall_title_unknown">Освобождайте место быстрее</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="paywall_sub">Измерено на этом телефоне. Ваши фото никуда не уходят.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="paywall_chip_undo">Отмена 7 дней</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="paywall_chip_on_phone">Остаётся на телефоне</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="paywall_chip_cancel">Отмена в любое время</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="paywall_plan_yearly">НА ГОД</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="paywall_plan_week">ПРОПУСК НА 1 НЕДЕЛЮ</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="paywall_plan_lifetime">НАВСЕГДА</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="pro_plan_yearly_renews">%s в год. Продлевается автоматически.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="paywall_weekly_equivalent">около %s в неделю</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="paywall_first_charge">Сегодня без оплаты. Первый платёж %s.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="paywall_legal">Отмена в любое время в Google Play &gt; Подписки. Базовая очистка работает без подписки.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="honest_title">Сейчас Pro вам не нужен.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="honest_body">Pro освободил бы на этом телефоне всего %s. Не буду тратить ваши деньги зря.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="honest_body_zero">Сейчас Pro ничего дополнительно не освободит на этом телефоне; первая большая очистка — за наш счёт. Не буду тратить ваши деньги зря.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="honest_ok">Хорошо</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="honest_see_plans">Всё равно посмотреть тарифы</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="limit_header">СЕГОДНЯ %1$d / %2$d РЕШЕНИЙ</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="limit_title">На сегодня всё. Вы отметили %s.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="limit_title_none">На сегодня всё.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="limit_clear">Очистить %s</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="limit_pro">Продолжить без ограничений</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="limit_tomorrow">Продолжу завтра</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="pro_owned_yearly">Годовой тариф</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="pro_owned_week">Пропуск на 1 неделю</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="pro_owned_lifetime">Навсегда</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="pro_owned_not_renewing">Подписка · не продлевается</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="pro_month_label">В ЭТОМ МЕСЯЦЕ С PRO</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="pro_month_cleared">Освобождено %s</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="pro_month_none">В этом месяце вы ничего не освободили с Pro.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="pro_add_time">Добавить неделю · %s</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="pro_on_cancel_note">Отменить можно в любой момент в Google Play &gt; Подписки. Pro работает до конца периода.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="plan_tier_now_title">Готово к очистке</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="plan_tier_now_body">Остатки приложений, старые APK, точные копии.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="plan_tier_now_action">Очистить</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="plan_tier_pick_title">Мой выбор</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="plan_tier_pick_locked">Первая большая очистка была за наш счёт. Очистка одним касанием — в Pro; выбирать файлы самому можно всегда.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="plan_tier_pick_by_hand">Выбрать по одному</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="plan_tier_pick_one_tap">Очистить одним касанием</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="plan_ask_one_by_one">Показать по одному</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <plurals name="pro_gain_pick">
         <item quantity="one">%d файл из моих советов, одно касание</item>
         <item quantity="few">%d файла из моих советов, одно касание</item>
         <item quantity="many">%d файлов из моих советов, одно касание</item>
         <item quantity="other">%d файлов из моих советов, одно касание</item>
     </plurals>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <plurals name="pro_gain_video">
         <item quantity="one">%d большое видео сжимается</item>
         <item quantity="few">%d больших видео сжимаются</item>
         <item quantity="many">%d больших видео сжимаются</item>
         <item quantity="other">%d больших видео сжимаются</item>
     </plurals>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <plurals name="pro_card_try">
         <item quantity="one">Попробовать Pro %d день</item>
         <item quantity="few">Попробовать Pro %d дня</item>
         <item quantity="many">Попробовать Pro %d дней</item>
         <item quantity="other">Попробовать Pro %d дней</item>
     </plurals>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <plurals name="paywall_photos">
         <item quantity="one">Место примерно для %,d фото.</item>
         <item quantity="few">Место примерно для %,d фото.</item>
         <item quantity="many">Место примерно для %,d фото.</item>
         <item quantity="other">Место примерно для %,d фото.</item>
     </plurals>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <plurals name="pro_plan_yearly_trial_renews">
         <item quantity="one">Пробный период %1$d день, затем %2$s в год. Продлевается автоматически.</item>
         <item quantity="few">Пробный период %1$d дня, затем %2$s в год. Продлевается автоматически.</item>
         <item quantity="many">Пробный период %1$d дней, затем %2$s в год. Продлевается автоматически.</item>
         <item quantity="other">Пробный период %1$d дней, затем %2$s в год. Продлевается автоматически.</item>
     </plurals>
-    <!-- [ÇEVİRİ GEREKLİ] -->
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <plurals name="limit_body">
         <item quantity="one">Без Pro можно решать по %d файлу в день. Счётчик обнулится завтра; ручная очистка в Инструментах доступна всегда.</item>
         <item quantity="few">Без Pro можно решать по %d файлам в день. Счётчик обнулится завтра; ручная очистка в Инструментах доступна всегда.</item>
         <item quantity="many">Без Pro можно решать по %d файлам в день. Счётчик обнулится завтра; ручная очистка в Инструментах доступна всегда.</item>
         <item quantity="other">Без Pro можно решать по %d файлам в день. Счётчик обнулится завтра; ручная очистка в Инструментах доступна всегда.</item>
     </plurals>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <plurals name="plan_ask_daily">
         <item quantity="one">%d решение сегодня; без ограничений с Pro</item>
         <item quantity="few">%d решения сегодня; без ограничений с Pro</item>
         <item quantity="many">%d решений сегодня; без ограничений с Pro</item>
         <item quantity="other">%d решений сегодня; без ограничений с Pro</item>
     </plurals>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_channel_storage">Уведомления о заполнении памяти</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_channel_weekly">Сводка за неделю</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_channel_growth">Быстрый рост</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_notif_full_title">Память заполнена на %1$s</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_notif_full_body">Осталось %1$s. Посмотрим, что занимает место?</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_notif_weekly_title">За неделю накопилось %1$s</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_notif_weekly_body">Больше всего выросло: %1$s +%2$s.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_notif_whatsapp_title">WhatsApp вырос на %1$s за неделю</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_notif_whatsapp_body">Могу показать по очереди.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_notif_videos_body">Могу освободить около %1$s без удаления.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_kind_videos">Видео</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_kind_whatsapp">WhatsApp</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_kind_photos">Фото</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_kind_other">Другое</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_screen_title">Дозорный</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_settings_row">Дозорный памяти</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_intro_label">ДОЗОРНЫЙ ПАМЯТИ</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_intro_title">Предупрежу, пока телефон не заполнился.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
-    <string name="watch_intro_point_look">Смотрю регулярно. Батарею не тратит.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
-    <string name="watch_intro_point_measure">Измеряю, что накапливается, и говорю тебе.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
+    <string name="watch_intro_point_look">Смотрю регулярно. Батарею почти не трачу.</string>
+    <string name="watch_intro_point_measure">Измеряю, что накапливается, и сообщаю вам.</string>
     <string name="watch_intro_point_never">Никогда ничего не удаляю сам.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_turn_on">Включить дозорного</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_turn_off">Выключить дозорного</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
-    <string name="watch_intro_note">Я попрошу разрешение на уведомления. Не больше 1 в день; тишина с 21:00 до 09:00. Если откажешь, покажу это на главном экране.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
-    <string name="watch_hibernation_title">Не давай дозорному уснуть</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
+    <string name="watch_intro_note">Я попрошу разрешение на уведомления. Не больше 1 в день; тишина с 21:00 до 09:00. Если откажете, покажу это на главном экране.</string>
+    <string name="watch_hibernation_title">Не дайте дозорному уснуть</string>
     <string name="watch_hibernation_body">Если долго меня не открывать, Android приостановит меня. Это можно отключить, чтобы дозорный работал.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_open_setting">Открыть настройку</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_title_on">Дозорный включён</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_title_off">Дозорный выключен</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_last_check">Последняя проверка %1$s · заполнено %2$s</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_time_today">сегодня %s</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_time_yesterday">вчера %s</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_no_check">Ещё не проверял</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
-    <string name="watch_stale_fix">Проверь настройки батареи и фоновой работы</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
+    <string name="watch_stale_fix">Проверьте настройки батареи и фоновой работы</string>
     <string name="watch_week_label">ЗА НЕДЕЛЮ</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_home_label">ДОЗОРНЫЙ · ЗА НЕДЕЛЮ</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_week_added">Накопилось %s</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_week_freed">За неделю освободилось: %s</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_week_pending">Покажу, когда пройдёт первая неделя.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_breakdown_pro">Посмотреть, что накопилось</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_toggle_threshold">Предупредить до заполнения</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_toggle_threshold_sub">При %1$s и %2$s.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_toggle_weekly">Сводка за неделю</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_toggle_weekly_sub">Что накопилось и сколько можно освободить.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_toggle_whatsapp">Если WhatsApp быстро растёт</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_toggle_whatsapp_sub">Если за неделю больше %s.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_toggle_videos">Новые большие видео</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_notifications_off">Включить уведомления</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_notifications_off_sub">А пока показываю на главном экране.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_hibernation_row">Android может меня приостановить</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_footer">Не больше 1 уведомления в день. Ничего не удаляю сам — всегда спрашиваю.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_home_line">Дозорный включён · проверка %s</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_home_see_new">Посмотреть новое</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_home_details">Подробнее</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_promo_title">Предупредить, пока не заполнилось?</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_promo_open">Подробнее</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <plurals name="watch_notif_videos_title">
         <item quantity="one">%1$d новое большое видео</item>
         <item quantity="few">%1$d новых больших видео</item>
         <item quantity="many">%1$d новых больших видео</item>
         <item quantity="other">%1$d новых больших видео</item>
     </plurals>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <plurals name="watch_stale">
         <item quantity="one">Дозорный не мог проверить %1$d день</item>
         <item quantity="few">Дозорный не мог проверить %1$d дня</item>
         <item quantity="many">Дозорный не мог проверить %1$d дней</item>
         <item quantity="other">Дозорный не мог проверить %1$d дня</item>
     </plurals>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <plurals name="watch_week_days">
         <item quantity="one">за последний %1$d день</item>
         <item quantity="few">за последние %1$d дня</item>
         <item quantity="many">за последние %1$d дней</item>
         <item quantity="other">за последние %1$d дня</item>
     </plurals>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <plurals name="watch_pro_sent">
         <item quantity="one">Дозорный предупредил %1$d раз в этом месяце</item>
         <item quantity="few">Дозорный предупредил %1$d раза в этом месяце</item>
@@ -1224,7 +955,6 @@
     </plurals>
 
     <!-- Faz 3A-2 Video shrinking -->
-    <!-- [ÇEVİRİ GEREKLİ] Faz 3A-2 video shrinking: draft translation, needs a native review -->
     <string name="video_title">Сжать видео</string>
     <string name="video_tools_detail">Место без удаления</string>
     <string name="video_y7_card">Около %1$s без удаления</string>
@@ -1330,7 +1060,6 @@
     </plurals>
 
     <!-- Faz 3B-1 Similar photos -->
-    <!-- [ÇEVİRİ GEREKLİ] Faz 3B-1 Similar photos: draft translation, needs a native review -->
     <string name="similar_title">Похожие фото</string>
     <string name="similar_tools_detail">Лучшее из каждой группы остаётся</string>
     <string name="similar_looking">Смотрю ваши фото…</string>
@@ -1420,7 +1149,6 @@
     </plurals>
 
     <!-- Faz 3B-2 Bad shots and photo types -->
-    <!-- [ÇEVİRİ GEREKLİ] Faz 3B-2 Bad shots and photo types: draft translation, needs a native review -->
     <string name="review_position">%1$d / %2$d фото</string>
     <string name="review_keep">Оставить</string>
     <string name="review_trash">В корзину</string>
@@ -1465,7 +1193,6 @@
     </plurals>
 
     <!-- Faz 3C Personal Plan -->
-    <!-- [ÇEVİRİ GEREKLİ] Faz 3C Personal Plan: draft translation, needs a native review -->
     <string name="plan_title">Личный план</string>
     <string name="plan_tools_sub">Самый безболезненный порядок к цели</string>
     <string name="plan_question">Сколько места нужно?</string>
@@ -1542,7 +1269,6 @@
     </plurals>
 
     <!-- Sales optimization -->
-    <!-- [ÇEVİRİ GEREKLİ] Sales optimization: draft translation, needs a native review -->
     <string name="paywall_other_option">Другой вариант: разовая оплата</string>
     <string name="offer_label">ОДИН РАЗ</string>
     <string name="offer_title">Первый год %1$s. Затем %2$s в год.</string>
@@ -1553,15 +1279,12 @@
     <string name="trial_reminder_body">Если не хотите продолжать, отмените в Google Play > Подписки.</string>
     <string name="pro_total_cleared">Всего: %1$s</string>
     <!-- Faz 3C -->
-    <!-- [ÇEVİRİ GEREKLİ] Faz 3C: draft translation, needs a native review -->
     <string name="plan_nothing_yet">Пока не нашёл, что освободить. Сначала проверьте телефон.</string>
 
     <!-- Faz 3A-2 -->
-    <!-- [ÇEVİRİ GEREKLİ] Faz 3A-2: draft translation, needs a native review -->
     <string name="video_progress_note_screen">Не закрывайте этот экран: при выходе из приложения работа остановится, готовые копии останутся. Я также остановлюсь, если телефон нагреется или заряд будет низким.</string>
 
     <!-- Faz 3A-1 -->
-    <!-- [ÇEVİRİ GEREKLİ] Faz 3A-1: draft translation, needs a native review -->
     <string name="watch_kind_decreased">на %s меньше</string>
 
     <!-- Faz 4 -->

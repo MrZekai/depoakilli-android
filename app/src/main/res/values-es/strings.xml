@@ -18,7 +18,6 @@
     <string name="cache_own_app_subtitle">%1$s se pueden eliminar de forma directa y segura</string>
     <string name="scan_focus_smart">Resultado de limpieza inteligente</string>
     <string name="scan_focus_junk">Limpiador de basura</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="scan_focus_duplicates">Duplicados</string>
     <string name="scan_focus_large">Archivos grandes</string>
     <string name="language_settings">Idioma de la app</string>
@@ -27,7 +26,6 @@
     <string name="message_cache_already_empty">La caché de la app ya está vacía.</string>
     <string name="message_whatsapp_scan_failed">El análisis de WhatsApp no pudo completarse. Vuelve a conectar la carpeta de contenido multimedia e inténtalo de nuevo.</string>
     <string name="message_screen_unavailable">Esta pantalla no se pudo abrir en tu dispositivo.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="category_duplicates">Duplicados</string>
     <string name="category_duplicates_description">Copias innecesarias con contenido idéntico</string>
     <string name="category_screenshots">Capturas de pantalla</string>
@@ -221,7 +219,6 @@
     <string name="storage_review_limit_note">Una categoría muy grande alcanzó el límite de seguridad de visualización. Refina la carpeta o vuelve a ejecutar el análisis después de limpiar.</string>
     <string name="whatsapp_scanning_short">Análisis inteligente de contenido multimedia</string>
     <string name="whatsapp_local_processing_note">El contenido multimedia se analiza en este dispositivo.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="whatsapp_total_media">Multimedia de WhatsApp</string>
     <string name="whatsapp_filter_incoming">Recibido</string>
     <string name="whatsapp_filter_sent">Enviado</string>
@@ -231,9 +228,7 @@
     <string name="whatsapp_group_documents_more">Documentos y más</string>
     <string name="whatsapp_view_all">Ver todo</string>
     <string name="whatsapp_card_hint">Toca un archivo para previsualizarlo • marca la casilla para añadirlo a la limpieza</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="whatsapp_sort_largest">Más grandes</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="whatsapp_sort_newest">Más nuevos</string>
     <string name="whatsapp_no_files_for_filter">Ningún archivo coincide con este filtro.</string>
     <string name="whatsapp_preview_title">Vista previa</string>
@@ -244,11 +239,8 @@
     <string name="whatsapp_audio_preview_error">Este archivo de audio no se pudo reproducir en este dispositivo.</string>
     <string name="premium_tool_nothing_found">Nada para revisar</string>
     <string name="premium_tool_nothing_found_detail">No se encontraron archivos coincidentes en el almacenamiento compartido accesible.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="premium_sort_largest">Más grandes</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="premium_sort_newest">Más nuevos</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="premium_sort_selected">Elegidos</string>
     <string name="premium_duplicates_subtitle">Las coincidencias exactas de contenido se agrupan para que puedas conservar el original y eliminar solo las copias adicionales.</string>
     <string name="premium_large_subtitle">Revisa los archivos que más almacenamiento ocupan antes de decidir qué se debe eliminar.</string>
@@ -257,7 +249,6 @@
     <string name="premium_junk_subtitle">Revisa archivos temporales y miniaturas fuera de Descargas. Los restos de descargas permanecen en Descargas.</string>
     <string name="premium_downloads_subtitle">Revisa descargas antiguas y restos de descargas incompletas sin seleccionar automáticamente archivos personales.</string>
     <string name="premium_deep_subtitle">Revisión amplia en un solo paso de las principales categorías de almacenamiento. Los archivos personales de menor confianza permanecen solo para revisión.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="premium_duplicates_original_safe">Los originales nunca se seleccionan.</string>
     <string name="premium_duplicate_unknown_original">original protegido</string>
     <string name="premium_apk_installer_note">Eliminar un APK aquí solo elimina el archivo instalador. No desinstala la app ya instalada en tu teléfono.</string>
@@ -333,7 +324,6 @@
     <string name="permissions_manage_android">Gestionar en Android</string>
     <string name="permissions_on_device_badge">EN EL DISPOSITIVO</string>
     <string name="permissions_privacy_policy_title">Política de privacidad</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="permissions_privacy_policy_subtitle">Consulta cómo se gestionan los archivos, los permisos y el procesamiento en el dispositivo.</string>
     <string name="storage_change_title">Cambio de almacenamiento</string>
     <string name="storage_change_hero_label">¿QUÉ CAMBIÓ?</string>
@@ -369,7 +359,6 @@
     <string name="tools_storage_change_subtitle">Consulta los aumentos y disminuciones de almacenamiento medidos entre dos análisis reales</string>
     <string name="storage_analyzer_scanning_subtitle">Clasificando los archivos del almacenamiento compartido accesible por tipo…</string>
     <string name="storage_analyzer_empty_subtitle">Consulta cuánto espacio usan las imágenes, videos, audio, documentos, comprimidos, APKs y otros archivos accesibles.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="storage_analyzer_indexed_label">Archivos revisados</string>
     <string name="storage_analyzer_indexed_summary">Archivos indexados: %1$d • Espacio libre: %2$s</string>
     <string name="storage_analyzer_types_title">Tipos de archivo</string>
@@ -395,16 +384,13 @@
     <string name="feedback_open_email">Abrir app de correo</string>
     <string name="feedback_address_copied">Dirección copiada</string>
     <string name="plan_group_apk_installed">Instaladores de apps que ya tienes</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="plan_group_duplicate_safe">Duplicados</string>
     <string name="plan_group_thumbnails">Caché de vistas previas</string>
     <string name="plan_group_temp_files">Archivos temporales sobrantes</string>
     <string name="plan_group_partial_downloads">Descargas sin terminar</string>
     <string name="plan_group_apk_old_version">Versiones antiguas de instaladores</string>
     <string name="plan_group_apk_other">Otros instaladores</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="plan_group_duplicate_personal">Duplicados</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="plan_group_duplicate_unverified">Posibles duplicados</string>
     <string name="plan_group_large_video">Videos antiguos grandes</string>
     <string name="plan_group_screen_recording">Grabaciones de pantalla</string>
@@ -481,16 +467,12 @@
         <item quantity="one">Marcados: %1$d · %2$s</item>
         <item quantity="other">Marcados: %1$d · %2$s</item>
     </plurals>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="deep_check_action">Verificar</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="deep_check_running">Revisando posibles duplicados…</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <plurals name="deep_check_row">
         <item quantity="one">Archivos grandes que parecen idénticos: %1$d · hasta %2$s. Toca Verificar para comprobarlos.</item>
         <item quantity="other">Archivos grandes que parecen idénticos: %1$d · hasta %2$s. Toca Verificar para comprobarlos.</item>
     </plurals>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <plurals name="trash_full_body">
         <item quantity="one">No se pudieron mover a la papelera (archivos: %1$d); puede que el almacenamiento esté lleno. ¿Eliminarlos de forma permanente? No se puede deshacer.</item>
         <item quantity="other">No se pudieron mover a la papelera (archivos: %1$d); puede que el almacenamiento esté lleno. ¿Eliminarlos de forma permanente? No se puede deshacer.</item>
@@ -502,7 +484,7 @@
         <item quantity="one">Este dispositivo no permite que Smart Cleaner cree su carpeta de Papelera, así que %1$d archivo no se puede guardar para deshacer. ¿Eliminarlo de forma permanente? No se puede deshacer.</item>
         <item quantity="other">Este dispositivo no permite que Smart Cleaner cree su carpeta de Papelera, así que %1$d archivos no se pueden guardar para deshacer. ¿Eliminarlos de forma permanente? No se puede deshacer.</item>
     </plurals>
-    <string name="plan_group_whatsapp_old_video">Vídeos antiguos de WhatsApp</string>
+    <string name="plan_group_whatsapp_old_video">Videos antiguos de WhatsApp</string>
     <string name="plan_group_whatsapp_old_image">Fotos antiguas de WhatsApp</string>
     <string name="plan_group_whatsapp_old_audio">Audios antiguos de WhatsApp</string>
     <string name="plan_group_whatsapp_document">Documentos de WhatsApp</string>
@@ -510,12 +492,12 @@
         <item quantity="one">Tiene %1$d día. Si lo eliminas, no se abrirá en el chat.</item>
         <item quantity="other">Tiene %1$d días. Si lo eliminas, no se abrirá en el chat.</item>
     </plurals>
-    <string name="plan_group_old_video">Vídeos antiguos</string>
+    <string name="plan_group_old_video">Videos antiguos</string>
     <string name="plan_group_system_trash">Ya en la papelera de Android</string>
     <string name="reason_system_trash">Lo eliminaste en Galería o Archivos. Android lo borra tras unos 30 días; eliminarlo aquí libera el espacio ahora.</string>
     <string name="plan_group_raw_copy">Copias RAW de fotos</string>
     <string name="reason_raw_copy">También tienes esta foto como %1$s en la misma carpeta. El archivo RAW solo hace falta para edición avanzada.</string>
-    <string name="plan_group_other_app_media">Fotos y vídeos guardados por otras apps</string>
+    <string name="plan_group_other_app_media">Fotos y videos guardados por otras apps</string>
     <plurals name="reason_other_app_media">
         <item quantity="one">Guardado por otra app hace %1$d día. Esa app puede mostrarlo como no disponible si lo eliminas.</item>
         <item quantity="other">Guardado por otra app hace %1$d días. Esa app puede mostrarlo como no disponible si lo eliminas.</item>
@@ -537,586 +519,336 @@
     <string name="message_folder_excluded">No se sugerirán archivos de %1$s.</string>
     <string name="message_excluded_folders_full">Puedes excluir hasta 50 carpetas. Quita una en Ajustes primero.</string>
     <string name="plan_kept_hidden">Archivos conservados ocultos en este plan: %1$d</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="home_first_label">Tu teléfono está</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="home_first_sub">lleno · %1$s libres</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="home_cta_make_room">LIBERAR ESPACIO</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="home_cta_hint_find">déjame ver cuánto</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="home_trust_line">Sin cuenta. Sin suscripción. Nada sale de tu teléfono.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="home_plan_label">Hasta</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="home_plan_sub">que puedes liberar</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="home_cta_clean">LIMPIAR</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="home_cta_hint_tap">un toque</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="home_plan_split">%1$s de basura se limpia ahora mismo. Por los otros %2$s te pregunto.</string>
     <string name="home_plan_all_now">%1$s de basura se limpia ahora mismo.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="home_scan_label">Encontrado hasta ahora</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="home_scan_now">Revisando %1$s…</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="home_hard_title">Lo fácil ya está. Esto es lo que ocupa espacio:</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
-    <string name="home_hard_sub">Tu teléfono sigue al %1$d%%.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
+    <string name="home_hard_sub">Tu teléfono sigue un %1$d %% lleno.</string>
     <string name="home_tidy_title">Ahora no hay nada que valga la pena borrar.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="home_check_again">Revisar de nuevo</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="disclosure_title_v2">Para liberar espacio necesito acceso al almacenamiento</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="disclosure_promise_1">Tus archivos nunca se suben</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="disclosure_promise_2">Sin cuenta ni registro</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="disclosure_promise_3">Nada se borra sin tu OK</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="disclosure_note_v2">Luego Android pedirá “Acceso a todos los archivos”. Solo se usa para encontrar archivos grandes, viejos y duplicados.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="action_continue">Continuar</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="action_not_now">Ahora no</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="confirm_trash_title">¿Mover %1$s a la papelera?</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="confirm_yes_clean">Sí, limpiar</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="confirm_permanent_flag">No se puede deshacer</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="confirm_permanent_title">¿Borrar %1$s para siempre?</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="confirm_permanent_action">Borrar para siempre</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="plan_found_title">más que puedo liberar. Esto encontré:</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="swipe_title">¿Lo conservas?</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="swipe_undo_last">Deshacer la última</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="swipe_selected_note">%1$s elegidos · confirmas al final</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="swipe_list">Lista</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="result_moved_to_trash">movido a la papelera</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="result_space_note">El espacio se libera al vaciar la papelera: sola en 7 días, o ahora.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="result_done">Listo</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="trash_waiting">esperando en la papelera</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="trash_note_v2">Este espacio no se libera hasta vaciar la papelera. Los archivos se pueden restaurar durante 7 días.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="trash_restore_all">Restaurar todo</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="trash_empty_v2">Vaciar la papelera y liberar %1$s</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="tool_move_to_trash">Mover a la papelera</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="home_review_rest">Ver qué más encontré</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="home_hard_photos">Fotos y videos</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="home_hard_apps">Apps</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="result_freed_for_good">%1$s liberados</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="confirm_permanent_body">Estos archivos no pueden ir a la papelera, así que se borrarían de inmediato.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <plurals name="confirm_trash_body">
         <item quantity="one">%1$d archivo: %2$s.</item>
         <item quantity="other">%1$d archivos: %2$s.</item>
     </plurals>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <plurals name="confirm_see_files">
         <item quantity="one">Ver %1$d archivo</item>
         <item quantity="other">Ver los %1$d archivos</item>
     </plurals>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <plurals name="home_scan_files_count">
         <item quantity="one">%1$d archivo</item>
         <item quantity="other">%1$d archivos</item>
     </plurals>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="tool_app_cache">Caché de apps</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="settings_status_on">Activado</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="settings_status_off">Desactivado</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="settings_privacy_terms">Privacidad y términos</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="settings_kept_row">Archivos que conservé</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="settings_excluded_row">Carpetas sin sugerencias</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="confirm_clean_title">¿Limpiar %1$s?</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="confirm_split_permanent">%1$s de caché y archivos temporales se borra para siempre.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="app_manager_cache_line">caché %1$s</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="disclosure_xiaomi_warning">Tu teléfono mostrará una advertencia y una breve cuenta regresiva. Es normal para este permiso.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <plurals name="confirm_split_trash">
         <item quantity="one">%1$s va a la papelera. Puedes restaurarlo durante %2$d día.</item>
         <item quantity="other">%1$s va a la papelera. Puedes restaurarlo durante %2$d días.</item>
     </plurals>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <plurals name="scan_files_checking">
         <item quantity="one">Revisando %1$d archivo…</item>
         <item quantity="other">Revisando %1$d archivos…</item>
     </plurals>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <plurals name="premium_duplicate_copies">
         <item quantity="one">%1$d copia · %2$s</item>
         <item quantity="other">%1$d copias · %2$s</item>
     </plurals>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="plan_suggest_title">Mi recomendación: probablemente no los necesitas</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="plan_suggest_action">Mover %1$s a la papelera</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="plan_suggest_see">Ver archivos</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="plan_ask_title">Sobre estos te preguntaré</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="tool_select_suggested">Elegir mis recomendaciones</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="tool_other_header">Otros archivos · %1$d</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="tool_total_note">de %1$s</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="tool_no_suggestion">Aquí no hay nada que te recomiende borrar.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="trash_empty_hint">Lo que borras espera aquí 7 días.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="tool_storage">Almacenamiento</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="result_cache_cleared">de caché borrada</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <plurals name="tool_suggest_header">
         <item quantity="one">Mi recomendación · %1$d archivo · %2$s</item>
         <item quantity="other">Mi recomendación · %1$d archivos · %2$s</item>
     </plurals>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <plurals name="plan_camera_videos">
         <item quantity="one">%1$d video · de la cámara</item>
         <item quantity="other">%1$d videos · de la cámara</item>
     </plurals>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <plurals name="plan_camera_files">
         <item quantity="one">%1$d archivo · de la cámara</item>
         <item quantity="other">%1$d archivos · de la cámara</item>
     </plurals>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="plan_group_download_media">Videos y fotos en Descargas</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="verify_select_progress">Verificando… %1$d %%</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="verify_not_a_copy">No es una copia</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="verify_not_verified">Sin verificar</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="verify_none_exact">Ninguno es una copia exacta.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="tools_row_large_sub">Los archivos más grandes de tu teléfono</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="tools_row_downloads_sub">Descargas antiguas e instaladores</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="tools_row_whatsapp_sub">Fotos, videos y notas de voz</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="tools_row_duplicates_sub">El mismo archivo guardado dos veces</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="tools_row_apps_sub">Apps sin usar y caché</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="tools_row_storage_sub">Qué ocupa tu espacio</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="tools_storage_full">%1$s lleno</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <plurals name="confirm_camera_files">
         <item quantity="one">%1$d archivo de tu cámara</item>
         <item quantity="other">%1$d archivos de tu cámara</item>
     </plurals>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <plurals name="tools_apps_unused">
         <item quantity="one">%1$d sin usar</item>
         <item quantity="other">%1$d sin usar</item>
     </plurals>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <plurals name="result_files_moved">
         <item quantity="one">%1$d archivo movido</item>
         <item quantity="other">%1$d archivos movidos</item>
     </plurals>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="plan_apps_title">Las apps ocupan más espacio</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="plan_app_data_heavy">Sobre todo datos guardados · Abrir ajustes de almacenamiento</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="plan_app_big">Abrir ajustes de almacenamiento</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="plan_apps_note">No puedo borrar dentro de otras apps. Te llevo a la pantalla correcta.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="plan_apps_need_access">Mira qué apps ocupan más espacio</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="home_apps_line">Las apps ocupan %1$s más. Mira qué puedes hacer.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="result_free_now_bytes">Liberar %1$s ahora</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="result_freed">liberados</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="result_free_space_change">Espacio libre: %1$s → %2$s</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="home_trash_chip">Papelera: %1$s · Vaciar ahora</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <plurals name="plan_app_unused">
         <item quantity="one">Sin abrir hace %1$d día · Desinstalar</item>
         <item quantity="other">Sin abrir hace %1$d días · Desinstalar</item>
     </plurals>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <plurals name="verify_selected_exact">
         <item quantity="one">%1$d copia exacta seleccionada</item>
         <item quantity="other">%1$d copias exactas seleccionadas</item>
     </plurals>
     <string name="pro_title">Smart Cleaner Pro</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="pro_loading">Cargando planes…</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="pro_coming_soon_title">Próximamente</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="pro_coming_soon_body">Los planes Pro aún no están disponibles. Todo en la app sigue funcionando como antes.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="pro_active_title">Pro está activo</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="pro_pending">Tu compra está pendiente de pago. Pro se activará cuando Google Play la complete.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="pro_plan_yearly">%s / año</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="pro_plan_week">%s / 1 semana</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="pro_plan_week_detail">Prepago. Termina sola, no se renueva.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="pro_plan_lifetime">%s un solo pago</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="pro_plan_lifetime_detail">Un solo pago. Sin renovación.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="pro_buy_yearly">Empieza por %s al año</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="pro_buy_week">1 semana por %s · no se renueva</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="pro_buy_lifetime">Pagar %s una vez</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="pro_restore">Restaurar compras</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="pro_manage">Gestionar suscripción</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="pro_message_activated">Pro está activo. ¡Gracias!</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="pro_message_pending">Compra pendiente. Pro se activará al completarse el pago.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="pro_message_restored">Compras restauradas. Pro está activo.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="pro_message_nothing_to_restore">No se encontró ninguna compra de Pro en esta cuenta de Google.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="pro_message_failed">No se pudo completar la compra. Inténtalo de nuevo.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="pro_message_unavailable">La facturación de Google Play no está disponible ahora.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <plurals name="pro_buy_trial">
         <item quantity="one">Prueba %1$d día, luego %2$s/año</item>
         <item quantity="other">Prueba %1$d días, luego %2$s/año</item>
     </plurals>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="pro_message_restore_failed">No se pudieron comprobar las compras. Inténtalo de nuevo.</string>
     <string name="pro_badge">PRO</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="home_plan_sub_ready">puedo liberar. Los primeros %s están listos:</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="pro_card_title">%s más con Pro</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="pro_card_title_about">Unos %s más con Pro</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="pro_value_about">unos %s</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="pro_card_see">Ver Pro</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="pro_fill_now">AHORA</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="pro_fill_with_pro">CON PRO</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="pro_fill_full">%s lleno</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="pro_fill_note">Medido en este teléfono.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
-    <string name="pro_fill_note_estimate">Medido en este teléfono. El ahorro de vídeo es aproximado.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
+    <string name="pro_fill_note_estimate">Medido en este teléfono. El ahorro de video es aproximado.</string>
     <string name="paywall_close">Cerrar</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="paywall_title">Libera %s más</string>
-    <!-- [ÇEVİRİ GEREKLİ] paywall_title_one_tap -->
     <string name="paywall_title_one_tap">Libera %s con un toque</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="paywall_title_unknown">Libera espacio más rápido</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="paywall_sub">Medido en este teléfono. Tus fotos nunca salen de él.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="paywall_chip_undo">Deshacer 7 días</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="paywall_chip_on_phone">Se queda en tu teléfono</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="paywall_chip_cancel">Cancela cuando quieras</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="paywall_plan_yearly">ANUAL</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="paywall_plan_week">PASE DE 1 SEMANA</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="paywall_plan_lifetime">DE POR VIDA</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="pro_plan_yearly_renews">%s al año. Se renueva automáticamente.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="paywall_weekly_equivalent">unos %s a la semana</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="paywall_first_charge">Hoy no se cobra nada. Primer pago el %s.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="paywall_legal">Cancela cuando quieras en Google Play &gt; Suscripciones. La limpieza básica funciona sin suscripción.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="honest_title">Ahora mismo no necesitas Pro.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="honest_body">Pro solo liberaría %s más en este teléfono. No voy a malgastar tu dinero.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="honest_body_zero">Ahora Pro no liberaría nada extra en este teléfono; tu primera gran limpieza corre de nuestra cuenta. No voy a malgastar tu dinero.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
-    <string name="honest_ok">Vale</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
+    <string name="honest_ok">Aceptar</string>
     <string name="honest_see_plans">Ver los planes de todos modos</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="limit_header">HOY %1$d / %2$d DECISIONES</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="limit_title">Eso es todo por hoy. Marcaste %s.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="limit_title_none">Eso es todo por hoy.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="limit_clear">Liberar %s</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="limit_pro">Seguir sin límites</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="limit_tomorrow">Sigo mañana</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="pro_owned_yearly">Plan anual</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="pro_owned_week">Pase de 1 semana</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="pro_owned_lifetime">De por vida</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="pro_owned_not_renewing">Suscripción · no se renueva</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="pro_month_label">ESTE MES CON PRO</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="pro_month_cleared">Liberó %s</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="pro_month_none">Este mes no has liberado nada con Pro.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="pro_add_time">Añadir una semana · %s</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="pro_on_cancel_note">Puedes cancelar cuando quieras en Google Play &gt; Suscripciones. Pro sigue activo hasta el final del periodo.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="plan_tier_now_title">Listo para liberar</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="plan_tier_now_body">Restos de apps, APK antiguos, copias exactas.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="plan_tier_now_action">Limpiar</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="plan_tier_pick_title">Mi selección</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="plan_tier_pick_locked">Tu primera gran limpieza corrió de nuestra cuenta. La limpieza con un toque está en Pro; elegir archivos tú mismo siempre está abierto.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="plan_tier_pick_by_hand">Elegir uno a uno</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="plan_tier_pick_one_tap">Limpiar con un toque</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="plan_ask_one_by_one">Mostrar uno a uno</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <plurals name="pro_gain_pick">
         <item quantity="one">%d archivo de mi selección, un toque</item>
         <item quantity="other">%d archivos de mi selección, un toque</item>
     </plurals>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <plurals name="pro_gain_video">
-        <item quantity="one">%d vídeo grande se comprime</item>
-        <item quantity="other">%d vídeos grandes se comprimen</item>
+        <item quantity="one">%d video grande se reduce</item>
+        <item quantity="other">%d videos grandes se reducen</item>
     </plurals>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <plurals name="pro_card_try">
         <item quantity="one">Prueba Pro %d día</item>
         <item quantity="other">Prueba Pro %d días</item>
     </plurals>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <plurals name="paywall_photos">
-        <item quantity="one">Espacio para unas %,d foto.</item>
-        <item quantity="other">Espacio para unas %,d fotos.</item>
+        <item quantity="one">Espacio para aproximadamente %,d foto.</item>
+        <item quantity="other">Espacio para aproximadamente %,d fotos.</item>
     </plurals>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <plurals name="pro_plan_yearly_trial_renews">
         <item quantity="one">%1$d día de prueba, luego %2$s al año. Se renueva automáticamente.</item>
         <item quantity="other">%1$d días de prueba, luego %2$s al año. Se renueva automáticamente.</item>
     </plurals>
-    <!-- [ÇEVİRİ GEREKLİ] -->
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <plurals name="limit_body">
         <item quantity="one">Sin Pro decides sobre %d archivo al día. El contador se reinicia mañana; limpiar a mano en Herramientas siempre está abierto.</item>
         <item quantity="other">Sin Pro decides sobre %d archivos al día. El contador se reinicia mañana; limpiar a mano en Herramientas siempre está abierto.</item>
     </plurals>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <plurals name="plan_ask_daily">
         <item quantity="one">%d decisión hoy; ilimitadas con Pro</item>
         <item quantity="other">%d decisiones hoy; ilimitadas con Pro</item>
     </plurals>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_channel_storage">Avisos de almacenamiento lleno</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_channel_weekly">Resumen semanal</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_channel_growth">Crecimiento rápido</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_notif_full_title">El almacenamiento está al %1$s</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_notif_full_body">Quedan %1$s. ¿Vemos qué ocupa espacio?</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_notif_weekly_title">Esta semana se acumularon %1$s</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_notif_weekly_body">Lo que más creció: %1$s +%2$s.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_notif_whatsapp_title">WhatsApp creció %1$s esta semana</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_notif_whatsapp_body">Si quieres, te los muestro uno a uno.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_notif_videos_body">Puedo liberar unos %1$s sin borrar.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_kind_videos">Videos</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_kind_whatsapp">WhatsApp</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_kind_photos">Fotos</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_kind_other">Otros</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_screen_title">Vigilante</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_settings_row">Vigilante de almacenamiento</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_intro_label">VIGILANTE DE ALMACENAMIENTO</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
-    <string name="watch_intro_title">Te aviso antes de que el móvil se llene.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
+    <string name="watch_intro_title">Te aviso antes de que el teléfono se llene.</string>
     <string name="watch_intro_point_look">Miro con regularidad. Sin gastar batería.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_intro_point_measure">Mido lo que se acumula y te lo digo.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_intro_point_never">Nunca borro nada por mi cuenta.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_turn_on">Activar el vigilante</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_turn_off">Desactivar el vigilante</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_intro_note">Te pediré permiso para notificaciones. Como mucho 1 aviso al día; silencio de 21:00 a 09:00. Si dices que no, lo mostraré en la pantalla principal.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_hibernation_title">Que el vigilante no se duerma</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_hibernation_body">Si no me abres durante mucho tiempo, Android me pausa. Puedes desactivarlo para que el vigilante siga funcionando.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_open_setting">Abrir ajuste</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_title_on">Vigilante activo</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_title_off">Vigilante inactivo</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_last_check">Última revisión %1$s · %2$s lleno</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_time_today">hoy %s</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_time_yesterday">ayer %s</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_no_check">Aún no he revisado</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_stale_fix">Revisa los ajustes de batería y segundo plano</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_week_label">ESTA SEMANA</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_home_label">VIGILANTE · ESTA SEMANA</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_week_added">%s acumulados</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_week_freed">Espacio liberado esta semana: %s</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_week_pending">Lo mostraré cuando pase la primera semana.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_breakdown_pro">Ver qué se acumuló</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_toggle_threshold">Avísame antes de que se llene</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_toggle_threshold_sub">Al %1$s y al %2$s.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_toggle_weekly">Resumen semanal</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_toggle_weekly_sub">Qué se acumuló y cuánto se puede liberar.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_toggle_whatsapp">Si WhatsApp crece rápido</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_toggle_whatsapp_sub">Si supera %s en una semana.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
-    <string name="watch_toggle_videos">Vídeos grandes nuevos</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
-    <!-- [ÇEVİRİ GEREKLİ] -->
+    <string name="watch_toggle_videos">Videos grandes nuevos</string>
     <string name="watch_notifications_off">Activar notificaciones</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_notifications_off_sub">Mientras tanto lo muestro en la pantalla principal.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_hibernation_row">Android puede pausarme</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_footer">Como mucho 1 aviso al día. Nunca borro nada por mi cuenta; siempre te pregunto.</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_home_line">Vigilante activo · última revisión %s</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_home_see_new">Ver lo nuevo</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_home_details">Detalles</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_promo_title">¿Te aviso antes de que se llene?</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <string name="watch_promo_open">Cuéntame</string>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <plurals name="watch_notif_videos_title">
-        <item quantity="one">%1$d vídeo grande nuevo</item>
-        <item quantity="other">%1$d vídeos grandes nuevos</item>
+        <item quantity="one">%1$d video grande nuevo</item>
+        <item quantity="other">%1$d videos grandes nuevos</item>
     </plurals>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <plurals name="watch_stale">
-        <item quantity="one">El vigilante no pudo revisar en %1$d día</item>
-        <item quantity="other">El vigilante no pudo revisar en %1$d días</item>
+        <item quantity="one">El vigilante lleva %1$d día sin poder revisar</item>
+        <item quantity="other">El vigilante lleva %1$d días sin poder revisar</item>
     </plurals>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <plurals name="watch_week_days">
-        <item quantity="one">en el último %1$d día</item>
+        <item quantity="one">en %1$d día</item>
         <item quantity="other">en los últimos %1$d días</item>
     </plurals>
-    <!-- [ÇEVİRİ GEREKLİ] -->
     <plurals name="watch_pro_sent">
         <item quantity="one">El vigilante te avisó %1$d vez este mes</item>
         <item quantity="other">El vigilante te avisó %1$d veces este mes</item>
     </plurals>
 
     <!-- Faz 3A-2 Video shrinking -->
-    <!-- [ÇEVİRİ GEREKLİ] Faz 3A-2 video shrinking: draft translation, needs a native review -->
-    <string name="video_title">Reducir vídeos</string>
+    <string name="video_title">Reducir videos</string>
     <string name="video_tools_detail">Libera espacio sin borrar</string>
     <string name="video_y7_card">Unos %1$s sin borrar</string>
     <string name="video_head_label">Aproximadamente, sin borrar</string>
@@ -1126,9 +858,9 @@
     <string name="video_note_originals">Los originales se quedan hasta que veas el resultado y lo apruebes.</string>
     <string name="video_note_backup">Tu app de copia de fotos puede subir también el archivo nuevo.</string>
     <string name="video_try_one">Prueba uno sin coste</string>
-    <string name="video_looking">Revisando tus vídeos grandes…</string>
-    <string name="video_none_title">Ningún vídeo merece reducirse</string>
-    <string name="video_none_body">Miro vídeos de %1$s o más. Los tuyos ya son compactos o son de tipos que no toco (HDR, cámara lenta, 360°).</string>
+    <string name="video_looking">Revisando tus videos grandes…</string>
+    <string name="video_none_title">Ningún video merece reducirse</string>
+    <string name="video_none_body">Miro videos de %1$s o más. Los tuyos ya son compactos o son de tipos que no toco (HDR, cámara lenta, 360°).</string>
     <string name="video_no_room">No hay espacio libre suficiente para reducir con seguridad. Libera un poco antes; necesito %1$s libre.</string>
     <string name="video_low_battery">La batería está por debajo del 20 %. Conecta el cargador y empieza.</string>
     <string name="video_too_hot">El teléfono está caliente. Deja que se enfríe y vuelve a empezar.</string>
@@ -1154,7 +886,7 @@
     <string name="video_approve">Vale, quitar el original</string>
     <string name="video_keep_original">Conservar el original, borrar el reducido</string>
     <string name="video_compare_note">El original quitado espera 7 días en la papelera; puedes recuperarlo.</string>
-    <string name="video_result_title">ganados. Sin borrar ni un vídeo.</string>
+    <string name="video_result_title">ganados. Sin borrar ni un video.</string>
     <string name="video_result_what">QUÉ PASÓ</string>
     <string name="video_skip_low_gain">Poca ganancia</string>
     <string name="video_skip_failed">No se pudo reducir</string>
@@ -1166,7 +898,7 @@
     <string name="video_duration_hm">%1$d h %2$d min</string>
     <string name="video_duration_ms">%1$d min %2$d s</string>
     <string name="video_duration_s">%1$d s</string>
-    <string name="video_channel">Reducción de vídeos</string>
+    <string name="video_channel">Reducción de videos</string>
     <string name="video_notif_progress_title">Reduciendo %1$d / %2$d</string>
     <string name="video_notif_progress_body">%1$s menos hasta ahora</string>
     <string name="video_notif_done_body">Míralos y apruébalos. Los originales siguen en su sitio.</string>
@@ -1176,36 +908,35 @@
         <item quantity="other">%d copias reducidas esperan tu aprobación</item>
     </plurals>
     <plurals name="video_head_body">
-        <item quantity="one">Reduciré %d vídeo. La resolución no cambia.</item>
-        <item quantity="other">Reduciré %d vídeos. La resolución no cambia.</item>
+        <item quantity="one">Reduciré %d video. La resolución no cambia.</item>
+        <item quantity="other">Reduciré %d videos. La resolución no cambia.</item>
     </plurals>
     <plurals name="video_list_label">
         <item quantity="one">%1$d VÍDEO · %2$s</item>
         <item quantity="other">%1$d VÍDEOS · %2$s</item>
     </plurals>
     <plurals name="video_shrink_button">
-        <item quantity="one">Reducir %d vídeo</item>
-        <item quantity="other">Reducir %d vídeos</item>
+        <item quantity="one">Reducir %d video</item>
+        <item quantity="other">Reducir %d videos</item>
     </plurals>
     <plurals name="video_apply_rest">
-        <item quantity="one">Aplicar al otro %d vídeo</item>
-        <item quantity="other">Aplicar a los otros %d vídeos</item>
+        <item quantity="one">Aplicar al otro %d video</item>
+        <item quantity="other">Aplicar a los otros %d videos</item>
     </plurals>
     <plurals name="video_result_shrunk">
-        <item quantity="one">%d vídeo reducido</item>
-        <item quantity="other">%d vídeos reducidos</item>
+        <item quantity="one">%d video reducido</item>
+        <item quantity="other">%d videos reducidos</item>
     </plurals>
     <plurals name="video_result_skipped">
-        <item quantity="one">%d vídeo omitido</item>
-        <item quantity="other">%d vídeos omitidos</item>
+        <item quantity="one">%d video omitido</item>
+        <item quantity="other">%d videos omitidos</item>
     </plurals>
     <plurals name="video_notif_done_title">
-        <item quantity="one">%d vídeo reducido</item>
-        <item quantity="other">%d vídeos reducidos</item>
+        <item quantity="one">%d video reducido</item>
+        <item quantity="other">%d videos reducidos</item>
     </plurals>
 
     <!-- Faz 3B-1 Similar photos -->
-    <!-- [ÇEVİRİ GEREKLİ] Faz 3B-1 Similar photos: draft translation, needs a native review -->
     <string name="similar_title">Fotos parecidas</string>
     <string name="similar_tools_detail">Se queda la mejor de cada grupo</string>
     <string name="similar_looking">Revisando tus fotos…</string>
@@ -1285,7 +1016,6 @@
     </plurals>
 
     <!-- Faz 3B-2 Bad shots and photo types -->
-    <!-- [ÇEVİRİ GEREKLİ] Faz 3B-2 Bad shots and photo types: draft translation, needs a native review -->
     <string name="review_position">%1$d / %2$d fotos</string>
     <string name="review_keep">Conservar</string>
     <string name="review_trash">A la Papelera</string>
@@ -1328,7 +1058,6 @@
     </plurals>
 
     <!-- Faz 3C Personal Plan -->
-    <!-- [ÇEVİRİ GEREKLİ] Faz 3C Personal Plan: draft translation, needs a native review -->
     <string name="plan_title">Plan personal</string>
     <string name="plan_tools_sub">El orden menos doloroso hasta tu meta</string>
     <string name="plan_question">¿Cuánto espacio necesitas?</string>
@@ -1364,14 +1093,14 @@
     <string name="filters_counting">Contando…</string>
     <string name="filters_shortcuts">ATAJOS</string>
     <string name="filters_preset_screenshots">Capturas del año pasado</string>
-    <string name="filters_preset_whatsapp">Vídeos grandes de WhatsApp</string>
+    <string name="filters_preset_whatsapp">Videos grandes de WhatsApp</string>
     <string name="filters_preset_downloads">Descargas de más de un año</string>
     <string name="filters_row_type">TIPO</string>
     <string name="filters_row_source">ORIGEN</string>
     <string name="filters_row_date">FECHA</string>
     <string name="filters_row_size">TAMAÑO</string>
     <string name="filter_photo">Foto</string>
-    <string name="filter_video">Vídeo</string>
+    <string name="filter_video">Video</string>
     <string name="filter_screenshot">Captura</string>
     <string name="filter_downloaded">Descargado</string>
     <string name="filter_audio">Audio</string>
@@ -1403,7 +1132,6 @@
     </plurals>
 
     <!-- Sales optimization -->
-    <!-- [ÇEVİRİ GEREKLİ] Sales optimization: draft translation, needs a native review -->
     <string name="paywall_other_option">Otra opción: un solo pago</string>
     <string name="offer_label">UNA SOLA VEZ</string>
     <string name="offer_title">Primer año %1$s. Después %2$s al año.</string>
@@ -1414,26 +1142,23 @@
     <string name="trial_reminder_body">Si no quieres seguir, cancela en Google Play > Suscripciones.</string>
     <string name="pro_total_cleared">Hasta ahora: %1$s</string>
     <!-- Faz 3C -->
-    <!-- [ÇEVİRİ GEREKLİ] Faz 3C: draft translation, needs a native review -->
     <string name="plan_nothing_yet">Aún no encontré nada que liberar. Analiza primero tu teléfono.</string>
 
     <!-- Faz 3A-2 -->
-    <!-- [ÇEVİRİ GEREKLİ] Faz 3A-2: draft translation, needs a native review -->
     <string name="video_progress_note_screen">Mantén esta pantalla abierta: si sales de la app se detiene y las copias terminadas se quedan. También paro si el teléfono se calienta o queda poca batería.</string>
 
     <!-- Faz 3A-1 -->
-    <!-- [ÇEVİRİ GEREKLİ] Faz 3A-1: draft translation, needs a native review -->
     <string name="watch_kind_decreased">%s menos</string>
 
     <!-- Faz 4 -->
     <string name="paywall_benefit_pick">Mi selección se limpia con un toque</string>
     <string name="paywall_benefit_decisions">Sin límite diario de decisiones de fotos</string>
-    <string name="paywall_benefit_watch">Todas las alertas del Vigilante: WhatsApp, vídeos nuevos, resumen semanal</string>
+    <string name="paywall_benefit_watch">Todas las alertas del Vigilante: WhatsApp, videos nuevos, resumen semanal</string>
     <string name="paywall_benefit_plan">Todos los pasos de tu plan personal</string>
 
     <!-- Faz 4: in-app legal texts 2.0 -->
-    <string name="privacy_policy_body_v200">Smart Cleaner no tiene permiso de internet y no envía ningún dato fuera de este teléfono. No muestra anuncios ni incluye analíticas ni informes de fallos.\n\nLos análisis, la reducción de vídeos y el análisis de fotos se hacen en este teléfono. Las fotos similares, las tomas borrosas u oscuras, los ojos cerrados y los tipos de foto se detectan con modelos en el dispositivo. No hay reconocimiento facial ni se guardan datos de rostros. Las fotos nunca salen del teléfono.\n\nEl acceso a todos los archivos se usa para gestionar el almacenamiento: archivos basura, duplicados, archivos grandes, descargas, APK, multimedia de WhatsApp y reducción de vídeos. El acceso de uso es opcional y solo lee estadísticas de almacenamiento y caché de las apps.\n\nEl Vigilante comprueba el tamaño del almacenamiento en segundo plano una vez al día aproximadamente y solo te avisa si lo activaste. El plan personal cuenta lo que conservas y borras solo en este teléfono; puedes restablecerlo en Lo que aprendí.\n\nGoogle Play procesa las compras; la app nunca recibe datos de pago. Las suscripciones se renuevan hasta que las canceles en Google Play > Suscripciones. Una prueba se cobra al terminar si no la cancelas antes.\n\nLa mayoría de los archivos limpiados esperan 7 días en la Papelera de la app; los archivos borrados de forma permanente no se pueden recuperar. Los ajustes y el historial se quedan en el almacenamiento local de la app hasta que borres sus datos o la desinstales.</string>
-    <string name="terms_of_service_body_v200">Smart Cleaner ofrece análisis del almacenamiento en el dispositivo, gestión de archivos, reducción de vídeos, revisión de fotos y alertas de almacenamiento. Los resultados son recomendaciones, no copias de seguridad; revisa la selección antes de borrar.\n\nAndroid sigue protegiendo los datos privados de otras apps. Smart Cleaner no afirma acelerar la RAM, enfriar la CPU ni crear mejoras de rendimiento ficticias.\n\nLa mayoría de los archivos limpiados esperan 7 días en la Papelera; los archivos borrados de forma permanente no se pueden recuperar. Un vídeo reducido sustituye al original solo después de que lo apruebes.\n\nPro se vende a través de Google Play. Las suscripciones se renuevan automáticamente hasta que las canceles en Google Play > Suscripciones; el pase semanal y la compra única no se renuevan. Los reembolsos siguen las políticas de Google Play. La limpieza básica funciona sin Pro.</string>
+    <string name="privacy_policy_body_v200">Smart Cleaner no tiene permiso de internet y no envía ningún dato fuera de este teléfono. No muestra anuncios ni incluye analíticas ni informes de fallos.\n\nLos análisis, la reducción de videos y el análisis de fotos se hacen en este teléfono. Las fotos similares, las tomas borrosas u oscuras, los ojos cerrados y los tipos de foto se detectan con modelos en el dispositivo. No hay reconocimiento facial ni se guardan datos de rostros. Las fotos nunca salen del teléfono.\n\nEl acceso a todos los archivos se usa para gestionar el almacenamiento: archivos basura, duplicados, archivos grandes, descargas, APK, multimedia de WhatsApp y reducción de videos. El acceso de uso es opcional y solo lee estadísticas de almacenamiento y caché de las apps.\n\nEl Vigilante comprueba el tamaño del almacenamiento en segundo plano una vez al día aproximadamente y solo te avisa si lo activaste. El plan personal cuenta lo que conservas y borras solo en este teléfono; puedes restablecerlo en Lo que aprendí.\n\nGoogle Play procesa las compras; la app nunca recibe datos de pago. Las suscripciones se renuevan hasta que las canceles en Google Play > Suscripciones. Una prueba se cobra al terminar si no la cancelas antes.\n\nLa mayoría de los archivos limpiados esperan 7 días en la Papelera de la app; los archivos borrados de forma permanente no se pueden recuperar. Los ajustes y el historial se quedan en el almacenamiento local de la app hasta que borres sus datos o la desinstales.</string>
+    <string name="terms_of_service_body_v200">Smart Cleaner ofrece análisis del almacenamiento en el dispositivo, gestión de archivos, reducción de videos, revisión de fotos y alertas de almacenamiento. Los resultados son recomendaciones, no copias de seguridad; revisa la selección antes de borrar.\n\nAndroid sigue protegiendo los datos privados de otras apps. Smart Cleaner no afirma acelerar la RAM, enfriar la CPU ni crear mejoras de rendimiento ficticias.\n\nLa mayoría de los archivos limpiados esperan 7 días en la Papelera; los archivos borrados de forma permanente no se pueden recuperar. Un video reducido sustituye al original solo después de que lo apruebes.\n\nPro se vende a través de Google Play. Las suscripciones se renuevan automáticamente hasta que las canceles en Google Play > Suscripciones; el pase semanal y la compra única no se renuevan. Los reembolsos siguen las políticas de Google Play. La limpieza básica funciona sin Pro.</string>
 
     <!-- pro_pending -->
     <string name="pro_unverified">No pude verificar Pro. Abre Google Play y vuelve a intentarlo.</string>
