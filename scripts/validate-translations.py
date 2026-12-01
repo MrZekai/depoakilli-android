@@ -30,6 +30,17 @@ for strings_file in sorted(RES.glob("values*/strings.xml")):
     if "ÇEVİRİ GEREKLİ" in strings_file.read_text(encoding="utf-8"):
         errors.append(f"{strings_file.parent.name}: [ÇEVİRİ GEREKLİ] marker must not remain")
 
+# Fable review 2.0-b: no English sentence left in French, and Latin American "video" in Spanish.
+FRENCH_ENGLISH = (" the ", " will ", " comes from ")
+for node in ET.parse(RES / "values-fr/strings.xml").getroot().iter():
+    text = f" {(node.text or '').lower()} "
+    for remnant in FRENCH_ENGLISH:
+        if remnant in text:
+            errors.append(f"fr/{node.get('name') or node.get('quantity')}: English remnant '{remnant.strip()}'")
+for node in ET.parse(RES / "values-es/strings.xml").getroot().iter():
+    if "vídeo" in (node.text or "").lower():
+        errors.append(f"es/{node.get('name') or node.get('quantity')}: use 'video', not 'vídeo'")
+
 for locale, quantities in QUANTITIES.items():
     nodes = list(ET.parse(RES / f"values-{locale}/strings.xml").getroot())
     if [(n.tag, n.get("name")) for n in nodes] != [(n.tag, n.get("name")) for n in SOURCE]:

@@ -6,7 +6,7 @@
     <string name="home_storage_percent">%1$d%%</string>
     <string name="whatsapp_cleaner_title">Pembersih WhatsApp</string>
     <string name="grant_access">Izinkan</string>
-    <string name="scan_private">Konten Anda tidak pernah keluar dari perangkat</string>
+    <string name="scan_private">Kontenmu tidak pernah keluar dari perangkat</string>
     <string name="start_scan">Mulai pemindaian</string>
     <string name="scan_again">Pindai lagi</string>
     <string name="cache_manager_title">Manajer Cache Aplikasi</string>
@@ -25,7 +25,7 @@
     <string name="message_select_item">Pilih setidaknya satu item untuk dibersihkan.</string>
     <string name="message_cache_already_empty">Cache aplikasi sudah kosong.</string>
     <string name="message_whatsapp_scan_failed">Pemindaian WhatsApp tidak dapat diselesaikan. Sambungkan kembali folder Media dan coba lagi.</string>
-    <string name="message_screen_unavailable">Layar ini tidak dapat dibuka di perangkat Anda.</string>
+    <string name="message_screen_unavailable">Layar ini tidak dapat dibuka di perangkatmu.</string>
     <string name="category_duplicates">Duplikat</string>
     <string name="category_duplicates_description">Salinan yang tidak diperlukan dengan konten yang sama</string>
     <string name="category_screenshots">Tangkapan layar</string>
@@ -68,7 +68,7 @@
     <plurals name="whatsapp_scan_stats">
         <item quantity="other">File %1$d diklasifikasikan pada perangkat ini</item>
     </plurals>
-    <string name="whatsapp_selection_safe">Tidak ada yang dipilih sebelumnya. Anda memutuskan dengan tepat apa yang akan dihapus.</string>
+    <string name="whatsapp_selection_safe">Tidak ada yang dipilih sebelumnya. Kamu yang menentukan apa saja yang dihapus.</string>
     <string name="whatsapp_no_files">Tidak ditemukan file media WhatsApp yang dapat diakses.</string>
     <string name="whatsapp_category_images">Gambar</string>
     <string name="whatsapp_category_images_description">Foto yang diterima dan dikirim</string>
@@ -97,9 +97,9 @@
     <string name="legal_contact">Pengembang: MrZekai\nKontak privasi dan dukungan: %1$s</string>
     <string name="feedback_subject">Umpan balik Smart Cleaner</string>
     <string name="feedback_template">Perangkat: %1$s %2$s\nAndroid: %3$s\n\nUmpan Balik: \n</string>
-    <string name="share_app_message">Smart Cleaner menganalisis penyimpanan dengan aman di perangkat Anda: %1$s</string>
+    <string name="share_app_message">Smart Cleaner menganalisis penyimpanan dengan aman di perangkatmu: %1$s</string>
     <string name="about_app_body_v050">Smart Cleaner %1$s\n\nSmart Cleaner adalah aplikasi manajemen penyimpanan dan pemeliharaan. Ini memindai penyimpanan bersama di perangkat untuk mencari sampah, duplikat persis, file besar, unduhan lama, penginstal APK, item ulasan media, dan media WhatsApp. App Cache Manager menggunakan aliran pembersihan cache sistem resmi Android; Android mungkin memerlukan konfirmasi sistem.\n\nPaket: com.mrzekai.depoakilli</string>
-    <string name="all_files_access_clean_screen">Smart Cleaner membutuhkan Android Semua akses file untuk memindai penyimpanan bersama secara komprehensif tanpa membuat Anda memilih folder satu per satu.</string>
+    <string name="all_files_access_clean_screen">Smart Cleaner membutuhkan akses Semua file Android untuk memindai penyimpanan bersama secara menyeluruh tanpa membuatmu memilih folder satu per satu.</string>
     <string name="all_files_access_description">Diperlukan untuk manajemen file inti dan mesin pemeliharaan: sampah, duplikat, file besar, unduhan, media bersama APK dan WhatsApp.</string>
     <string name="all_files_access_title">Akses manajemen penyimpanan penuh</string>
     <string name="app_manager_subtitle">Tinjau aplikasi yang dapat diluncurkan, ukuran penyimpanan, cache, dan opsi pencopotan pemasangan Android</string>
@@ -161,7 +161,7 @@
     <string name="scan_focus_analyze">Penganalisis Penyimpanan</string>
     <string name="clean_results_title">Hasil pembersihan</string>
     <string name="smart_clean_results_title">Hasil Smart Clean</string>
-    <string name="smart_clean_results_empty_intro">Jalankan Smart Clean untuk melihat saran pembersihan yang dapat ditinjau dan rincian penyimpanan yang dapat disadap.</string>
+    <string name="smart_clean_results_empty_intro">Jalankan Smart Clean untuk melihat saran pembersihan yang bisa ditinjau dan rincian penyimpanan yang bisa diketuk.</string>
     <string name="smart_storage_preview_empty">Tidak ada file yang dapat dipratinjau yang diambil untuk kategori ini.</string>
     <string name="smart_included_in_cleanup">Termasuk dalam pembersihan</string>
     <string name="smart_not_included_in_cleanup">Tidak termasuk dalam pembersihan</string>
@@ -193,12 +193,12 @@
     <string name="smart_video_pause">Jeda video</string>
     <string name="smart_video_preview_error">Video ini tidak dapat diputar di perangkat ini.</string>
     <string name="smart_video_no_picture">Codec perangkat ini tidak dapat merender trek video.</string>
-    <string name="storage_review_manual_reason">Analisis Penyimpanan hanya ditinjau secara manual. File ini dilindungi kecuali Anda memilihnya untuk dibersihkan.</string>
+    <string name="storage_review_manual_reason">Analisis Penyimpanan hanya untuk tinjauan manual. File ini dilindungi kecuali kamu memilihnya untuk dibersihkan.</string>
     <string name="storage_review_scanning">Mempersiapkan kategori lengkap…</string>
     <plurals name="storage_review_summary">
         <item quantity="other">File %1$d • %2$s</item>
     </plurals>
-    <string name="storage_review_no_auto_select">Tidak ada yang dipilih secara otomatis di sini. Ketuk file untuk mempratinjaunya; gunakan kotak centang hanya ketika Anda ingin menghapusnya.</string>
+    <string name="storage_review_no_auto_select">Tidak ada yang dipilih otomatis di sini. Ketuk file untuk melihat pratinjaunya; gunakan kotak centang hanya saat kamu ingin menghapusnya.</string>
     <string name="storage_review_scan_progress">File diindeks: %1$d • Folder: %2$d</string>
     <string name="storage_review_selected_summary">Terpilih: %1$d • %2$s</string>
     <string name="storage_review_loading_hint">Membuat tampilan kategori penyimpanan ini secara penuh dan dapat dipilih…</string>
@@ -228,7 +228,7 @@
     <string name="premium_sort_largest">Terbesar</string>
     <string name="premium_sort_newest">Terbaru</string>
     <string name="premium_sort_selected">Dipilih</string>
-    <string name="premium_duplicates_subtitle">Konten yang sama persis dikelompokkan sehingga Anda dapat menyimpan yang asli dan hanya menghapus salinan tambahan.</string>
+    <string name="premium_duplicates_subtitle">Konten yang sama persis dikelompokkan sehingga kamu bisa menyimpan yang asli dan hanya menghapus salinan tambahan.</string>
     <string name="premium_large_subtitle">Tinjau file yang menggunakan penyimpanan paling banyak sebelum memutuskan apa yang harus dihapus.</string>
     <string name="premium_apk_subtitle">Tinjau paket penginstal Android yang diunduh tanpa memengaruhi aplikasi yang diinstal.</string>
     <string name="premium_media_subtitle">Tinjau tangkapan layar, media besar, dan duplikat foto atau video dalam satu ruang kerja visual.</string>
@@ -237,7 +237,7 @@
     <string name="premium_deep_subtitle">Tinjauan sekali jalan yang luas di seluruh kategori penyimpanan utama. File pribadi dengan tingkat kepercayaan lebih rendah tetap hanya untuk ditinjau.</string>
     <string name="premium_duplicates_original_safe">File asli tidak pernah dipilih.</string>
     <string name="premium_duplicate_unknown_original">asli dilindungi</string>
-    <string name="premium_apk_installer_note">Menghapus APK di sini hanya akan menghapus file penginstal. Itu tidak menghapus instalasi aplikasi yang sudah terpasang di ponsel Anda.</string>
+    <string name="premium_apk_installer_note">Menghapus APK di sini hanya menghapus file penginstal. Aplikasi yang sudah terpasang di ponselmu tidak ikut dihapus.</string>
     <string name="premium_apk_old">Pemasang yang lebih lama</string>
     <string name="premium_apk_recent">Pemasang terbaru</string>
     <string name="premium_documents_archives">Dokumen &amp; arsip</string>
@@ -271,7 +271,7 @@
     <string name="cleanup_result_zero">Tidak ada ruang tambahan yang direklamasi.</string>
     <string name="cleanup_result_storage_snapshot">Cuplikan ruang bebas: %1$s → %2$s</string>
     <string name="disclosure_usage_title">Mengapa Akses Penggunaan?</string>
-    <string name="disclosure_usage_body">Akses Penggunaan bersifat opsional. Ini memungkinkan Smart Cleaner membaca total penyimpanan/cache aplikasi yang dilaporkan Android dan waktu terakhir digunakan sehingga Anda dapat meninjau aplikasi besar atau yang tidak digunakan. Itu tidak membaca konten pribadi di dalam aplikasi tersebut dan tidak menghapus data yang dilindungi secara diam-diam.</string>
+    <string name="disclosure_usage_body">Akses Penggunaan bersifat opsional. Dengan izin ini Smart Cleaner dapat membaca total penyimpanan/cache aplikasi yang dilaporkan Android dan waktu terakhir digunakan, sehingga kamu bisa meninjau aplikasi besar atau yang tidak dipakai. Konten pribadi di dalam aplikasi tersebut tidak dibaca dan data yang dilindungi tidak dihapus diam-diam.</string>
     <string name="cache_modern_total_label">Total cache aplikasi</string>
     <plurals name="cache_modern_measured_apps">
         <item quantity="other">Aplikasi %1$d diukur</item>
@@ -288,8 +288,8 @@
     <string name="cache_modern_open_actions">Buka tindakan cache</string>
     <string name="cache_modern_measured_for_app">%1$s mengukur cache</string>
     <string name="cache_modern_individual_title">Bersihkan aplikasi ini satu per satu</string>
-    <string name="cache_modern_individual_steps">Buka Info aplikasi Android, lalu pilih Penyimpanan &amp; cache › Hapus cache. Android menjaga tindakan akhir di bawah kendali Anda.</string>
-    <string name="cache_modern_individual_warning">Hapus cache berbeda dengan Hapus penyimpanan / Hapus data. Jangan hapus data aplikasi kecuali Anda bermaksud menyetel ulang aplikasi tersebut.</string>
+    <string name="cache_modern_individual_steps">Buka Info aplikasi Android, lalu pilih Penyimpanan &amp; cache › Hapus cache. Tindakan akhir tetap di bawah kendalimu melalui Android.</string>
+    <string name="cache_modern_individual_warning">Hapus cache berbeda dengan Hapus penyimpanan / Hapus data. Jangan hapus data aplikasi kecuali kamu memang ingin menyetel ulang aplikasi tersebut.</string>
     <string name="cache_modern_open_android">Buka pengaturan aplikasi Android</string>
     <string name="cache_modern_clean_now">Bersihkan sekarang</string>
     <string name="cache_modern_safety_note">Smart Cleaner mengukur cache yang dilaporkan oleh Android. Itu tidak secara diam-diam menghapus file pribadi aplikasi lain; pembersihan individu selesai dari layar aplikasi resmi Android.</string>
@@ -304,7 +304,7 @@
     <string name="permissions_privacy_policy_subtitle">Lihat cara file, izin, dan pemrosesan di perangkat ditangani.</string>
     <string name="storage_change_title">Perubahan penyimpanan</string>
     <string name="storage_change_hero_label">APA YANG BERUBAH?</string>
-    <string name="storage_change_hero_no_baseline">Buat pengukuran pertama di sini. Smart Cleaner menyimpan snapshot penyimpanan nyata; tidak ada sejarah yang ditemukan.</string>
+    <string name="storage_change_hero_no_baseline">Buat pengukuran pertama di sini. Smart Cleaner menyimpan snapshot penyimpanan nyata; tidak ada riwayat yang dikarang.</string>
     <string name="storage_change_hero_baseline">Baseline pertama sudah siap. Analisis selanjutnya akan menunjukkan perbedaannya.</string>
     <string name="storage_change_hero_more_used">%1$s lebih banyak penyimpanan perangkat yang digunakan</string>
     <string name="storage_change_hero_less_used">%1$s lebih sedikit penyimpanan perangkat yang digunakan</string>
@@ -354,7 +354,7 @@
     <string name="premium_duplicate_copy_of">Salinan %1$s</string>
     <string name="cache_modern_not_measured">Tidak diukur – izinkan Akses Penggunaan</string>
     <string name="app_info">Informasi aplikasi</string>
-    <string name="feedback_dialog_body">Kirimkan surat kepada kami di alamat di bawah ini. Anda dapat menyalinnya atau membuka aplikasi email.</string>
+    <string name="feedback_dialog_body">Tulis kepada kami di alamat di bawah ini. Kamu bisa menyalinnya atau membuka aplikasi email.</string>
     <string name="feedback_copy_address">Salin alamat</string>
     <string name="feedback_open_email">Buka aplikasi email</string>
     <string name="feedback_address_copied">Alamat disalin</string>
@@ -441,7 +441,7 @@
         <item quantity="other">%1$d file tidak dapat dipindahkan ke Sampah; penyimpanan mungkin penuh. Hapus permanen? Tindakan ini tidak dapat diurungkan.</item>
     </plurals>
     <string name="cache_none_found">Cache aplikasi tidak ditemukan</string>
-    <string name="access_not_granted">Akses tidak diberikan. Anda dapat mengizinkannya di Setelan.</string>
+    <string name="access_not_granted">Akses tidak diberikan. Kamu bisa mengizinkannya di Pengaturan.</string>
     <string name="open_settings">Buka setelan</string>
     <plurals name="trash_folder_missing_body">
         <item quantity="other">Perangkat ini tidak mengizinkan Smart Cleaner membuat folder Sampah, jadi %1$d file tidak dapat disimpan untuk diurungkan. Hapus permanen? Tindakan ini tidak dapat diurungkan.</item>
@@ -455,7 +455,7 @@
     </plurals>
     <string name="plan_group_old_video">Video lama</string>
     <string name="plan_group_system_trash">Sudah di sampah Android</string>
-    <string name="reason_system_trash">Anda menghapus ini di Galeri atau File. Android menghapusnya setelah sekitar 30 hari; menghapusnya di sini mengosongkan ruang sekarang.</string>
+    <string name="reason_system_trash">Kamu menghapus ini di Galeri atau File. Android menghapusnya setelah sekitar 30 hari; menghapusnya di sini mengosongkan ruang sekarang.</string>
     <string name="plan_group_raw_copy">Salinan RAW foto</string>
     <string name="reason_raw_copy">Foto ini juga ada sebagai %1$s di folder yang sama. File RAW hanya diperlukan untuk pengeditan lanjutan.</string>
     <string name="plan_group_other_app_media">Foto dan video yang disimpan aplikasi lain</string>
@@ -469,14 +469,14 @@
     <plurals name="plan_preview_camera">
         <item quantity="other">%1$d file berasal dari kameramu. Cadangan cloud tidak diperiksa.</item>
     </plurals>
-    <string name="settings_kept_files">File yang Anda pilih untuk disimpan: %1$d</string>
+    <string name="settings_kept_files">File yang kamu pilih untuk disimpan: %1$d</string>
     <string name="settings_kept_reset">Sarankan lagi</string>
-    <string name="settings_kept_reset_confirm">Sarankan lagi semua file yang Anda simpan pada pemindaian berikutnya?</string>
+    <string name="settings_kept_reset_confirm">Sarankan lagi semua file yang kamu simpan pada pemindaian berikutnya?</string>
     <string name="settings_excluded_title">Folder yang tidak pernah disarankan</string>
     <string name="settings_excluded_remove">Hapus</string>
     <string name="exclude_folder_action">Jangan sarankan file dari folder ini</string>
     <string name="message_folder_excluded">File dari %1$s tidak akan disarankan.</string>
-    <string name="message_excluded_folders_full">Anda dapat mengecualikan hingga 50 folder. Hapus satu di Pengaturan terlebih dahulu.</string>
+    <string name="message_excluded_folders_full">Kamu bisa mengecualikan hingga 50 folder. Hapus satu di Pengaturan terlebih dahulu.</string>
     <string name="plan_kept_hidden">File yang disimpan dan disembunyikan dari rencana ini: %1$d</string>
     <string name="home_first_label">Ponselmu</string>
     <string name="home_first_sub">penuh · sisa %1$s</string>
