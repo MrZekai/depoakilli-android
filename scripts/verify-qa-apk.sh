@@ -89,7 +89,9 @@ done
 if ! grep -Fq 'ca-app-pub-3940256099942544' "$MANIFEST"; then
   fail "QA APK has no sample AdMob application id"
 fi
-if grep -Eo 'ca-app-pub-[0-9]{16}' "$DEX_STRINGS" | grep -Fvxq 'ca-app-pub-3940256099942544'; then
+# 0000000000000000 is the placeholder in the UMP library's own error text
+# (user-messaging-platform 4.0.0), not an account.
+if grep -Eo 'ca-app-pub-[0-9]{16}' "$DEX_STRINGS" | grep -Fvxq -e 'ca-app-pub-3940256099942544' -e 'ca-app-pub-0000000000000000'; then
   fail "a live AdMob id found in the QA binary"
 fi
 python3 "$(dirname "${BASH_SOURCE[0]}")/check_16kb.py" "$APK" | tee "$OUT/16kb.txt" || fail "native libraries are not ready for 16 KB pages"

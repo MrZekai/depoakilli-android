@@ -86,6 +86,9 @@ audit_binary() {
   ! grep -Fq 'application-debuggable' "$badging" || fail "$label is debuggable"
   # AdMob: the right set of ids for this build, the ad and consent SDKs, and no billing.
   local sample='ca-app-pub-3940256099942544'
+  # 0000000000000000 is the placeholder in the UMP library's own error text
+  # (user-messaging-platform 4.0.0), not an account.
+  local placeholder='ca-app-pub-0000000000000000'
   grep -Fq 'com.google.android.gms.ads.APPLICATION_ID' "$manifest" || fail "$label has no AdMob application id"
   if [ "$ADS" = "live" ]; then
     if grep -Fq "$sample" "$manifest" || grep -Fq "$sample" "$dex_strings"; then
@@ -94,7 +97,7 @@ audit_binary() {
     for key in banner interstitial rewarded appOpen native; do
       grep -Fq "$(sed -n "s/^$key=//p" app/admob.properties)" "$dex_strings" || fail "$label is missing the $key ad unit"
     done
-  elif ! grep -Fq "$sample" "$manifest" || grep -Eo 'ca-app-pub-[0-9]{16}' "$dex_strings" | grep -Fvxq "$sample"; then
+  elif ! grep -Fq "$sample" "$manifest" || grep -Eo 'ca-app-pub-[0-9]{16}' "$dex_strings" | grep -Fvxq -e "$sample" -e "$placeholder"; then
     fail "$label must use only Google's sample ad ids"
   fi
   if grep -Fq 'com.android.vending.BILLING' "$perms"; then
