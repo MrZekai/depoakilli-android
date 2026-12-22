@@ -1,34 +1,28 @@
-# Smart Cleaner Kullanım Koşulları
+# Broomy AI Kullanım Koşulları
 
-Son güncelleme: 29 Kasım 2026 (sürüm 2.0)
+Son güncelleme: 23 Aralık 2026 (sürüm 1.0)
 
-Smart Cleaner (`com.mrzekai.depoakilli`) MrZekai tarafından sunulur. İletişim: {{SUPPORT_EMAIL}}.
+Broomy AI (`com.bangiapps.aicleaner`) Bahadır Bangı tarafından sunulur. İletişim: {{SUPPORT_EMAIL}}.
 
 ## Hizmet
 
-Smart Cleaner cihazda depolama analizi, dosya yönetimi araçları, video küçültme, fotoğraf inceleme ve depolama uyarıları sunar. Tarama sonuçları ve öneriler tavsiyedir, yedek değildir. Sonuçlar Android sürümüne, cihaz üreticisine, verilen izinlere ve Android'in erişebildiği dosyalara göre değişir.
+Broomy AI cihazda depolama analizi, dosya yönetimi araçları, video küçültme, fotoğraf inceleme ve depolama uyarıları sunar. Tarama sonuçları ve öneriler tavsiyedir, yedek değildir. Sonuçlar Android sürümüne, cihaz üreticisine, verilen izinlere ve Android'in erişebildiği dosyalara göre değişir.
 
 ## İzinler ve Android sınırları
 
-Tüm dosyalara erişim, uygulamanın temel paylaşılan depolama yönetimi özellikleri için kullanılır. Kullanım erişimi isteğe bağlıdır. Bildirimler yalnız kapatabileceğiniz Nöbetçi ve deneme hatırlatmaları içindir. Android diğer uygulamaların özel verilerini korumaya devam eder. Smart Cleaner korunan uygulamaları zorla durdurduğunu, korunan özel önbellekleri temizlediğini, RAM hızlandırdığını, işlemciyi soğuttuğunu ya da hayali performans kazancı sağladığını iddia etmez.
+Tüm dosyalara erişim, uygulamanın temel paylaşılan depolama yönetimi özellikleri için kullanılır. Kullanım erişimi isteğe bağlıdır. Bildirimler yalnız istediğinizde kapatabileceğiniz Nöbetçi içindir. Android diğer uygulamaların özel verilerini korumaya devam eder. Broomy AI korunan uygulamaları zorla durdurduğunu, korunan özel önbellekleri temizlediğini, RAM hızlandırdığını, işlemciyi soğuttuğunu ya da hayali performans kazancı sağladığını iddia etmez.
 
 ## Silme sorumluluğu
 
-Onaylamadan önce her seçimi gözden geçirin. Temizlenen dosyaların çoğu 7 gün uygulamanın Çöp kutusunda bekler; kalıcı silinen dosyalar ve boşaltılan Çöp geri alınamaz. Smart Cleaner bir yedekleme ya da dosya kurtarma hizmeti değildir. Küçültülen videolar, özgünün yerine yalnız siz yeni kopyayı onayladıktan sonra geçer.
+Onaylamadan önce her seçimi gözden geçirin. Temizlenen dosyaların çoğu 7 gün uygulamanın Çöp kutusunda bekler; kalıcı silinen dosyalar ve boşaltılan Çöp geri alınamaz. Broomy AI bir yedekleme ya da dosya kurtarma hizmeti değildir. Küçültülen videolar, özgünün yerine yalnız siz yeni kopyayı onayladıktan sonra geçer.
 
-## Smart Cleaner Pro
+## Reklamlar ve ödüller
 
-Pro, Google Play üzerinden otomatik yenilenen abonelik (yıllık, sunulduğunda deneme süreli), bir haftalık geçiş ve tek seferlik satın alma olarak satılır. Fiyatlar satın almadan önce Google Play'de gösterilir. Tüm ödemeleri Google Play işler.
-
-- Abonelik, Google Play > Abonelikler'den iptal edene kadar her dönemin sonunda otomatik yenilenir. İptal bir sonraki yenilemeyi durdurur; Pro, ödenen dönem bitene kadar etkin kalır.
-- Deneme süresi sunulduysa, süre bitmeden iptal etmezseniz ilk ödeme süre sonunda alınır.
-- Bir haftalık geçiş ve tek seferlik satın alma yenilenmez.
-- İadeler Google Play'in iade kurallarına göre yürütülür.
-- Temel temizlik Pro olmadan da çalışır.
+Broomy AI reklamlarla desteklenir ve hiçbir şey satmaz. Bazı ekler, siz bir video reklam izlemeyi seçtikten sonra sınırlı bir süre açılır: daha fazla tek tek karar, bir video küçültme turu, tüm benzer fotoğraf grupları, ek depolama uyarıları ya da diğer reklamların çıkmadığı bir süre. Uygulama ne alacağınızı video başlamadan söyler ve her zaman reddedebilirsiniz. Ödüller telefonunuzda tutulur, para değeri yoktur, devredilemez; süreleri dolunca, uygulama verilerini temizleyince ya da uygulamayı kaldırınca biter. Temizlik hiçbir video izlemeden de çalışır.
 
 ## Kabul edilebilir kullanım ve erişilebilirlik
 
-Smart Cleaner'ı yönetme yetkiniz olmayan verilere erişmek ya da onları silmek, bir cihazı ya da hizmeti bozmak veya yürürlükteki hukuka aykırı amaçlarla kullanmayın. Uygulama "olduğu gibi" sunulur. Yasanın izin verdiği ölçüde MrZekai kesintisiz çalışma, belirli bir boş alan miktarı ya da silinen dosyaların kurtarılmasını garanti etmez.
+Broomy AI'ı yönetme yetkiniz olmayan verilere erişmek ya da onları silmek, bir cihazı ya da hizmeti bozmak veya yürürlükteki hukuka aykırı amaçlarla kullanmayın. Uygulama "olduğu gibi" sunulur. Yasanın izin verdiği ölçüde Bahadır Bangı kesintisiz çalışma, belirli bir boş alan miktarı ya da silinen dosyaların kurtarılmasını garanti etmez.
 
 ## Değişiklikler ve iletişim
 

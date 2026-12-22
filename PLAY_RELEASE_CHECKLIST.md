@@ -1,44 +1,29 @@
-# Smart Cleaner 2.0 — Play Release Checklist
+# Broomy AI 1.0: Play release checklist
 
-Smart Cleaner 2.0 shows no ads, has no internet permission and sells Pro through Google Play Billing.
+Package `com.bangiapps.aicleaner`. A new app: nothing of the old app (package,
+upload key, AdMob ids, site) is reused.
 
-## Required before the signed release AAB
-- GitHub secret `SUPPORT_EMAIL` holds the public privacy/support address.
-- The upload keystore stays backed up offline; the existing Android signing secrets are configured. Never change `applicationId`, the keystore or the upload certificate.
-- Run the `Release AAB` workflow; `scripts/verify-release-aab.sh` must pass (package, not debuggable, no INTERNET, no datatransport CCT backend, foreground-service permissions as declared, R8 + resource shrinking).
+## Before the signed AAB
+- `app/admob.properties`: the app id and five ad units (banner, interstitial, rewarded, app open, native advanced) of the new AdMob app.
+- AdMob > Privacy & messaging: publish the European regulations message (and US states) for the new app; without it no consent form appears.
+- A new upload key; its SHA-256 goes to `scripts/upload-cert-sha256.txt`. Keep the key backed up offline.
+- `SUPPORT_EMAIL`: the public support address. It replaces `{{SUPPORT_EMAIL}}` in the policies and `docs/site`.
+- `scripts/verify-release-aab.sh` must print `RELEASE_BINARY_GATE_PASS` (package, permissions, live ad ids, no billing, 16 KB pages, no backup, R8).
 
-## Play Console — in this order
-1. **In-app products.** Subscription `pro` with base plans `yearly` (auto-renewing, 1 year) and `week-pass` (prepaid, 1 week); offers `trial-3d` (on `yearly`, new customers) and `upgrade-yearly` (on `yearly`, eligibility **Developer determined**); one-time product `pro_lifetime`. Set prices and activate.
-2. **App content > Ads:** "No, my app does not contain ads".
-3. **App content > Advertising ID:** the app does not use the advertising ID.
-4. **App content > Data safety:** see `docs/release-2.0/DATA_SAFETY_2.0.md` for every box.
-5. **App content > Foreground service permissions:** declare `mediaProcessing` and `dataSync` for video shrinking that the user starts (show the shrinking screen and its Stop notification in the video). If refused, set `VIDEO_COMPRESSION_FGS = false`, remove the service and mark `FOREGROUND_SERVICE` `tools:node="remove"` (validator-checked) and upload a new build.
-6. **App content > All files access (MANAGE_EXTERNAL_STORAGE):** keep the existing declaration (file management is the core feature); add video shrinking to the description.
-7. **Privacy policy URL:** publish `docs/site/privacy.html` (and `terms.html`) at the same public HTTPS address used in Play Console.
-8. **Content rating:** answer again (no ads, no user-generated content shared).
-9. **Target audience:** 13+.
-10. **Store listing:** texts come from the owner; `store-assets/whatsnew-2.0-en-US.txt` and `store-assets/whatsnew-2.0-tr-TR.txt` hold the 2.0 release note. No "free", no prices, no RAM/CPU/battery claims.
-11. **Release:** upload the 2.0 AAB to the closed test first; check purchases with license testers; then production.
+## Play Console
+1. Create the app: "Broomy AI: Phone Cleaner", app, no charge, category Tools.
+2. **Privacy policy:** the public address of `docs/site/privacy.html`. Put `app-ads.txt` at the root of the developer website given on the listing.
+3. **Ads, Advertising ID, Data safety, Target audience:** `docs/release-1.0/DATA_SAFETY.md`.
+4. **All files access:** core purpose "File management". Give: duplicate discovery across shared storage, large-file and APK review, storage analysis and user-controlled deletion with a Trash. Do not mention WhatsApp, speed, RAM or battery there. A short video shows the disclosure, the grant and a duplicate scan.
+5. **Foreground service:** `mediaProcessing` and `dataSync`, for video shrinking the user starts. The video shows the start, the notification with Stop and the end. If refused: `VIDEO_COMPRESSION_FGS = false`, remove the service, new build.
+6. **Usage access** is optional and explained in the app before Android's page opens.
+7. **Content rating:** no user-generated content, contains ads.
+8. **Listing:** `store-assets/listing-<locale>.txt`, icon, feature graphic, screenshots of this version.
+9. **Release:** internal test first (licensed testers, live ads only as test devices), then production with a staged rollout starting at 20 %.
 
-## MANAGE_EXTERNAL_STORAGE declaration
-Use only the real core storage-manager reasons:
-- exact duplicate discovery across accessible shared storage,
-- large-file review and video shrinking across shared storage,
-- APK installer and old-download management,
-- Storage Analyzer / user-controlled file management across accessible shared volumes.
-
-Do **not** justify All files access with WhatsApp Cleaner, RAM boosting, generic optimization, CPU cooling, battery boosting or private app-data claims.
-
-## Release binary gate
-`scripts/verify-release-aab.sh` shows: package `com.mrzekai.depoakilli`, release not debuggable, no `.qa`, no INTERNET, no CCT backend, the video service and its foreground-service permissions only when `VIDEO_COMPRESSION_FGS` is on, measured AAB/universal APK size.
-
-## Closed-test device priorities
-1. First scan, cleanup, Trash restore.
-2. Video shrinking: approve a copy, keep the original, Stop.
-3. Similar photos, blurry/dark shots, photo types (models from Play services; a phone with old receipts/documents).
-4. Storage Watch: 90 %/95 % notices, weekly summary.
-5. Purchases with a license tester: trial, week pass, lifetime, restore, Manage subscription.
-6. Android Vitals after the first sessions.
-
-## Slim QA APK
-The external tester APK is `assembleQa`: non-debuggable, stable QA signing key, R8 + resource shrinking like release. `scripts/verify-qa-apk.sh` is the gate.
+## On a real phone before production
+1. First run: consent form, access page, scan, cleanup, undo from Trash.
+2. Each of the five rewards: video to the end, video closed early, airplane mode.
+3. Video shrinking, leaving the app while it runs, no ad on return.
+4. Similar photos with the models from Play services.
+5. A phone with 16 KB pages, or the 16 KB emulator image.

@@ -1,61 +1,53 @@
 ## tr
 
-Title (30):
-Smart Cleaner: Storage Manager
+Title (24):
+Broomy AI: Phone Cleaner
 
-Short description (76):
-Telefonunuzu temizleyin: gereksiz dosya, büyük video, APK, kopya ve önbellek
+Short description (78):
+Yapay zekâlı telefon temizleyici: benzer foto, büyük video, çöp ve kopya dosya
 
-Full description (3825):
-Telefonunuzun depolama alanı mı doldu? Smart Cleaner, Android için bir telefon temizleyici ve depolama yöneticisidir. Smart Clean'e bir kez dokunun: gereksiz dosyaları, büyük videoları, eski indirmeleri, kalan APK yükleyicilerini ve kopya dosyaları tarar, neyin yer kapladığını açıkça gösterir ve herhangi bir şey silinmeden önce her şeyi incelemenize izin verir.
+Full description (2965):
+Depolama alanı mı doldu? Broomy AI, neyin gerçekten yer kapladığını bulan ve o alanı geri kazandıran bir telefon temizleyicidir. Yapay zekâ destekli fotoğraf temizleyici benzer kareleri gruplar ve saklanacak en iyisini önerir. Tek tarama büyük videoları, gereksiz dosyaları, kopyaları ve eski indirilenleri de bulur.
 
-<b>Abonelik yok. Hesap yok. Dosyalarınız telefonunuzda kalır.</b>
-Smart Cleaner reklam destekli çalışır; kayıt ve ücretli plan yoktur. Tarama ve temizlik cihazınızda yapılır; dosyalarınız, dosya adlarınız ve klasör yollarınız hiçbir yere yüklenmez.
+<b>Fotoğrafların telefonundan çıkmaz.</b> Yapay zekâ modelleri cihazda çalışır. Hesap yok, kayıt yok, yükleme yok.
 
-<b>Smart Clean: tek tarama, net sonuç</b>
+<b>Yapay zekâ ile fotoğraf temizliği</b>
+• Benzer fotoğraflar: seri çekimler ve neredeyse aynı kareler gruplanır, en net olanı saklanmak üzere işaretlenir
+• Kapalı gözler: gruptaki hangi karede herkesin gözü açık, gör
+• Bulanık ve karanlık fotoğraflar, tek tek
+• Fotoğraf türleri: galeride biriken ekran görüntüleri, belgeler ve mizah görselleri
 
-Hiçbir şeyi silmeden önce ne kadar alanın güvenle temizlenebileceğini görün. Yalnızca düşük riskli öğeler önceden seçilir: gereksiz dosyalar ve aslı korunan bir dosyanın doğrulanmış fazladan kopyaları. Geri kalan her şey sizin seçiminizi bekler.
+<b>Videoları silmeden küçült</b>
+Telefonu en hızlı dolduran şey büyük videolardır. Broomy AI daha küçük bir kopya yapar, ikisini yan yana oynatır ve asıl videoyu yalnız sen onaylarsan değiştirir.
 
-Ana ekrandaki akıllı öneriler sizi en çok yer açacak alanlara yönlendirir: büyük dosyalar, kalan APK'lar ve WhatsApp medyası.
+<b>Tek dokunuşla temizlik</b>
+• Çöp temizleyici: kalıntılar, geçici dosyalar ve yarım kalan indirmeler
+• Kopya bulucu: içeriği karşılaştırılmış birebir kopyalar; bir asıl her zaman kalır
+• Büyük dosya bulucu: videolar, arşivler ve eski APK kurulum dosyaları
+• WhatsApp temizleyici: fotoğraf, video, sesli not ve belgeler türüne göre ayrılır
+• Uygulama önbelleği ve uygulama yöneticisi: en çok yer kaplayan ve hiç açmadığın uygulamalar
 
-<b>Temizlik araçları</b>
+<b>7 gün içinde geri al</b>
+Temizlediğin dosyaların çoğu önce uygulamanın Çöp kutusuna gider. Fikrin değişirse 7 gün içinde geri alırsın. Onayın olmadan hiçbir şey silinmez.
 
-Gereksiz dosya temizleyici: geçici dosyaları, eski küçük resimleri ve yarım kalmış indirme artıklarını bulun.
+<b>Temiz kalan depolama</b>
+• Depolama Nöbetçisi telefonun dolmadan haber verir
+• Depolama analizi alanın nereye gittiğini ve son taramadan beri neyin büyüdüğünü gösterir
+• Kişisel plan: ne kadar yer gerektiğini seç, adımları izle
 
-Büyük dosya bulucu: videolar, arşivler ve APK'lar dahil, her türden 100 MB üzerindeki dosyaları bulun.
+<b>Dürüst bir depolama temizleyici</b>
+Sahte hızlandırma yok, pil vaadi yok, korkutan uyarı yok. Gördüğün her sayı telefonunda ölçülür.
 
-İndirmeler ve APK temizleyici: artık ihtiyacınız olmayan eski indirmeleri ve yükleyici dosyalarını inceleyin. Bir APK dosyasını silmek uygulamayı kaldırmaz.
+<b>Reklam desteklidir</b>
+Broomy AI reklam gösterir, satın alınacak bir şey yoktur. Temizlik hiçbir zaman video izlemeye bağlı değildir. Daha fazla tek tek karar, birkaç videoyu birden küçültme ya da 60 dakika boyunca diğer reklamları kapatma gibi birkaç ek, sen istersen kısa bir videoyla açılır.
 
-Kopya bulucu: fotoğraf, video ve belge kopyalarını inceleyin. Tam eşleşmeler doğrulanır, bir asıl dosya korunur. Büyük olası eşleşmeler inceleme gerektirir.
+<b>Neden Tüm dosyalara erişim istiyor?</b>
+Bütün klasörlerde kopyaları, büyük dosyaları, APK'ları ve kalıntıları bulmak bir depolama yöneticisinin temel işidir ve Android bunun için bu izni ister. Uygulama önce nedenini açıklar; izni istediğin zaman kapatabilirsin. Diğer uygulamaların özel verilerine dokunulmaz. Kullanım erişimi isteğe bağlıdır; uygulama boyutlarını ve kullanılmayan uygulamaları gösterir.
 
-Ekran görüntüsü ve medya incelemesi: ekran görüntülerini, büyük fotoğrafları ve videoları tek yerde inceleyin.
+Android 11 ve üzerinde; Türkçe, İngilizce, İspanyolca, Portekizce, Almanca, Fransızca, İtalyanca, Rusça, Endonezce ve Arapça çalışır.
 
-Uygulama önbelleği temizleyici ve uygulama yöneticisi: her uygulamanın ne kadar önbellek kullandığını görün, önbelleği Android'in resmi sistem aracıyla temizleyin, büyük veya kullanılmayan uygulamaları inceleyin.
+Türk girişimci Bahadır Bangı tarafından geliştirildi.
 
-WhatsApp medya temizleyici: WhatsApp ve WhatsApp Business'taki resimleri, videoları, sesli notları, belgeleri ve durumları kategoriye göre inceleyin.
+Telefonunu tara, ne kadar yer kazanabileceğini gör.
 
-<b>Depolama araçları</b>
-
-Depolama analizi: fotoğrafların, videoların, seslerin, belgelerin, arşivlerin ve APK'ların ne kadar yer kapladığını görün.
-
-Depolama değişimi: iki taramayı karşılaştırarak neyin büyüdüğünü veya küçüldüğünü görün.
-
-<b>Dürüst bir temizleyici: kontrol sizde</b>
-
-Sahte hızlandırma yok, korkutucu uyarı yok. Onayınız olmadan hiçbir şey silinmez. Tarama sonuçları öneridir; temizlemeden önce her kategoriyi açıp her dosyayı kontrol edebilirsiniz. Silinen dosyalar geri getirilemez, bu yüzden seçiminizi dikkatle gözden geçirin.
-
-<b>Uygulama neden Tüm dosyalara erişim izni istiyor?</b>
-
-Dosyaları yönetmek Smart Cleaner'ın temel amacıdır. Tüm klasörleri taramak, farklı dosya türlerinde kopyaları bulmak ve APK'ları, arşivleri ve belgeleri yönetmek için uygulamanın Android'in Tüm dosyalara erişim iznine ihtiyacı vardır. Uygulama izni istemeden önce nedenini açıklar; izni Android ayarlarından istediğiniz zaman kapatabilirsiniz. Android/data ve Android/obb gibi korumalı uygulama klasörlerine hiçbir zaman erişilmez.
-
-Kullanım erişimi isteğe bağlıdır. Yalnızca uygulama depolama ve önbellek boyutlarını ve uygulamaların en son ne zaman kullanıldığını göstermek için kullanılır.
-
-<b>Reklamlar ve izin</b>
-
-Smart Cleaner, Google AdMob reklamlarıyla desteklenir; reklam izni tercihlerinizi uygulama içinden gözden geçirebilirsiniz. İsterseniz kısa bir video izleyerek reklamları 60 dakika gizleyebilirsiniz.
-
-Türkçe, İngilizce, İspanyolca, Portekizce (Brezilya), Almanca, Fransızca, İtalyanca, Rusça, Endonezce ve Arapça olarak kullanılabilir. Android 11 ve üzerinde çalışır.
-
-Telefonunuzu temizleyin ve depolama alanını güvenle, incelediğiniz dosyaları tek tek seçerek açın.
-
-Smart Cleaner'ın WhatsApp veya Meta ile bir bağlantısı yoktur.
+Broomy AI'ın WhatsApp ya da Meta ile bağlantısı yoktur.

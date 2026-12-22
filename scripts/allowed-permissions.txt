@@ -5,7 +5,6 @@
 required android.permission.POST_NOTIFICATIONS
 required android.permission.MANAGE_EXTERNAL_STORAGE
 required android.permission.PACKAGE_USAGE_STATS
-required com.android.vending.BILLING
 required android.permission.WAKE_LOCK
 required android.permission.ACCESS_NETWORK_STATE
 required android.permission.RECEIVE_BOOT_COMPLETED
@@ -14,3 +13,9 @@ required ${applicationId}.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
 allowed android.permission.FOREGROUND_SERVICE
 allowed android.permission.FOREGROUND_SERVICE_MEDIA_PROCESSING
 allowed android.permission.FOREGROUND_SERVICE_DATA_SYNC
+# Google Mobile Ads and its consent form.
+required android.permission.INTERNET
+required com.google.android.gms.permission.AD_ID
+allowed android.permission.ACCESS_ADSERVICES_AD_ID
+allowed android.permission.ACCESS_ADSERVICES_ATTRIBUTION
+allowed android.permission.ACCESS_ADSERVICES_TOPICS

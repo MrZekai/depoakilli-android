@@ -1,0 +1,6 @@
+First release of Broomy AI.
+• AI groups similar photos and suggests the best one to keep.
+• Shrink big videos; the original stays until you approve the copy.
+• Junk files, duplicates, large files, old downloads and WhatsApp media in one scan.
+• Undo for 7 days with Trash.
+• Storage Watch tells you before your phone fills up.

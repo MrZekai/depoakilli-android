@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# Smart Cleaner local build bootstrap.
+# Broomy AI local build bootstrap.
 #
 # Run this once in a fresh clone (Windows Git Bash, macOS or Linux) before the
 # first Gradle command. It never writes machine-specific paths into a tracked
@@ -19,7 +19,7 @@ ok()   { printf 'OK    %s\n' "$*"; }
 warn() { printf 'WARN  %s\n' "$*"; }
 bad()  { printf 'ERROR %s\n' "$*"; status=1; }
 
-printf '== Smart Cleaner build environment ==\n'
+printf '== Broomy AI build environment ==\n'
 
 # ---------------------------------------------------------------- JDK 17 check
 parse_feature() {

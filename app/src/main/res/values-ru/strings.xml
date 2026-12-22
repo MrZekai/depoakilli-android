@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">Smart Cleaner</string>
+    <string name="app_name">Broomy AI</string>
     <string name="tab_clean">Очистка</string>
     <string name="tab_tools">Инструменты</string>
     <string name="home_storage_percent">%1$d%%</string>
@@ -14,7 +14,7 @@
     <string name="cache_access_required">Доступ к кэшу отключен</string>
     <string name="cache_grant_action">Разрешить сканирование кэша</string>
     <string name="cache_refresh">Обновить</string>
-    <string name="cache_own_app">Кэш Smart Cleaner</string>
+    <string name="cache_own_app">Кэш Broomy AI</string>
     <string name="cache_own_app_subtitle">%1$s можно удалить напрямую и безопасно.</string>
     <string name="scan_focus_smart">Результат умной очистки</string>
     <string name="scan_focus_junk">Очистка мусора</string>
@@ -66,11 +66,11 @@
     <string name="back">Назад</string>
     <string name="cancel">Отмена</string>
     <string name="whatsapp_access_title">Включить доступ к хранилищу для WhatsApp</string>
-    <string name="whatsapp_access_description">WhatsApp Cleaner читает общие медиафайлы WhatsApp и WhatsApp Business прямо в Smart Cleaner после того, как Android предоставит доступ ко всем файлам. Выбор папки не нужен.</string>
+    <string name="whatsapp_access_description">WhatsApp Cleaner читает общие медиафайлы WhatsApp и WhatsApp Business прямо в Broomy AI после того, как Android предоставит доступ ко всем файлам. Выбор папки не нужен.</string>
     <string name="whatsapp_choose_folder">Включить полный доступ к хранилищу</string>
-    <string name="whatsapp_access_once">Android показывает специальную настройку доступа ко всем файлам только тогда, когда требуется разрешение. После этого сканирование WhatsApp остается внутри Smart Cleaner.</string>
+    <string name="whatsapp_access_once">Android показывает специальную настройку доступа ко всем файлам только тогда, когда требуется разрешение. После этого сканирование WhatsApp остается внутри Broomy AI.</string>
     <string name="whatsapp_ready_title">Медиафайлы WhatsApp готовы</string>
-    <string name="whatsapp_ready_description">Сканируйте общие медиафайлы WhatsApp и WhatsApp Business непосредственно внутри Smart Cleaner и просматривайте каждую категорию перед удалением.</string>
+    <string name="whatsapp_ready_description">Сканируйте общие медиафайлы WhatsApp и WhatsApp Business непосредственно внутри Broomy AI и просматривайте каждую категорию перед удалением.</string>
     <string name="whatsapp_scan_action">Сканировать файлы WhatsApp</string>
     <string name="whatsapp_scanning_title">Анализ медиафайлов WhatsApp</string>
     <string name="whatsapp_scanning_description">Чтение общих медиафайлов WhatsApp напрямую, классификация файлов и подготовка предварительного просмотра…</string>
@@ -105,21 +105,21 @@
     <string name="settings_title">Настройки</string>
     <string name="rate_us">Оцените нас</string>
     <string name="send_feedback">Отправить отзыв</string>
-    <string name="share_app">Поделиться Smart Cleaner</string>
+    <string name="share_app">Поделиться Broomy AI</string>
     <string name="privacy_policy">Политика конфиденциальности</string>
     <string name="terms_of_service">Условия использования</string>
     <string name="about_app">О приложении</string>
-    <string name="legal_contact">Разработчик: MrZekai\nКонтактное лицо по вопросам конфиденциальности и поддержки: %1$s.</string>
-    <string name="feedback_subject">Отзыв о Smart Cleaner</string>
+    <string name="legal_contact">Разработчик: Bahadır Bangı\nКонтактное лицо по вопросам конфиденциальности и поддержки: %1$s.</string>
+    <string name="feedback_subject">Отзыв о Broomy AI</string>
     <string name="feedback_template">Устройство: %1$s %2$s\nAndroid: %3$s\n\nОбратная связь:\n</string>
-    <string name="share_app_message">Smart Cleaner безопасно анализирует хранилище на вашем устройстве: %1$s</string>
-    <string name="about_app_body_v050">Smart Cleaner %1$s\n\nSmart Cleaner — это приложение для управления и обслуживания хранилища. Он сканирует общее хранилище на устройстве на наличие мусора, точных дубликатов, больших файлов, старых загрузок, установщиков APK, элементов обзора мультимедиа и медиафайлов WhatsApp. App Cache Manager использует официальный процесс очистки системного кэша Android; Android может потребовать подтверждения системы.\n\nПакет: com.mrzekai.depoakilli</string>
-    <string name="all_files_access_clean_screen">Smart Cleaner требуется Android Доступ ко всем файлам для комплексного сканирования общего хранилища, не заставляя вас выбирать папки одну за другой.</string>
+    <string name="share_app_message">Broomy AI безопасно анализирует хранилище на вашем устройстве: %1$s</string>
+    <string name="about_app_body_v050">Broomy AI %1$s\n\nBroomy AI — это приложение для управления и обслуживания хранилища. Он сканирует общее хранилище на устройстве на наличие мусора, точных дубликатов, больших файлов, старых загрузок, установщиков APK, элементов обзора мультимедиа и медиафайлов WhatsApp. App Cache Manager использует официальный процесс очистки системного кэша Android; Android может потребовать подтверждения системы.\n\nПакет: com.bangiapps.aicleaner</string>
+    <string name="all_files_access_clean_screen">Broomy AI требуется Android Доступ ко всем файлам для комплексного сканирования общего хранилища, не заставляя вас выбирать папки одну за другой.</string>
     <string name="all_files_access_description">Нужен для основных функций управления файлами: ненужные файлы, дубликаты, большие файлы, загрузки, APK и медиафайлы WhatsApp.</string>
     <string name="all_files_access_title">Полный доступ к управлению хранилищем</string>
     <string name="app_manager_subtitle">Просмотрите запускаемые приложения, размер хранилища, кэш и параметры удаления Android.</string>
     <string name="app_manager_title">Менеджер приложений</string>
-    <string name="app_manager_usage_description">Доступ к использованию позволяет Smart Cleaner отображать общий объем хранилища приложений и информацию о последнем использовании. Персональный контент приложения не читается.</string>
+    <string name="app_manager_usage_description">Доступ к использованию позволяет Broomy AI отображать общий объем хранилища приложений и информацию о последнем использовании. Персональный контент приложения не читается.</string>
     <string name="app_manager_usage_title">Включить статистику использования приложения</string>
     <plurals name="apps_found">
         <item quantity="one">Найдено приложений: %1$d</item>
@@ -127,7 +127,7 @@
         <item quantity="many">Найдено приложений: %1$d</item>
         <item quantity="other">Найдено приложений: %1$d</item>
     </plurals>
-    <string name="cache_access_explanation_v050">Доступ к использованию позволяет Smart Cleaner измерять кэш всех запускаемых приложений и сообщать об общем объеме кэша устройства без чтения личного содержимого приложений.</string>
+    <string name="cache_access_explanation_v050">Доступ к использованию позволяет Broomy AI измерять кэш всех запускаемых приложений и сообщать об общем объеме кэша устройства без чтения личного содержимого приложений.</string>
     <string name="category_junk">Ненужные файлы</string>
     <string name="category_junk_description">Старые временные артефакты, миниатюры и незавершенные загрузки</string>
     <string name="category_large_files">Большие файлы</string>
@@ -135,7 +135,7 @@
     <string name="duplicates_tool_subtitle_v050">Находить точные дубликаты, проверенные по контенту; всегда сохраняется один оригинал</string>
     <string name="large_files_tool_subtitle_v050">Найдите файлы более 100 MB — видео, архив, APK, аудио, документы и многое другое.</string>
     <string name="message_all_files_granted">Полный доступ к управлению хранилищем готов.</string>
-    <string name="message_all_files_required">Включите доступ ко всем файлам, чтобы Smart Cleaner мог выполнить полное сканирование хранилища устройства.</string>
+    <string name="message_all_files_required">Включите доступ ко всем файлам, чтобы Broomy AI мог выполнить полное сканирование хранилища устройства.</string>
     <string name="message_all_files_required_for_cache">Для глубокой очистки кэша сначала нужен доступ ко всем файлам Android.</string>
     <string name="message_cache_system_unavailable">Очистка кэша не может быть подтверждена. Выберите приложение ниже и откройте его настройки Android, чтобы очистить его кеш.</string>
     <string name="message_whatsapp_not_found">В общем хранилище не найдена поддерживаемая папка WhatsApp или WhatsApp Business Media.</string>
@@ -157,7 +157,7 @@
         <item quantity="many">Не исходное фото: кэш предпросмотра • Возраст (дней): %1$d</item>
         <item quantity="other">Не исходное фото: кэш предпросмотра • Возраст (дней): %1$d</item>
     </plurals>
-    <string name="safe_ai_cleaning_description_v050">Smart Cleaner анализирует доступное общее хранилище на устройстве, применяет консервативные правила очистки, проверяет точные дубликаты по содержимому и оставляет созданные пользователем файлы невыбранными, если удаление не является явно безопасным.</string>
+    <string name="safe_ai_cleaning_description_v050">Broomy AI анализирует доступное общее хранилище на устройстве, применяет консервативные правила очистки, проверяет точные дубликаты по содержимому и оставляет созданные пользователем файлы невыбранными, если удаление не является явно безопасным.</string>
     <string name="scan_focus_downloads">Загрузки</string>
     <string name="scan_focus_media">Очистка медиафайлов</string>
     <string name="scan_limit_note_v050">Достигнут потолок безопасности в 200 000 проиндексированных файлов. Результаты реальны, но устройство содержит больше файлов, чем проиндексировано на этом проходе.</string>
@@ -173,9 +173,9 @@
     <string name="uninstall">Удалить</string>
     <string name="whatsapp_category_statuses">Статусы</string>
     <string name="whatsapp_category_statuses_description">Временные медиафайлы статусов WhatsApp в общем хранилище</string>
-    <string name="whatsapp_cleaner_subtitle_v050">Сканируйте общие медиафайлы WhatsApp и WhatsApp Business прямо в Smart Cleaner</string>
+    <string name="whatsapp_cleaner_subtitle_v050">Сканируйте общие медиафайлы WhatsApp и WhatsApp Business прямо в Broomy AI</string>
     <string name="security_center_title">Разрешения и конфиденциальность</string>
-    <string name="security_center_subtitle">Управляйте доступом к Android и узнайте, для чего именно Smart Cleaner его использует.</string>
+    <string name="security_center_subtitle">Управляйте доступом к Android и узнайте, для чего именно Broomy AI его использует.</string>
     <string name="security_storage_access">Доступ к хранилищу</string>
     <string name="security_usage_access">Доступ к использованию</string>
     <string name="security_storage_access_desc">Используется для сканирования общего хранилища, очистки файлов, загрузок, APK и медиафайлов WhatsApp.</string>
@@ -313,7 +313,7 @@
     <string name="cleanup_result_zero">Никакое дополнительное пространство не было возвращено.</string>
     <string name="cleanup_result_storage_snapshot">Свободное место: %1$s → %2$s</string>
     <string name="disclosure_usage_title">Почему доступ к использованию?</string>
-    <string name="disclosure_usage_body">Доступ к использованию не является обязательным. Он позволяет Smart Cleaner считывать сообщаемые Android общие данные о хранилище/кэше приложений и времени последнего использования, чтобы вы могли просматривать большие или неиспользуемые приложения. Он не считывает личный контент внутри этих приложений и не удаляет их защищенные данные автоматически.</string>
+    <string name="disclosure_usage_body">Доступ к использованию не является обязательным. Он позволяет Broomy AI считывать сообщаемые Android общие данные о хранилище/кэше приложений и времени последнего использования, чтобы вы могли просматривать большие или неиспользуемые приложения. Он не считывает личный контент внутри этих приложений и не удаляет их защищенные данные автоматически.</string>
     <string name="cache_modern_total_label">Общий кеш приложения</string>
     <plurals name="cache_modern_measured_apps">
         <item quantity="one">Приложений с измеренным объёмом: %1$d</item>
@@ -337,7 +337,7 @@
     <string name="cache_modern_individual_warning">Очистка кэша отличается от очистки хранилища/очистки данных. Не удаляйте данные приложения, если вы не собираетесь сбросить настройки этого приложения.</string>
     <string name="cache_modern_open_android">Открыть настройки приложения Android</string>
     <string name="cache_modern_clean_now">Очистить сейчас</string>
-    <string name="cache_modern_safety_note">Smart Cleaner измеряет кэш, о котором сообщает Android. Он не удаляет автоматически личные файлы другого приложения; Индивидуальная очистка выполняется с официального экрана приложения Android.</string>
+    <string name="cache_modern_safety_note">Broomy AI измеряет кэш, о котором сообщает Android. Он не удаляет автоматически личные файлы другого приложения; Индивидуальная очистка выполняется с официального экрана приложения Android.</string>
     <string name="cleanup_result_system_cache_title">Очистка кэша Android завершена</string>
     <string name="cleanup_result_system_cache_unmeasured">Android завершил очистку кэша. На этом устройстве не было надежного сокращения байтов.</string>
     <string name="cleanup_result_app_cache_title">Кэш %1$s очищен.</string>
@@ -349,7 +349,7 @@
     <string name="permissions_privacy_policy_subtitle">Посмотрите, как обрабатываются файлы, разрешения и данные на устройстве.</string>
     <string name="storage_change_title">Изменение хранилища</string>
     <string name="storage_change_hero_label">ЧТО ИЗМЕНИЛОСЬ?</string>
-    <string name="storage_change_hero_no_baseline">Создайте здесь первое измерение. Smart Cleaner сохраняет реальный снимок хранилища; никакая история не придумана.</string>
+    <string name="storage_change_hero_no_baseline">Создайте здесь первое измерение. Broomy AI сохраняет реальный снимок хранилища; никакая история не придумана.</string>
     <string name="storage_change_hero_baseline">Первая база готова. Следующий анализ покажет разницу.</string>
     <string name="storage_change_hero_more_used">%1$s используется больше памяти устройства</string>
     <string name="storage_change_hero_less_used">%1$s используется меньше памяти устройства</string>
@@ -361,7 +361,7 @@
     <string name="storage_change_difference">Разница</string>
     <string name="storage_change_types_title">Изменения в общих файлах</string>
     <string name="storage_change_types_empty">Изменение типа файла не обнаружено</string>
-    <string name="storage_change_types_empty_subtitle">Оба анализа показали одинаковые итоговые значения для общих типов файлов, которые может сканировать Smart Cleaner.</string>
+    <string name="storage_change_types_empty_subtitle">Оба анализа показали одинаковые итоговые значения для общих типов файлов, которые может сканировать Broomy AI.</string>
     <string name="storage_change_apps_title">Изменения в кэше приложений</string>
     <string name="storage_change_current_amount">Текущий итог: %1$s</string>
     <string name="storage_change_app_cache_current">Текущий кэш: %1$s</string>
@@ -528,10 +528,10 @@
     <string name="access_not_granted">Доступ не предоставлен. Его можно разрешить в настройках.</string>
     <string name="open_settings">Открыть настройки</string>
     <plurals name="trash_folder_missing_body">
-        <item quantity="one">Это устройство не позволяет Smart Cleaner создать папку Корзины, поэтому файлов: %1$d — нельзя сохранить для отмены. Удалить их навсегда? Это действие нельзя отменить.</item>
-        <item quantity="few">Это устройство не позволяет Smart Cleaner создать папку Корзины, поэтому файлов: %1$d — нельзя сохранить для отмены. Удалить их навсегда? Это действие нельзя отменить.</item>
-        <item quantity="many">Это устройство не позволяет Smart Cleaner создать папку Корзины, поэтому файлов: %1$d — нельзя сохранить для отмены. Удалить их навсегда? Это действие нельзя отменить.</item>
-        <item quantity="other">Это устройство не позволяет Smart Cleaner создать папку Корзины, поэтому файлов: %1$d — нельзя сохранить для отмены. Удалить их навсегда? Это действие нельзя отменить.</item>
+        <item quantity="one">Это устройство не позволяет Broomy AI создать папку Корзины, поэтому файлов: %1$d — нельзя сохранить для отмены. Удалить их навсегда? Это действие нельзя отменить.</item>
+        <item quantity="few">Это устройство не позволяет Broomy AI создать папку Корзины, поэтому файлов: %1$d — нельзя сохранить для отмены. Удалить их навсегда? Это действие нельзя отменить.</item>
+        <item quantity="many">Это устройство не позволяет Broomy AI создать папку Корзины, поэтому файлов: %1$d — нельзя сохранить для отмены. Удалить их навсегда? Это действие нельзя отменить.</item>
+        <item quantity="other">Это устройство не позволяет Broomy AI создать папку Корзины, поэтому файлов: %1$d — нельзя сохранить для отмены. Удалить их навсегда? Это действие нельзя отменить.</item>
     </plurals>
     <string name="plan_group_whatsapp_old_video">Старые видео WhatsApp</string>
     <string name="plan_group_whatsapp_old_image">Старые фото WhatsApp</string>
@@ -748,131 +748,16 @@
         <item quantity="many">Выбрано %1$d точных копий</item>
         <item quantity="other">Выбрано %1$d точных копий</item>
     </plurals>
-    <string name="pro_title">Smart Cleaner Pro</string>
-    <string name="pro_loading">Загрузка тарифов…</string>
-    <string name="pro_coming_soon_title">Скоро</string>
-    <string name="pro_coming_soon_body">Тарифы Pro пока недоступны. Всё в приложении работает как раньше.</string>
-    <string name="pro_active_title">Pro включён</string>
-    <string name="pro_pending">Покупка ожидает оплаты. Pro включится, когда Google Play её завершит.</string>
-    <string name="pro_plan_yearly">%s / год</string>
-    <string name="pro_plan_week">%s / 1 неделя</string>
-    <string name="pro_plan_week_detail">Предоплата. Заканчивается сам, не продлевается.</string>
-    <string name="pro_plan_lifetime">%s один раз</string>
-    <string name="pro_plan_lifetime_detail">Один платёж. Без продления.</string>
-    <string name="pro_buy_yearly">Начать за %s в год</string>
-    <string name="pro_buy_week">1 неделя за %s · без продления</string>
-    <string name="pro_buy_lifetime">Оплатить %s один раз</string>
-    <string name="pro_restore">Восстановить покупки</string>
-    <string name="pro_manage">Управлять подпиской</string>
-    <string name="pro_message_activated">Pro включён. Спасибо!</string>
-    <string name="pro_message_pending">Покупка ожидает. Pro включится после оплаты.</string>
-    <string name="pro_message_restored">Покупки восстановлены. Pro включён.</string>
-    <string name="pro_message_nothing_to_restore">Покупка Pro в этом аккаунте Google не найдена.</string>
-    <string name="pro_message_failed">Не удалось завершить покупку. Попробуйте ещё раз.</string>
-    <string name="pro_message_unavailable">Оплата через Google Play сейчас недоступна.</string>
-    <plurals name="pro_buy_trial">
-        <item quantity="one">Попробовать %1$d день, затем %2$s/год</item>
-        <item quantity="few">Попробовать %1$d дня, затем %2$s/год</item>
-        <item quantity="many">Попробовать %1$d дней, затем %2$s/год</item>
-        <item quantity="other">Попробовать %1$d дней, затем %2$s/год</item>
-    </plurals>
-    <string name="pro_message_restore_failed">Не удалось проверить покупки. Попробуйте ещё раз.</string>
-    <string name="pro_badge">PRO</string>
     <string name="home_plan_sub_ready">могу освободить. Первые %s готовы:</string>
-    <string name="pro_card_title">Ещё %s с Pro</string>
-    <string name="pro_card_title_about">Ещё около %s с Pro</string>
-    <string name="pro_value_about">около %s</string>
-    <string name="pro_card_see">Посмотреть Pro</string>
-    <string name="pro_fill_now">СЕЙЧАС</string>
-    <string name="pro_fill_with_pro">С PRO</string>
-    <string name="pro_fill_full">занято %s</string>
-    <string name="pro_fill_note">Измерено на этом телефоне.</string>
-    <string name="pro_fill_note_estimate">Измерено на этом телефоне. Выигрыш на видео приблизительный.</string>
-    <string name="paywall_close">Закрыть</string>
-    <string name="paywall_title">Освободить ещё %s</string>
-    <string name="paywall_title_one_tap">Освободить %s одним касанием</string>
-    <string name="paywall_title_unknown">Освобождайте место быстрее</string>
-    <string name="paywall_sub">Измерено на этом телефоне. Ваши фото никуда не уходят.</string>
-    <string name="paywall_chip_undo">Отмена 7 дней</string>
-    <string name="paywall_chip_on_phone">Остаётся на телефоне</string>
-    <string name="paywall_chip_cancel">Отмена в любое время</string>
-    <string name="paywall_plan_yearly">НА ГОД</string>
-    <string name="paywall_plan_week">ПРОПУСК НА 1 НЕДЕЛЮ</string>
-    <string name="paywall_plan_lifetime">НАВСЕГДА</string>
-    <string name="pro_plan_yearly_renews">%s в год. Продлевается автоматически.</string>
-    <string name="paywall_weekly_equivalent">около %s в неделю</string>
-    <string name="paywall_first_charge">Сегодня без оплаты. Первый платёж %s.</string>
-    <string name="paywall_legal">Отмена в любое время в Google Play &gt; Подписки. Базовая очистка работает без подписки.</string>
-    <string name="honest_title">Сейчас Pro вам не нужен.</string>
-    <string name="honest_body">Pro освободил бы на этом телефоне всего %s. Не буду тратить ваши деньги зря.</string>
-    <string name="honest_body_zero">Сейчас Pro ничего дополнительно не освободит на этом телефоне; первая большая очистка — за наш счёт. Не буду тратить ваши деньги зря.</string>
-    <string name="honest_ok">Хорошо</string>
-    <string name="honest_see_plans">Всё равно посмотреть тарифы</string>
     <string name="limit_header">СЕГОДНЯ %1$d / %2$d РЕШЕНИЙ</string>
     <string name="limit_title">На сегодня всё. Вы отметили %s.</string>
     <string name="limit_title_none">На сегодня всё.</string>
     <string name="limit_clear">Очистить %s</string>
-    <string name="limit_pro">Продолжить без ограничений</string>
     <string name="limit_tomorrow">Продолжу завтра</string>
-    <string name="pro_owned_yearly">Годовой тариф</string>
-    <string name="pro_owned_week">Пропуск на 1 неделю</string>
-    <string name="pro_owned_lifetime">Навсегда</string>
-    <string name="pro_owned_not_renewing">Подписка · не продлевается</string>
-    <string name="pro_month_label">В ЭТОМ МЕСЯЦЕ С PRO</string>
-    <string name="pro_month_cleared">Освобождено %s</string>
-    <string name="pro_month_none">В этом месяце вы ничего не освободили с Pro.</string>
-    <string name="pro_add_time">Добавить неделю · %s</string>
-    <string name="pro_on_cancel_note">Отменить можно в любой момент в Google Play &gt; Подписки. Pro работает до конца периода.</string>
     <string name="plan_tier_now_title">Готово к очистке</string>
     <string name="plan_tier_now_body">Остатки приложений, старые APK, точные копии.</string>
     <string name="plan_tier_now_action">Очистить</string>
-    <string name="plan_tier_pick_title">Мой выбор</string>
-    <string name="plan_tier_pick_locked">Первая большая очистка была за наш счёт. Очистка одним касанием — в Pro; выбирать файлы самому можно всегда.</string>
-    <string name="plan_tier_pick_by_hand">Выбрать по одному</string>
-    <string name="plan_tier_pick_one_tap">Очистить одним касанием</string>
     <string name="plan_ask_one_by_one">Показать по одному</string>
-    <plurals name="pro_gain_pick">
-        <item quantity="one">%d файл из моих советов, одно касание</item>
-        <item quantity="few">%d файла из моих советов, одно касание</item>
-        <item quantity="many">%d файлов из моих советов, одно касание</item>
-        <item quantity="other">%d файлов из моих советов, одно касание</item>
-    </plurals>
-    <plurals name="pro_gain_video">
-        <item quantity="one">%d большое видео сжимается</item>
-        <item quantity="few">%d больших видео сжимаются</item>
-        <item quantity="many">%d больших видео сжимаются</item>
-        <item quantity="other">%d больших видео сжимаются</item>
-    </plurals>
-    <plurals name="pro_card_try">
-        <item quantity="one">Попробовать Pro %d день</item>
-        <item quantity="few">Попробовать Pro %d дня</item>
-        <item quantity="many">Попробовать Pro %d дней</item>
-        <item quantity="other">Попробовать Pro %d дней</item>
-    </plurals>
-    <plurals name="paywall_photos">
-        <item quantity="one">Место примерно для %,d фото.</item>
-        <item quantity="few">Место примерно для %,d фото.</item>
-        <item quantity="many">Место примерно для %,d фото.</item>
-        <item quantity="other">Место примерно для %,d фото.</item>
-    </plurals>
-    <plurals name="pro_plan_yearly_trial_renews">
-        <item quantity="one">Пробный период %1$d день, затем %2$s в год. Продлевается автоматически.</item>
-        <item quantity="few">Пробный период %1$d дня, затем %2$s в год. Продлевается автоматически.</item>
-        <item quantity="many">Пробный период %1$d дней, затем %2$s в год. Продлевается автоматически.</item>
-        <item quantity="other">Пробный период %1$d дней, затем %2$s в год. Продлевается автоматически.</item>
-    </plurals>
-    <plurals name="limit_body">
-        <item quantity="one">Без Pro можно решать по %d файлу в день. Счётчик обнулится завтра; ручная очистка в Инструментах доступна всегда.</item>
-        <item quantity="few">Без Pro можно решать по %d файлам в день. Счётчик обнулится завтра; ручная очистка в Инструментах доступна всегда.</item>
-        <item quantity="many">Без Pro можно решать по %d файлам в день. Счётчик обнулится завтра; ручная очистка в Инструментах доступна всегда.</item>
-        <item quantity="other">Без Pro можно решать по %d файлам в день. Счётчик обнулится завтра; ручная очистка в Инструментах доступна всегда.</item>
-    </plurals>
-    <plurals name="plan_ask_daily">
-        <item quantity="one">%d решение сегодня; без ограничений с Pro</item>
-        <item quantity="few">%d решения сегодня; без ограничений с Pro</item>
-        <item quantity="many">%d решений сегодня; без ограничений с Pro</item>
-        <item quantity="other">%d решений сегодня; без ограничений с Pro</item>
-    </plurals>
     <string name="watch_channel_storage">Уведомления о заполнении памяти</string>
     <string name="watch_channel_weekly">Сводка за неделю</string>
     <string name="watch_channel_growth">Быстрый рост</string>
@@ -912,7 +797,6 @@
     <string name="watch_week_added">Накопилось %s</string>
     <string name="watch_week_freed">За неделю освободилось: %s</string>
     <string name="watch_week_pending">Покажу, когда пройдёт первая неделя.</string>
-    <string name="watch_breakdown_pro">Посмотреть, что накопилось</string>
     <string name="watch_toggle_threshold">Предупредить до заполнения</string>
     <string name="watch_toggle_threshold_sub">При %1$s и %2$s.</string>
     <string name="watch_toggle_weekly">Сводка за неделю</string>
@@ -946,12 +830,6 @@
         <item quantity="few">за последние %1$d дня</item>
         <item quantity="many">за последние %1$d дней</item>
         <item quantity="other">за последние %1$d дня</item>
-    </plurals>
-    <plurals name="watch_pro_sent">
-        <item quantity="one">Дозорный предупредил %1$d раз в этом месяце</item>
-        <item quantity="few">Дозорный предупредил %1$d раза в этом месяце</item>
-        <item quantity="many">Дозорный предупредил %1$d раз в этом месяце</item>
-        <item quantity="other">Дозорный предупредил %1$d раза в этом месяце</item>
     </plurals>
 
     <!-- Faz 3A-2 Video shrinking -->
@@ -1069,8 +947,6 @@
     <string name="similar_model_missing">Модель фото не запустилась на этом телефоне; ничего не сгруппировано.</string>
     <string name="similar_open_first">Открыть первую группу</string>
     <string name="similar_approve_all">Подтвердить все группы</string>
-    <string name="similar_free_note">Первые %1$d группы открыты всем. Ничего не перемещается без вашего подтверждения.</string>
-    <string name="similar_sub_pro">с группы %1$d: Pro</string>
     <string name="similar_sub_alike">похожи</string>
     <string name="similar_within_seconds">сняты за %1$d с</string>
     <string name="similar_within_minutes">сняты за %1$d мин</string>
@@ -1134,12 +1010,6 @@
         <item quantity="few">Сначала откройте %d группы по одной</item>
         <item quantity="many">Сначала откройте %d групп по одной</item>
         <item quantity="other">Сначала откройте %d группы по одной</item>
-    </plurals>
-    <plurals name="pro_gain_similar">
-        <item quantity="one">%d похожий кадр уходит</item>
-        <item quantity="few">%d похожих кадра уходят</item>
-        <item quantity="many">%d похожих кадров уходят</item>
-        <item quantity="other">%d похожего кадра уходят</item>
     </plurals>
     <plurals name="watch_notif_similar_title">
         <item quantity="one">%d новое похожее фото</item>
@@ -1218,8 +1088,6 @@
     <string name="plan_reason_your_call">Решаете по каждому.</string>
     <string name="plan_next">Следующий шаг: %1$s</string>
     <string name="plan_reached">Цель достигнута.</string>
-    <string name="plan_free_footer">План открыт всем. Без шагов PRO — не больше %1$s.</string>
-    <string name="plan_free_enough">Цель достижима и без PRO.</string>
     <string name="plan_change">Сменить цель</string>
     <string name="filters_tools">Готовые фильтры</string>
     <string name="filters_tools_sub">Тип, источник, дата, размер</string>
@@ -1268,16 +1136,6 @@
         <item quantity="other">Показать %d файла</item>
     </plurals>
 
-    <!-- Sales optimization -->
-    <string name="paywall_other_option">Другой вариант: разовая оплата</string>
-    <string name="offer_label">ОДИН РАЗ</string>
-    <string name="offer_title">Первый год %1$s. Затем %2$s в год.</string>
-    <string name="offer_accept">Перейти на Pro · %1$s</string>
-    <string name="offer_decline">Нет, спасибо</string>
-    <string name="trial_channel">Аккаунт</string>
-    <string name="trial_reminder_title">Пробный период закончится завтра</string>
-    <string name="trial_reminder_body">Если не хотите продолжать, отмените в Google Play > Подписки.</string>
-    <string name="pro_total_cleared">Всего: %1$s</string>
     <!-- Faz 3C -->
     <string name="plan_nothing_yet">Пока не нашёл, что освободить. Сначала проверьте телефон.</string>
 
@@ -1287,20 +1145,51 @@
     <!-- Faz 3A-1 -->
     <string name="watch_kind_decreased">на %s меньше</string>
 
-    <!-- Faz 4 -->
-    <string name="paywall_benefit_pick">Мой выбор — очистка одним касанием</string>
-    <string name="paywall_benefit_decisions">Без дневного лимита решений по фото</string>
-    <string name="paywall_benefit_watch">Все оповещения Дозорного: WhatsApp, новые видео, итоги недели</string>
-    <string name="paywall_benefit_plan">Все шаги вашего личного плана</string>
 
-    <!-- Faz 4: in-app legal texts 2.0 -->
-    <string name="privacy_policy_body_v200">У Smart Cleaner нет разрешения на доступ в интернет, и он не отправляет никаких данных с этого телефона. В нём нет рекламы, аналитики и отчётов о сбоях.\n\nПроверка, сжатие видео и анализ фото выполняются на этом телефоне. Похожие фото, размытые или тёмные снимки, закрытые глаза и типы фото находятся моделями на устройстве. Распознавания лиц нет, данные о лицах не сохраняются. Фото никогда не покидают телефон.\n\nДоступ ко всем файлам нужен для управления памятью: мусор, дубликаты, большие файлы, загрузки, APK, медиа WhatsApp и сжатие видео. Доступ к истории использования необязателен и читает только статистику памяти и кеша приложений.\n\nДозорный проверяет размер памяти в фоне примерно раз в день и присылает уведомления, только если вы его включили. Личный план считает, что вы оставляете и удаляете, только на этом телефоне; сбросить можно в разделе «Что я узнал».\n\nПокупки обрабатывает Google Play; приложение никогда не получает платёжные данные. Подписки продлеваются, пока вы не отмените их в Google Play > Подписки. Пробный период оплачивается по окончании, если не отменить его заранее.\n\nБольшинство очищенных файлов 7 дней хранятся в Корзине приложения; окончательно удалённые файлы восстановить нельзя. Настройки и история хранятся в локальной памяти приложения, пока вы не очистите его данные или не удалите его.</string>
-    <string name="terms_of_service_body_v200">Smart Cleaner предоставляет анализ памяти на устройстве, управление файлами, сжатие видео, просмотр фото и уведомления о памяти. Результаты — это рекомендации, а не резервные копии; проверяйте выбор перед удалением.\n\nAndroid по-прежнему защищает личные данные других приложений. Smart Cleaner не обещает ускорить оперативную память, охладить процессор или дать вымышленный прирост производительности.\n\nБольшинство очищенных файлов 7 дней хранятся в Корзине; окончательно удалённые файлы восстановить нельзя. Сжатое видео заменяет оригинал только после вашего подтверждения.\n\nPro продаётся через Google Play. Подписки продлеваются автоматически, пока вы не отмените их в Google Play > Подписки; недельный пропуск и разовая покупка не продлеваются. Возвраты — по правилам Google Play. Базовая очистка работает без Pro.</string>
 
-    <!-- pro_pending -->
-    <string name="pro_unverified">Не удалось проверить Pro. Откройте Google Play и попробуйте снова.</string>
 
     <!-- similar_eyes_open -->
     <string name="similar_tap_to_keep">Нажмите на другой кадр, чтобы оставить его.</string>
     <string name="photo_changed_rescan">Это фото изменилось. Запустите поиск заново.</string>
+
+    <!-- Ads, rewarded videos and legal texts -->
+    <string name="ad_label">Реклама</string>
+    <string name="ad_privacy_preferences">Конфиденциальность рекламы</string>
+    <plurals name="ad_free_left">
+        <item quantity="one">Без рекламы ещё %1$d минуту</item>
+        <item quantity="few">Без рекламы ещё %1$d минуты</item>
+        <item quantity="many">Без рекламы ещё %1$d минут</item>
+        <item quantity="other">Без рекламы ещё %1$d минуты</item>
+    </plurals>
+    <string name="reward_badge">Открывается коротким видео</string>
+    <string name="reward_watch">Посмотреть видео</string>
+    <string name="reward_loading">Загружаем видео…</string>
+    <string name="reward_continue">Продолжить</string>
+    <string name="reward_note">Это рекламное видео. Вы получите это, когда оно закончится.</string>
+    <string name="reward_no_video_grace">Сейчас нет видео для показа, поэтому в этот раз открою просто так.</string>
+    <string name="reward_no_video">Сейчас нет видео для показа. Попробуйте чуть позже.</string>
+    <string name="reward_decisions_title">Сегодня ещё решений: %1$d</string>
+    <string name="reward_decisions_body">Посмотрите короткое видео и продолжайте. Для очистки в «Инструментах» и для «Мой выбор» видео не нужно никогда.</string>
+    <string name="reward_shrink_title">Сжать все выбранные видео</string>
+    <string name="reward_shrink_body">Одно короткое видео запускает один заход. Оригиналы остаются, пока вы не подтвердите каждую уменьшенную копию.</string>
+    <string name="reward_similar_title">Все похожие группы на 24 часа</string>
+    <string name="reward_similar_body">Короткое видео открывает все группы и кнопку «Подтвердить все группы». Без вашего подтверждения ничего не перемещается.</string>
+    <string name="reward_alerts_title">Все уведомления о памяти на %1$d дн.</string>
+    <string name="reward_alerts_body">Короткое видео включает сводку за неделю и уведомления о WhatsApp, новых больших видео и похожих фото.</string>
+    <string name="reward_ad_free_title">%1$d мин без рекламы</string>
+    <string name="reward_ad_free_body">Посмотрите короткое видео. Потом не будет баннеров и полноэкранной рекламы.</string>
+    <string name="limit_note">Завтра счёт начнётся заново. Очистка вручную в «Инструментах» доступна всегда.</string>
+    <string name="limit_more">Ещё %1$d за видео</string>
+    <plurals name="plan_ask_today">
+        <item quantity="one">%d решение сегодня</item>
+        <item quantity="few">%d решения сегодня</item>
+        <item quantity="many">%d решений сегодня</item>
+        <item quantity="other">%d решения сегодня</item>
+    </plurals>
+    <string name="watch_breakdown_more">Посмотреть, что накопилось</string>
+    <string name="watch_extras_until">Дополнительные уведомления включены до %1$s</string>
+    <string name="similar_today_note">Групп в день: %1$d, а с коротким видео — все. Без вашего подтверждения ничего не перемещается.</string>
+    <string name="similar_sub_video">открывается коротким видео</string>
+    <string name="privacy_policy_body_v300">Broomy AI работает на этом телефоне. Ваши фото, видео, файлы и их имена никогда его не покидают, а аккаунт не нужен.\n\nПроверка, сжатие видео и анализ фото выполняются на этом телефоне. Похожие фото, размытые или тёмные снимки, закрытые глаза и типы фото находятся моделями на устройстве. Распознавания лиц нет, данные о лицах не сохраняются.\n\nПриложение существует за счёт рекламы Google AdMob. Чтобы показывать и измерять рекламу и предотвращать мошенничество, Google может собирать рекламный идентификатор, IP-адрес с примерным местоположением, сведения о вашем взаимодействии с рекламой и диагностические данные. Google никогда не получает ваши файлы и результаты проверки. Где этого требует закон, сначала спрашивается ваше согласие, а изменить выбор можно в разделе Настройки > Конфиденциальность рекламы. Компоненты Google на устройстве также могут отправлять в Google данные о собственной работе и производительности, но не ваши фото.\n\nДоступ ко всем файлам нужен для управления памятью: мусор, дубликаты, большие файлы, загрузки, APK, медиа WhatsApp и сжатие видео. Доступ к истории использования необязателен и читает только статистику памяти и кеша приложений.\n\nДозорный проверяет размер памяти в фоне примерно раз в день и присылает уведомления, только если вы его включили. Личный план считает, что вы оставляете и удаляете, только на этом телефоне; сбросить можно в разделе «Что я узнал».\n\nБольшинство очищенных файлов 7 дней хранятся в Корзине приложения; окончательно удалённые файлы восстановить нельзя. Настройки и история хранятся в локальной памяти приложения, пока вы не очистите его данные или не удалите его.</string>
+    <string name="terms_of_service_body_v300">Broomy AI предоставляет анализ памяти на устройстве, управление файлами, сжатие видео, просмотр фото и уведомления о памяти. Результаты — это рекомендации, а не резервные копии; проверяйте выбор перед удалением.\n\nAndroid по-прежнему защищает личные данные других приложений. Broomy AI не обещает ускорить оперативную память, охладить процессор или дать вымышленный прирост производительности.\n\nБольшинство очищенных файлов 7 дней хранятся в Корзине; окончательно удалённые файлы восстановить нельзя. Сжатое видео заменяет оригинал только после вашего подтверждения.\n\nПриложение существует за счёт рекламы и ничего не продаёт. Некоторые дополнительные возможности открываются на время после того, как вы решите посмотреть рекламное видео; до начала видео на экране написано, что вы получите. Награды остаются на этом телефоне, не имеют денежной стоимости и не передаются. Очистка работает и без просмотра видео.</string>
 </resources>

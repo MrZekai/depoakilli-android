@@ -1,44 +1,51 @@
 ## id
 
-Title (30):
-Smart Cleaner: Storage Manager
+Title (24):
+Broomy AI: Phone Cleaner
 
-Short description (79):
-Kelola penyimpanan: file tak terpakai, duplikat, file besar, dan cache aplikasi
+Short description (74):
+Pembersih HP AI: foto mirip & ganda, video besar, file sampah, penyimpanan
 
-Full description (3138):
-Penyimpanan ponsel penuh? Smart Cleaner adalah pembersih telepon dan pengelola penyimpanan untuk Android. Smart Clean memindai file sampah, video besar, unduhan, penginstal APK, dan duplikat. Tinjau hasilnya, pilih file dan konfirmasi sebelum penghapusan.
+Full description (3057):
+Penyimpanan HP penuh? Broomy AI adalah pembersih HP yang menemukan apa yang sebenarnya memakan ruang dan membantumu mendapatkannya kembali. Pembersih foto AI mengelompokkan jepretan mirip dan menyarankan yang terbaik untuk disimpan. Satu pemindaian juga menemukan video besar, file sampah, file ganda, dan unduhan lama.
 
-<b>Tidak ada langganan. Tidak ada akun. File Anda tetap ada di ponsel Anda.</b>
-Didukung iklan, tanpa pendaftaran atau paket berbayar. Pemindaian dan pembersihan terjadi pada perangkat Anda. File, nama file, dan jalur tidak pernah diunggah.
+<b>Fotomu tidak pernah keluar dari HP.</b> Model AI berjalan di perangkat. Tanpa akun, tanpa daftar, tanpa unggah.
 
-<b>Smart Clean: satu pemindaian, jawaban yang jelas</b>
-Lihat ruang pembersihan yang disarankan. Hanya sampah berisiko rendah dan salinan tambahan terverifikasi dengan dokumen asli yang disimpan yang dipilih sebelumnya. Anda meninjau, memilih dan mengonfirmasi penghapusan. Saran beranda menyorot file besar, media APK dan WhatsApp.
+<b>Pembersih foto AI</b>
+• Foto mirip: foto beruntun dan jepretan nyaris sama dalam grup, yang paling tajam ditandai untuk disimpan
+• Mata tertutup: lihat foto mana dalam grup yang mata semua orangnya terbuka
+• Foto buram dan gelap, satu per satu
+• Jenis foto: tangkapan layar, dokumen, dan meme yang menumpuk di galeri
 
-<b>Alat pembersihan</b>
-Pembersih sampah: file sementara, thumbnail lama, dan unduhan yang belum selesai.
-Pencari file besar: file lebih dari 100 MB, termasuk video, arsip, dan APK.
-Unduhan dan pembersih APK: tinjau unduhan dan penginstal lama. Menghapus APK tidak menghapus instalasi aplikasi.
-Pencari duplikat: temukan salinan foto, video, dan dokumen. Salinan persisnya diverifikasi berdasarkan konten; yang asli disimpan. Kemungkinan kecocokan yang lebih besar memerlukan peninjauan.
-Tangkapan layar dan tinjauan media: jelajahi tangkapan layar serta foto dan video berukuran besar.
-Cache aplikasi dan manajer aplikasi: melihat ukuran cache, menggunakan alat pembersihan sistem resmi Android, dan meninjau aplikasi besar atau yang tidak digunakan.
-Media WhatsApp: meninjau gambar, video, catatan suara, dokumen, dan status dari WhatsApp dan WhatsApp Business berdasarkan kategori.
+<b>Kompres video tanpa menghapusnya</b>
+Video besar membuat HP penuh lebih cepat daripada apa pun. Broomy AI membuat salinan yang lebih kecil, memutar keduanya berdampingan, dan mengganti video asli hanya setelah kamu setuju.
 
-<b>Alat penyimpanan</b>
-Penganalisis penyimpanan: melihat ruang yang digunakan oleh foto, video, audio, dokumen, arsip, dan APK.
-Perubahan penyimpanan: bandingkan dua pemindaian untuk melihat perubahan penggunaan penyimpanan.
+<b>Bersihkan dengan sekali ketuk</b>
+• Pembersih sampah: file sisa, file sementara, dan unduhan yang belum selesai
+• Pencari file ganda: salinan persis yang dicek isinya, dan satu file asli selalu disisakan
+• Pencari file besar: video, arsip, dan file instalasi APK lama
+• Pembersih WhatsApp: foto, video, pesan suara, dan dokumen dipilah per jenis
+• Cache dan pengelola aplikasi: aplikasi mana yang paling banyak memakai penyimpanan dan mana yang tidak pernah dibuka
 
-<b>Pembersih yang jujur: Anda tetap memegang kendali</b>
-Tidak ada janji yang menyesatkan atau peringatan yang menakutkan. Anda memilih file dan mengonfirmasi penghapusan. Tinjau setiap kategori sebelum dibersihkan. File yang terhapus tidak dapat dikembalikan.
+<b>Bisa dibatalkan selama 7 hari</b>
+Sebagian besar file yang dibersihkan masuk dulu ke Sampah aplikasi. Berubah pikiran? Pulihkan dalam 7 hari. Tidak ada yang dihapus tanpa persetujuanmu.
 
-<b>Mengapa aplikasi meminta akses Semua file</b>
-Manajemen file adalah tujuan inti Smart Cleaner. Izin akses Semua file Android memungkinkan pemindaian folder, menemukan duplikat, dan mengelola APK, arsip, dan dokumen. Aplikasi menjelaskan hal ini sebelum bertanya. Nonaktifkan akses kapan saja di pengaturan Android. Android/data dan Android/obb tidak pernah diakses.
-Akses Penggunaan opsional menunjukkan penyimpanan aplikasi, ukuran cache, dan penggunaan terakhir.
+<b>Penyimpanan yang tetap bersih</b>
+• Penjaga penyimpanan memberi tahu sebelum HP penuh
+• Analisis penyimpanan menunjukkan ke mana ruangmu terpakai dan apa yang bertambah sejak pemindaian terakhir
+• Rencana pribadi: pilih ruang yang kamu butuhkan lalu ikuti langkahnya
 
-<b>AIklan dan persetujuan</b>
-Iklan Google AdMob mendukung Smart Cleaner. Tinjau pilihan izin iklan di aplikasi. Video opsional menyembunyikan iklan selama 60 menit.
+<b>Pembersih penyimpanan yang jujur</b>
+Tanpa penguat kecepatan palsu, tanpa janji soal baterai, tanpa peringatan menakutkan. Setiap angka diukur di HP-mu.
 
-Tersedia dalam bahasa Indonesia, Inggris, Turki, Spanyol, Portugis (Brasil), Jerman, Prancis, Italia, Rusia, dan Arab. Untuk Android 11 atau lebih baru.
+<b>Didukung iklan</b>
+Broomy AI menampilkan iklan dan tidak menjual apa pun. Pembersihan tidak pernah mengharuskanmu menonton video. Beberapa tambahan, seperti lebih banyak keputusan satu per satu, mengecilkan beberapa video sekaligus, atau 60 menit tanpa iklan lain, terbuka lewat video singkat jika kamu mau menontonnya.
 
-Tinjau, pilih, dan konfirmasi untuk menghapus file yang tidak lagi Anda perlukan.
-Smart Cleaner tidak berafiliasi dengan WhatsApp atau Meta.
+<b>Mengapa meminta akses ke semua file</b>
+Menemukan file ganda, file besar, APK, dan file sisa di semua folder adalah inti pengelola penyimpanan, dan Android mewajibkan izin ini. Aplikasi menjelaskannya dulu, dan kamu bisa mematikannya kapan saja. Data pribadi aplikasi lain tidak pernah disentuh. Akses penggunaan bersifat opsional dan menampilkan ukuran aplikasi serta aplikasi yang tidak dipakai.
+
+Berjalan di Android 11 ke atas, dalam bahasa Indonesia, Inggris, Turki, Spanyol, Portugis, Jerman, Prancis, Italia, Rusia, dan Arab.
+
+Pindai HP-mu dan lihat berapa banyak ruang yang bisa didapat kembali.
+
+Broomy AI tidak berafiliasi dengan WhatsApp atau Meta.

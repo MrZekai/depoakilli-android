@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Smart Cleaner</string>
+    <string name="app_name">Broomy AI</string>
     <string name="tab_clean">Limpiar</string>
     <string name="tab_tools">Herramientas</string>
     <string name="home_storage_percent">%1$d%%</string>
@@ -14,7 +14,7 @@
     <string name="cache_access_required">El acceso a la caché está desactivado</string>
     <string name="cache_grant_action">Permitir análisis de caché</string>
     <string name="cache_refresh">Actualizar</string>
-    <string name="cache_own_app">Caché de Smart Cleaner</string>
+    <string name="cache_own_app">Caché de Broomy AI</string>
     <string name="cache_own_app_subtitle">%1$s se pueden eliminar de forma directa y segura</string>
     <string name="scan_focus_smart">Resultado de limpieza inteligente</string>
     <string name="scan_focus_junk">Limpiador de basura</string>
@@ -60,11 +60,11 @@
     <string name="back">Atrás</string>
     <string name="cancel">Cancelar</string>
     <string name="whatsapp_access_title">Habilitar acceso de almacenamiento para WhatsApp</string>
-    <string name="whatsapp_access_description">El limpiador de WhatsApp lee el contenido multimedia compartido de WhatsApp y WhatsApp Business directamente dentro de Smart Cleaner después de que Android otorgue el acceso a todos los archivos. No se usa ningún selector de carpetas.</string>
+    <string name="whatsapp_access_description">El limpiador de WhatsApp lee el contenido multimedia compartido de WhatsApp y WhatsApp Business directamente dentro de Broomy AI después de que Android otorgue el acceso a todos los archivos. No se usa ningún selector de carpetas.</string>
     <string name="whatsapp_choose_folder">Habilitar acceso completo al almacenamiento</string>
-    <string name="whatsapp_access_once">Android muestra la configuración especial de acceso a todos los archivos solo cuando se necesita el permiso. Después de eso, el análisis de WhatsApp permanece dentro de Smart Cleaner.</string>
+    <string name="whatsapp_access_once">Android muestra la configuración especial de acceso a todos los archivos solo cuando se necesita el permiso. Después de eso, el análisis de WhatsApp permanece dentro de Broomy AI.</string>
     <string name="whatsapp_ready_title">El contenido multimedia de WhatsApp está listo</string>
-    <string name="whatsapp_ready_description">Analiza el contenido multimedia compartido de WhatsApp y WhatsApp Business directamente dentro de Smart Cleaner y revisa cada categoría antes de eliminar.</string>
+    <string name="whatsapp_ready_description">Analiza el contenido multimedia compartido de WhatsApp y WhatsApp Business directamente dentro de Broomy AI y revisa cada categoría antes de eliminar.</string>
     <string name="whatsapp_scan_action">Analizar archivos de WhatsApp</string>
     <string name="whatsapp_scanning_title">Analizando contenido multimedia de WhatsApp</string>
     <string name="whatsapp_scanning_description">Leyendo el contenido multimedia compartido de WhatsApp directamente, clasificando archivos y preparando vistas previas…</string>
@@ -97,28 +97,28 @@
     <string name="settings_title">Configuración</string>
     <string name="rate_us">Califícanos</string>
     <string name="send_feedback">Enviar comentarios</string>
-    <string name="share_app">Compartir Smart Cleaner</string>
+    <string name="share_app">Compartir Broomy AI</string>
     <string name="privacy_policy">Política de privacidad</string>
     <string name="terms_of_service">Términos del servicio</string>
     <string name="about_app">Acerca de</string>
-    <string name="legal_contact">Desarrollador: MrZekai\nContacto de privacidad y soporte: %1$s</string>
-    <string name="feedback_subject">Comentarios de Smart Cleaner</string>
+    <string name="legal_contact">Desarrollador: Bahadır Bangı\nContacto de privacidad y soporte: %1$s</string>
+    <string name="feedback_subject">Comentarios de Broomy AI</string>
     <string name="feedback_template">Dispositivo: %1$s %2$s\nAndroid: %3$s\n\nComentarios:\n</string>
-    <string name="share_app_message">Smart Cleaner analiza el almacenamiento de forma segura en tu dispositivo: %1$s</string>
-    <string name="about_app_body_v050">Smart Cleaner %1$s\n\nSmart Cleaner es una app de gestión y mantenimiento de almacenamiento. Analiza el almacenamiento compartido en el dispositivo en busca de archivos basura, duplicados exactos, archivos grandes, descargas antiguas, instaladores APK, elementos de revisión de contenido multimedia y contenido multimedia de WhatsApp. El Gestor de caché de apps usa el flujo oficial de limpieza de caché del sistema de Android; Android puede requerir una confirmación del sistema.\n\nPaquete: com.mrzekai.depoakilli</string>
-    <string name="all_files_access_clean_screen">Smart Cleaner necesita el acceso a todos los archivos de Android para analizar el almacenamiento compartido de forma completa sin que tengas que elegir carpetas una por una.</string>
+    <string name="share_app_message">Broomy AI analiza el almacenamiento de forma segura en tu dispositivo: %1$s</string>
+    <string name="about_app_body_v050">Broomy AI %1$s\n\nBroomy AI es una app de gestión y mantenimiento de almacenamiento. Analiza el almacenamiento compartido en el dispositivo en busca de archivos basura, duplicados exactos, archivos grandes, descargas antiguas, instaladores APK, elementos de revisión de contenido multimedia y contenido multimedia de WhatsApp. El Gestor de caché de apps usa el flujo oficial de limpieza de caché del sistema de Android; Android puede requerir una confirmación del sistema.\n\nPaquete: com.bangiapps.aicleaner</string>
+    <string name="all_files_access_clean_screen">Broomy AI necesita el acceso a todos los archivos de Android para analizar el almacenamiento compartido de forma completa sin que tengas que elegir carpetas una por una.</string>
     <string name="all_files_access_description">Necesario para el motor principal de gestión y mantenimiento de archivos: basura, duplicados, archivos grandes, descargas, APKs y contenido multimedia compartido de WhatsApp.</string>
     <string name="all_files_access_title">Acceso completo de gestión de almacenamiento</string>
     <string name="app_manager_subtitle">Revisa las apps que se pueden abrir, el tamaño de almacenamiento, la caché y las opciones de desinstalación de Android</string>
     <string name="app_manager_title">Gestor de apps</string>
-    <string name="app_manager_usage_description">El acceso de uso permite que Smart Cleaner muestre los totales de almacenamiento de las apps y la información de último uso. No se lee el contenido personal de las apps.</string>
+    <string name="app_manager_usage_description">El acceso de uso permite que Broomy AI muestre los totales de almacenamiento de las apps y la información de último uso. No se lee el contenido personal de las apps.</string>
     <string name="app_manager_usage_title">Habilitar estadísticas de uso de apps</string>
     <plurals name="apps_found">
         <item quantity="one">Apps encontradas: %1$d</item>
         <item quantity="many">Apps encontradas: %1$d</item>
         <item quantity="other">Apps encontradas: %1$d</item>
     </plurals>
-    <string name="cache_access_explanation_v050">El acceso de uso permite que Smart Cleaner mida la caché de las apps que se pueden abrir y reporte el total de caché del dispositivo sin leer contenido personal de las apps.</string>
+    <string name="cache_access_explanation_v050">El acceso de uso permite que Broomy AI mida la caché de las apps que se pueden abrir y reporte el total de caché del dispositivo sin leer contenido personal de las apps.</string>
     <string name="category_junk">Archivos basura</string>
     <string name="category_junk_description">Archivos temporales, miniaturas antiguas y restos de descargas incompletas</string>
     <string name="category_large_files">Archivos grandes</string>
@@ -126,7 +126,7 @@
     <string name="duplicates_tool_subtitle_v050">Encuentra duplicados exactos verificados por contenido; siempre se conserva un original</string>
     <string name="large_files_tool_subtitle_v050">Encuentra archivos de más de 100 MB: video, comprimidos, APK, audio, documentos y más</string>
     <string name="message_all_files_granted">El acceso completo de gestión de almacenamiento está listo.</string>
-    <string name="message_all_files_required">Habilita el acceso a todos los archivos para que Smart Cleaner pueda realizar un análisis completo del almacenamiento del dispositivo.</string>
+    <string name="message_all_files_required">Habilita el acceso a todos los archivos para que Broomy AI pueda realizar un análisis completo del almacenamiento del dispositivo.</string>
     <string name="message_all_files_required_for_cache">La limpieza profunda de caché requiere primero el acceso a todos los archivos de Android.</string>
     <string name="message_cache_system_unavailable">No se pudo confirmar la limpieza de la caché. Selecciona una aplicación de abajo y abre sus ajustes de Android para borrarla.</string>
     <string name="message_whatsapp_not_found">No se encontró ninguna carpeta de contenido multimedia de WhatsApp o WhatsApp Business compatible en el almacenamiento compartido.</string>
@@ -142,7 +142,7 @@
         <item quantity="one">No es la foto original: caché de vista previa • Antigüedad en días: %1$d</item>
         <item quantity="other">No es la foto original: caché de vista previa • Antigüedad en días: %1$d</item>
     </plurals>
-    <string name="safe_ai_cleaning_description_v050">Smart Cleaner analiza el almacenamiento compartido accesible en el dispositivo, aplica reglas de limpieza conservadoras, verifica los duplicados exactos por contenido y deja los archivos creados por el usuario sin seleccionar a menos que la eliminación sea claramente segura.</string>
+    <string name="safe_ai_cleaning_description_v050">Broomy AI analiza el almacenamiento compartido accesible en el dispositivo, aplica reglas de limpieza conservadoras, verifica los duplicados exactos por contenido y deja los archivos creados por el usuario sin seleccionar a menos que la eliminación sea claramente segura.</string>
     <string name="scan_focus_downloads">Descargas</string>
     <string name="scan_focus_media">Limpiador de contenido multimedia</string>
     <string name="scan_limit_note_v050">Se alcanzó el límite de seguridad de 200 000 archivos indexados. Los resultados son reales, pero el dispositivo contiene más archivos de los que se indexaron en este análisis.</string>
@@ -158,9 +158,9 @@
     <string name="uninstall">Desinstalar</string>
     <string name="whatsapp_category_statuses">Estados</string>
     <string name="whatsapp_category_statuses_description">Contenido multimedia temporal de estados de WhatsApp almacenado en el almacenamiento compartido</string>
-    <string name="whatsapp_cleaner_subtitle_v050">Analiza el contenido multimedia compartido de WhatsApp y WhatsApp Business directamente dentro de Smart Cleaner</string>
+    <string name="whatsapp_cleaner_subtitle_v050">Analiza el contenido multimedia compartido de WhatsApp y WhatsApp Business directamente dentro de Broomy AI</string>
     <string name="security_center_title">Permisos y privacidad</string>
-    <string name="security_center_subtitle">Gestiona el acceso de Android y consulta exactamente para qué lo usa Smart Cleaner.</string>
+    <string name="security_center_subtitle">Gestiona el acceso de Android y consulta exactamente para qué lo usa Broomy AI.</string>
     <string name="security_storage_access">Acceso de almacenamiento</string>
     <string name="security_usage_access">Acceso de uso</string>
     <string name="security_storage_access_desc">Se usa para análisis de almacenamiento compartido, limpieza de archivos, descargas, APKs y contenido multimedia de WhatsApp.</string>
@@ -292,7 +292,7 @@
     <string name="cleanup_result_zero">No se recuperó espacio adicional.</string>
     <string name="cleanup_result_storage_snapshot">Instantánea de espacio libre: %1$s → %2$s</string>
     <string name="disclosure_usage_title">¿Por qué el acceso de uso?</string>
-    <string name="disclosure_usage_body">El acceso de uso es opcional. Permite que Smart Cleaner lea los totales de almacenamiento/caché de apps reportados por Android y las horas de último uso para que puedas revisar apps grandes o sin usar. No lee el contenido privado dentro de esas apps ni elimina en silencio sus datos protegidos.</string>
+    <string name="disclosure_usage_body">El acceso de uso es opcional. Permite que Broomy AI lea los totales de almacenamiento/caché de apps reportados por Android y las horas de último uso para que puedas revisar apps grandes o sin usar. No lee el contenido privado dentro de esas apps ni elimina en silencio sus datos protegidos.</string>
     <string name="cache_modern_total_label">Caché total de apps</string>
     <plurals name="cache_modern_measured_apps">
         <item quantity="one">Apps medidas: %1$d</item>
@@ -315,7 +315,7 @@
     <string name="cache_modern_individual_warning">Borrar caché es diferente de Borrar almacenamiento / Borrar datos. No borres los datos de la app a menos que quieras restablecerla.</string>
     <string name="cache_modern_open_android">Abrir configuración de la app de Android</string>
     <string name="cache_modern_clean_now">Limpiar ahora</string>
-    <string name="cache_modern_safety_note">Smart Cleaner mide la caché reportada por Android. No elimina en silencio los archivos privados de otra app; la limpieza individual se realiza desde la pantalla oficial de la app de Android.</string>
+    <string name="cache_modern_safety_note">Broomy AI mide la caché reportada por Android. No elimina en silencio los archivos privados de otra app; la limpieza individual se realiza desde la pantalla oficial de la app de Android.</string>
     <string name="cleanup_result_system_cache_title">Limpieza de caché de Android completada</string>
     <string name="cleanup_result_system_cache_unmeasured">Android completó la limpieza de caché. No se pudo obtener una reducción de bytes confiable en este dispositivo.</string>
     <string name="cleanup_result_app_cache_title">Caché de %1$s limpiada</string>
@@ -327,7 +327,7 @@
     <string name="permissions_privacy_policy_subtitle">Consulta cómo se gestionan los archivos, los permisos y el procesamiento en el dispositivo.</string>
     <string name="storage_change_title">Cambio de almacenamiento</string>
     <string name="storage_change_hero_label">¿QUÉ CAMBIÓ?</string>
-    <string name="storage_change_hero_no_baseline">Crea la primera medición aquí. Smart Cleaner guarda una instantánea real de almacenamiento; no se inventa ningún historial.</string>
+    <string name="storage_change_hero_no_baseline">Crea la primera medición aquí. Broomy AI guarda una instantánea real de almacenamiento; no se inventa ningún historial.</string>
     <string name="storage_change_hero_baseline">La primera línea base está lista. El próximo análisis mostrará la diferencia.</string>
     <string name="storage_change_hero_more_used">Se está usando %1$s más de almacenamiento del dispositivo</string>
     <string name="storage_change_hero_less_used">Se está usando %1$s menos de almacenamiento del dispositivo</string>
@@ -339,7 +339,7 @@
     <string name="storage_change_difference">Diferencia</string>
     <string name="storage_change_types_title">Cambios de archivos compartidos</string>
     <string name="storage_change_types_empty">No se detectó ningún cambio por tipo de archivo</string>
-    <string name="storage_change_types_empty_subtitle">Los dos análisis reportaron los mismos totales para los tipos de archivo compartidos que Smart Cleaner puede analizar.</string>
+    <string name="storage_change_types_empty_subtitle">Los dos análisis reportaron los mismos totales para los tipos de archivo compartidos que Broomy AI puede analizar.</string>
     <string name="storage_change_apps_title">Cambios de caché de apps</string>
     <string name="storage_change_current_amount">Total actual: %1$s</string>
     <string name="storage_change_app_cache_current">Caché actual: %1$s</string>
@@ -481,8 +481,8 @@
     <string name="access_not_granted">No se concedió el acceso. Puedes permitirlo en Ajustes.</string>
     <string name="open_settings">Abrir ajustes</string>
     <plurals name="trash_folder_missing_body">
-        <item quantity="one">Este dispositivo no permite que Smart Cleaner cree su carpeta de Papelera, así que %1$d archivo no se puede guardar para deshacer. ¿Eliminarlo de forma permanente? No se puede deshacer.</item>
-        <item quantity="other">Este dispositivo no permite que Smart Cleaner cree su carpeta de Papelera, así que %1$d archivos no se pueden guardar para deshacer. ¿Eliminarlos de forma permanente? No se puede deshacer.</item>
+        <item quantity="one">Este dispositivo no permite que Broomy AI cree su carpeta de Papelera, así que %1$d archivo no se puede guardar para deshacer. ¿Eliminarlo de forma permanente? No se puede deshacer.</item>
+        <item quantity="other">Este dispositivo no permite que Broomy AI cree su carpeta de Papelera, así que %1$d archivos no se pueden guardar para deshacer. ¿Eliminarlos de forma permanente? No se puede deshacer.</item>
     </plurals>
     <string name="plan_group_whatsapp_old_video">Videos antiguos de WhatsApp</string>
     <string name="plan_group_whatsapp_old_image">Fotos antiguas de WhatsApp</string>
@@ -665,115 +665,16 @@
         <item quantity="one">%1$d copia exacta seleccionada</item>
         <item quantity="other">%1$d copias exactas seleccionadas</item>
     </plurals>
-    <string name="pro_title">Smart Cleaner Pro</string>
-    <string name="pro_loading">Cargando planes…</string>
-    <string name="pro_coming_soon_title">Próximamente</string>
-    <string name="pro_coming_soon_body">Los planes Pro aún no están disponibles. Todo en la app sigue funcionando como antes.</string>
-    <string name="pro_active_title">Pro está activo</string>
-    <string name="pro_pending">Tu compra está pendiente de pago. Pro se activará cuando Google Play la complete.</string>
-    <string name="pro_plan_yearly">%s / año</string>
-    <string name="pro_plan_week">%s / 1 semana</string>
-    <string name="pro_plan_week_detail">Prepago. Termina sola, no se renueva.</string>
-    <string name="pro_plan_lifetime">%s un solo pago</string>
-    <string name="pro_plan_lifetime_detail">Un solo pago. Sin renovación.</string>
-    <string name="pro_buy_yearly">Empieza por %s al año</string>
-    <string name="pro_buy_week">1 semana por %s · no se renueva</string>
-    <string name="pro_buy_lifetime">Pagar %s una vez</string>
-    <string name="pro_restore">Restaurar compras</string>
-    <string name="pro_manage">Gestionar suscripción</string>
-    <string name="pro_message_activated">Pro está activo. ¡Gracias!</string>
-    <string name="pro_message_pending">Compra pendiente. Pro se activará al completarse el pago.</string>
-    <string name="pro_message_restored">Compras restauradas. Pro está activo.</string>
-    <string name="pro_message_nothing_to_restore">No se encontró ninguna compra de Pro en esta cuenta de Google.</string>
-    <string name="pro_message_failed">No se pudo completar la compra. Inténtalo de nuevo.</string>
-    <string name="pro_message_unavailable">La facturación de Google Play no está disponible ahora.</string>
-    <plurals name="pro_buy_trial">
-        <item quantity="one">Prueba %1$d día, luego %2$s/año</item>
-        <item quantity="other">Prueba %1$d días, luego %2$s/año</item>
-    </plurals>
-    <string name="pro_message_restore_failed">No se pudieron comprobar las compras. Inténtalo de nuevo.</string>
-    <string name="pro_badge">PRO</string>
     <string name="home_plan_sub_ready">puedo liberar. Los primeros %s están listos:</string>
-    <string name="pro_card_title">%s más con Pro</string>
-    <string name="pro_card_title_about">Unos %s más con Pro</string>
-    <string name="pro_value_about">unos %s</string>
-    <string name="pro_card_see">Ver Pro</string>
-    <string name="pro_fill_now">AHORA</string>
-    <string name="pro_fill_with_pro">CON PRO</string>
-    <string name="pro_fill_full">%s lleno</string>
-    <string name="pro_fill_note">Medido en este teléfono.</string>
-    <string name="pro_fill_note_estimate">Medido en este teléfono. El ahorro de video es aproximado.</string>
-    <string name="paywall_close">Cerrar</string>
-    <string name="paywall_title">Libera %s más</string>
-    <string name="paywall_title_one_tap">Libera %s con un toque</string>
-    <string name="paywall_title_unknown">Libera espacio más rápido</string>
-    <string name="paywall_sub">Medido en este teléfono. Tus fotos nunca salen de él.</string>
-    <string name="paywall_chip_undo">Deshacer 7 días</string>
-    <string name="paywall_chip_on_phone">Se queda en tu teléfono</string>
-    <string name="paywall_chip_cancel">Cancela cuando quieras</string>
-    <string name="paywall_plan_yearly">ANUAL</string>
-    <string name="paywall_plan_week">PASE DE 1 SEMANA</string>
-    <string name="paywall_plan_lifetime">DE POR VIDA</string>
-    <string name="pro_plan_yearly_renews">%s al año. Se renueva automáticamente.</string>
-    <string name="paywall_weekly_equivalent">unos %s a la semana</string>
-    <string name="paywall_first_charge">Hoy no se cobra nada. Primer pago el %s.</string>
-    <string name="paywall_legal">Cancela cuando quieras en Google Play &gt; Suscripciones. La limpieza básica funciona sin suscripción.</string>
-    <string name="honest_title">Ahora mismo no necesitas Pro.</string>
-    <string name="honest_body">Pro solo liberaría %s más en este teléfono. No voy a malgastar tu dinero.</string>
-    <string name="honest_body_zero">Ahora Pro no liberaría nada extra en este teléfono; tu primera gran limpieza corre de nuestra cuenta. No voy a malgastar tu dinero.</string>
-    <string name="honest_ok">Aceptar</string>
-    <string name="honest_see_plans">Ver los planes de todos modos</string>
     <string name="limit_header">HOY %1$d / %2$d DECISIONES</string>
     <string name="limit_title">Eso es todo por hoy. Marcaste %s.</string>
     <string name="limit_title_none">Eso es todo por hoy.</string>
     <string name="limit_clear">Liberar %s</string>
-    <string name="limit_pro">Seguir sin límites</string>
     <string name="limit_tomorrow">Sigo mañana</string>
-    <string name="pro_owned_yearly">Plan anual</string>
-    <string name="pro_owned_week">Pase de 1 semana</string>
-    <string name="pro_owned_lifetime">De por vida</string>
-    <string name="pro_owned_not_renewing">Suscripción · no se renueva</string>
-    <string name="pro_month_label">ESTE MES CON PRO</string>
-    <string name="pro_month_cleared">Liberó %s</string>
-    <string name="pro_month_none">Este mes no has liberado nada con Pro.</string>
-    <string name="pro_add_time">Añadir una semana · %s</string>
-    <string name="pro_on_cancel_note">Puedes cancelar cuando quieras en Google Play &gt; Suscripciones. Pro sigue activo hasta el final del periodo.</string>
     <string name="plan_tier_now_title">Listo para liberar</string>
     <string name="plan_tier_now_body">Restos de apps, APK antiguos, copias exactas.</string>
     <string name="plan_tier_now_action">Limpiar</string>
-    <string name="plan_tier_pick_title">Mi selección</string>
-    <string name="plan_tier_pick_locked">Tu primera gran limpieza corrió de nuestra cuenta. La limpieza con un toque está en Pro; elegir archivos tú mismo siempre está abierto.</string>
-    <string name="plan_tier_pick_by_hand">Elegir uno a uno</string>
-    <string name="plan_tier_pick_one_tap">Limpiar con un toque</string>
     <string name="plan_ask_one_by_one">Mostrar uno a uno</string>
-    <plurals name="pro_gain_pick">
-        <item quantity="one">%d archivo de mi selección, un toque</item>
-        <item quantity="other">%d archivos de mi selección, un toque</item>
-    </plurals>
-    <plurals name="pro_gain_video">
-        <item quantity="one">%d video grande se reduce</item>
-        <item quantity="other">%d videos grandes se reducen</item>
-    </plurals>
-    <plurals name="pro_card_try">
-        <item quantity="one">Prueba Pro %d día</item>
-        <item quantity="other">Prueba Pro %d días</item>
-    </plurals>
-    <plurals name="paywall_photos">
-        <item quantity="one">Espacio para aproximadamente %,d foto.</item>
-        <item quantity="other">Espacio para aproximadamente %,d fotos.</item>
-    </plurals>
-    <plurals name="pro_plan_yearly_trial_renews">
-        <item quantity="one">%1$d día de prueba, luego %2$s al año. Se renueva automáticamente.</item>
-        <item quantity="other">%1$d días de prueba, luego %2$s al año. Se renueva automáticamente.</item>
-    </plurals>
-    <plurals name="limit_body">
-        <item quantity="one">Sin Pro decides sobre %d archivo al día. El contador se reinicia mañana; limpiar a mano en Herramientas siempre está abierto.</item>
-        <item quantity="other">Sin Pro decides sobre %d archivos al día. El contador se reinicia mañana; limpiar a mano en Herramientas siempre está abierto.</item>
-    </plurals>
-    <plurals name="plan_ask_daily">
-        <item quantity="one">%d decisión hoy; ilimitadas con Pro</item>
-        <item quantity="other">%d decisiones hoy; ilimitadas con Pro</item>
-    </plurals>
     <string name="watch_channel_storage">Avisos de almacenamiento lleno</string>
     <string name="watch_channel_weekly">Resumen semanal</string>
     <string name="watch_channel_growth">Crecimiento rápido</string>
@@ -813,7 +714,6 @@
     <string name="watch_week_added">%s acumulados</string>
     <string name="watch_week_freed">Espacio liberado esta semana: %s</string>
     <string name="watch_week_pending">Lo mostraré cuando pase la primera semana.</string>
-    <string name="watch_breakdown_pro">Ver qué se acumuló</string>
     <string name="watch_toggle_threshold">Avísame antes de que se llene</string>
     <string name="watch_toggle_threshold_sub">Al %1$s y al %2$s.</string>
     <string name="watch_toggle_weekly">Resumen semanal</string>
@@ -841,10 +741,6 @@
     <plurals name="watch_week_days">
         <item quantity="one">en %1$d día</item>
         <item quantity="other">en los últimos %1$d días</item>
-    </plurals>
-    <plurals name="watch_pro_sent">
-        <item quantity="one">El vigilante te avisó %1$d vez este mes</item>
-        <item quantity="other">El vigilante te avisó %1$d veces este mes</item>
     </plurals>
 
     <!-- Faz 3A-2 Video shrinking -->
@@ -946,8 +842,6 @@
     <string name="similar_model_missing">El modelo de fotos no pudo iniciarse en este teléfono; no se agrupó nada.</string>
     <string name="similar_open_first">Abrir el primer grupo</string>
     <string name="similar_approve_all">Aprobar todos los grupos</string>
-    <string name="similar_free_note">Los primeros %1$d grupos están abiertos a todos. Nada se mueve sin tu aprobación.</string>
-    <string name="similar_sub_pro">desde el grupo %1$d: Pro</string>
     <string name="similar_sub_alike">se parecen</string>
     <string name="similar_within_seconds">tomadas en %1$d s</string>
     <string name="similar_within_minutes">tomadas en %1$d min</string>
@@ -1003,11 +897,6 @@
         <item quantity="one">Abre antes %d grupo uno a uno</item>
         <item quantity="many">Abre antes %d de grupos uno a uno</item>
         <item quantity="other">Abre antes %d grupos uno a uno</item>
-    </plurals>
-    <plurals name="pro_gain_similar">
-        <item quantity="one">%d foto parecida se va</item>
-        <item quantity="many">%d de fotos parecidas se van</item>
-        <item quantity="other">%d fotos parecidas se van</item>
     </plurals>
     <plurals name="watch_notif_similar_title">
         <item quantity="one">%d foto parecida nueva</item>
@@ -1083,8 +972,6 @@
     <string name="plan_reason_your_call">Decides cada uno.</string>
     <string name="plan_next">Siguiente paso: %1$s</string>
     <string name="plan_reached">Meta alcanzada.</string>
-    <string name="plan_free_footer">El plan está abierto a todos. Sin pasos PRO se liberan como máximo %1$s.</string>
-    <string name="plan_free_enough">También alcanzas tu meta sin PRO.</string>
     <string name="plan_change">Cambiar meta</string>
     <string name="filters_tools">Filtros listos</string>
     <string name="filters_tools_sub">Tipo, origen, fecha, tamaño</string>
@@ -1131,16 +1018,6 @@
         <item quantity="other">Mostrar %d archivos</item>
     </plurals>
 
-    <!-- Sales optimization -->
-    <string name="paywall_other_option">Otra opción: un solo pago</string>
-    <string name="offer_label">UNA SOLA VEZ</string>
-    <string name="offer_title">Primer año %1$s. Después %2$s al año.</string>
-    <string name="offer_accept">Pasar a Pro · %1$s</string>
-    <string name="offer_decline">No, gracias</string>
-    <string name="trial_channel">Cuenta</string>
-    <string name="trial_reminder_title">Tu prueba termina mañana</string>
-    <string name="trial_reminder_body">Si no quieres seguir, cancela en Google Play > Suscripciones.</string>
-    <string name="pro_total_cleared">Hasta ahora: %1$s</string>
     <!-- Faz 3C -->
     <string name="plan_nothing_yet">Aún no encontré nada que liberar. Analiza primero tu teléfono.</string>
 
@@ -1150,20 +1027,49 @@
     <!-- Faz 3A-1 -->
     <string name="watch_kind_decreased">%s menos</string>
 
-    <!-- Faz 4 -->
-    <string name="paywall_benefit_pick">Mi selección se limpia con un toque</string>
-    <string name="paywall_benefit_decisions">Sin límite diario de decisiones de fotos</string>
-    <string name="paywall_benefit_watch">Todas las alertas del Vigilante: WhatsApp, videos nuevos, resumen semanal</string>
-    <string name="paywall_benefit_plan">Todos los pasos de tu plan personal</string>
 
-    <!-- Faz 4: in-app legal texts 2.0 -->
-    <string name="privacy_policy_body_v200">Smart Cleaner no tiene permiso de internet y no envía ningún dato fuera de este teléfono. No muestra anuncios ni incluye analíticas ni informes de fallos.\n\nLos análisis, la reducción de videos y el análisis de fotos se hacen en este teléfono. Las fotos similares, las tomas borrosas u oscuras, los ojos cerrados y los tipos de foto se detectan con modelos en el dispositivo. No hay reconocimiento facial ni se guardan datos de rostros. Las fotos nunca salen del teléfono.\n\nEl acceso a todos los archivos se usa para gestionar el almacenamiento: archivos basura, duplicados, archivos grandes, descargas, APK, multimedia de WhatsApp y reducción de videos. El acceso de uso es opcional y solo lee estadísticas de almacenamiento y caché de las apps.\n\nEl Vigilante comprueba el tamaño del almacenamiento en segundo plano una vez al día aproximadamente y solo te avisa si lo activaste. El plan personal cuenta lo que conservas y borras solo en este teléfono; puedes restablecerlo en Lo que aprendí.\n\nGoogle Play procesa las compras; la app nunca recibe datos de pago. Las suscripciones se renuevan hasta que las canceles en Google Play > Suscripciones. Una prueba se cobra al terminar si no la cancelas antes.\n\nLa mayoría de los archivos limpiados esperan 7 días en la Papelera de la app; los archivos borrados de forma permanente no se pueden recuperar. Los ajustes y el historial se quedan en el almacenamiento local de la app hasta que borres sus datos o la desinstales.</string>
-    <string name="terms_of_service_body_v200">Smart Cleaner ofrece análisis del almacenamiento en el dispositivo, gestión de archivos, reducción de videos, revisión de fotos y alertas de almacenamiento. Los resultados son recomendaciones, no copias de seguridad; revisa la selección antes de borrar.\n\nAndroid sigue protegiendo los datos privados de otras apps. Smart Cleaner no afirma acelerar la RAM, enfriar la CPU ni crear mejoras de rendimiento ficticias.\n\nLa mayoría de los archivos limpiados esperan 7 días en la Papelera; los archivos borrados de forma permanente no se pueden recuperar. Un video reducido sustituye al original solo después de que lo apruebes.\n\nPro se vende a través de Google Play. Las suscripciones se renuevan automáticamente hasta que las canceles en Google Play > Suscripciones; el pase semanal y la compra única no se renuevan. Los reembolsos siguen las políticas de Google Play. La limpieza básica funciona sin Pro.</string>
 
-    <!-- pro_pending -->
-    <string name="pro_unverified">No pude verificar Pro. Abre Google Play y vuelve a intentarlo.</string>
 
     <!-- similar_eyes_open -->
     <string name="similar_tap_to_keep">Toca otra foto para quedarte con ella.</string>
     <string name="photo_changed_rescan">Esta foto ha cambiado. Vuelve a buscar.</string>
+
+    <!-- Ads, rewarded videos and legal texts -->
+    <string name="ad_label">Anuncio</string>
+    <string name="ad_privacy_preferences">Privacidad de los anuncios</string>
+    <plurals name="ad_free_left">
+        <item quantity="one">Sin anuncios durante %1$d minuto más</item>
+        <item quantity="many">Sin anuncios durante %1$d minutos más</item>
+        <item quantity="other">Sin anuncios durante %1$d minutos más</item>
+    </plurals>
+    <string name="reward_badge">Se abre con un video corto</string>
+    <string name="reward_watch">Ver el video</string>
+    <string name="reward_loading">Cargando el video…</string>
+    <string name="reward_continue">Continuar</string>
+    <string name="reward_note">El video es un anuncio. Lo consigues cuando termina.</string>
+    <string name="reward_no_video_grace">Ahora no hay ningún video para mostrar, así que esta vez invito yo.</string>
+    <string name="reward_no_video">Ahora no hay ningún video para mostrar. Inténtalo de nuevo un poco más tarde.</string>
+    <string name="reward_decisions_title">%1$d decisiones más hoy</string>
+    <string name="reward_decisions_body">Mira un video corto y sigue. Limpiar en Herramientas y “Mi recomendación” nunca piden uno.</string>
+    <string name="reward_shrink_title">Reduce todos los videos que elegiste</string>
+    <string name="reward_shrink_body">Un video corto inicia una ronda. Tus originales se quedan hasta que apruebes cada copia reducida.</string>
+    <string name="reward_similar_title">Todos los grupos parecidos por 24 horas</string>
+    <string name="reward_similar_body">Un video corto abre todos los grupos, y también “Aprobar todos los grupos”. Nada se mueve sin tu aprobación.</string>
+    <string name="reward_alerts_title">Todas las alertas de almacenamiento por %1$d días</string>
+    <string name="reward_alerts_body">Un video corto activa el resumen semanal y las alertas de WhatsApp, videos grandes nuevos y fotos parecidas.</string>
+    <string name="reward_ad_free_title">Sin anuncios durante %1$d minutos</string>
+    <string name="reward_ad_free_body">Mira un video corto. Después no verás banners ni anuncios a pantalla completa.</string>
+    <string name="limit_note">La cuenta empieza de nuevo mañana. Limpiar a mano en Herramientas siempre está disponible.</string>
+    <string name="limit_more">%1$d más con un video</string>
+    <plurals name="plan_ask_today">
+        <item quantity="one">%d decisión hoy</item>
+        <item quantity="many">%d decisiones hoy</item>
+        <item quantity="other">%d decisiones hoy</item>
+    </plurals>
+    <string name="watch_breakdown_more">Ver qué se acumuló</string>
+    <string name="watch_extras_until">Las alertas extra están activas hasta el %1$s</string>
+    <string name="similar_today_note">%1$d grupos al día, todos con un video corto. Nada se mueve sin tu aprobación.</string>
+    <string name="similar_sub_video">se abre con un video corto</string>
+    <string name="privacy_policy_body_v300">Broomy AI funciona en este teléfono. Tus fotos, videos, archivos y nombres de archivo nunca salen de él, y no hay ninguna cuenta.\n\nLos análisis, la reducción de videos y el análisis de fotos se hacen en este teléfono. Las fotos similares, las tomas borrosas u oscuras, los ojos cerrados y los tipos de foto se detectan con modelos en el dispositivo. No hay reconocimiento facial ni se guardan datos de rostros.\n\nLa app se financia con anuncios de Google AdMob. Para mostrar y medir anuncios y prevenir el fraude, Google puede recopilar el ID de publicidad, la dirección IP con la ubicación aproximada, tu interacción con los anuncios y datos de diagnóstico. Google nunca recibe tus archivos ni los resultados de un análisis. Donde la ley lo exige, primero se te pide consentimiento, y puedes cambiar tu elección en Configuración > Privacidad de los anuncios. Los componentes de Google en el dispositivo también pueden enviar a Google datos de uso y rendimiento sobre sí mismos, nunca tus fotos.\n\nEl acceso a todos los archivos se usa para gestionar el almacenamiento: archivos basura, duplicados, archivos grandes, descargas, APK, multimedia de WhatsApp y reducción de videos. El acceso de uso es opcional y solo lee estadísticas de almacenamiento y caché de las apps.\n\nEl Vigilante comprueba el tamaño del almacenamiento en segundo plano una vez al día aproximadamente y solo te avisa si lo activaste. El plan personal cuenta lo que conservas y borras solo en este teléfono; puedes restablecerlo en Lo que aprendí.\n\nLa mayoría de los archivos limpiados esperan 7 días en la Papelera de la app; los archivos borrados de forma permanente no se pueden recuperar. Los ajustes y el historial se quedan en el almacenamiento local de la app hasta que borres sus datos o la desinstales.</string>
+    <string name="terms_of_service_body_v300">Broomy AI ofrece análisis del almacenamiento en el dispositivo, gestión de archivos, reducción de videos, revisión de fotos y alertas de almacenamiento. Los resultados son recomendaciones, no copias de seguridad; revisa la selección antes de borrar.\n\nAndroid sigue protegiendo los datos privados de otras apps. Broomy AI no afirma acelerar la RAM, enfriar la CPU ni crear mejoras de rendimiento ficticias.\n\nLa mayoría de los archivos limpiados esperan 7 días en la Papelera; los archivos borrados de forma permanente no se pueden recuperar. Un video reducido sustituye al original solo después de que lo apruebes.\n\nLa app se financia con anuncios y no vende nada. Algunos extras se abren por un tiempo después de que eliges ver un anuncio en video; la pantalla indica qué obtienes antes de que empiece el video. Las recompensas se quedan en este teléfono, no tienen valor en dinero y no se pueden transferir. La limpieza funciona sin ver ningún video.</string>
 </resources>

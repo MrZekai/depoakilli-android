@@ -1,44 +1,51 @@
 ## fr
 
-Title (30):
-Smart Cleaner: Storage Manager
+Title (24):
+Broomy AI: Phone Cleaner
 
-Short description (71):
-Gérez le stockage : fichiers inutiles, doublons, gros fichiers et cache
+Short description (73):
+Nettoyeur de téléphone IA : photos similaires, doublons, vidéos, fichiers
 
-Full description (3696):
-La mémoire du téléphone est pleine ? Smart Cleaner est un nettoyeur de téléphone et un gestionnaire de stockage pour Android. Smart Clean analyse les fichiers indésirables, les vidéos volumineuses, les téléchargements, les installateurs APK et les doublons. Examinez les résultats, sélectionnez les fichiers et confirmez avant la suppression.
+Full description (3269):
+Stockage du téléphone saturé ? Broomy AI est un nettoyeur de téléphone qui trouve ce qui prend vraiment de la place et t’aide à la récupérer. Son nettoyeur de photos IA regroupe les clichés similaires et suggère le meilleur à garder. Une seule analyse trouve aussi les grosses vidéos, les fichiers inutiles, les doublons et les anciens téléchargements.
 
-<b>Aucun abonnement. Aucun compte. Vos fichiers restent sur votre téléphone.</b>
-Financé par la publicité, sans inscription ni forfait payant. L'analyse et le nettoyage ont lieu sur votre appareil. Les fichiers, noms de fichiers et chemins ne sont jamais téléchargés.
+<b>Tes photos ne quittent jamais ton téléphone.</b> Les modèles d’IA tournent sur l’appareil. Pas de compte, pas d’inscription, aucun envoi.
 
-<b>Smart Clean : une analyse, des réponses claires</b>
-Voir l'espace de nettoyage suggéré. Seuls les copies indésirables à faible risque et les copies supplémentaires vérifiées avec un original conservé sont présélectionnées. Vous examinez, sélectionnez et confirmez la suppression. Les suggestions d'accueil mettent en évidence les fichiers volumineux, les supports APK et WhatsApp.
+<b>Nettoyeur de photos IA</b>
+• Photos similaires : rafales et clichés quasi identiques en groupes, avec la plus nette marquée à garder
+• Yeux fermés : vois sur quelle photo du groupe tout le monde a les yeux ouverts
+• Photos floues et sombres, une par une
+• Types de photos : captures d’écran, documents et mèmes qui s’entassent dans ta galerie
 
-<b>Outils de nettoyage</b>
-Nettoyeur de courrier indésirable : fichiers temporaires, anciennes vignettes et téléchargements inachevés.
-Recherche de fichiers volumineux : fichiers de plus de 100 MB, y compris des vidéos, des archives et des APK.
-Téléchargements et nettoyeur APK : passez en revue les anciens téléchargements et installateurs. La suppression d'un APK ne désinstalle pas l'application.
-Recherche de doublons : recherchez des copies de photos, de vidéos et de documents. Les copies exactes sont vérifiées par le contenu ; un original est conservé. Les correspondances possibles plus grandes nécessitent un examen.
-Captures d'écran et revue des médias : parcourez les captures d'écran et les grandes photos et vidéos.
-Cache d'applications et gestionnaire d'applications : affichez la taille du cache, utilisez l'outil de nettoyage du système officiel de Android et examinez les applications volumineuses ou inutilisées.
-Médias WhatsApp : examinez les images, les vidéos, les notes vocales, les documents et les statuts des WhatsApp et WhatsApp Business par catégorie.
+<b>Compresser les vidéos sans les supprimer</b>
+Les grosses vidéos remplissent un téléphone plus vite que tout le reste. Broomy AI crée une copie plus légère, lit les deux côte à côte et ne remplace l’original qu’après ton accord.
 
-<b>Outils de stockage</b>
-Analyseur de stockage : affichez l'espace utilisé par les photos, vidéos, audio, documents, archives et APK.
-Changement de stockage : comparez deux analyses pour voir les changements dans l'utilisation du stockage.
+<b>Nettoie en un geste</b>
+• Nettoyeur de fichiers inutiles : résidus, fichiers temporaires et téléchargements inachevés
+• Recherche de doublons : copies exactes vérifiées par leur contenu, et un original reste toujours
+• Recherche de gros fichiers : vidéos, archives et anciens installateurs APK
+• Nettoyeur WhatsApp : photos, vidéos, messages vocaux et documents triés par type
+• Cache et gestionnaire d’applis : les applis qui occupent le plus de place et celles que tu n’ouvres jamais
 
-<b>Un nettoyeur honnête : vous gardez le contrôle</b>
-Pas de promesses trompeuses ni d’avertissements effrayants. Vous sélectionnez les fichiers et confirmez la suppression. Passez en revue chaque catégorie avant de nettoyer. Les fichiers supprimés ne peuvent pas être restaurés.
+<b>Annulation pendant 7 jours</b>
+La plupart des fichiers nettoyés passent d’abord par la Corbeille de l’appli. Tu as changé d’avis ? Restaure-les sous 7 jours. Rien n’est supprimé sans ton accord.
 
-<b>Pourquoi l'application demande l'accès à tous les fichiers</b>
-La gestion des fichiers est l'objectif principal du Smart Cleaner. L'autorisation d'accès à Tous les fichiers du Android permet d'analyser les dossiers, de rechercher les doublons et de gérer les APK, les archives et les documents. L'application explique cela avant de demander. Désactivez l'accès à tout moment dans les paramètres Android. Android/data et Android/obb ne sont jamais accessibles.
-L'accès facultatif à l'utilisation affiche le stockage de l'application, la taille du cache et la dernière utilisation.
+<b>Un stockage qui reste propre</b>
+• Le Veilleur de stockage te prévient avant que ton téléphone soit plein
+• L’analyse du stockage montre où est passée la place et ce qui a grossi depuis la dernière analyse
+• Un plan personnel : choisis l’espace qu’il te faut et suis les étapes
 
-<b>Annonces et consentement</b>
-Les annonces Google AdMob prennent en charge Smart Cleaner. Examinez les choix de consentement publicitaire dans l’application. Une vidéo facultative masque les publicités pendant 60 minutes.
+<b>Un nettoyeur de stockage honnête</b>
+Pas de faux accélérateur, pas de promesse sur la batterie, pas d’alerte anxiogène. Chaque chiffre est mesuré sur ton téléphone.
 
-Disponible en français, anglais, turc, espagnol, portugais (Brésil), allemand, italien, russe, indonésien et arabe. À partir d’Android 11.
+<b>Financé par la publicité</b>
+Broomy AI affiche des publicités et n’a rien à vendre. Le nettoyage ne dépend jamais du visionnage d’une vidéo. Quelques bonus, comme plus de décisions une par une, la compression de plusieurs vidéos à la fois ou 60 minutes sans autres publicités, s’ouvrent avec une courte vidéo si tu choisis de la regarder.
 
-Vérifiez, sélectionnez et confirmez pour supprimer les fichiers dont vous n'avez plus besoin.
-Smart Cleaner n'est pas affilié à WhatsApp ou Meta.
+<b>Pourquoi l’accès à tous les fichiers</b>
+Trouver les doublons, les gros fichiers, les APK et les résidus dans tous les dossiers est le cœur d’un gestionnaire de stockage, et Android exige cette autorisation pour cela. L’appli l’explique d’abord, et tu peux la désactiver à tout moment. Les données privées des autres applis ne sont jamais touchées. L’accès aux données d’utilisation est facultatif et affiche la taille des applis et celles que tu n’utilises pas.
+
+Compatible Android 11 et plus, en français, anglais, turc, espagnol, portugais, allemand, italien, russe, indonésien et arabe.
+
+Analyse ton téléphone et vois combien de place tu peux récupérer.
+
+Broomy AI n’est affiliée ni à WhatsApp ni à Meta.

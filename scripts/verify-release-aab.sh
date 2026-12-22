@@ -6,7 +6,7 @@ APK="${2:-app/build/outputs/apk/release/app-release.apk}"
 OUT="release-verification"
 BUNDLETOOL_VERSION="1.18.3"
 BUNDLETOOL_SHA256="a099cfa1543f55593bc2ed16a70a7c67fe54b1747bb7301f37fdfd6d91028e29"
-EXPECTED_UPLOAD_CERT_SHA256="e15e1d31ea6dda44c7f8333eabdc9f4a4d0e9d8feeb9f321958b496edf4f4afd"
+EXPECTED_UPLOAD_CERT_SHA256="$(grep -Ev '^\s*(#|$)' "$(dirname "${BASH_SOURCE[0]}")/upload-cert-sha256.txt" | head -n1 || true)"
 TMP_DIR="$(mktemp -d)"
 trap 'rm -rf "$TMP_DIR"' EXIT
 BUNDLETOOL="$TMP_DIR/bundletool-all-$BUNDLETOOL_VERSION.jar"
@@ -29,6 +29,7 @@ EXPECTED_VERSION_NAME="$(grep -oP 'versionName = "\K[^"]+' app/build.gradle.kts 
 [ -f "$APK" ] || fail "APK missing: $APK"
 [[ "${SUPPORT_EMAIL:-}" =~ ^[^[:space:]@]+@[^[:space:]@]+\.[^[:space:]@]+$ ]] \
   || fail "SUPPORT_EMAIL is missing or invalid"
+[[ "$EXPECTED_UPLOAD_CERT_SHA256" =~ ^[0-9a-f]{64}$ ]] || fail "scripts/upload-cert-sha256.txt has no upload certificate yet"
 mkdir -p "$OUT"
 
 curl -fL --retry 4 --retry-delay 2 \
@@ -42,6 +43,7 @@ grep -Fq "jar verified" "$OUT/aab-signature.txt" || fail "AAB is not JAR-signed"
 keytool -printcert -jarfile "$AAB" > "$OUT/aab-certificate.txt" 2>&1 \
   || fail "AAB signer certificate could not be read"
 
+ADS="live"
 AAPT="$(find "${ANDROID_HOME:?ANDROID_HOME missing}/build-tools" -type f -name aapt | sort -V | tail -n1)"
 APKSIGNER="$(find "${ANDROID_HOME}/build-tools" -type f -name apksigner | sort -V | tail -n1)"
 [ -x "$AAPT" ] || fail "aapt not found"
@@ -54,7 +56,7 @@ APK_CERT="$(sed -nE 's/.*SHA-256 digest:[[:space:]]*//p' "$OUT/apk-signature.txt
 [[ "$AAB_CERT" =~ ^[0-9a-f]{64}$ ]] || fail "AAB signer SHA-256 could not be parsed"
 [[ "$APK_CERT" =~ ^[0-9a-f]{64}$ ]] || fail "APK signer SHA-256 could not be parsed"
 [ "$AAB_CERT" = "$APK_CERT" ] || fail "AAB and APK use different upload certificates"
-[ "$AAB_CERT" = "$EXPECTED_UPLOAD_CERT_SHA256" ] || fail "upload certificate differs from closed test"
+[ "$AAB_CERT" = "$EXPECTED_UPLOAD_CERT_SHA256" ] || fail "upload certificate differs from scripts/upload-cert-sha256.txt"
 
 java -jar "$BUNDLETOOL" build-apks \
   --bundle="$AAB" --output="$APKS" --mode=universal --overwrite
@@ -70,39 +72,37 @@ audit_binary() {
 
   "$AAPT" dump badging "$binary" > "$badging"
   "$AAPT" dump permissions "$binary" > "$perms"
-  check_permission_allowlist "$label" "$perms" com.mrzekai.depoakilli
+  check_permission_allowlist "$label" "$perms" com.bangiapps.aicleaner
   "$AAPT" dump xmltree "$binary" AndroidManifest.xml > "$manifest"
   : > "$dex_strings"
   while IFS= read -r dex; do
     unzip -p "$binary" "$dex" | LC_ALL=C tr -c '[:print:]' '\n' >> "$dex_strings"
   done < <(unzip -Z1 "$binary" | grep -E '^classes([0-9]+)?\.dex$')
 
-  grep -Fq "package: name='com.mrzekai.depoakilli'" "$badging" || fail "$label package mismatch"
+  grep -Fq "package: name='com.bangiapps.aicleaner'" "$badging" || fail "$label package mismatch"
   grep -Fq "versionCode='$EXPECTED_VERSION_CODE'" "$badging" || fail "$label versionCode mismatch"
   grep -Fq "versionName='$EXPECTED_VERSION_NAME'" "$badging" || fail "$label versionName mismatch"
   grep -Fq "targetSdkVersion:'36'" "$badging" || fail "$label target API mismatch"
   ! grep -Fq 'application-debuggable' "$badging" || fail "$label is debuggable"
-  # 2.0: no ad SDK. No AdMob id, no advertising-id permission, no ads classes;
-  # Google Play Billing is present.
-  if grep -Fq 'ca-app-pub-' "$manifest" || grep -Fq 'ca-app-pub-' "$dex_strings"; then
-    fail "$label contains an AdMob id"
+  # AdMob: the right set of ids for this build, the ad and consent SDKs, and no billing.
+  local sample='ca-app-pub-3940256099942544'
+  # 0000000000000000 is the placeholder in the UMP library's own error text
+  # (user-messaging-platform 4.0.0), not an account.
+  local placeholder='ca-app-pub-0000000000000000'
+  grep -Fq 'com.google.android.gms.ads.APPLICATION_ID' "$manifest" || fail "$label has no AdMob application id"
+  if [ "$ADS" = "live" ]; then
+    if grep -Fq "$sample" "$manifest" || grep -Fq "$sample" "$dex_strings"; then
+      fail "$label still uses Google's sample ad ids"
+    fi
+    for key in banner interstitial rewarded appOpen native; do
+      grep -Fq "$(sed -n "s/^$key=//p" app/admob.properties)" "$dex_strings" || fail "$label is missing the $key ad unit"
+    done
+  elif ! grep -Fq "$sample" "$manifest" || grep -Eo 'ca-app-pub-[0-9]{16}' "$dex_strings" | grep -Fvxq -e "$sample" -e "$placeholder"; then
+    fail "$label must use only Google's sample ad ids"
   fi
-  for forbidden in \
-    com.google.android.gms.ads \
-    com.google.android.gms.permission.AD_ID \
-    android.permission.ACCESS_ADSERVICES_AD_ID
-  do
-    if grep -Fq "$forbidden" "$perms" || grep -Fq "$forbidden" "$manifest"; then
-      fail "$label contains ad surface: $forbidden"
-    fi
-  done
-  for forbidden in 'Lcom/google/android/gms/ads/' 'Lcom/google/android/ump/'; do
-    if grep -Fq "$forbidden" "$dex_strings"; then
-      fail "$label contains ad SDK classes: $forbidden"
-    fi
-  done
-  grep -Fq 'com.android.vending.BILLING' "$perms" \
-    || fail "$label is missing the Google Play Billing permission"
+  if grep -Fq 'com.android.vending.BILLING' "$perms"; then
+    fail "$label asks for Google Play Billing, but the app sells nothing"
+  fi
   grep -Fq "$SUPPORT_EMAIL" "$dex_strings" || fail "$label support contact missing"
   for forbidden in \
     androidx.work.impl.foreground.SystemForegroundService \
@@ -115,7 +115,7 @@ audit_binary() {
   # Faz 3A-2: a foreground service only for shrinking videos (user tap):
   # exactly FOREGROUND_SERVICE + _DATA_SYNC + _MEDIA_PROCESSING, our own service.
   # VIDEO_COMPRESSION_FGS off (task 2.4): no foreground service at all.
-  fgs_on="$(grep -c 'const val VIDEO_COMPRESSION_FGS = true' "$(dirname "$0")/../app/src/main/java/com/mrzekai/depoakilli/video/VideoRunMode.kt" || true)"
+  fgs_on="$(grep -c 'const val VIDEO_COMPRESSION_FGS = true' "$(dirname "$0")/../app/src/main/java/com/bangiapps/aicleaner/video/VideoRunMode.kt" || true)"
   fgs_expected="android.permission.FOREGROUND_SERVICE android.permission.FOREGROUND_SERVICE_DATA_SYNC android.permission.FOREGROUND_SERVICE_MEDIA_PROCESSING "
   [ "$fgs_on" = "1" ] || fgs_expected=""
   fgs_perms="$(grep -Eo 'android\.permission\.FOREGROUND_SERVICE[A-Z_]*' "$perms" | sort -u | tr '\n' ' ' || true)"
@@ -146,28 +146,25 @@ audit_binary() {
     fi
   done < <(unzip -Z1 "$binary" | grep -E '^res/.*\.xml$')
   [ "$rules_found" -eq 2 ] || fail "$label backup rule files not found (found $rules_found)"
-  # Faz 3C: the app needs no internet (Play Billing talks to the Play Store app).
-  if grep -Eq 'android\.permission\.INTERNET([^_A-Z]|$)' "$perms"; then
-    fail "$label still asks for the internet permission"
-  fi
   if [ "$fgs_on" = "1" ]; then
-    grep -Fq "com.mrzekai.depoakilli.video.VideoCompressionService" "$manifest" \
+    grep -Fq "com.bangiapps.aicleaner.video.VideoCompressionService" "$manifest" \
       || fail "$label is missing the video shrinking service"
-  elif grep -Fq "com.mrzekai.depoakilli.video.VideoCompressionService" "$manifest"; then
+  elif grep -Fq "com.bangiapps.aicleaner.video.VideoCompressionService" "$manifest"; then
     fail "the video service is declared although VIDEO_COMPRESSION_FGS is off"
   fi
 }
 
 audit_binary "release APK" "$APK" "apk"
 audit_binary "AAB universal APK" "$UNIVERSAL" "universal"
+python3 "$(dirname "${BASH_SOURCE[0]}")/check_16kb.py" "$UNIVERSAL" || fail "native libraries are not ready for 16 KB pages"
 
 {
-  echo "Smart Cleaner production release verification: PASS"
-  echo "Package: com.mrzekai.depoakilli"
+  echo "Broomy AI production release verification: PASS"
+  echo "Package: com.bangiapps.aicleaner"
   echo "Version: $EXPECTED_VERSION_NAME ($EXPECTED_VERSION_CODE)"
   echo "Target API: 36"
   echo "Upload certificate SHA-256: $AAB_CERT"
-  echo "Ads: none (no AdMob id, no AD_ID, no ads classes); Google Play Billing present"
+  echo "Ads: AdMob ($ADS ids); no Google Play Billing"
   echo "AAB: $AAB ($(wc -c < "$AAB" | tr -d ' ') bytes)"
   echo "APK: $APK ($(wc -c < "$APK" | tr -d ' ') bytes)"
   echo "AAB universal APK: $UNIVERSAL ($(wc -c < "$UNIVERSAL" | tr -d ' ') bytes)"

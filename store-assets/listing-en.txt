@@ -1,61 +1,51 @@
 ## en
 
-Title (30):
-Smart Cleaner: Storage Manager
+Title (24):
+Broomy AI: Phone Cleaner
 
-Short description (77):
-Clean up your phone: junk files, large videos, APKs, duplicates and app cache
+Short description (78):
+AI phone cleaner: similar photos, big videos, junk files, duplicates & storage
 
-Full description (3339):
-Phone storage full? Smart Cleaner is a phone cleaner and storage manager for Android. Tap Smart Clean once and it scans your phone for junk files, large videos, old downloads, leftover APK installers and duplicate files, shows exactly what is taking up space, and lets you review everything before anything is deleted.
+Full description (2707):
+Phone storage full? Broomy AI is a phone cleaner that finds what is really taking up space and helps you get it back. Its AI photo cleaner groups similar shots and suggests the best one to keep. One scan also finds big videos, junk files, duplicates and old downloads.
 
-<b>No subscription. No account. Your files stay on your phone.</b>
-Smart Cleaner is ad-supported, with no sign-up and no paid plan. Scanning and cleanup run on your device, and your files, file names and folder paths are never uploaded.
+<b>Your photos never leave your phone.</b> The AI models run on the device. No account, no sign-up, no upload.
 
-<b>Smart Clean: one scan, clear answers</b>
+<b>AI photo cleaner</b>
+• Similar photos: bursts and near-identical shots in groups, with the sharpest picture marked to keep
+• Closed eyes: see which shot in a group has everyone's eyes open
+• Blurry and dark photos, one by one
+• Photo types: screenshots, documents and memes that pile up in your gallery
 
-See how much space is safe to clean before you delete anything. Only low-risk items are preselected: junk files and verified extra copies of a file whose original is kept. Everything else waits for your choice.
+<b>Shrink videos without deleting them</b>
+Big videos fill a phone faster than anything else. Broomy AI makes a smaller copy, plays both side by side and replaces the original only after you approve it.
 
-Smart suggestions on the home screen point you to the biggest wins first: large files, leftover APKs and WhatsApp media.
+<b>Clean up in one tap</b>
+• Junk cleaner: leftovers, temporary files and unfinished downloads
+• Duplicate finder: exact copies checked by content, and one original always stays
+• Large file finder: videos, archives and old APK installers
+• WhatsApp cleaner: photos, videos, voice notes and documents sorted by type
+• App cache and app manager: which apps use the most storage, and which you never open
 
-<b>Cleanup tools</b>
+<b>Undo for 7 days</b>
+Most files you clean go to the app's Trash first. Changed your mind? Put them back within 7 days. Nothing is deleted without your OK.
 
-Junk cleaner: find temporary files, old thumbnails and unfinished download leftovers.
+<b>Storage that stays clean</b>
+• Storage Watch tells you before your phone fills up
+• Storage analyzer shows where your space went and what grew since the last scan
+• A personal plan: pick how much space you need and follow the steps
 
-Large file finder: find files over 100 MB of any type, including videos, archives and APKs.
+<b>An honest storage cleaner</b>
+No fake speed boost, no battery promises, no scare warnings. Every number is measured on your phone.
 
-Downloads and APK cleaner: review old downloads and installer files you no longer need. Removing an APK file does not uninstall the app.
+<b>Supported by ads</b>
+Broomy AI shows ads and has nothing to buy. Cleaning never depends on watching a video. A few extras, such as more one-by-one decisions, shrinking several videos at once or 60 minutes without other ads, open with a short video if you choose to watch one.
 
-Duplicate finder: review photo, video and document copies. Exact matches are verified; an original is kept. Larger possible matches need review.
+<b>Why it asks for All files access</b>
+Finding duplicates, large files, APKs and leftovers across all folders is the core of a storage manager, and Android requires this permission for it. The app explains it first, and you can turn it off at any time. Private data of other apps is never touched. Usage access is optional and shows app sizes and unused apps.
 
-Screenshot and media review: browse screenshots and large photos and videos in one place.
+Works on Android 11 and later, in English, Turkish, Spanish, Portuguese, German, French, Italian, Russian, Indonesian and Arabic.
 
-App cache cleaner and app manager: see how much cache each app uses, clear app cache with Android's official system tool, and review large or unused apps.
+Scan your phone and see how much space you can get back.
 
-WhatsApp media cleaner: review images, videos, voice notes, documents and statuses from WhatsApp and WhatsApp Business, sorted by category.
-
-<b>Storage tools</b>
-
-Storage analyzer: see how much space photos, videos, audio, documents, archives and APKs use.
-
-Storage change: compare two scans to see what grew or shrank on your storage.
-
-<b>An honest cleaner: you stay in control</b>
-
-No fake speed boosts and no scare warnings. Nothing is deleted without your confirmation. Scan results are suggestions, and you can open each category to check every file before cleaning. Deleted files cannot be restored, so review your selection carefully.
-
-<b>Why the app asks for All files access</b>
-
-Managing files is the core purpose of Smart Cleaner. To scan all folders, find duplicate files across file types and manage APKs, archives and documents, the app needs Android's All files access permission. The app explains why before asking, and you can turn it off at any time in Android settings. Protected app folders such as Android/data and Android/obb are never accessed.
-
-Usage access is optional. It is only used to show app storage and cache sizes and when apps were last used.
-
-<b>Ads and consent</b>
-
-Smart Cleaner is supported by ads from Google AdMob, and you can review your ad consent choices in the app. You can also watch a short optional video to hide ads for 60 minutes.
-
-Available in English, Turkish, Spanish, Portuguese (Brazil), German, French, Italian, Russian, Indonesian and Arabic. Works on Android 11 and later.
-
-Clean up your phone and free up storage space safely, one reviewed file at a time.
-
-Smart Cleaner is not affiliated with WhatsApp or Meta.
+Broomy AI is not affiliated with WhatsApp or Meta.

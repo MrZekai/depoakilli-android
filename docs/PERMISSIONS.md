@@ -1,21 +1,18 @@
 # Permissions
 
-Smart Cleaner requests only the permissions below. No permission was added in phases 0–4.
+Broomy AI requests only the permissions below.
 
-## INTERNET — removed in 2.0
-Smart Cleaner 2.0 has no ads and no server. INTERNET (added by Google libraries) is removed with `tools:node="remove"`, and the datatransport CCT backend is unregistered; the build gate checks both. ACCESS_NETWORK_STATE stays only as a scheduling constraint of a Google library; nothing is sent.
+## INTERNET, ACCESS_NETWORK_STATE, AD_ID and the ad-services permissions
+Google Mobile Ads and its consent form, nothing else. The app has no server; files, photos, names and scan results never leave the phone. The datatransport CCT backend stays unregistered, and the build gate checks the full permission list.
 
 ## POST_NOTIFICATIONS
-Storage Watch notices, the video-shrinking progress notice and the trial reminder. Asked only when the user turns one of them on.
+Storage Watch notices and the video-shrinking progress notice. Asked only when the user turns one of them on.
 
 ## FOREGROUND_SERVICE, FOREGROUND_SERVICE_MEDIA_PROCESSING, FOREGROUND_SERVICE_DATA_SYNC
 Video shrinking that the user starts runs in a foreground service with a Stop button (`VIDEO_COMPRESSION_FGS`). If the Play declaration is refused, the switch turns it off and these permissions are removed.
 
-## com.android.vending.BILLING
-Google Play Billing for Smart Cleaner Pro.
-
 ## MANAGE_EXTERNAL_STORAGE (All files access)
-File management and maintenance are the app's core purpose: the cleanup plan, junk and unfinished downloads, exact duplicates across file types, large files, Downloads/APKs, storage analysis, WhatsApp shared media, and the in-app Trash (`.SmartCleanerTrash`) all work across shared-storage folders. Google Play lists file management, including maintenance, as an eligible use; the permission still needs the Play Console declaration and review.
+File management and maintenance are the app's core purpose: the cleanup plan, junk and unfinished downloads, exact duplicates across file types, large files, Downloads/APKs, storage analysis, WhatsApp shared media, and the in-app Trash (`.BroomyTrash`) all work across shared-storage folders. Google Play lists file management, including maintenance, as an eligible use; the permission still needs the Play Console declaration and review.
 
 - Policy: https://support.google.com/googleplay/android-developer/answer/10467955
 - Android: https://developer.android.com/training/data-storage/manage-all-files

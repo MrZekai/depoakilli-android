@@ -1,0 +1,2 @@
+# SHA-256 of the Play upload certificate (public). Empty until the new app's own
+# upload key exists; the release and closed-test gates fail while it is empty.

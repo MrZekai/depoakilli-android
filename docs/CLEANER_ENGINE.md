@@ -38,7 +38,7 @@ Code: `data/AiCleaningEngine.kt` (rules), `data/CleaningThresholds.kt` (every th
 - A saved summary younger than 6 hours avoids a full scan at launch.
 
 ## Trash
-- `.SmartCleanerTrash` on each volume, `.nomedia` + README. Each file gets a sidecar record before it moves, so a lost index can be rebuilt.
+- `.BroomyTrash` on each volume, `.nomedia` + README. Each file gets a sidecar record before it moves, so a lost index can be rebuilt.
 - Kept 7 days, purged at launch and daily (WorkManager). Undo and Restore return files to their original path.
 - When Trash cannot be used (storage full, or the folder cannot be created), the user is asked separately before a permanent delete.
 - Trash index and the user-choice stores are excluded from backup and device transfer.

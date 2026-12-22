@@ -106,7 +106,7 @@ jobs:
         run: |
           rm -rf qa-apk-artifact qa-diagnostics-artifact
           mkdir -p qa-apk-artifact qa-diagnostics-artifact/audit
-          cp app/build/outputs/apk/qa/app-qa.apk qa-apk-artifact/SmartCleaner-QA-v${VERSION_CODE}.apk
+          cp app/build/outputs/apk/qa/app-qa.apk qa-apk-artifact/BroomyAI-QA-v${VERSION_CODE}.apk
           cp app/build/outputs/mapping/qa/mapping.txt qa-diagnostics-artifact/mapping.txt
           cp -R app/build/reports/qa-apk-audit/. qa-diagnostics-artifact/audit/
 
@@ -114,8 +114,8 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v6
         with:
-          name: SmartCleaner-QA-APK-${{ github.run_number }}
-          path: qa-apk-artifact/SmartCleaner-QA-v${{ env.VERSION_CODE }}.apk
+          name: BroomyAI-QA-APK-${{ github.run_number }}
+          path: qa-apk-artifact/BroomyAI-QA-v${{ env.VERSION_CODE }}.apk
           if-no-files-found: warn
           retention-days: 14
 
@@ -123,7 +123,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v6
         with:
-          name: SmartCleaner-QA-Diagnostics-${{ github.run_number }}
+          name: BroomyAI-QA-Diagnostics-${{ github.run_number }}
           path: qa-diagnostics-artifact/
           if-no-files-found: warn
           retention-days: 14
@@ -132,7 +132,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v6
         with:
-          name: depoakilli-tests-${{ github.run_number }}
+          name: unit-tests-${{ github.run_number }}
           path: |
             app/build/reports/tests/testDebugUnitTest/
             app/build/test-results/testDebugUnitTest/
@@ -143,7 +143,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v6
         with:
-          name: depoakilli-lint-${{ github.run_number }}
+          name: lint-${{ github.run_number }}
           path: |
             app/build/reports/lint-results-debug.html
             app/build/reports/lint-results-debug.xml

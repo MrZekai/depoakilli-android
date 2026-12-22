@@ -1,4 +1,4 @@
-# Build ortamı — Smart Cleaner v39 (JDK 17 zorunlu)
+# Build ortamı — Broomy AI v39 (JDK 17 zorunlu)
 
 Bu belge, v39 kapalı test hazırlığında `BUILD FAILED in 4s` ile duran Gradle
 hatasının kök nedenini ve kalıcı çözümünü açıklar.

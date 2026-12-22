@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">Smart Cleaner</string>
+    <string name="app_name">Broomy AI</string>
     <string name="tab_clean">تنظيف</string>
     <string name="tab_tools">أدوات</string>
     <string name="home_storage_percent">%1$d%%</string>
@@ -14,7 +14,7 @@
     <string name="cache_access_required">تم إيقاف الوصول إلى ذاكرة التخزين المؤقت</string>
     <string name="cache_grant_action">السماح بفحص ذاكرة التخزين المؤقت</string>
     <string name="cache_refresh">تحديث</string>
-    <string name="cache_own_app">ذاكرة التخزين المؤقت Smart Cleaner</string>
+    <string name="cache_own_app">ذاكرة التخزين المؤقت Broomy AI</string>
     <string name="cache_own_app_subtitle">يمكن إزالة %1$s بشكل مباشر وآمن</string>
     <string name="scan_focus_smart">نتيجة التنظيف الذكي</string>
     <string name="scan_focus_junk">تنظيف الملفات غير المرغوب فيها</string>
@@ -72,11 +72,11 @@
     <string name="back">العودة</string>
     <string name="cancel">إلغاء</string>
     <string name="whatsapp_access_title">تمكين الوصول إلى مساحة التخزين لـ WhatsApp</string>
-    <string name="whatsapp_access_description">يقرأ WhatsApp Cleaner الوسائط المشتركة WhatsApp وWhatsApp Business مباشرة داخل Smart Cleaner بعد أن يمنح Android حق الوصول إلى جميع الملفات. لا يتم استخدام منتقي المجلدات.</string>
+    <string name="whatsapp_access_description">يقرأ WhatsApp Cleaner الوسائط المشتركة WhatsApp وWhatsApp Business مباشرة داخل Broomy AI بعد أن يمنح Android حق الوصول إلى جميع الملفات. لا يتم استخدام منتقي المجلدات.</string>
     <string name="whatsapp_choose_folder">تمكين الوصول إلى مساحة التخزين الكاملة</string>
-    <string name="whatsapp_access_once">يُظهر Android الإعداد الخاص للوصول إلى جميع الملفات فقط عند الحاجة إلى إذن. بعد ذلك، يظل المسح الضوئي WhatsApp داخل Smart Cleaner.</string>
+    <string name="whatsapp_access_once">يُظهر Android الإعداد الخاص للوصول إلى جميع الملفات فقط عند الحاجة إلى إذن. بعد ذلك، يظل المسح الضوئي WhatsApp داخل Broomy AI.</string>
     <string name="whatsapp_ready_title">وسائط WhatsApp جاهزة</string>
-    <string name="whatsapp_ready_description">قم بمسح الوسائط المشتركة WhatsApp وWhatsApp Business مباشرة داخل Smart Cleaner وقم بمراجعة كل فئة قبل الحذف.</string>
+    <string name="whatsapp_ready_description">قم بمسح الوسائط المشتركة WhatsApp وWhatsApp Business مباشرة داخل Broomy AI وقم بمراجعة كل فئة قبل الحذف.</string>
     <string name="whatsapp_scan_action">مسح ملفات WhatsApp</string>
     <string name="whatsapp_scanning_title">جارٍ تحليل وسائط WhatsApp</string>
     <string name="whatsapp_scanning_description">قراءة الوسائط المشتركة WhatsApp مباشرة، وتصنيف الملفات وإعداد المعاينات...</string>
@@ -115,21 +115,21 @@
     <string name="settings_title">الإعدادات</string>
     <string name="rate_us">قيمنا</string>
     <string name="send_feedback">إرسال ردود الفعل</string>
-    <string name="share_app">مشاركة Smart Cleaner</string>
+    <string name="share_app">مشاركة Broomy AI</string>
     <string name="privacy_policy">سياسة الخصوصية</string>
     <string name="terms_of_service">شروط الخدمة</string>
     <string name="about_app">حول التطبيق</string>
-    <string name="legal_contact">المطور: MrZekai\n جهة اتصال الخصوصية والدعم: %1$s</string>
-    <string name="feedback_subject">ملاحظات حول Smart Cleaner</string>
+    <string name="legal_contact">المطور: Bahadır Bangı\n جهة اتصال الخصوصية والدعم: %1$s</string>
+    <string name="feedback_subject">ملاحظات حول Broomy AI</string>
     <string name="feedback_template">الجهاز: %1$s %2$s\nAndroid: %3$s\n\nالتعليقات:\n</string>
-    <string name="share_app_message">يقوم Smart Cleaner بتحليل التخزين بأمان على جهازك: %1$s</string>
-    <string name="about_app_body_v050">Smart Cleaner %1$s\n\nSmart Cleaner هو تطبيق لإدارة التخزين والصيانة. يقوم بمسح وحدة التخزين المشتركة على الجهاز بحثًا عن الملفات غير المرغوب فيها والنسخ المكررة تمامًا والملفات الكبيرة والتنزيلات القديمة ومثبتات APK وعناصر مراجعة الوسائط ووسائط WhatsApp. يستخدم App Cache Manager التدفق الرسمي لتنظيف ذاكرة التخزين المؤقت للنظام Android؛ قد يتطلب Android تأكيدًا للنظام. \n\nحزمة: com.mrzekai.depoakilli</string>
-    <string name="all_files_access_clean_screen">يحتاج Smart Cleaner إلى الوصول إلى Android لجميع الملفات لفحص وحدة التخزين المشتركة بشكل شامل دون إجبارك على اختيار المجلدات واحدًا تلو الآخر.</string>
+    <string name="share_app_message">يقوم Broomy AI بتحليل التخزين بأمان على جهازك: %1$s</string>
+    <string name="about_app_body_v050">Broomy AI %1$s\n\nBroomy AI هو تطبيق لإدارة التخزين والصيانة. يقوم بمسح وحدة التخزين المشتركة على الجهاز بحثًا عن الملفات غير المرغوب فيها والنسخ المكررة تمامًا والملفات الكبيرة والتنزيلات القديمة ومثبتات APK وعناصر مراجعة الوسائط ووسائط WhatsApp. يستخدم App Cache Manager التدفق الرسمي لتنظيف ذاكرة التخزين المؤقت للنظام Android؛ قد يتطلب Android تأكيدًا للنظام. \n\nحزمة: com.bangiapps.aicleaner</string>
+    <string name="all_files_access_clean_screen">يحتاج Broomy AI إلى الوصول إلى Android لجميع الملفات لفحص وحدة التخزين المشتركة بشكل شامل دون إجبارك على اختيار المجلدات واحدًا تلو الآخر.</string>
     <string name="all_files_access_description">مطلوب لمحرك إدارة الملفات والصيانة الأساسي: الملفات غير المرغوب فيها، والنسخ المكررة، والملفات الكبيرة، والتنزيلات، والوسائط المشتركة APKs وWhatsApp.</string>
     <string name="all_files_access_title">الوصول الكامل لإدارة التخزين</string>
     <string name="app_manager_subtitle">قم بمراجعة التطبيقات القابلة للتشغيل وحجم التخزين وذاكرة التخزين المؤقت وخيارات إلغاء تثبيت Android</string>
     <string name="app_manager_title">مدير التطبيقات</string>
-    <string name="app_manager_usage_description">يتيح الوصول إلى الاستخدام لـ Smart Cleaner عرض إجماليات تخزين التطبيق والمعلومات المستخدمة مؤخرًا. لا تتم قراءة محتوى التطبيق الشخصي.</string>
+    <string name="app_manager_usage_description">يتيح الوصول إلى الاستخدام لـ Broomy AI عرض إجماليات تخزين التطبيق والمعلومات المستخدمة مؤخرًا. لا تتم قراءة محتوى التطبيق الشخصي.</string>
     <string name="app_manager_usage_title">تفعيل إحصائيات استخدام التطبيق</string>
     <plurals name="apps_found">
         <item quantity="zero">عدد التطبيقات التي تم العثور عليها: %1$d</item>
@@ -139,7 +139,7 @@
         <item quantity="many">عدد التطبيقات التي تم العثور عليها: %1$d</item>
         <item quantity="other">عدد التطبيقات التي تم العثور عليها: %1$d</item>
     </plurals>
-    <string name="cache_access_explanation_v050">يتيح الوصول إلى الاستخدام لـ Smart Cleaner قياس ذاكرة التخزين المؤقت عبر التطبيقات القابلة للتشغيل والإبلاغ عن إجمالي ذاكرة التخزين المؤقت للجهاز دون قراءة محتوى التطبيق الشخصي.</string>
+    <string name="cache_access_explanation_v050">يتيح الوصول إلى الاستخدام لـ Broomy AI قياس ذاكرة التخزين المؤقت عبر التطبيقات القابلة للتشغيل والإبلاغ عن إجمالي ذاكرة التخزين المؤقت للجهاز دون قراءة محتوى التطبيق الشخصي.</string>
     <string name="category_junk">الملفات غير المرغوب فيها</string>
     <string name="category_junk_description">عناصر التنزيل المؤقتة والصورة المصغرة وغير المكتملة القديمة</string>
     <string name="category_large_files">ملفات كبيرة</string>
@@ -147,7 +147,7 @@
     <string name="duplicates_tool_subtitle_v050">البحث عن التكرارات الدقيقة التي تم التحقق منها من خلال المحتوى؛ يتم دائمًا الاحتفاظ بنسخة أصلية واحدة</string>
     <string name="large_files_tool_subtitle_v050">ابحث عن الملفات التي يزيد عددها عن 100 MB - الفيديو والأرشيف وAPK والصوت والمستندات والمزيد</string>
     <string name="message_all_files_granted">الوصول الكامل لإدارة التخزين جاهز.</string>
-    <string name="message_all_files_required">قم بتمكين الوصول إلى جميع الملفات حتى يتمكن Smart Cleaner من إجراء فحص كامل لمساحة تخزين الجهاز.</string>
+    <string name="message_all_files_required">قم بتمكين الوصول إلى جميع الملفات حتى يتمكن Broomy AI من إجراء فحص كامل لمساحة تخزين الجهاز.</string>
     <string name="message_all_files_required_for_cache">يتطلب التنظيف العميق لذاكرة التخزين المؤقت الوصول إلى جميع الملفات Android أولاً.</string>
     <string name="message_cache_system_unavailable">لا يمكن تأكيد مسح ذاكرة التخزين المؤقت. حدد أحد التطبيقات أدناه وافتح إعدادات Android لمسح ذاكرة التخزين المؤقت الخاصة به.</string>
     <string name="message_whatsapp_not_found">لم يتم العثور على مجلد وسائط WhatsApp أو WhatsApp Business مدعوم في وحدة التخزين المشتركة.</string>
@@ -175,7 +175,7 @@
         <item quantity="many">ليست الصورة الأصلية: ذاكرة معاينة مؤقتة • العمر بالأيام: %1$d</item>
         <item quantity="other">ليست الصورة الأصلية: ذاكرة معاينة مؤقتة • العمر بالأيام: %1$d</item>
     </plurals>
-    <string name="safe_ai_cleaning_description_v050">يقوم Smart Cleaner بتحليل مساحة التخزين المشتركة التي يمكن الوصول إليها على الجهاز، وتطبيق قواعد التنظيف المحافظة، والتحقق من التكرارات الدقيقة حسب المحتوى وترك الملفات التي أنشأها المستخدم غير محددة ما لم يكن الحذف آمنًا بشكل واضح.</string>
+    <string name="safe_ai_cleaning_description_v050">يقوم Broomy AI بتحليل مساحة التخزين المشتركة التي يمكن الوصول إليها على الجهاز، وتطبيق قواعد التنظيف المحافظة، والتحقق من التكرارات الدقيقة حسب المحتوى وترك الملفات التي أنشأها المستخدم غير محددة ما لم يكن الحذف آمنًا بشكل واضح.</string>
     <string name="scan_focus_downloads">التنزيلات</string>
     <string name="scan_focus_media">منظف الوسائط</string>
     <string name="scan_limit_note_v050">تم الوصول إلى الحد الأقصى الآمن وهو 200.000 ملف مفهرس. النتائج حقيقية لكن الجهاز يحتوي على ملفات أكثر من هذه المفهرسة.</string>
@@ -191,9 +191,9 @@
     <string name="uninstall">إلغاء التثبيت</string>
     <string name="whatsapp_category_statuses">الحالات</string>
     <string name="whatsapp_category_statuses_description">وسائط الحالة WhatsApp المؤقتة المخزنة في وحدة التخزين المشتركة</string>
-    <string name="whatsapp_cleaner_subtitle_v050">قم بمسح الوسائط المشتركة WhatsApp وWhatsApp Business مباشرة داخل Smart Cleaner</string>
+    <string name="whatsapp_cleaner_subtitle_v050">قم بمسح الوسائط المشتركة WhatsApp وWhatsApp Business مباشرة داخل Broomy AI</string>
     <string name="security_center_title">الأذونات والخصوصية</string>
-    <string name="security_center_subtitle">قم بإدارة الوصول إلى Android واعرف بالضبط ما يستخدمه Smart Cleaner من أجله.</string>
+    <string name="security_center_subtitle">قم بإدارة الوصول إلى Android واعرف بالضبط ما يستخدمه Broomy AI من أجله.</string>
     <string name="security_storage_access">الوصول إلى التخزين</string>
     <string name="security_usage_access">الوصول إلى الاستخدام</string>
     <string name="security_storage_access_desc">يُستخدم لفحص وحدات التخزين المشتركة وتنظيف الملفات والتنزيلات ووسائط APK وWhatsApp.</string>
@@ -341,7 +341,7 @@
     <string name="cleanup_result_zero">لم يتم استعادة أي مساحة إضافية.</string>
     <string name="cleanup_result_storage_snapshot">المساحة الفارغة: %1$s → %2$s</string>
     <string name="disclosure_usage_title">لماذا الوصول إلى الاستخدام؟</string>
-    <string name="disclosure_usage_body">الوصول إلى الاستخدام اختياري. فهو يتيح لـ Smart Cleaner قراءة إجماليات تخزين/ذاكرة التخزين المؤقت للتطبيقات التي أبلغ عنها Android وأوقات الاستخدام الأخيرة حتى تتمكن من مراجعة التطبيقات الكبيرة أو غير المستخدمة. ولا يقرأ المحتوى الخاص داخل تلك التطبيقات ولا يحذف بياناتها المحمية بصمت.</string>
+    <string name="disclosure_usage_body">الوصول إلى الاستخدام اختياري. فهو يتيح لـ Broomy AI قراءة إجماليات تخزين/ذاكرة التخزين المؤقت للتطبيقات التي أبلغ عنها Android وأوقات الاستخدام الأخيرة حتى تتمكن من مراجعة التطبيقات الكبيرة أو غير المستخدمة. ولا يقرأ المحتوى الخاص داخل تلك التطبيقات ولا يحذف بياناتها المحمية بصمت.</string>
     <string name="cache_modern_total_label">إجمالي ذاكرة التخزين المؤقت للتطبيق</string>
     <plurals name="cache_modern_measured_apps">
         <item quantity="zero">عدد التطبيقات التي تم قياس حجمها: %1$d</item>
@@ -367,7 +367,7 @@
     <string name="cache_modern_individual_warning">يختلف مسح ذاكرة التخزين المؤقت عن مسح التخزين/مسح البيانات. لا تمسح بيانات التطبيق إلا إذا كنت تنوي إعادة تعيين هذا التطبيق.</string>
     <string name="cache_modern_open_android">افتح إعدادات التطبيق Android</string>
     <string name="cache_modern_clean_now">تنظيف الآن</string>
-    <string name="cache_modern_safety_note">يقيس Smart Cleaner ذاكرة التخزين المؤقت التي أبلغ عنها Android. ولا يحذف الملفات الخاصة لتطبيق آخر بصمت؛ اكتمال التنظيف الفردي من شاشة التطبيق الرسمية لـ Android.</string>
+    <string name="cache_modern_safety_note">يقيس Broomy AI ذاكرة التخزين المؤقت التي أبلغ عنها Android. ولا يحذف الملفات الخاصة لتطبيق آخر بصمت؛ اكتمال التنظيف الفردي من شاشة التطبيق الرسمية لـ Android.</string>
     <string name="cleanup_result_system_cache_title">تم الانتهاء من تنظيف ذاكرة التخزين المؤقت Android</string>
     <string name="cleanup_result_system_cache_unmeasured">أكمل Android عملية تنظيف ذاكرة التخزين المؤقت. لم يكن تقليل البايت الموثوق به متاحًا على هذا الجهاز.</string>
     <string name="cleanup_result_app_cache_title">تم تنظيف ذاكرة التخزين المؤقت %1$s</string>
@@ -379,7 +379,7 @@
     <string name="permissions_privacy_policy_subtitle">تعرف على كيفية التعامل مع الملفات والأذونات والمعالجة على الجهاز.</string>
     <string name="storage_change_title">تغيّر التخزين</string>
     <string name="storage_change_hero_label">ما الذي تغير؟</string>
-    <string name="storage_change_hero_no_baseline">قم بإنشاء القياس الأول هنا. يحفظ Smart Cleaner لقطة تخزين حقيقية؛ لم يتم اختراع أي تاريخ.</string>
+    <string name="storage_change_hero_no_baseline">قم بإنشاء القياس الأول هنا. يحفظ Broomy AI لقطة تخزين حقيقية؛ لم يتم اختراع أي تاريخ.</string>
     <string name="storage_change_hero_baseline">خط الأساس الأول جاهز. التحليل القادم سيوضح الفرق</string>
     <string name="storage_change_hero_more_used">يتم استخدام المزيد من سعة تخزين الجهاز %1$s</string>
     <string name="storage_change_hero_less_used">يتم استخدام مساحة تخزين أقل على الجهاز %1$s</string>
@@ -391,7 +391,7 @@
     <string name="storage_change_difference">الفرق</string>
     <string name="storage_change_types_title">تغييرات الملفات المشتركة</string>
     <string name="storage_change_types_empty">لم يتم اكتشاف أي تغيير في نوع الملف</string>
-    <string name="storage_change_types_empty_subtitle">أبلغ التحليلان عن نفس الإجماليات لأنواع الملفات المشتركة التي يمكن لـ Smart Cleaner فحصها.</string>
+    <string name="storage_change_types_empty_subtitle">أبلغ التحليلان عن نفس الإجماليات لأنواع الملفات المشتركة التي يمكن لـ Broomy AI فحصها.</string>
     <string name="storage_change_apps_title">تغييرات ذاكرة التخزين المؤقت للتطبيق</string>
     <string name="storage_change_current_amount">الإجمالي الحالي: %1$s</string>
     <string name="storage_change_app_cache_current">ذاكرة التخزين المؤقت الحالية: %1$s</string>
@@ -584,12 +584,12 @@
     <string name="access_not_granted">لم يتم منح الوصول. يمكنك السماح به من الإعدادات.</string>
     <string name="open_settings">فتح الإعدادات</string>
     <plurals name="trash_folder_missing_body">
-        <item quantity="zero">لا يسمح هذا الجهاز لـ Smart Cleaner بإنشاء مجلد سلة المهملات، لذا لا يمكن الاحتفاظ بالملفات (%1$d) للتراجع. هل تريد حذفها نهائيًا؟ لا يمكن التراجع عن ذلك.</item>
-        <item quantity="one">لا يسمح هذا الجهاز لـ Smart Cleaner بإنشاء مجلد سلة المهملات، لذا لا يمكن الاحتفاظ بالملفات (%1$d) للتراجع. هل تريد حذفها نهائيًا؟ لا يمكن التراجع عن ذلك.</item>
-        <item quantity="two">لا يسمح هذا الجهاز لـ Smart Cleaner بإنشاء مجلد سلة المهملات، لذا لا يمكن الاحتفاظ بالملفات (%1$d) للتراجع. هل تريد حذفها نهائيًا؟ لا يمكن التراجع عن ذلك.</item>
-        <item quantity="few">لا يسمح هذا الجهاز لـ Smart Cleaner بإنشاء مجلد سلة المهملات، لذا لا يمكن الاحتفاظ بالملفات (%1$d) للتراجع. هل تريد حذفها نهائيًا؟ لا يمكن التراجع عن ذلك.</item>
-        <item quantity="many">لا يسمح هذا الجهاز لـ Smart Cleaner بإنشاء مجلد سلة المهملات، لذا لا يمكن الاحتفاظ بالملفات (%1$d) للتراجع. هل تريد حذفها نهائيًا؟ لا يمكن التراجع عن ذلك.</item>
-        <item quantity="other">لا يسمح هذا الجهاز لـ Smart Cleaner بإنشاء مجلد سلة المهملات، لذا لا يمكن الاحتفاظ بالملفات (%1$d) للتراجع. هل تريد حذفها نهائيًا؟ لا يمكن التراجع عن ذلك.</item>
+        <item quantity="zero">لا يسمح هذا الجهاز لـ Broomy AI بإنشاء مجلد سلة المهملات، لذا لا يمكن الاحتفاظ بالملفات (%1$d) للتراجع. هل تريد حذفها نهائيًا؟ لا يمكن التراجع عن ذلك.</item>
+        <item quantity="one">لا يسمح هذا الجهاز لـ Broomy AI بإنشاء مجلد سلة المهملات، لذا لا يمكن الاحتفاظ بالملفات (%1$d) للتراجع. هل تريد حذفها نهائيًا؟ لا يمكن التراجع عن ذلك.</item>
+        <item quantity="two">لا يسمح هذا الجهاز لـ Broomy AI بإنشاء مجلد سلة المهملات، لذا لا يمكن الاحتفاظ بالملفات (%1$d) للتراجع. هل تريد حذفها نهائيًا؟ لا يمكن التراجع عن ذلك.</item>
+        <item quantity="few">لا يسمح هذا الجهاز لـ Broomy AI بإنشاء مجلد سلة المهملات، لذا لا يمكن الاحتفاظ بالملفات (%1$d) للتراجع. هل تريد حذفها نهائيًا؟ لا يمكن التراجع عن ذلك.</item>
+        <item quantity="many">لا يسمح هذا الجهاز لـ Broomy AI بإنشاء مجلد سلة المهملات، لذا لا يمكن الاحتفاظ بالملفات (%1$d) للتراجع. هل تريد حذفها نهائيًا؟ لا يمكن التراجع عن ذلك.</item>
+        <item quantity="other">لا يسمح هذا الجهاز لـ Broomy AI بإنشاء مجلد سلة المهملات، لذا لا يمكن الاحتفاظ بالملفات (%1$d) للتراجع. هل تريد حذفها نهائيًا؟ لا يمكن التراجع عن ذلك.</item>
     </plurals>
     <string name="plan_group_whatsapp_old_video">مقاطع فيديو WhatsApp أقدم</string>
     <string name="plan_group_whatsapp_old_image">صور WhatsApp أقدم</string>
@@ -840,147 +840,16 @@
         <item quantity="many">تم تحديد %1$d نسخة مطابقة</item>
         <item quantity="other">تم تحديد %1$d نسخة مطابقة</item>
     </plurals>
-    <string name="pro_title">Smart Cleaner Pro</string>
-    <string name="pro_loading">جارٍ تحميل الخطط…</string>
-    <string name="pro_coming_soon_title">قريبًا</string>
-    <string name="pro_coming_soon_body">خطط Pro غير متاحة بعد. كل شيء في التطبيق يعمل كما كان.</string>
-    <string name="pro_active_title">Pro مفعّل</string>
-    <string name="pro_pending">عملية الشراء بانتظار الدفع. يتفعّل Pro عندما يكملها Google Play.</string>
-    <string name="pro_plan_yearly">%s / سنة</string>
-    <string name="pro_plan_week">%s / أسبوع واحد</string>
-    <string name="pro_plan_week_detail">مدفوع مسبقًا. ينتهي من تلقاء نفسه ولا يتجدد.</string>
-    <string name="pro_plan_lifetime">%s دفعة واحدة</string>
-    <string name="pro_plan_lifetime_detail">دفعة واحدة. بلا تجديد.</string>
-    <string name="pro_buy_yearly">ابدأ بـ %s سنويًا</string>
-    <string name="pro_buy_week">أسبوع واحد مقابل %s · بلا تجديد</string>
-    <string name="pro_buy_lifetime">ادفع %s مرة واحدة</string>
-    <string name="pro_restore">استعادة المشتريات</string>
-    <string name="pro_manage">إدارة الاشتراك</string>
-    <string name="pro_message_activated">تم تفعيل Pro. شكرًا لك!</string>
-    <string name="pro_message_pending">الشراء معلّق. يتفعّل Pro عند اكتمال الدفع.</string>
-    <string name="pro_message_restored">تمت استعادة المشتريات. Pro مفعّل.</string>
-    <string name="pro_message_nothing_to_restore">لم يتم العثور على شراء Pro في حساب Google هذا.</string>
-    <string name="pro_message_failed">تعذّر إتمام الشراء. يُرجى المحاولة مرة أخرى.</string>
-    <string name="pro_message_unavailable">الفوترة عبر Google Play غير متاحة حاليًا.</string>
-    <plurals name="pro_buy_trial">
-        <item quantity="zero">جرّب %1$d أيام، ثم %2$s/سنة</item>
-        <item quantity="one">جرّب %1$d أيام، ثم %2$s/سنة</item>
-        <item quantity="two">جرّب %1$d أيام، ثم %2$s/سنة</item>
-        <item quantity="few">جرّب %1$d أيام، ثم %2$s/سنة</item>
-        <item quantity="many">جرّب %1$d أيام، ثم %2$s/سنة</item>
-        <item quantity="other">جرّب %1$d أيام، ثم %2$s/سنة</item>
-    </plurals>
-    <string name="pro_message_restore_failed">تعذّر التحقق من المشتريات. يُرجى المحاولة مرة أخرى.</string>
-    <string name="pro_badge">PRO</string>
     <string name="home_plan_sub_ready">يمكنني تحريرها. أول %s جاهزة:</string>
-    <string name="pro_card_title">%s إضافية مع Pro</string>
-    <string name="pro_card_title_about">نحو %s إضافية مع Pro</string>
-    <string name="pro_value_about">نحو %s</string>
-    <string name="pro_card_see">عرض Pro</string>
-    <string name="pro_fill_now">الآن</string>
-    <string name="pro_fill_with_pro">مع PRO</string>
-    <string name="pro_fill_full">%s ممتلئ</string>
-    <string name="pro_fill_note">تم القياس على هذا الهاتف.</string>
-    <string name="pro_fill_note_estimate">تم القياس على هذا الهاتف. توفير الفيديو تقريبي.</string>
-    <string name="paywall_close">إغلاق</string>
-    <string name="paywall_title">حرّر %s إضافية</string>
-    <string name="paywall_title_one_tap">حرّر %s بلمسة واحدة</string>
-    <string name="paywall_title_unknown">حرّر المساحة أسرع</string>
-    <string name="paywall_sub">تم القياس على هذا الهاتف. صورك لا تغادره أبدًا.</string>
-    <string name="paywall_chip_undo">تراجع لـ 7 أيام</string>
-    <string name="paywall_chip_on_phone">يبقى على هاتفك</string>
-    <string name="paywall_chip_cancel">ألغِ متى شئت</string>
-    <string name="paywall_plan_yearly">سنوي</string>
-    <string name="paywall_plan_week">تصريح أسبوع</string>
-    <string name="paywall_plan_lifetime">مدى الحياة</string>
-    <string name="pro_plan_yearly_renews">%s سنويًا. يتجدد تلقائيًا.</string>
-    <string name="paywall_weekly_equivalent">نحو %s أسبوعيًا</string>
-    <string name="paywall_first_charge">لا رسوم اليوم. أول دفعة في %s.</string>
-    <string name="paywall_legal">ألغِ متى شئت من Google Play &gt; الاشتراكات. التنظيف الأساسي يعمل دون اشتراك.</string>
-    <string name="honest_title">لا تحتاج إلى Pro الآن.</string>
-    <string name="honest_body">سيحرر Pro فقط %s إضافية على هذا الهاتف. لن أهدر أموالك.</string>
-    <string name="honest_body_zero">الآن لن يحرر Pro أي مساحة إضافية على هذا الهاتف؛ أول تنظيف كبير علينا. لن أهدر أموالك.</string>
-    <string name="honest_ok">حسنًا</string>
-    <string name="honest_see_plans">عرض الخطط على أي حال</string>
     <string name="limit_header">اليوم %1$d / %2$d قرارًا</string>
     <string name="limit_title">هذا كل شيء لليوم. حددت %s.</string>
     <string name="limit_title_none">هذا كل شيء لليوم.</string>
     <string name="limit_clear">حرّر %s</string>
-    <string name="limit_pro">تابع بلا حدود</string>
     <string name="limit_tomorrow">سأكمل غدًا</string>
-    <string name="pro_owned_yearly">الخطة السنوية</string>
-    <string name="pro_owned_week">تصريح أسبوع</string>
-    <string name="pro_owned_lifetime">مدى الحياة</string>
-    <string name="pro_owned_not_renewing">اشتراك · لا يتجدد</string>
-    <string name="pro_month_label">هذا الشهر مع PRO</string>
-    <string name="pro_month_cleared">حُرّرت %s</string>
-    <string name="pro_month_none">لم تحرّر أي شيء مع Pro هذا الشهر.</string>
-    <string name="pro_add_time">أضف أسبوعًا · %s</string>
-    <string name="pro_on_cancel_note">يمكنك الإلغاء في أي وقت من Google Play &gt; الاشتراكات. يبقى Pro مفعّلًا حتى نهاية الفترة.</string>
     <string name="plan_tier_now_title">جاهز للتنظيف</string>
     <string name="plan_tier_now_body">بقايا التطبيقات وملفات APK قديمة ونسخ مطابقة.</string>
     <string name="plan_tier_now_action">نظّف</string>
-    <string name="plan_tier_pick_title">اختياري</string>
-    <string name="plan_tier_pick_locked">كان أول تنظيف كبير علينا. التنظيف بلمسة واحدة في Pro؛ واختيار الملفات بنفسك متاح دائمًا.</string>
-    <string name="plan_tier_pick_by_hand">اختر واحدًا تلو الآخر</string>
-    <string name="plan_tier_pick_one_tap">نظّف بلمسة واحدة</string>
     <string name="plan_ask_one_by_one">اعرض واحدًا تلو الآخر</string>
-    <plurals name="pro_gain_pick">
-        <item quantity="zero">%d ملفات من اختياري، بلمسة واحدة</item>
-        <item quantity="one">%d ملفات من اختياري، بلمسة واحدة</item>
-        <item quantity="two">%d ملفات من اختياري، بلمسة واحدة</item>
-        <item quantity="few">%d ملفات من اختياري، بلمسة واحدة</item>
-        <item quantity="many">%d ملفات من اختياري، بلمسة واحدة</item>
-        <item quantity="other">%d ملفات من اختياري، بلمسة واحدة</item>
-    </plurals>
-    <plurals name="pro_gain_video">
-        <item quantity="zero">%d فيديوهات كبيرة تُضغط</item>
-        <item quantity="one">%d فيديوهات كبيرة تُضغط</item>
-        <item quantity="two">%d فيديوهات كبيرة تُضغط</item>
-        <item quantity="few">%d فيديوهات كبيرة تُضغط</item>
-        <item quantity="many">%d فيديوهات كبيرة تُضغط</item>
-        <item quantity="other">%d فيديوهات كبيرة تُضغط</item>
-    </plurals>
-    <plurals name="pro_card_try">
-        <item quantity="zero">جرّب Pro لمدة %d أيام</item>
-        <item quantity="one">جرّب Pro لمدة %d أيام</item>
-        <item quantity="two">جرّب Pro لمدة %d أيام</item>
-        <item quantity="few">جرّب Pro لمدة %d أيام</item>
-        <item quantity="many">جرّب Pro لمدة %d أيام</item>
-        <item quantity="other">جرّب Pro لمدة %d أيام</item>
-    </plurals>
-    <plurals name="paywall_photos">
-        <item quantity="zero">مساحة نحو %,d صورة.</item>
-        <item quantity="one">مساحة نحو %,d صورة.</item>
-        <item quantity="two">مساحة نحو %,d صورة.</item>
-        <item quantity="few">مساحة نحو %,d صورة.</item>
-        <item quantity="many">مساحة نحو %,d صورة.</item>
-        <item quantity="other">مساحة نحو %,d صورة.</item>
-    </plurals>
-    <plurals name="pro_plan_yearly_trial_renews">
-        <item quantity="zero">تجربة لمدة %1$d أيام، ثم %2$s سنويًا. يتجدد تلقائيًا.</item>
-        <item quantity="one">تجربة لمدة %1$d أيام، ثم %2$s سنويًا. يتجدد تلقائيًا.</item>
-        <item quantity="two">تجربة لمدة %1$d أيام، ثم %2$s سنويًا. يتجدد تلقائيًا.</item>
-        <item quantity="few">تجربة لمدة %1$d أيام، ثم %2$s سنويًا. يتجدد تلقائيًا.</item>
-        <item quantity="many">تجربة لمدة %1$d أيام، ثم %2$s سنويًا. يتجدد تلقائيًا.</item>
-        <item quantity="other">تجربة لمدة %1$d أيام، ثم %2$s سنويًا. يتجدد تلقائيًا.</item>
-    </plurals>
-    <plurals name="limit_body">
-        <item quantity="zero">بدون Pro تقرر بشأن %d ملفات يوميًا. يبدأ العدّ من جديد غدًا؛ التنظيف اليدوي في الأدوات متاح دائمًا.</item>
-        <item quantity="one">بدون Pro تقرر بشأن %d ملفات يوميًا. يبدأ العدّ من جديد غدًا؛ التنظيف اليدوي في الأدوات متاح دائمًا.</item>
-        <item quantity="two">بدون Pro تقرر بشأن %d ملفات يوميًا. يبدأ العدّ من جديد غدًا؛ التنظيف اليدوي في الأدوات متاح دائمًا.</item>
-        <item quantity="few">بدون Pro تقرر بشأن %d ملفات يوميًا. يبدأ العدّ من جديد غدًا؛ التنظيف اليدوي في الأدوات متاح دائمًا.</item>
-        <item quantity="many">بدون Pro تقرر بشأن %d ملفات يوميًا. يبدأ العدّ من جديد غدًا؛ التنظيف اليدوي في الأدوات متاح دائمًا.</item>
-        <item quantity="other">بدون Pro تقرر بشأن %d ملفات يوميًا. يبدأ العدّ من جديد غدًا؛ التنظيف اليدوي في الأدوات متاح دائمًا.</item>
-    </plurals>
-    <plurals name="plan_ask_daily">
-        <item quantity="zero">%d قرارًا اليوم؛ بلا حدود مع Pro</item>
-        <item quantity="one">%d قرارًا اليوم؛ بلا حدود مع Pro</item>
-        <item quantity="two">%d قرارًا اليوم؛ بلا حدود مع Pro</item>
-        <item quantity="few">%d قرارًا اليوم؛ بلا حدود مع Pro</item>
-        <item quantity="many">%d قرارًا اليوم؛ بلا حدود مع Pro</item>
-        <item quantity="other">%d قرارًا اليوم؛ بلا حدود مع Pro</item>
-    </plurals>
     <string name="watch_channel_storage">تنبيهات امتلاء التخزين</string>
     <string name="watch_channel_weekly">ملخص أسبوعي</string>
     <string name="watch_channel_growth">نمو سريع</string>
@@ -1020,7 +889,6 @@
     <string name="watch_week_added">تراكم %s</string>
     <string name="watch_week_freed">مساحة تحررت هذا الأسبوع: %s</string>
     <string name="watch_week_pending">سأعرض هذا بعد اكتمال الأسبوع الأول.</string>
-    <string name="watch_breakdown_pro">اعرف ما الذي تراكم</string>
     <string name="watch_toggle_threshold">نبّهني قبل الامتلاء</string>
     <string name="watch_toggle_threshold_sub">عند %1$s و%2$s.</string>
     <string name="watch_toggle_weekly">ملخص أسبوعي</string>
@@ -1060,14 +928,6 @@
         <item quantity="few">خلال آخر %1$d يوم</item>
         <item quantity="many">خلال آخر %1$d يوم</item>
         <item quantity="other">خلال آخر %1$d يوم</item>
-    </plurals>
-    <plurals name="watch_pro_sent">
-        <item quantity="zero">نبّهك الحارس %1$d مرة هذا الشهر</item>
-        <item quantity="one">نبّهك الحارس %1$d مرة هذا الشهر</item>
-        <item quantity="two">نبّهك الحارس %1$d مرة هذا الشهر</item>
-        <item quantity="few">نبّهك الحارس %1$d مرة هذا الشهر</item>
-        <item quantity="many">نبّهك الحارس %1$d مرة هذا الشهر</item>
-        <item quantity="other">نبّهك الحارس %1$d مرة هذا الشهر</item>
     </plurals>
 
     <!-- Faz 3A-2 Video shrinking -->
@@ -1201,8 +1061,6 @@
     <string name="similar_model_missing">تعذّر تشغيل نموذج الصور على هذا الهاتف؛ لم يُجمَّع شيء.</string>
     <string name="similar_open_first">افتح المجموعة الأولى</string>
     <string name="similar_approve_all">وافق على كل المجموعات</string>
-    <string name="similar_free_note">أول %1$d مجموعات متاحة للجميع. لا يُنقل شيء دون موافقتك.</string>
-    <string name="similar_sub_pro">من المجموعة %1$d: Pro</string>
     <string name="similar_sub_alike">متشابهة</string>
     <string name="similar_within_seconds">التُقطت خلال %1$d ث</string>
     <string name="similar_within_minutes">التُقطت خلال %1$d د</string>
@@ -1282,14 +1140,6 @@
         <item quantity="few">افتح أولًا %d مجموعات واحدة تلو الأخرى</item>
         <item quantity="many">افتح أولًا %d مجموعة واحدة تلو الأخرى</item>
         <item quantity="other">افتح أولًا %d مجموعة واحدة تلو الأخرى</item>
-    </plurals>
-    <plurals name="pro_gain_similar">
-        <item quantity="zero">تذهب %d صورة متشابهة</item>
-        <item quantity="one">تذهب %d صورة متشابهة</item>
-        <item quantity="two">تذهب %d صورتان متشابهتان</item>
-        <item quantity="few">تذهب %d صور متشابهة</item>
-        <item quantity="many">تذهب %d صورة متشابهة</item>
-        <item quantity="other">تذهب %d صورة متشابهة</item>
     </plurals>
     <plurals name="watch_notif_similar_title">
         <item quantity="zero">%d صورة متشابهة جديدة</item>
@@ -1374,8 +1224,6 @@
     <string name="plan_reason_your_call">تقرر في كل واحد.</string>
     <string name="plan_next">الخطوة التالية: %1$s</string>
     <string name="plan_reached">بلغت الهدف.</string>
-    <string name="plan_free_footer">الخطة متاحة للجميع. دون خطوات PRO تتحرر %1$s على الأكثر.</string>
-    <string name="plan_free_enough">تبلغ هدفك دون PRO أيضًا.</string>
     <string name="plan_change">غيّر الهدف</string>
     <string name="filters_tools">فلاتر جاهزة</string>
     <string name="filters_tools_sub">النوع، المصدر، التاريخ، الحجم</string>
@@ -1428,16 +1276,6 @@
         <item quantity="other">اعرض %d ملف</item>
     </plurals>
 
-    <!-- Sales optimization -->
-    <string name="paywall_other_option">خيار آخر: دفعة واحدة</string>
-    <string name="offer_label">لمرة واحدة</string>
-    <string name="offer_title">السنة الأولى %1$s. ثم %2$s سنويًا.</string>
-    <string name="offer_accept">احصل على Pro · %1$s</string>
-    <string name="offer_decline">لا، شكرًا</string>
-    <string name="trial_channel">الحساب</string>
-    <string name="trial_reminder_title">تنتهي تجربتك غدًا</string>
-    <string name="trial_reminder_body">إن لم ترغب في المتابعة فألغِ من Google Play > الاشتراكات.</string>
-    <string name="pro_total_cleared">حتى الآن: %1$s</string>
     <!-- Faz 3C -->
     <string name="plan_nothing_yet">لم أجد بعد ما يمكن تحريره. افحص هاتفك أولًا.</string>
 
@@ -1447,20 +1285,55 @@
     <!-- Faz 3A-1 -->
     <string name="watch_kind_decreased">انخفض %s</string>
 
-    <!-- Faz 4 -->
-    <string name="paywall_benefit_pick">تنظيف اختياراتي بلمسة واحدة</string>
-    <string name="paywall_benefit_decisions">بلا حد يومي لقرارات الصور</string>
-    <string name="paywall_benefit_watch">كل تنبيهات الحارس: WhatsApp، الفيديوهات الجديدة، الملخص الأسبوعي</string>
-    <string name="paywall_benefit_plan">كل خطوات خطتك الشخصية</string>
 
-    <!-- Faz 4: in-app legal texts 2.0 -->
-    <string name="privacy_policy_body_v200">لا يملك Smart Cleaner إذن الوصول إلى الإنترنت ولا يرسل أي بيانات خارج هذا الهاتف. لا يعرض إعلانات ولا يتضمن تحليلات أو تقارير أعطال.\n\nيتم الفحص وتصغير الفيديو وتحليل الصور على هذا الهاتف. يتم العثور على الصور المتشابهة واللقطات الضبابية أو المظلمة والعيون المغمضة وأنواع الصور بنماذج تعمل على الجهاز. لا يوجد تعرّف على الوجوه ولا تُحفظ بيانات الوجوه. لا تغادر الصور الهاتف أبدًا.\n\nيُستخدم الوصول إلى جميع الملفات لإدارة التخزين: الملفات غير الضرورية والمكررات والملفات الكبيرة والتنزيلات وملفات APK ووسائط WhatsApp وتصغير الفيديو. الوصول إلى بيانات الاستخدام اختياري ويقرأ فقط إحصاءات التخزين وذاكرة التخزين المؤقت للتطبيقات.\n\nيتحقق الحارس من أحجام التخزين في الخلفية مرة واحدة يوميًا تقريبًا ولا يرسل إشعارات إلا إذا فعّلته. تحسب الخطة الشخصية ما تحتفظ به وما تحذفه على هذا الهاتف فقط؛ يمكنك إعادة تعيينها من «ما تعلمته».\n\nتعالج Google Play عمليات الشراء؛ ولا يتلقى التطبيق بيانات الدفع أبدًا. تتجدد الاشتراكات حتى تلغيها من Google Play > الاشتراكات. تُحتسب الفترة التجريبية عند انتهائها ما لم تلغها قبل ذلك.\n\nتبقى معظم الملفات التي تم تنظيفها 7 أيام في سلة المهملات بالتطبيق؛ ولا يمكن استعادة الملفات المحذوفة نهائيًا. تبقى الإعدادات والسجل في التخزين المحلي للتطبيق حتى تمسح بياناته أو تُلغي تثبيته.</string>
-    <string name="terms_of_service_body_v200">يوفّر Smart Cleaner تحليل التخزين على الجهاز وإدارة الملفات وتصغير الفيديو ومراجعة الصور وتنبيهات التخزين. النتائج توصيات وليست نسخًا احتياطية؛ راجع اختياراتك قبل الحذف.\n\nيواصل Android حماية البيانات الخاصة للتطبيقات الأخرى. لا يدّعي Smart Cleaner تسريع الذاكرة أو تبريد المعالج أو تحقيق تحسينات أداء وهمية.\n\nتبقى معظم الملفات التي تم تنظيفها 7 أيام في سلة المهملات؛ ولا يمكن استعادة الملفات المحذوفة نهائيًا. يحلّ الفيديو المصغّر محل الأصلي فقط بعد موافقتك.\n\nيُباع Pro عبر Google Play. تتجدد الاشتراكات تلقائيًا حتى تلغيها من Google Play > الاشتراكات؛ ولا يتجدد التصريح الأسبوعي ولا الشراء لمرة واحدة. تخضع المبالغ المستردة لسياسات Google Play. يعمل التنظيف الأساسي دون Pro.</string>
 
-    <!-- pro_pending -->
-    <string name="pro_unverified">تعذّر عليّ التحقق من Pro. افتح Google Play وحاول مرة أخرى.</string>
 
     <!-- similar_eyes_open -->
     <string name="similar_tap_to_keep">اضغط على صورة أخرى للاحتفاظ بها بدلاً منها.</string>
     <string name="photo_changed_rescan">تغيّرت هذه الصورة. ابحث مرة أخرى.</string>
+
+    <!-- Ads, rewarded videos and legal texts -->
+    <string name="ad_label">إعلان</string>
+    <string name="ad_privacy_preferences">خيارات خصوصية الإعلانات</string>
+    <plurals name="ad_free_left">
+        <item quantity="zero">بلا إعلانات لمدة %1$d دقيقة أخرى</item>
+        <item quantity="one">بلا إعلانات لمدة %1$d دقيقة أخرى</item>
+        <item quantity="two">بلا إعلانات لمدة %1$d دقيقة أخرى</item>
+        <item quantity="few">بلا إعلانات لمدة %1$d دقائق أخرى</item>
+        <item quantity="many">بلا إعلانات لمدة %1$d دقيقة أخرى</item>
+        <item quantity="other">بلا إعلانات لمدة %1$d دقيقة أخرى</item>
+    </plurals>
+    <string name="reward_badge">يُفتح بفيديو قصير</string>
+    <string name="reward_watch">شاهد الفيديو</string>
+    <string name="reward_loading">جارٍ تحميل الفيديو…</string>
+    <string name="reward_continue">متابعة</string>
+    <string name="reward_note">الفيديو إعلان. تحصل على هذا عندما ينتهي.</string>
+    <string name="reward_no_video_grace">لا يوجد فيديو لعرضه الآن، لذا هذه المرة على حسابي.</string>
+    <string name="reward_no_video">لا يوجد فيديو لعرضه الآن. حاول مرة أخرى بعد قليل.</string>
+    <string name="reward_decisions_title">قرارات إضافية اليوم: %1$d</string>
+    <string name="reward_decisions_body">شاهد فيديو قصيرًا وتابع. التنظيف من «أدوات» و«اقتراحي» لا يحتاجان إلى فيديو أبدًا.</string>
+    <string name="reward_shrink_title">صغّر كل الفيديوهات التي اخترتها</string>
+    <string name="reward_shrink_body">فيديو قصير واحد يبدأ جولة واحدة. تبقى الأصول حتى توافق على كل نسخة مصغّرة.</string>
+    <string name="reward_similar_title">كل المجموعات المتشابهة لمدة 24 ساعة</string>
+    <string name="reward_similar_body">فيديو قصير واحد يفتح كل المجموعات، وكذلك «وافق على كل المجموعات». لا يُنقل شيء قبل موافقتك.</string>
+    <string name="reward_alerts_title">كل تنبيهات التخزين لمدة %1$d أيام</string>
+    <string name="reward_alerts_body">فيديو قصير واحد يفعّل الملخص الأسبوعي وتنبيهات WhatsApp والفيديوهات الكبيرة الجديدة والصور المتشابهة.</string>
+    <string name="reward_ad_free_title">بلا إعلانات لمدة %1$d دقيقة</string>
+    <string name="reward_ad_free_body">شاهد فيديو قصيرًا. بعدها تختفي اللافتات وإعلانات ملء الشاشة.</string>
+    <string name="limit_note">يبدأ العدّ من جديد غدًا. التنظيف اليدوي من «أدوات» متاح دائمًا.</string>
+    <string name="limit_more">%1$d إضافية بفيديو</string>
+    <plurals name="plan_ask_today">
+        <item quantity="zero">%d قرار اليوم</item>
+        <item quantity="one">%d قرار اليوم</item>
+        <item quantity="two">%d قرار اليوم</item>
+        <item quantity="few">%d قرارات اليوم</item>
+        <item quantity="many">%d قرارًا اليوم</item>
+        <item quantity="other">%d قرار اليوم</item>
+    </plurals>
+    <string name="watch_breakdown_more">اعرف ما الذي تراكم</string>
+    <string name="watch_extras_until">التنبيهات الإضافية مفعّلة حتى %1$s</string>
+    <string name="similar_today_note">المجموعات في اليوم: %1$d، وكلها بفيديو قصير. لا يُنقل شيء قبل موافقتك.</string>
+    <string name="similar_sub_video">يُفتح بفيديو قصير</string>
+    <string name="privacy_policy_body_v300">يعمل Broomy AI على هذا الهاتف. صورك وفيديوهاتك وملفاتك وأسماء الملفات لا تغادره أبدًا، ولا يوجد حساب.\n\nيتم الفحص وتصغير الفيديو وتحليل الصور على هذا الهاتف. يتم العثور على الصور المتشابهة واللقطات الضبابية أو المظلمة والعيون المغمضة وأنواع الصور بنماذج تعمل على الجهاز. لا يوجد تعرّف على الوجوه ولا تُحفظ بيانات الوجوه.\n\nالتطبيق مدعوم بإعلانات من Google AdMob. لعرض الإعلانات وقياسها ومنع الاحتيال، قد تجمع Google معرّف الإعلان وعنوان IP مع الموقع التقريبي وكيفية تفاعلك مع الإعلانات وبيانات تشخيصية. لا تحصل Google أبدًا على ملفاتك أو نتائج الفحص. حيث يشترط القانون ذلك تُطلب موافقتك أولًا، ويمكنك تغيير اختيارك من الإعدادات > خيارات خصوصية الإعلانات. قد ترسل مكوّنات Google على الجهاز أيضًا إلى Google بيانات الاستخدام والأداء الخاصة بها، وليس صورك أبدًا.\n\nيُستخدم الوصول إلى جميع الملفات لإدارة التخزين: الملفات غير الضرورية والمكررات والملفات الكبيرة والتنزيلات وملفات APK ووسائط WhatsApp وتصغير الفيديو. الوصول إلى بيانات الاستخدام اختياري ويقرأ فقط إحصاءات التخزين وذاكرة التخزين المؤقت للتطبيقات.\n\nيتحقق الحارس من أحجام التخزين في الخلفية مرة واحدة يوميًا تقريبًا ولا يرسل إشعارات إلا إذا فعّلته. تحسب الخطة الشخصية ما تحتفظ به وما تحذفه على هذا الهاتف فقط؛ يمكنك إعادة تعيينها من «ما تعلمته».\n\nتبقى معظم الملفات التي تم تنظيفها 7 أيام في سلة المهملات بالتطبيق؛ ولا يمكن استعادة الملفات المحذوفة نهائيًا. تبقى الإعدادات والسجل في التخزين المحلي للتطبيق حتى تمسح بياناته أو تُلغي تثبيته.</string>
+    <string name="terms_of_service_body_v300">يوفّر Broomy AI تحليل التخزين على الجهاز وإدارة الملفات وتصغير الفيديو ومراجعة الصور وتنبيهات التخزين. النتائج توصيات وليست نسخًا احتياطية؛ راجع اختياراتك قبل الحذف.\n\nيواصل Android حماية البيانات الخاصة للتطبيقات الأخرى. لا يدّعي Broomy AI تسريع الذاكرة أو تبريد المعالج أو تحقيق تحسينات أداء وهمية.\n\nتبقى معظم الملفات التي تم تنظيفها 7 أيام في سلة المهملات؛ ولا يمكن استعادة الملفات المحذوفة نهائيًا. يحلّ الفيديو المصغّر محل الأصلي فقط بعد موافقتك.\n\nالتطبيق مدعوم بالإعلانات ولا يبيع شيئًا. تُفتح بعض الإضافات لفترة بعد أن تختار مشاهدة إعلان فيديو؛ وتوضّح الشاشة ما ستحصل عليه قبل أن يبدأ الفيديو. تبقى المكافآت على هذا الهاتف، وليست لها قيمة نقدية ولا يمكن نقلها. يعمل التنظيف دون مشاهدة أي فيديو.</string>
 </resources>
