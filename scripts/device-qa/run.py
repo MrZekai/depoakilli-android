@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Device QA for Smart Cleaner on an emulator (Faz 6 checks).
+Device QA for Broomy AI on an emulator (Faz 6 checks).
 
 Drives the installed QA APK with adb only (no Gradle dependency, no app code):
 seeds test files, grants the two special accesses, taps through Home,
@@ -18,7 +18,7 @@ import sys
 import time
 import xml.etree.ElementTree as ET
 
-PKG = os.environ.get("QA_PACKAGE", "com.mrzekai.depoakilli.qa")
+PKG = os.environ.get("QA_PACKAGE", "com.bangiapps.aicleaner.qa")
 OUT = os.environ.get("QA_OUT", "device-qa-out")
 os.makedirs(OUT, exist_ok=True)
 
@@ -226,7 +226,7 @@ def seed_swipe_videos(count):
     sh("content call --uri content://media --method scan_volume --arg external_primary >/dev/null 2>&1")
 
 
-BIG_APP = os.environ.get("QA_BIG_APP", "com.mrzekai.depoakilli.debug")
+BIG_APP = os.environ.get("QA_BIG_APP", "com.bangiapps.aicleaner.debug")
 
 
 def seed_big_app():
@@ -258,7 +258,7 @@ def video_log(tail=25):
 
 def video_fgs_on():
     """Task 2.4 switch, read from the source the APK was built from."""
-    path = os.path.join(os.path.dirname(__file__), "..", "..", "app/src/main/java/com/mrzekai/depoakilli/video/VideoRunMode.kt")
+    path = os.path.join(os.path.dirname(__file__), "..", "..", "app/src/main/java/com/bangiapps/aicleaner/video/VideoRunMode.kt")
     return "const val VIDEO_COMPRESSION_FGS = true" in open(path, encoding="utf-8").read()
 
 
@@ -284,7 +284,7 @@ def video_section():
     # As a user who wants to see the progress: notifications allowed.
     sh(f"pm grant {PKG} android.permission.POST_NOTIFICATIONS")
     adb("logcat", "-c")
-    target = f"am start -n {PKG}/com.mrzekai.depoakilli.MainActivity --es watch_target "
+    target = f"am start -n {PKG}/com.bangiapps.aicleaner.MainActivity --es watch_target "
     sh(f"am force-stop {PKG}")
     sh(target + "videos")
     listed = wait_for(r"^1 VIDEO · ", 90, dismiss=False)
@@ -620,7 +620,7 @@ def main():
     check("Sorulacak dosyalar (video) izinsiz silinmedi",
           "qa-a-video.mp4" in sh("ls /sdcard/Movies") and "qa-b-video.mp4" in sh("ls /sdcard/Movies"))
 
-    # 10. 2.0 Faz 1: no ads; Settings > Smart Cleaner Pro opens the Pro page
+    # 10. 2.0 Faz 1: no ads; Settings > Broomy AI Pro opens the Pro page
     # (no Play products on the emulator: "Coming soon"), Restore answers, and the
     # app works in airplane mode.
     pkg_dump = sh(f"dumpsys package {PKG}")
@@ -636,11 +636,11 @@ def main():
             if not gear:
                 break
             tap(gear)
-            row = wait_for(r"^Smart Cleaner Pro$", 8)
+            row = wait_for(r"^Broomy AI Pro$", 8)
             if row:
                 break
             log(f"settings tap ({tag}): {resumed_activity()[-60:]} :: " + " | ".join(texts())[:300])
-        check(f"Ayarlar'da 'Smart Cleaner Pro' satırı var ({tag})", row, screenshot=shot(f"settings-pro-row-{tag}"))
+        check(f"Ayarlar'da 'Broomy AI Pro' satırı var ({tag})", row, screenshot=shot(f"settings-pro-row-{tag}"))
         if row:
             tap(row)
         return bool(row)
@@ -833,10 +833,10 @@ def main():
             log("wm logcat: " + " | ".join(adb("logcat", "-d", "-s", "WM-WorkerWrapper", "WM-SystemJobScheduler", "WM-WorkManagerImpl", "AndroidRuntime").splitlines()[-15:])[:1500])
             check("Nöbetçi açılınca günlük iş kuruldu", jobs_on > jobs_off, note=f"{jobs_off} -> {jobs_on}")
             # A notice's tap: the launch intent carries the target screen.
-            sh(f"am start -n {PKG}/com.mrzekai.depoakilli.MainActivity --es watch_target whatsapp")
+            sh(f"am start -n {PKG}/com.bangiapps.aicleaner.MainActivity --es watch_target whatsapp")
             check("Bildirim dokunuşu (whatsapp) WhatsApp ekranını açıyor",
                   wait_for(r"^WhatsApp Cleaner$", 15, dismiss=False), screenshot=shot("watch-target-whatsapp"))
-            sh(f"am start -n {PKG}/com.mrzekai.depoakilli.MainActivity --es watch_target watch")
+            sh(f"am start -n {PKG}/com.bangiapps.aicleaner.MainActivity --es watch_target watch")
             check("Bildirim dokunuşu (watch) Nöbetçi ekranını açıyor",
                   wait_for(r"^Watch is on$", 15, dismiss=False), screenshot=shot("watch-target-watch"))
             off = scroll_to(r"^Turn off the watch$", 6)
@@ -919,7 +919,7 @@ def main():
         if row:
             back()
             time.sleep(1)
-    manage = "https://play.google.com/store/account/subscriptions?sku=pro&package=com.mrzekai.depoakilli"
+    manage = "https://play.google.com/store/account/subscriptions?sku=pro&package=com.bangiapps.aicleaner"
     resolved = sh(f"cmd package resolve-activity --brief -a android.intent.action.VIEW -d '{manage}'")
     check("Ayarlar: 'Aboneliği yönet' adresini açan bir uygulama var (ölü bağlantı yok)",
           "No activity found" not in resolved and "/" in resolved.strip().splitlines()[-1], note=resolved.strip()[-160:])
@@ -934,7 +934,7 @@ def write_report():
     passed = sum(1 for r in results if r[1])
     failed = len(results) - passed
     lines = [
-        "## Cihaz testi (emülatör) — Smart Cleaner",
+        "## Cihaz testi (emülatör) — Broomy AI",
         "",
         f"**{'✅ HEPSİ GEÇTİ' if failed == 0 else f'❌ {failed} KONTROL KALDI'}** — {passed}/{len(results)} geçti",
         "",
@@ -943,7 +943,7 @@ def write_report():
     ]
     for i, (name, ok, note, screenshot) in enumerate(results, 1):
         lines.append(f"| {i} | {name} | {'✅' if ok else '❌'} | {note.replace('|', '/')[:120]} | {screenshot or ''} |")
-    lines += ["", "Ekran görüntüleri: `SmartCleaner-Device-QA` artifact'ında."]
+    lines += ["", "Ekran görüntüleri: `BroomyAI-Device-QA` artifact'ında."]
     text = "\n".join(lines) + "\n"
     with open(os.path.join(OUT, "report.md"), "w") as f:
         f.write(text)

@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Smart Cleaner</string>
+    <string name="app_name">Broomy AI</string>
     <string name="tab_clean">Temizlik</string>
     <string name="tab_tools">Araçlar</string>
     <string name="home_storage_percent">%%%1$d</string>
@@ -13,7 +13,7 @@
     <string name="cache_access_required">Önbellek erişimi kapalı</string>
     <string name="cache_grant_action">Önbellek taramasına izin ver</string>
     <string name="cache_refresh">Yenile</string>
-    <string name="cache_own_app">Smart Cleaner önbelleği</string>
+    <string name="cache_own_app">Broomy AI önbelleği</string>
     <string name="cache_own_app_subtitle">%1$s doğrudan ve güvenle silinebilir</string>
     <string name="scan_focus_smart">Akıllı temizlik sonucu</string>
     <string name="scan_focus_junk">Çöp Temizliği</string>
@@ -59,11 +59,11 @@
     <string name="back">Geri</string>
     <string name="cancel">İptal</string>
     <string name="whatsapp_access_title">WhatsApp için depolama erişimini etkinleştir</string>
-    <string name="whatsapp_access_description">WhatsApp Temizleyici, Android Tüm dosyalara erişim iznini verdikten sonra WhatsApp ve WhatsApp Business paylaşılan Medya içeriğini doğrudan Smart Cleaner içinde okur. Klasör seçici kullanılmaz.</string>
+    <string name="whatsapp_access_description">WhatsApp Temizleyici, Android Tüm dosyalara erişim iznini verdikten sonra WhatsApp ve WhatsApp Business paylaşılan Medya içeriğini doğrudan Broomy AI içinde okur. Klasör seçici kullanılmaz.</string>
     <string name="whatsapp_choose_folder">Tam depolama erişimini etkinleştir</string>
-    <string name="whatsapp_access_once">Android özel Tüm dosyalara erişim ayarını yalnız izin gerektiğinde gösterir. Sonrasında WhatsApp taraması Smart Cleaner içinde kalır.</string>
+    <string name="whatsapp_access_once">Android özel Tüm dosyalara erişim ayarını yalnız izin gerektiğinde gösterir. Sonrasında WhatsApp taraması Broomy AI içinde kalır.</string>
     <string name="whatsapp_ready_title">WhatsApp Medya hazır</string>
-    <string name="whatsapp_ready_description">WhatsApp ve WhatsApp Business paylaşılan Medya içeriğini doğrudan Smart Cleaner içinde tara ve silmeden önce tüm kategorileri incele.</string>
+    <string name="whatsapp_ready_description">WhatsApp ve WhatsApp Business paylaşılan Medya içeriğini doğrudan Broomy AI içinde tara ve silmeden önce tüm kategorileri incele.</string>
     <string name="whatsapp_scan_action">WhatsApp dosyalarını tara</string>
     <string name="whatsapp_scanning_title">WhatsApp Medya analiz ediliyor</string>
     <string name="whatsapp_scanning_description">WhatsApp paylaşılan Medya içeriği doğrudan okunuyor, dosyalar sınıflandırılıyor ve önizlemeler hazırlanıyor…</string>
@@ -98,12 +98,12 @@
     <string name="privacy_policy">Gizlilik Politikası</string>
     <string name="terms_of_service">Hizmet Şartları</string>
     <string name="about_app">Hakkında</string>
-    <string name="legal_contact">Geliştirici: MrZekai\nGizlilik ve destek iletişimi: %1$s</string>
-    <string name="feedback_subject">Smart Cleaner geri bildirimi</string>
+    <string name="legal_contact">Geliştirici: Bahadır Bangı\nGizlilik ve destek iletişimi: %1$s</string>
+    <string name="feedback_subject">Broomy AI geri bildirimi</string>
     <string name="feedback_template">Cihaz: %1$s %2$s\nAndroid: %3$s\n\nGeri bildirim:\n</string>
-    <string name="share_app_message">Smart Cleaner depolamayı cihazında güvenle analiz eder: %1$s</string>
-    <string name="about_app_body_v050">Smart Cleaner %1$s\n\nSmart Cleaner bir depolama yönetimi ve bakım uygulamasıdır. Paylaşılan depolamayı cihaz içinde çöp, birebir kopyalar, büyük dosyalar, eski indirilenler, APK kurulumları, medya inceleme öğeleri ve WhatsApp medyası için tarar. Uygulama Önbelleği Yöneticisi Android’in resmî sistem temizleme akışını kullanır; Android sistem onayı isteyebilir.\n\nPaket: com.mrzekai.depoakilli</string>
-    <string name="all_files_access_clean_screen">Smart Cleaner, klasörleri tek tek seçtirmeden paylaşılan depolamayı kapsamlı taramak için Android Tüm dosyalara erişim iznine ihtiyaç duyar.</string>
+    <string name="share_app_message">Broomy AI depolamayı cihazında güvenle analiz eder: %1$s</string>
+    <string name="about_app_body_v050">Broomy AI %1$s\n\nBroomy AI bir depolama yönetimi ve bakım uygulamasıdır. Paylaşılan depolamayı cihaz içinde çöp, birebir kopyalar, büyük dosyalar, eski indirilenler, APK kurulumları, medya inceleme öğeleri ve WhatsApp medyası için tarar. Uygulama Önbelleği Yöneticisi Android’in resmî sistem temizleme akışını kullanır; Android sistem onayı isteyebilir.\n\nPaket: com.bangiapps.aicleaner</string>
+    <string name="all_files_access_clean_screen">Broomy AI, klasörleri tek tek seçtirmeden paylaşılan depolamayı kapsamlı taramak için Android Tüm dosyalara erişim iznine ihtiyaç duyar.</string>
     <string name="all_files_access_description">Temel dosya yönetimi ve bakım motoru için gereklidir: çöp, kopyalar, büyük dosyalar, indirilenler, APK’lar ve WhatsApp paylaşılan medyası.</string>
     <string name="all_files_access_title">Tam depolama yönetimi erişimi</string>
     <string name="app_manager_subtitle">Açılabilir uygulamaları, boyutlarını, önbelleklerini ve Android kaldırma seçeneklerini incele</string>
@@ -122,7 +122,7 @@
     <string name="duplicates_tool_subtitle_v050">İçeriği doğrulanmış birebir kopyaları bul; her grupta bir orijinal her zaman korunur</string>
     <string name="large_files_tool_subtitle_v050">100 MB üzerindeki video, arşiv, APK, ses, belge ve diğer dosyaları bul</string>
     <string name="message_all_files_granted">Tam depolama yönetimi erişimi hazır.</string>
-    <string name="message_all_files_required">Smart Cleaner’ın kapsamlı cihaz depolama taraması yapabilmesi için Tüm dosyalara erişimi etkinleştir.</string>
+    <string name="message_all_files_required">Broomy AI’ın kapsamlı cihaz depolama taraması yapabilmesi için Tüm dosyalara erişimi etkinleştir.</string>
     <string name="message_all_files_required_for_cache">Derin önbellek temizliği için önce Android Tüm dosyalara erişim izni gerekir.</string>
     <string name="message_cache_system_unavailable">Önbelleğin temizlendiği doğrulanamadı. Aşağıdan bir uygulama seçip Android ayarlarından önbelleğini temizleyin.</string>
     <string name="message_whatsapp_not_found">Paylaşılan depolamada desteklenen WhatsApp veya WhatsApp Business Medya klasörü bulunamadı.</string>
@@ -138,7 +138,7 @@
         <item quantity="one">Orijinal fotoğraf değil: önizleme önbelleği • Yaş (gün): %1$d</item>
         <item quantity="other">Orijinal fotoğraf değil: önizleme önbelleği • Yaş (gün): %1$d</item>
     </plurals>
-    <string name="safe_ai_cleaning_description_v050">Smart Cleaner erişilebilir depolamayı cihaz içinde analiz eder, temkinli temizlik kuralları uygular, birebir kopyaları içerikle doğrular ve silinmesi açıkça güvenli olmayan kullanıcı dosyalarını önceden seçmez.</string>
+    <string name="safe_ai_cleaning_description_v050">Broomy AI erişilebilir depolamayı cihaz içinde analiz eder, temkinli temizlik kuralları uygular, birebir kopyaları içerikle doğrular ve silinmesi açıkça güvenli olmayan kullanıcı dosyalarını önceden seçmez.</string>
     <string name="scan_focus_downloads">İndirilenler</string>
     <string name="scan_focus_media">Medya Temizleyici</string>
     <string name="scan_limit_note_v050">200.000 dosyalık güvenlik tavanına ulaşıldı. Sonuçlar gerçektir ancak cihaz bu geçişte indekslenenden daha fazla dosya içeriyor.</string>
@@ -154,9 +154,9 @@
     <string name="uninstall">Kaldır</string>
     <string name="whatsapp_category_statuses">Durumlar</string>
     <string name="whatsapp_category_statuses_description">Paylaşılan depolamadaki geçici WhatsApp durum medyaları</string>
-    <string name="whatsapp_cleaner_subtitle_v050">WhatsApp ve WhatsApp Business paylaşılan Medya içeriğini doğrudan Smart Cleaner içinde tara</string>
+    <string name="whatsapp_cleaner_subtitle_v050">WhatsApp ve WhatsApp Business paylaşılan Medya içeriğini doğrudan Broomy AI içinde tara</string>
     <string name="security_center_title">İzinler ve Gizlilik</string>
-    <string name="security_center_subtitle">Android erişimlerini yönet ve Smart Cleaner’ın bunları neden kullandığını açıkça gör.</string>
+    <string name="security_center_subtitle">Android erişimlerini yönet ve Broomy AI’ın bunları neden kullandığını açıkça gör.</string>
     <string name="security_storage_access">Depolama erişimi</string>
     <string name="security_usage_access">Kullanım erişimi</string>
     <string name="security_storage_access_desc">Paylaşılan depolama taraması, dosya temizliği, indirilenler, APK ve WhatsApp medyası için kullanılır.</string>
@@ -323,7 +323,7 @@
     <string name="cache_modern_individual_warning">Önbelleği temizle ile Depolamayı temizle / Verileri sil aynı işlem değildir. Uygulamayı sıfırlamak istemiyorsan verileri silme.</string>
     <string name="cache_modern_open_android">Android uygulama ayarını aç</string>
     <string name="cache_modern_clean_now">Şimdi temizle</string>
-    <string name="cache_modern_safety_note">Smart Cleaner Android’in bildirdiği önbelleği ölçer. Başka uygulamaların özel dosyalarını sessizce silmez; tek tek temizlik Android’in resmî uygulama ekranından tamamlanır.</string>
+    <string name="cache_modern_safety_note">Broomy AI Android’in bildirdiği önbelleği ölçer. Başka uygulamaların özel dosyalarını sessizce silmez; tek tek temizlik Android’in resmî uygulama ekranından tamamlanır.</string>
 
     <string name="cleanup_result_system_cache_title">Android önbellek temizliği tamamlandı</string>
     <string name="cleanup_result_system_cache_unmeasured">Android önbellek temizliğini tamamladı. Bu cihazda güvenilir bir byte azalması ölçülemedi.</string>
@@ -337,7 +337,7 @@
     <string name="permissions_privacy_policy_subtitle">Dosyaların, izinlerin ve cihaz içi işlemenin nasıl ele alındığını gör.</string>
     <string name="storage_change_title">Depolama Değişimi</string>
     <string name="storage_change_hero_label">NE DEĞİŞTİ?</string>
-    <string name="storage_change_hero_no_baseline">İlk ölçümü burada oluştur. Smart Cleaner gerçek bir depolama anlık görüntüsü kaydeder; geçmiş veri uydurulmaz.</string>
+    <string name="storage_change_hero_no_baseline">İlk ölçümü burada oluştur. Broomy AI gerçek bir depolama anlık görüntüsü kaydeder; geçmiş veri uydurulmaz.</string>
     <string name="storage_change_hero_baseline">İlk ölçüm hazır. Sonraki analiz farkı gösterecek.</string>
     <string name="storage_change_hero_more_used">Cihazda %1$s daha fazla depolama kullanılıyor</string>
     <string name="storage_change_hero_less_used">Cihazda %1$s daha az depolama kullanılıyor</string>
@@ -349,7 +349,7 @@
     <string name="storage_change_difference">Fark</string>
     <string name="storage_change_types_title">Paylaşılan dosyalardaki değişim</string>
     <string name="storage_change_types_empty">Dosya türlerinde değişim algılanmadı</string>
-    <string name="storage_change_types_empty_subtitle">İki analizde Smart Cleaner’ın tarayabildiği paylaşılan dosya türlerinin toplamları aynı görünüyor.</string>
+    <string name="storage_change_types_empty_subtitle">İki analizde Broomy AI’ın tarayabildiği paylaşılan dosya türlerinin toplamları aynı görünüyor.</string>
     <string name="storage_change_apps_title">Uygulama önbelleği değişimleri</string>
     <string name="storage_change_current_amount">Şimdiki toplam: %1$s</string>
     <string name="storage_change_app_cache_current">Şimdiki önbellek: %1$s</string>
@@ -490,8 +490,8 @@
     <string name="access_not_granted">Erişim verilmedi. Ayarlar\'dan izin verebilirsiniz.</string>
     <string name="open_settings">Ayarları aç</string>
     <plurals name="trash_folder_missing_body">
-        <item quantity="one">Bu cihaz Smart Cleaner’ın Çöp klasörünü oluşturmasına izin vermiyor, bu yüzden %1$d dosya geri alma için saklanamıyor. Bunun yerine kalıcı olarak silinsin mi? Bu işlem geri alınamaz.</item>
-        <item quantity="other">Bu cihaz Smart Cleaner’ın Çöp klasörünü oluşturmasına izin vermiyor, bu yüzden %1$d dosya geri alma için saklanamıyor. Bunun yerine kalıcı olarak silinsin mi? Bu işlem geri alınamaz.</item>
+        <item quantity="one">Bu cihaz Broomy AI’ın Çöp klasörünü oluşturmasına izin vermiyor, bu yüzden %1$d dosya geri alma için saklanamıyor. Bunun yerine kalıcı olarak silinsin mi? Bu işlem geri alınamaz.</item>
+        <item quantity="other">Bu cihaz Broomy AI’ın Çöp klasörünü oluşturmasına izin vermiyor, bu yüzden %1$d dosya geri alma için saklanamıyor. Bunun yerine kalıcı olarak silinsin mi? Bu işlem geri alınamaz.</item>
     </plurals>
     <string name="plan_group_whatsapp_old_video">Eski WhatsApp videoları</string>
     <string name="plan_group_whatsapp_old_image">Eski WhatsApp fotoğrafları</string>
@@ -674,115 +674,16 @@
         <item quantity="one">%1$d birebir kopya seçildi</item>
         <item quantity="other">%1$d birebir kopya seçildi</item>
     </plurals>
-    <string name="pro_title">Smart Cleaner Pro</string>
-    <string name="pro_loading">Planlar yükleniyor…</string>
-    <string name="pro_coming_soon_title">Yakında</string>
-    <string name="pro_coming_soon_body">Pro planları henüz hazır değil. Uygulamadaki her şey eskisi gibi çalışmaya devam ediyor.</string>
-    <string name="pro_active_title">Pro açık</string>
-    <string name="pro_pending">Satın alman ödeme bekliyor. Google Play tamamlayınca Pro açılır.</string>
-    <string name="pro_plan_yearly">%s / yıl</string>
-    <string name="pro_plan_week">%s / 1 hafta</string>
-    <string name="pro_plan_week_detail">Ön ödemeli. Kendiliğinden biter, yenilenmez.</string>
-    <string name="pro_plan_lifetime">%s tek sefer</string>
-    <string name="pro_plan_lifetime_detail">Tek ödeme. Yenileme yok.</string>
-    <string name="pro_buy_yearly">Yılda %s ile başla</string>
-    <string name="pro_buy_week">1 hafta %s · yenilenmez</string>
-    <string name="pro_buy_lifetime">%s tek sefer öde</string>
-    <string name="pro_restore">Satın alımları geri yükle</string>
-    <string name="pro_manage">Aboneliği yönet</string>
-    <string name="pro_message_activated">Pro açıldı. Teşekkürler!</string>
-    <string name="pro_message_pending">Satın alma beklemede. Ödeme tamamlanınca Pro açılır.</string>
-    <string name="pro_message_restored">Satın alımlar geri yüklendi. Pro açık.</string>
-    <string name="pro_message_nothing_to_restore">Bu Google hesabında Pro satın alımı bulunamadı.</string>
-    <string name="pro_message_failed">Satın alma tamamlanamadı. Lütfen tekrar dene.</string>
-    <string name="pro_message_unavailable">Google Play ödeme sistemi şu an kullanılamıyor.</string>
-    <plurals name="pro_buy_trial">
-        <item quantity="one">%1$d gün dene, sonra %2$s/yıl</item>
-        <item quantity="other">%1$d gün dene, sonra %2$s/yıl</item>
-    </plurals>
-    <string name="pro_message_restore_failed">Satın alımlar kontrol edilemedi. Lütfen tekrar dene.</string>
-    <string name="pro_badge">PRO</string>
     <string name="home_plan_sub_ready">açabilirim. İlk %s hazır:</string>
-    <string name="pro_card_title">Pro ile %s daha</string>
-    <string name="pro_card_title_about">Pro ile yaklaşık %s daha</string>
-    <string name="pro_value_about">yaklaşık %s</string>
-    <string name="pro_card_see">Pro\'yu gör</string>
-    <string name="pro_fill_now">ŞİMDİ</string>
-    <string name="pro_fill_with_pro">PRO İLE</string>
-    <string name="pro_fill_full">%s dolu</string>
-    <string name="pro_fill_note">Bu telefonda ölçüldü.</string>
-    <string name="pro_fill_note_estimate">Bu telefonda ölçüldü. Video kazancı yaklaşıktır.</string>
-    <string name="paywall_close">Kapat</string>
-    <string name="paywall_title">%s daha aç</string>
-    <string name="paywall_title_one_tap">Tek onayla %s temizle</string>
-    <string name="paywall_title_unknown">Daha hızlı yer aç</string>
-    <string name="paywall_sub">Bu telefonda ölçtüm. Fotoğrafların telefondan çıkmaz.</string>
-    <string name="paywall_chip_undo">7 gün geri al</string>
-    <string name="paywall_chip_on_phone">Telefondan çıkmaz</string>
-    <string name="paywall_chip_cancel">İstediğin an iptal</string>
-    <string name="paywall_plan_yearly">YILLIK</string>
-    <string name="paywall_plan_week">1 HAFTALIK GEÇİŞ</string>
-    <string name="paywall_plan_lifetime">ÖMÜR BOYU</string>
-    <string name="pro_plan_yearly_renews">Yılda %s. Otomatik yenilenir.</string>
-    <string name="paywall_weekly_equivalent">haftada yaklaşık %s</string>
-    <string name="paywall_first_charge">Bugün ücret yok. İlk ödeme %s.</string>
-    <string name="paywall_legal">İstediğin an Google Play &gt; Abonelikler\'den iptal et. Temel temizlik abonelik olmadan çalışır.</string>
-    <string name="honest_title">Şu an Pro\'ya ihtiyacın yok.</string>
-    <string name="honest_body">Pro bu telefonda yalnız %s daha açardı. Paranı boşa harcatmam.</string>
-    <string name="honest_body_zero">Şu an Pro bu telefonda ek yer açmazdı; ilk büyük temizlik zaten bizden. Paranı boşa harcatmam.</string>
-    <string name="honest_ok">Tamam</string>
-    <string name="honest_see_plans">Yine de planları gör</string>
     <string name="limit_header">BUGÜN %1$d / %2$d KARAR</string>
     <string name="limit_title">Bugünlük bu kadar. %s işaretledin.</string>
     <string name="limit_title_none">Bugünlük bu kadar.</string>
     <string name="limit_clear">%s\'ı temizle</string>
-    <string name="limit_pro">Sınırsız devam et</string>
     <string name="limit_tomorrow">Yarın devam ederim</string>
-    <string name="pro_owned_yearly">Yıllık plan</string>
-    <string name="pro_owned_week">1 haftalık geçiş</string>
-    <string name="pro_owned_lifetime">Ömür boyu</string>
-    <string name="pro_owned_not_renewing">Abonelik · yenilenmiyor</string>
-    <string name="pro_month_label">BU AY ABONELİĞİN</string>
-    <string name="pro_month_cleared">%s açtı</string>
-    <string name="pro_month_none">Bu ay Pro ile bir şey açmadın.</string>
-    <string name="pro_add_time">Süre ekle · %s</string>
-    <string name="pro_on_cancel_note">İstediğin an Google Play &gt; Abonelikler\'den iptal edebilirsin. Dönem sonuna kadar Pro açık kalır.</string>
     <string name="plan_tier_now_title">Hemen temizlenir</string>
     <string name="plan_tier_now_body">Uygulama artıkları, eski APK\'lar, birebir kopyalar.</string>
     <string name="plan_tier_now_action">Temizle</string>
-    <string name="plan_tier_pick_title">Önerim</string>
-    <string name="plan_tier_pick_locked">İlk büyük temizlik bizdendi. Tek onayla toplu temizlik Pro\'da; tek tek seçmek hep açık.</string>
-    <string name="plan_tier_pick_by_hand">Tek tek seç</string>
-    <string name="plan_tier_pick_one_tap">Tek onayla temizle</string>
     <string name="plan_ask_one_by_one">Sırayla göster</string>
-    <plurals name="pro_gain_pick">
-        <item quantity="one">Önerim: %d dosya, tek onayla</item>
-        <item quantity="other">Önerim: %d dosya, tek onayla</item>
-    </plurals>
-    <plurals name="pro_gain_video">
-        <item quantity="one">%d büyük video sıkışır</item>
-        <item quantity="other">%d büyük video sıkışır</item>
-    </plurals>
-    <plurals name="pro_card_try">
-        <item quantity="one">Pro\'yu %d gün dene</item>
-        <item quantity="other">Pro\'yu %d gün dene</item>
-    </plurals>
-    <plurals name="paywall_photos">
-        <item quantity="one">Yaklaşık %,d fotoğraflık yer.</item>
-        <item quantity="other">Yaklaşık %,d fotoğraflık yer.</item>
-    </plurals>
-    <plurals name="pro_plan_yearly_trial_renews">
-        <item quantity="one">%1$d gün deneme, sonra yılda %2$s. Otomatik yenilenir.</item>
-        <item quantity="other">%1$d gün deneme, sonra yılda %2$s. Otomatik yenilenir.</item>
-    </plurals>
-    <plurals name="limit_body">
-        <item quantity="one">Pro olmadan günde %d dosyaya karar verebilirsin. Sayaç yarın sıfırlanır; Araçlar\'da elle temizlik her zaman açık.</item>
-        <item quantity="other">Pro olmadan günde %d dosyaya karar verebilirsin. Sayaç yarın sıfırlanır; Araçlar\'da elle temizlik her zaman açık.</item>
-    </plurals>
-    <plurals name="plan_ask_daily">
-        <item quantity="one">Bugün %d karar; Pro\'da sınırsız</item>
-        <item quantity="other">Bugün %d karar; Pro\'da sınırsız</item>
-    </plurals>
     <string name="watch_channel_storage">Depolama doluluk uyarıları</string>
     <string name="watch_channel_weekly">Haftalık özet</string>
     <string name="watch_channel_growth">Hızlı büyüme</string>
@@ -822,7 +723,6 @@
     <string name="watch_week_added">%s birikti</string>
     <string name="watch_week_freed">Bu hafta yer açıldı: %s</string>
     <string name="watch_week_pending">İlk hafta dolunca göstereceğim.</string>
-    <string name="watch_breakdown_pro">Neyin biriktiğini gör</string>
     <string name="watch_toggle_threshold">Dolmadan haber ver</string>
     <string name="watch_toggle_threshold_sub">%1$s ve %2$s dolunca.</string>
     <string name="watch_toggle_weekly">Haftalık özet</string>
@@ -850,10 +750,6 @@
     <plurals name="watch_week_days">
         <item quantity="one">son %1$d günde</item>
         <item quantity="other">son %1$d günde</item>
-    </plurals>
-    <plurals name="watch_pro_sent">
-        <item quantity="one">Nöbetçi bu ay %1$d kez haber verdi</item>
-        <item quantity="other">Nöbetçi bu ay %1$d kez haber verdi</item>
     </plurals>
 
     <!-- Faz 3A-2 Video shrinking -->
@@ -955,8 +851,6 @@
     <string name="similar_model_missing">Fotoğraf modeli bu telefonda başlayamadı; bu yüzden hiçbir şey gruplanmadı.</string>
     <string name="similar_open_first">İlk grubu aç</string>
     <string name="similar_approve_all">Tüm grupları onayla</string>
-    <string name="similar_free_note">İlk %1$d grup herkese açık. Hiçbir şey sen onaylamadan taşınmaz.</string>
-    <string name="similar_sub_pro">%1$d. gruptan sonrası Pro</string>
     <string name="similar_sub_alike">birbirine benziyor</string>
     <string name="similar_within_seconds">%1$d sn içinde çekildi</string>
     <string name="similar_within_minutes">%1$d dk içinde çekildi</string>
@@ -1004,10 +898,6 @@
     <plurals name="similar_approve_all_locked">
         <item quantity="one">Önce %d grubu tek tek aç</item>
         <item quantity="other">Önce %d grubu tek tek aç</item>
-    </plurals>
-    <plurals name="pro_gain_similar">
-        <item quantity="one">%d benzer kare gider</item>
-        <item quantity="other">%d benzer kare gider</item>
     </plurals>
     <plurals name="watch_notif_similar_title">
         <item quantity="one">%d yeni benzer fotoğraf</item>
@@ -1080,8 +970,6 @@
     <string name="plan_reason_your_call">Her birine sen karar verirsin.</string>
     <string name="plan_next">Sıradaki adım: %1$s</string>
     <string name="plan_reached">Hedefe ulaştın.</string>
-    <string name="plan_free_footer">Plan herkese açık. PRO adımlar olmadan en fazla %1$s açılır.</string>
-    <string name="plan_free_enough">Hedefine PRO olmadan da ulaşırsın.</string>
     <string name="plan_change">Hedefi değiştir</string>
     <string name="filters_tools">Hazır filtreler</string>
     <string name="filters_tools_sub">Tür, kaynak, tarih, boyut</string>
@@ -1126,16 +1014,6 @@
         <item quantity="other">%d dosyayı göster</item>
     </plurals>
 
-    <!-- Sales optimization -->
-    <string name="paywall_other_option">Diğer seçenek: tek ödeme</string>
-    <string name="offer_label">BİR KERELİĞİNE</string>
-    <string name="offer_title">İlk yıl %1$s. Sonra yılda %2$s.</string>
-    <string name="offer_accept">Pro’ya geç · %1$s</string>
-    <string name="offer_decline">Hayır, teşekkürler</string>
-    <string name="trial_channel">Hesap</string>
-    <string name="trial_reminder_title">Denemen yarın bitiyor</string>
-    <string name="trial_reminder_body">Devam etmek istemiyorsan Google Play > Abonelikler’den iptal edebilirsin.</string>
-    <string name="pro_total_cleared">Bugüne kadar: %1$s</string>
     <!-- Faz 3C -->
     <string name="plan_nothing_yet">Henüz temizlenecek bir şey bulmadım. Önce telefonunu tara.</string>
 
@@ -1145,20 +1023,47 @@
     <!-- Faz 3A-1 -->
     <string name="watch_kind_decreased">%s azaldı</string>
 
-    <!-- Faz 4 -->
-    <string name="paywall_benefit_pick">Önerim tek onayla temizlenir</string>
-    <string name="paywall_benefit_decisions">Fotoğraf kararlarında günlük sınır yok</string>
-    <string name="paywall_benefit_watch">Nöbetçi’nin tüm uyarıları: WhatsApp, yeni videolar, haftalık özet</string>
-    <string name="paywall_benefit_plan">Kişisel planının tüm adımları</string>
 
-    <!-- Faz 4: in-app legal texts 2.0 -->
-    <string name="privacy_policy_body_v200">Smart Cleaner’ın internet izni yoktur ve bu telefondan hiçbir veri göndermez. Reklam göstermez; analiz ya da çökme raporlama içermez.\n\nTarama, video küçültme ve fotoğraf analizi bu telefonda yapılır. Benzer fotoğraflar, bulanık ya da karanlık kareler, kapalı gözler ve fotoğraf türleri cihazda çalışan modellerle bulunur. Yüz tanıma yoktur, yüz verisi saklanmaz. Fotoğraflar telefondan çıkmaz.\n\nTüm dosyalara erişim depolama yönetimi için kullanılır: gereksiz dosyalar, kopyalar, büyük dosyalar, indirilenler, APK’lar, WhatsApp medyası ve video küçültme. Kullanım erişimi isteğe bağlıdır ve yalnız uygulama depolama ve önbellek istatistiklerini okur.\n\nNöbetçi depolama boyutlarını arka planda yaklaşık günde bir kontrol eder ve yalnız siz açtıysanız bildirim gönderir. Kişisel plan, tutma ve silme seçimlerinizi yalnız bu telefonda sayar; bunları Öğrendiklerim’den sıfırlayabilirsiniz.\n\nSatın almaları Google Play işler; uygulama ödeme bilgilerini hiç almaz. Abonelikler Google Play > Abonelikler’den iptal edene kadar yenilenir. Deneme süresi, bitmeden iptal edilmezse sonunda ücretlendirilir.\n\nTemizlenen dosyaların çoğu 7 gün uygulamanın Çöp kutusunda bekler; kalıcı silinen dosyalar geri alınamaz. Ayarlar ve geçmiş, uygulama verilerini temizleyene ya da uygulamayı kaldırana kadar cihazdaki uygulama deposunda kalır.</string>
-    <string name="terms_of_service_body_v200">Smart Cleaner cihazda depolama analizi, dosya yönetimi, video küçültme, fotoğraf inceleme ve depolama uyarıları sunar. Sonuçlar tavsiyedir, yedek değildir; silmeden önce seçimleri gözden geçirin.\n\nAndroid diğer uygulamaların özel verilerini korumaya devam eder. Smart Cleaner RAM hızlandırdığını, işlemciyi soğuttuğunu ya da hayali performans kazancı sağladığını iddia etmez.\n\nTemizlenen dosyaların çoğu 7 gün Çöp’te bekler; kalıcı silinen dosyalar geri alınamaz. Küçültülen video, özgünün yerine yalnız siz onayladıktan sonra geçer.\n\nPro, Google Play üzerinden satılır. Abonelikler Google Play > Abonelikler’den iptal edene kadar otomatik yenilenir; haftalık geçiş ve tek seferlik satın alma yenilenmez. İadeler Google Play kurallarına göre yapılır. Temel temizlik Pro olmadan da çalışır.</string>
 
-    <!-- pro_pending -->
-    <string name="pro_unverified">Pro’yu doğrulayamadım. Google Play’i açıp tekrar dene.</string>
 
     <!-- similar_eyes_open -->
     <string name="similar_tap_to_keep">Başka birini tutmak için ona dokun.</string>
     <string name="photo_changed_rescan">Bu fotoğraf değişmiş, yeniden tara.</string>
+
+    <!-- Ads, rewarded videos and legal texts -->
+    <string name="ad_label">Reklam</string>
+    <string name="ad_privacy_preferences">Reklam gizlilik tercihleri</string>
+    <plurals name="ad_free_left">
+        <item quantity="one">%1$d dakika daha reklam yok</item>
+        <item quantity="other">%1$d dakika daha reklam yok</item>
+    </plurals>
+    <string name="reward_badge">Kısa bir videoyla açılır</string>
+    <string name="reward_watch">Videoyu izle</string>
+    <string name="reward_loading">Video yükleniyor…</string>
+    <string name="reward_continue">Devam et</string>
+    <string name="reward_note">Video bir reklamdır. Bitince bu senin olur.</string>
+    <string name="reward_no_video_grace">Şu an gösterecek video yok; bu seferlik benden.</string>
+    <string name="reward_no_video">Şu an gösterecek video yok. Biraz sonra tekrar dene.</string>
+    <string name="reward_decisions_title">Bugün %1$d karar daha</string>
+    <string name="reward_decisions_body">Kısa bir video izle, kaldığın yerden devam et. Araçlar’daki temizlik ve “Önerim” hiç video istemez.</string>
+    <string name="reward_shrink_title">Seçtiğin videoların hepsini küçült</string>
+    <string name="reward_shrink_body">Kısa bir video bir turu başlatır. Küçük kopyayı onaylayana kadar asılları yerinde kalır.</string>
+    <string name="reward_similar_title">24 saat boyunca tüm benzer gruplar</string>
+    <string name="reward_similar_body">Kısa bir video bütün grupları ve “Tüm grupları onayla”yı açar. Sen onaylamadan hiçbir şey taşınmaz.</string>
+    <string name="reward_alerts_title">%1$d gün boyunca tüm depolama uyarıları</string>
+    <string name="reward_alerts_body">Kısa bir video haftalık özeti ve WhatsApp, yeni büyük video ve benzer fotoğraf uyarılarını açar.</string>
+    <string name="reward_ad_free_title">%1$d dakika reklam yok</string>
+    <string name="reward_ad_free_body">Kısa bir video izle; banner ve tam ekran reklamlar bu sürede çıkmaz.</string>
+    <string name="limit_note">Sayaç yarın sıfırlanır. Araçlar’da elle temizlik her zaman açık.</string>
+    <string name="limit_more">Videoyla %1$d karar daha al</string>
+    <plurals name="plan_ask_today">
+        <item quantity="one">Bugün %d karar</item>
+        <item quantity="other">Bugün %d karar</item>
+    </plurals>
+    <string name="watch_breakdown_more">Neler birikmiş, gör</string>
+    <string name="watch_extras_until">Ek uyarılar %1$s tarihine kadar açık</string>
+    <string name="similar_today_note">Günde %1$d grup, kısa bir videoyla hepsi. Sen onaylamadan hiçbir şey taşınmaz.</string>
+    <string name="similar_sub_video">kısa bir videoyla açılır</string>
+    <string name="privacy_policy_body_v300">Broomy AI bu telefonda çalışır. Fotoğrafların, videoların, dosyaların ve dosya adların telefondan çıkmaz; hesap açman gerekmez.\n\nTarama, video küçültme ve fotoğraf analizi bu telefonda yapılır. Benzer fotoğraflar, bulanık ya da karanlık kareler, kapalı gözler ve fotoğraf türleri cihazda çalışan modellerle bulunur. Yüz tanıma yoktur, yüz verisi saklanmaz.\n\nUygulama Google AdMob reklamlarıyla desteklenir. Reklam göstermek, ölçmek ve sahteciliği önlemek için Google; reklam kimliğini, IP adresini ve buna bağlı yaklaşık konumu, reklamlarla etkileşimini ve tanılama verilerini toplayabilir. Dosyaların ve tarama sonuçların Google’a hiç gitmez. Yasanın gerektirdiği yerlerde önce iznin istenir; seçimini Ayarlar > Reklam gizlilik tercihleri’nden değiştirebilirsin. Google’ın cihazda çalışan bileşenleri de kendi kullanım ve performans verilerini Google’a gönderebilir; fotoğrafların asla gönderilmez.\n\nTüm dosyalara erişim depolama yönetimi için kullanılır: gereksiz dosyalar, kopyalar, büyük dosyalar, indirilenler, APK’lar, WhatsApp medyası ve video küçültme. Kullanım erişimi isteğe bağlıdır ve yalnız uygulama depolama ve önbellek istatistiklerini okur.\n\nNöbetçi depolama boyutlarını arka planda yaklaşık günde bir kontrol eder ve yalnız sen açtıysan bildirim gönderir. Kişisel plan, tutma ve silme seçimlerini yalnız bu telefonda sayar; bunları Öğrendiklerim’den sıfırlayabilirsin.\n\nTemizlenen dosyaların çoğu 7 gün uygulamanın Çöp kutusunda bekler; kalıcı silinen dosyalar geri alınamaz. Ayarlar ve geçmiş, uygulama verilerini temizleyene ya da uygulamayı kaldırana kadar cihazdaki uygulama deposunda kalır.</string>
+    <string name="terms_of_service_body_v300">Broomy AI cihazda depolama analizi, dosya yönetimi, video küçültme, fotoğraf inceleme ve depolama uyarıları sunar. Sonuçlar tavsiyedir, yedek değildir; silmeden önce seçimleri gözden geçir.\n\nAndroid diğer uygulamaların özel verilerini korumaya devam eder. Broomy AI RAM hızlandırdığını, işlemciyi soğuttuğunu ya da hayali performans kazancı sağladığını iddia etmez.\n\nTemizlenen dosyaların çoğu 7 gün Çöp’te bekler; kalıcı silinen dosyalar geri alınamaz. Küçültülen video, özgünün yerine yalnız sen onayladıktan sonra geçer.\n\nUygulama reklamlarla desteklenir ve hiçbir şey satmaz. Bazı ekler, sen bir video reklam izlemeyi seçtikten sonra bir süre açılır; ne alacağın video başlamadan ekranda yazar. Ödüller bu telefonda kalır, para değeri yoktur ve devredilemez. Temizlik hiçbir video izlemeden de çalışır.</string>
 </resources>

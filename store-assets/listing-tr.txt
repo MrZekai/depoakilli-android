@@ -1,16 +1,16 @@
 ## tr
 
 Title (30):
-Smart Cleaner: Storage Manager
+Broomy AI: Storage Manager
 
 Short description (76):
 Telefonunuzu temizleyin: gereksiz dosya, büyük video, APK, kopya ve önbellek
 
 Full description (3825):
-Telefonunuzun depolama alanı mı doldu? Smart Cleaner, Android için bir telefon temizleyici ve depolama yöneticisidir. Smart Clean'e bir kez dokunun: gereksiz dosyaları, büyük videoları, eski indirmeleri, kalan APK yükleyicilerini ve kopya dosyaları tarar, neyin yer kapladığını açıkça gösterir ve herhangi bir şey silinmeden önce her şeyi incelemenize izin verir.
+Telefonunuzun depolama alanı mı doldu? Broomy AI, Android için bir telefon temizleyici ve depolama yöneticisidir. Smart Clean'e bir kez dokunun: gereksiz dosyaları, büyük videoları, eski indirmeleri, kalan APK yükleyicilerini ve kopya dosyaları tarar, neyin yer kapladığını açıkça gösterir ve herhangi bir şey silinmeden önce her şeyi incelemenize izin verir.
 
 <b>Abonelik yok. Hesap yok. Dosyalarınız telefonunuzda kalır.</b>
-Smart Cleaner reklam destekli çalışır; kayıt ve ücretli plan yoktur. Tarama ve temizlik cihazınızda yapılır; dosyalarınız, dosya adlarınız ve klasör yollarınız hiçbir yere yüklenmez.
+Broomy AI reklam destekli çalışır; kayıt ve ücretli plan yoktur. Tarama ve temizlik cihazınızda yapılır; dosyalarınız, dosya adlarınız ve klasör yollarınız hiçbir yere yüklenmez.
 
 <b>Smart Clean: tek tarama, net sonuç</b>
 
@@ -46,16 +46,16 @@ Sahte hızlandırma yok, korkutucu uyarı yok. Onayınız olmadan hiçbir şey s
 
 <b>Uygulama neden Tüm dosyalara erişim izni istiyor?</b>
 
-Dosyaları yönetmek Smart Cleaner'ın temel amacıdır. Tüm klasörleri taramak, farklı dosya türlerinde kopyaları bulmak ve APK'ları, arşivleri ve belgeleri yönetmek için uygulamanın Android'in Tüm dosyalara erişim iznine ihtiyacı vardır. Uygulama izni istemeden önce nedenini açıklar; izni Android ayarlarından istediğiniz zaman kapatabilirsiniz. Android/data ve Android/obb gibi korumalı uygulama klasörlerine hiçbir zaman erişilmez.
+Dosyaları yönetmek Broomy AI'ın temel amacıdır. Tüm klasörleri taramak, farklı dosya türlerinde kopyaları bulmak ve APK'ları, arşivleri ve belgeleri yönetmek için uygulamanın Android'in Tüm dosyalara erişim iznine ihtiyacı vardır. Uygulama izni istemeden önce nedenini açıklar; izni Android ayarlarından istediğiniz zaman kapatabilirsiniz. Android/data ve Android/obb gibi korumalı uygulama klasörlerine hiçbir zaman erişilmez.
 
 Kullanım erişimi isteğe bağlıdır. Yalnızca uygulama depolama ve önbellek boyutlarını ve uygulamaların en son ne zaman kullanıldığını göstermek için kullanılır.
 
 <b>Reklamlar ve izin</b>
 
-Smart Cleaner, Google AdMob reklamlarıyla desteklenir; reklam izni tercihlerinizi uygulama içinden gözden geçirebilirsiniz. İsterseniz kısa bir video izleyerek reklamları 60 dakika gizleyebilirsiniz.
+Broomy AI, Google AdMob reklamlarıyla desteklenir; reklam izni tercihlerinizi uygulama içinden gözden geçirebilirsiniz. İsterseniz kısa bir video izleyerek reklamları 60 dakika gizleyebilirsiniz.
 
 Türkçe, İngilizce, İspanyolca, Portekizce (Brezilya), Almanca, Fransızca, İtalyanca, Rusça, Endonezce ve Arapça olarak kullanılabilir. Android 11 ve üzerinde çalışır.
 
 Telefonunuzu temizleyin ve depolama alanını güvenle, incelediğiniz dosyaları tek tek seçerek açın.
 
-Smart Cleaner'ın WhatsApp veya Meta ile bir bağlantısı yoktur.
+Broomy AI'ın WhatsApp veya Meta ile bir bağlantısı yoktur.

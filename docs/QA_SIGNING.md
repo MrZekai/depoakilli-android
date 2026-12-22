@@ -5,8 +5,8 @@ release AAB aynı uygulama değildir ve aynı anahtarı kullanmaz.
 
 ## QA APK
 
-- Paket kimliği: `com.mrzekai.depoakilli.qa`
-- Görünen ad: `Smart Cleaner` / `Akıllı Temizleyici`
+- Paket kimliği: `com.bangiapps.aicleaner.qa`
+- Görünen ad: `Broomy AI` / `Akıllı Temizleyici`
 - Anahtar: `keystore/depoakilli-ci-qa.jks`
 - Sertifika SHA-256:
   `50:8E:01:21:97:DA:76:D5:16:BA:D2:48:80:B6:7C:6F:06:7F:CD:64:6C:51:A0:43:A1:1C:0C:34:5E:6E:AD:54`
@@ -21,7 +21,7 @@ Test ve Play uygulaması cihazda yan yana bulunursa paket kimlikleri farklıdır
 
 ## Yerel debug yapısı (v39'da değişti)
 
-Yerel `debug` yapısı artık ayrı bir kimlik kullanır: `com.mrzekai.depoakilli.debug`.
+Yerel `debug` yapısı artık ayrı bir kimlik kullanır: `com.bangiapps.aicleaner.debug`.
 
 v39 öncesinde `debug` ve `qa` aynı `.qa` kimliğini paylaşıyordu. İkisi de aynı
 QA sertifikasıyla imzalandığı için cihazda birbirinin üzerine kuruluyordu ve
@@ -30,7 +30,7 @@ geçebiliyordu. Artık `debug`, `qa` ve Play paketi cihazda yan yana durabilir.
 
 ## Google Play release AAB
 
-- Paket kimliği: `com.mrzekai.depoakilli`
+- Paket kimliği: `com.bangiapps.aicleaner`
 - QA suffix'i yoktur.
 - Yalnız GitHub Secrets içindeki gerçek upload keystore ile imzalanır.
 - `release` yapılandırması QA anahtarına düşmez.

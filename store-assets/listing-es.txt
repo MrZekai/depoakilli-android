@@ -1,16 +1,16 @@
 ## es
 
 Title (30):
-Smart Cleaner: Storage Manager
+Broomy AI: Storage Manager
 
 Short description (76):
 Limpia tu teléfono: archivos basura, videos grandes, APK, duplicados y caché
 
 Full description (3980):
-¿Almacenamiento del teléfono lleno? Smart Cleaner es un limpiador de teléfono y administrador de almacenamiento para Android. Toca Smart Clean una vez y analizará tu teléfono en busca de archivos basura, videos grandes, descargas antiguas, instaladores APK sobrantes y archivos duplicados; te muestra exactamente qué ocupa espacio y te permite revisar todo antes de eliminar nada.
+¿Almacenamiento del teléfono lleno? Broomy AI es un limpiador de teléfono y administrador de almacenamiento para Android. Toca Smart Clean una vez y analizará tu teléfono en busca de archivos basura, videos grandes, descargas antiguas, instaladores APK sobrantes y archivos duplicados; te muestra exactamente qué ocupa espacio y te permite revisar todo antes de eliminar nada.
 
 <b>Sin suscripción. Sin cuenta. Tus archivos se quedan en tu teléfono.</b>
-Smart Cleaner se financia con anuncios, sin registro ni plan de pago. El análisis y la limpieza se realizan en tu dispositivo, y tus archivos, nombres de archivo y rutas de carpetas nunca se suben.
+Broomy AI se financia con anuncios, sin registro ni plan de pago. El análisis y la limpieza se realizan en tu dispositivo, y tus archivos, nombres de archivo y rutas de carpetas nunca se suben.
 
 <b>Smart Clean: un análisis, respuestas claras</b>
 
@@ -46,13 +46,13 @@ Sin falsos aceleradores ni avisos alarmistas. No se elimina nada sin tu confirma
 
 <b>Por qué la aplicación pide acceso a todos los archivos</b>
 
-Administrar archivos es la función principal de Smart Cleaner. Para analizar todas las carpetas, encontrar archivos duplicados de distintos tipos y administrar APK, archivos comprimidos y documentos, la aplicación necesita el permiso de Android de acceso a todos los archivos. La aplicación explica el motivo antes de pedirlo y puedes desactivarlo en cualquier momento en los ajustes de Android. Nunca se accede a carpetas protegidas de aplicaciones como Android/data y Android/obb.
+Administrar archivos es la función principal de Broomy AI. Para analizar todas las carpetas, encontrar archivos duplicados de distintos tipos y administrar APK, archivos comprimidos y documentos, la aplicación necesita el permiso de Android de acceso a todos los archivos. La aplicación explica el motivo antes de pedirlo y puedes desactivarlo en cualquier momento en los ajustes de Android. Nunca se accede a carpetas protegidas de aplicaciones como Android/data y Android/obb.
 
 El acceso de uso es opcional. Solo se utiliza para mostrar el tamaño del almacenamiento y de la caché de las aplicaciones y cuándo se usaron por última vez.
 
 <b>Anuncios y consentimiento</b>
 
-Smart Cleaner se financia con anuncios de Google AdMob, y puedes revisar tus opciones de consentimiento de anuncios en la aplicación. También puedes ver un video corto opcional para ocultar los anuncios durante 60 minutos.
+Broomy AI se financia con anuncios de Google AdMob, y puedes revisar tus opciones de consentimiento de anuncios en la aplicación. También puedes ver un video corto opcional para ocultar los anuncios durante 60 minutos.
 
 Disponible en español, inglés, turco, portugués (Brasil), alemán, francés, italiano, ruso, indonesio y árabe. Desde Android 11.
 

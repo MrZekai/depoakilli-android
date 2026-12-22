@@ -1,6 +1,6 @@
-# Smart Cleaner 2.0 — Play Release Checklist
+# Broomy AI 2.0 — Play Release Checklist
 
-Smart Cleaner 2.0 shows no ads, has no internet permission and sells Pro through Google Play Billing.
+Broomy AI 2.0 shows no ads, has no internet permission and sells Pro through Google Play Billing.
 
 ## Required before the signed release AAB
 - GitHub secret `SUPPORT_EMAIL` holds the public privacy/support address.
@@ -30,7 +30,7 @@ Use only the real core storage-manager reasons:
 Do **not** justify All files access with WhatsApp Cleaner, RAM boosting, generic optimization, CPU cooling, battery boosting or private app-data claims.
 
 ## Release binary gate
-`scripts/verify-release-aab.sh` shows: package `com.mrzekai.depoakilli`, release not debuggable, no `.qa`, no INTERNET, no CCT backend, the video service and its foreground-service permissions only when `VIDEO_COMPRESSION_FGS` is on, measured AAB/universal APK size.
+`scripts/verify-release-aab.sh` shows: package `com.bangiapps.aicleaner`, release not debuggable, no `.qa`, no INTERNET, no CCT backend, the video service and its foreground-service permissions only when `VIDEO_COMPRESSION_FGS` is on, measured AAB/universal APK size.
 
 ## Closed-test device priorities
 1. First scan, cleanup, Trash restore.

@@ -1,9 +1,37 @@
+import com.android.build.api.dsl.ApplicationBuildType
+import java.util.Properties
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
+}
+
+val sampleAds = mapOf(
+    "appId" to "ca-app-pub-3940256099942544~3347511713",
+    "banner" to "ca-app-pub-3940256099942544/9214589741",
+    "interstitial" to "ca-app-pub-3940256099942544/1033173712",
+    "rewarded" to "ca-app-pub-3940256099942544/5224354917",
+    "appOpen" to "ca-app-pub-3940256099942544/9257395921",
+    "native" to "ca-app-pub-3940256099942544/2247696110",
+)
+
+// The app's own AdMob ids; public identifiers, used by the release build only.
+val liveAds: Map<String, String> = Properties().apply {
+    file("admob.properties").inputStream().use(::load)
+}.let { file -> sampleAds.keys.associateWith { file.getProperty(it).orEmpty().trim() } }
+
+/** Binds one set of AdMob ids to a build type. */
+fun ApplicationBuildType.adIds(ids: Map<String, String>) {
+    manifestPlaceholders["ADMOB_APP_ID"] = ids.getValue("appId")
+    buildConfigField("String", "ADMOB_BANNER_ID", "\"${ids.getValue("banner")}\"")
+    buildConfigField("String", "ADMOB_INTERSTITIAL_ID", "\"${ids.getValue("interstitial")}\"")
+    buildConfigField("String", "ADMOB_REWARDED_ID", "\"${ids.getValue("rewarded")}\"")
+    buildConfigField("String", "ADMOB_APP_OPEN_ID", "\"${ids.getValue("appOpen")}\"")
+    buildConfigField("String", "ADMOB_LIST_NATIVE_ID", "\"${ids.getValue("native")}\"")
+    buildConfigField("String", "ADMOB_RESULT_NATIVE_ID", "\"${ids.getValue("native")}\"")
+    buildConfigField("String", "ADMOB_RESULT_MREC_ID", "\"${ids.getValue("banner")}\"")
 }
 
 val supportEmail = providers.environmentVariable("SUPPORT_EMAIL")
@@ -21,15 +49,15 @@ val releaseKeyPassword = providers.environmentVariable("ANDROID_KEY_PASSWORD")
 val qaKeystore = rootProject.file("keystore/depoakilli-ci-qa.jks")
 
 android {
-    namespace = "com.mrzekai.depoakilli"
+    namespace = "com.bangiapps.aicleaner"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.mrzekai.depoakilli"
+        applicationId = "com.bangiapps.aicleaner"
         minSdk = 30
         targetSdk = 36
-        versionCode = 66
-        versionName = "2.0.0"
+        versionCode = 1
+        versionName = "1.0.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables.useSupportLibrary = true
@@ -81,6 +109,7 @@ android {
             // on a device and let a debuggable APK masquerade as the verified
             // slim QA APK in a manual install.
             applicationIdSuffix = ".debug"
+            adIds(sampleAds)
             versionNameSuffix = "-debug"
             isMinifyEnabled = false
             signingConfig = signingConfigs.getByName("debug")
@@ -89,6 +118,7 @@ android {
             // External-test APK: release-like binary, stable QA signing.
             initWith(getByName("release"))
             applicationIdSuffix = ".qa"
+            adIds(sampleAds)
             versionNameSuffix = "-qa"
             isDebuggable = false
             isMinifyEnabled = true
@@ -101,6 +131,9 @@ android {
             matchingFallbacks += listOf("release")
         }
         release {
+            // Unit tests and lint also compile this variant, so it falls back to the
+            // sample ids; validateRelease refuses to package it without the real ones.
+            adIds(if (liveAds.values.all(String::isNotBlank)) liveAds else sampleAds)
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(
@@ -112,6 +145,7 @@ android {
         create("closedTest") {
             // Play closed testing exercises the real Play package and upload certificate.
             initWith(getByName("release"))
+            adIds(sampleAds)
             isDebuggable = false
             isMinifyEnabled = true
             isShrinkResources = true
@@ -183,8 +217,9 @@ dependencies {
     implementation(libs.androidx.compose.material.icons.extended)
     implementation(libs.kotlinx.coroutines.android)
 
-    // Google Play Billing (2.0): Smart Cleaner Pro subscription and lifetime purchase.
-    implementation(libs.android.billing.ktx)
+    // Ads (AdMob) and the consent form that comes before them where the law asks for it.
+    implementation(libs.google.play.services.ads)
+    implementation(libs.google.ump)
     implementation(libs.google.play.review)
     implementation(libs.androidx.media3.exoplayer)
     implementation(libs.androidx.media3.ui)
@@ -211,8 +246,15 @@ dependencies {
 
 val validateRelease by tasks.registering {
     group = "verification"
-    description = "Fails release builds without a support address or the upload keystore."
+    description = "Fails release builds without a support address, the upload keystore or the app's own AdMob ids."
     doLast {
+        val publisher = liveAds.getValue("appId").substringBefore("~")
+        check(liveAds.values.all { it.matches(Regex("^ca-app-pub-\\d{16}[~/]\\d{10}$")) && it.startsWith(publisher) }) {
+            "Release blocked: fill app/admob.properties with this app's AdMob ids."
+        }
+        check("3940256099942544" !in publisher) {
+            "Release blocked: Google sample AdMob ids cannot be used in production."
+        }
         check(supportEmail.matches(Regex("^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$"))) {
             "Release blocked: configure a valid public SUPPORT_EMAIL."
         }

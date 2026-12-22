@@ -20,7 +20,7 @@ run {
     val javaHome = System.getProperty("java.home").orEmpty()
     check(feature in 17..24) {
         """
-        Smart Cleaner must be built with JDK 17.
+        Broomy AI must be built with JDK 17.
 
         Gradle is currently running on Java ${current.majorVersion} ($javaHome).
         Java 25 and newer cannot compile this build's Kotlin DSL scripts with
@@ -33,7 +33,7 @@ run {
     }
     if (feature != 17) {
         println(
-            "Smart Cleaner: Gradle is running on Java ${current.majorVersion}; " +
+            "Broomy AI: Gradle is running on Java ${current.majorVersion}; " +
                 "the supported and CI-verified build JDK is 17.",
         )
     }
@@ -47,5 +47,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "DepoAkilli"
+rootProject.name = "AiCleaner"
 include(":app")

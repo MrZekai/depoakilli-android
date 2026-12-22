@@ -1,12 +1,12 @@
-> **Obsolete since 2.0:** Smart Cleaner shows no ads; the ad SDK and this placement logic are removed. Kept only as history.
+> **Obsolete since 2.0:** Broomy AI shows no ads; the ad SDK and this placement logic are removed. Kept only as history.
 
 # Ad placements (Faz 5 "Make Room", Faz 5B, Faz 5C, Faz 5D)
 
-All limits live in `app/src/main/java/com/mrzekai/depoakilli/ads/AdPolicy.kt`
+All limits live in `app/src/main/java/com/bangiapps/aicleaner/ads/AdPolicy.kt`
 and are unchanged in Faz 5. Every format requires UMP consent
 (`canRequestAds`) and is off during the 60-minute ad-free window earned with a
 rewarded video. Debug, QA and closed-test builds use Google's official sample
-units; release uses Smart Cleaner's own units (public AdMob identifiers in
+units; release uses Broomy AI's own units (public AdMob identifiers in
 `app/build.gradle.kts`). Basic cleaning never depends on watching an ad.
 
 | Screen | Ad | Rule |

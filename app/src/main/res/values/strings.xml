@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Smart Cleaner</string>
+    <string name="app_name">Broomy AI</string>
     <string name="tab_clean">Clean</string>
     <string name="tab_tools">Tools</string>
     <string name="home_storage_percent">%1$d%%</string>
@@ -13,7 +13,7 @@
     <string name="cache_access_required">Cache access is off</string>
     <string name="cache_grant_action">Allow cache scan</string>
     <string name="cache_refresh">Refresh</string>
-    <string name="cache_own_app">Smart Cleaner cache</string>
+    <string name="cache_own_app">Broomy AI cache</string>
     <string name="cache_own_app_subtitle">%1$s can be removed directly and safely</string>
     <string name="scan_focus_smart">Smart clean result</string>
     <string name="scan_focus_junk">Junk Cleaner</string>
@@ -59,11 +59,11 @@
     <string name="back">Back</string>
     <string name="cancel">Cancel</string>
     <string name="whatsapp_access_title">Enable storage access for WhatsApp</string>
-    <string name="whatsapp_access_description">WhatsApp Cleaner reads WhatsApp and WhatsApp Business shared Media directly inside Smart Cleaner after Android grants All files access. No folder picker is used.</string>
+    <string name="whatsapp_access_description">WhatsApp Cleaner reads WhatsApp and WhatsApp Business shared Media directly inside Broomy AI after Android grants All files access. No folder picker is used.</string>
     <string name="whatsapp_choose_folder">Enable full storage access</string>
-    <string name="whatsapp_access_once">Android shows the special All files access setting only when permission is needed. After that, WhatsApp scanning stays inside Smart Cleaner.</string>
+    <string name="whatsapp_access_once">Android shows the special All files access setting only when permission is needed. After that, WhatsApp scanning stays inside Broomy AI.</string>
     <string name="whatsapp_ready_title">WhatsApp Media is ready</string>
-    <string name="whatsapp_ready_description">Scan WhatsApp and WhatsApp Business shared Media directly inside Smart Cleaner and review every category before deletion.</string>
+    <string name="whatsapp_ready_description">Scan WhatsApp and WhatsApp Business shared Media directly inside Broomy AI and review every category before deletion.</string>
     <string name="whatsapp_scan_action">Scan WhatsApp files</string>
     <string name="whatsapp_scanning_title">Analyzing WhatsApp Media</string>
     <string name="whatsapp_scanning_description">Reading WhatsApp shared Media directly, classifying files and preparing previews…</string>
@@ -94,27 +94,27 @@
     <string name="settings_title">Settings</string>
     <string name="rate_us">Rate us</string>
     <string name="send_feedback">Send feedback</string>
-    <string name="share_app">Share Smart Cleaner</string>
+    <string name="share_app">Share Broomy AI</string>
     <string name="privacy_policy">Privacy Policy</string>
     <string name="terms_of_service">Terms of Service</string>
     <string name="about_app">About</string>
-    <string name="legal_contact">Developer: MrZekai\nPrivacy and support contact: %1$s</string>
-    <string name="feedback_subject">Smart Cleaner feedback</string>
+    <string name="legal_contact">Developer: Bahadır Bangı\nPrivacy and support contact: %1$s</string>
+    <string name="feedback_subject">Broomy AI feedback</string>
     <string name="feedback_template">Device: %1$s %2$s\nAndroid: %3$s\n\nFeedback:\n</string>
-    <string name="share_app_message">Smart Cleaner analyzes storage safely on your device: %1$s</string>
-    <string name="about_app_body_v050">Smart Cleaner %1$s\n\nSmart Cleaner is a storage-management and maintenance app. It scans shared storage on-device for junk, exact duplicates, large files, old downloads, APK installers, media review items and WhatsApp media. App Cache Manager uses Android’s official system cache-cleaning flow; Android may require a system confirmation.\n\nPackage: com.mrzekai.depoakilli</string>
-    <string name="all_files_access_clean_screen">Smart Cleaner needs Android All files access to scan shared storage comprehensively without making you pick folders one by one.</string>
+    <string name="share_app_message">Broomy AI analyzes storage safely on your device: %1$s</string>
+    <string name="about_app_body_v050">Broomy AI %1$s\n\nBroomy AI is a storage-management and maintenance app. It scans shared storage on-device for junk, exact duplicates, large files, old downloads, APK installers, media review items and WhatsApp media. App Cache Manager uses Android’s official system cache-cleaning flow; Android may require a system confirmation.\n\nPackage: com.bangiapps.aicleaner</string>
+    <string name="all_files_access_clean_screen">Broomy AI needs Android All files access to scan shared storage comprehensively without making you pick folders one by one.</string>
     <string name="all_files_access_description">Required for the core file-management and maintenance engine: junk, duplicates, large files, downloads, APKs and WhatsApp shared media.</string>
     <string name="all_files_access_title">Full storage management access</string>
     <string name="app_manager_subtitle">Review launchable apps, storage size, cache and Android uninstall options</string>
     <string name="app_manager_title">App Manager</string>
-    <string name="app_manager_usage_description">Usage Access lets Smart Cleaner show app storage totals and last-used information. Personal app content is not read.</string>
+    <string name="app_manager_usage_description">Usage Access lets Broomy AI show app storage totals and last-used information. Personal app content is not read.</string>
     <string name="app_manager_usage_title">Enable app usage statistics</string>
     <plurals name="apps_found">
         <item quantity="one">%1$d app found</item>
         <item quantity="other">%1$d apps found</item>
     </plurals>
-    <string name="cache_access_explanation_v050">Usage Access lets Smart Cleaner measure cache across launchable apps and report the device cache total without reading personal app content.</string>
+    <string name="cache_access_explanation_v050">Usage Access lets Broomy AI measure cache across launchable apps and report the device cache total without reading personal app content.</string>
     <string name="category_junk">Junk files</string>
     <string name="category_junk_description">Old temporary, thumbnail and incomplete download artifacts</string>
     <string name="category_large_files">Large files</string>
@@ -122,7 +122,7 @@
     <string name="duplicates_tool_subtitle_v050">Find exact duplicates verified by content; one original is always kept</string>
     <string name="large_files_tool_subtitle_v050">Find files over 100 MB — video, archive, APK, audio, documents and more</string>
     <string name="message_all_files_granted">Full storage management access is ready.</string>
-    <string name="message_all_files_required">Enable All files access so Smart Cleaner can perform a full device storage scan.</string>
+    <string name="message_all_files_required">Enable All files access so Broomy AI can perform a full device storage scan.</string>
     <string name="message_all_files_required_for_cache">Deep cache cleanup requires Android All files access first.</string>
     <string name="message_cache_system_unavailable">Cache clearing could not be confirmed. Select an app below and open its Android settings to clear its cache.</string>
     <string name="message_whatsapp_not_found">No supported WhatsApp or WhatsApp Business Media folder was found in shared storage.</string>
@@ -138,7 +138,7 @@
         <item quantity="one">Not the original photo: preview cache • Age in days: %1$d</item>
         <item quantity="other">Not the original photo: preview cache • Age in days: %1$d</item>
     </plurals>
-    <string name="safe_ai_cleaning_description_v050">Smart Cleaner analyzes accessible shared storage on-device, applies conservative cleanup rules, verifies exact duplicates by content and leaves user-created files unselected unless deletion is clearly safe.</string>
+    <string name="safe_ai_cleaning_description_v050">Broomy AI analyzes accessible shared storage on-device, applies conservative cleanup rules, verifies exact duplicates by content and leaves user-created files unselected unless deletion is clearly safe.</string>
     <string name="scan_focus_downloads">Downloads</string>
     <string name="scan_focus_media">Media Cleaner</string>
     <string name="scan_limit_note_v050">The safety ceiling of 200,000 indexed files was reached. Results are real but the device contains more files than this pass indexed.</string>
@@ -154,9 +154,9 @@
     <string name="uninstall">Uninstall</string>
     <string name="whatsapp_category_statuses">Statuses</string>
     <string name="whatsapp_category_statuses_description">Temporary WhatsApp status media stored in shared storage</string>
-    <string name="whatsapp_cleaner_subtitle_v050">Scan WhatsApp and WhatsApp Business shared Media directly inside Smart Cleaner</string>
+    <string name="whatsapp_cleaner_subtitle_v050">Scan WhatsApp and WhatsApp Business shared Media directly inside Broomy AI</string>
     <string name="security_center_title">Permissions &amp; privacy</string>
-    <string name="security_center_subtitle">Manage Android access and see exactly what Smart Cleaner uses it for.</string>
+    <string name="security_center_subtitle">Manage Android access and see exactly what Broomy AI uses it for.</string>
     <string name="security_storage_access">Storage access</string>
     <string name="security_usage_access">Usage Access</string>
     <string name="security_storage_access_desc">Used for shared-storage scans, file cleanup, downloads, APKs and WhatsApp media.</string>
@@ -299,7 +299,7 @@
     <string name="cleanup_result_storage_snapshot">Free-space snapshot: %1$s → %2$s</string>
 
     <string name="disclosure_usage_title">Why Usage Access?</string>
-    <string name="disclosure_usage_body">Usage Access is optional. It lets Smart Cleaner read Android-reported app storage/cache totals and last-used times so you can review large or unused apps. It does not read the private content inside those apps and does not silently delete their protected data.</string>
+    <string name="disclosure_usage_body">Usage Access is optional. It lets Broomy AI read Android-reported app storage/cache totals and last-used times so you can review large or unused apps. It does not read the private content inside those apps and does not silently delete their protected data.</string>
 
 
     <string name="cache_modern_total_label">Total app cache</string>
@@ -323,7 +323,7 @@
     <string name="cache_modern_individual_warning">Clear cache is different from Clear storage / Clear data. Do not clear app data unless you intend to reset that app.</string>
     <string name="cache_modern_open_android">Open Android app settings</string>
     <string name="cache_modern_clean_now">Clean now</string>
-    <string name="cache_modern_safety_note">Smart Cleaner measures cache reported by Android. It does not silently delete another app’s private files; individual cleanup is completed from Android’s official app screen.</string>
+    <string name="cache_modern_safety_note">Broomy AI measures cache reported by Android. It does not silently delete another app’s private files; individual cleanup is completed from Android’s official app screen.</string>
 
     <string name="cleanup_result_system_cache_title">Android cache cleanup completed</string>
     <string name="cleanup_result_system_cache_unmeasured">Android completed the cache cleanup. A reliable byte reduction was not available on this device.</string>
@@ -337,7 +337,7 @@
     <string name="permissions_privacy_policy_subtitle">See how files, permissions and on-device processing are handled.</string>
     <string name="storage_change_title">Storage change</string>
     <string name="storage_change_hero_label">WHAT CHANGED?</string>
-    <string name="storage_change_hero_no_baseline">Create the first measurement here. Smart Cleaner saves a real storage snapshot; no history is invented.</string>
+    <string name="storage_change_hero_no_baseline">Create the first measurement here. Broomy AI saves a real storage snapshot; no history is invented.</string>
     <string name="storage_change_hero_baseline">First baseline is ready. The next analysis will show the difference.</string>
     <string name="storage_change_hero_more_used">%1$s more device storage is being used</string>
     <string name="storage_change_hero_less_used">%1$s less device storage is being used</string>
@@ -349,7 +349,7 @@
     <string name="storage_change_difference">Difference</string>
     <string name="storage_change_types_title">Shared-file changes</string>
     <string name="storage_change_types_empty">No file-type change detected</string>
-    <string name="storage_change_types_empty_subtitle">The two analyses reported the same totals for the shared file types Smart Cleaner can scan.</string>
+    <string name="storage_change_types_empty_subtitle">The two analyses reported the same totals for the shared file types Broomy AI can scan.</string>
     <string name="storage_change_apps_title">App-cache changes</string>
     <string name="storage_change_current_amount">Current total: %1$s</string>
     <string name="storage_change_app_cache_current">Current cache: %1$s</string>
@@ -490,8 +490,8 @@
     <string name="access_not_granted">Access wasn’t granted. You can allow it in Settings.</string>
     <string name="open_settings">Open settings</string>
     <plurals name="trash_folder_missing_body">
-        <item quantity="one">This device doesn’t let Smart Cleaner create its Trash folder, so %1$d file can’t be kept for undo. Delete it permanently instead? This can’t be undone.</item>
-        <item quantity="other">This device doesn’t let Smart Cleaner create its Trash folder, so %1$d files can’t be kept for undo. Delete them permanently instead? This can’t be undone.</item>
+        <item quantity="one">This device doesn’t let Broomy AI create its Trash folder, so %1$d file can’t be kept for undo. Delete it permanently instead? This can’t be undone.</item>
+        <item quantity="other">This device doesn’t let Broomy AI create its Trash folder, so %1$d files can’t be kept for undo. Delete them permanently instead? This can’t be undone.</item>
     </plurals>
     <string name="plan_group_whatsapp_old_video">Older WhatsApp videos</string>
     <string name="plan_group_whatsapp_old_image">Older WhatsApp photos</string>
@@ -674,115 +674,16 @@
         <item quantity="one">%1$d exact copy selected</item>
         <item quantity="other">%1$d exact copies selected</item>
     </plurals>
-    <string name="pro_title">Smart Cleaner Pro</string>
-    <string name="pro_loading">Loading plans…</string>
-    <string name="pro_coming_soon_title">Coming soon</string>
-    <string name="pro_coming_soon_body">Pro plans are not available yet. Everything in the app keeps working as before.</string>
-    <string name="pro_active_title">Pro is on</string>
-    <string name="pro_pending">Your purchase is waiting for payment. Pro turns on when Google Play completes it.</string>
-    <string name="pro_plan_yearly">%s / year</string>
-    <string name="pro_plan_week">%s / 1 week</string>
-    <string name="pro_plan_week_detail">Prepaid. Ends on its own, doesn\'t renew.</string>
-    <string name="pro_plan_lifetime">%s one time</string>
-    <string name="pro_plan_lifetime_detail">One payment. No renewal.</string>
-    <string name="pro_buy_yearly">Start at %s a year</string>
-    <string name="pro_buy_week">1 week for %s · does not renew</string>
-    <string name="pro_buy_lifetime">Pay %s once</string>
-    <string name="pro_restore">Restore purchases</string>
-    <string name="pro_manage">Manage subscription</string>
-    <string name="pro_message_activated">Pro is on. Thank you!</string>
-    <string name="pro_message_pending">Purchase pending. Pro turns on when payment completes.</string>
-    <string name="pro_message_restored">Purchases restored. Pro is on.</string>
-    <string name="pro_message_nothing_to_restore">No Pro purchase was found on this Google account.</string>
-    <string name="pro_message_failed">The purchase could not be completed. Please try again.</string>
-    <string name="pro_message_unavailable">Google Play billing is not available right now.</string>
-    <plurals name="pro_buy_trial">
-        <item quantity="one">Try %1$d day, then %2$s/year</item>
-        <item quantity="other">Try %1$d days, then %2$s/year</item>
-    </plurals>
-    <string name="pro_message_restore_failed">Purchases could not be checked. Please try again.</string>
-    <string name="pro_badge">PRO</string>
     <string name="home_plan_sub_ready">I can clear. The first %s is ready:</string>
-    <string name="pro_card_title">%s more with Pro</string>
-    <string name="pro_card_title_about">About %s more with Pro</string>
-    <string name="pro_value_about">about %s</string>
-    <string name="pro_card_see">See Pro</string>
-    <string name="pro_fill_now">NOW</string>
-    <string name="pro_fill_with_pro">WITH PRO</string>
-    <string name="pro_fill_full">%s full</string>
-    <string name="pro_fill_note">Measured on this phone.</string>
-    <string name="pro_fill_note_estimate">Measured on this phone. The video gain is approximate.</string>
-    <string name="paywall_close">Close</string>
-    <string name="paywall_title">%s more to clear</string>
-    <string name="paywall_title_one_tap">Clear %s with one tap</string>
-    <string name="paywall_title_unknown">Clear space faster</string>
-    <string name="paywall_sub">Measured on this phone. Your photos never leave it.</string>
-    <string name="paywall_chip_undo">Undo for 7 days</string>
-    <string name="paywall_chip_on_phone">Stays on your phone</string>
-    <string name="paywall_chip_cancel">Cancel anytime</string>
-    <string name="paywall_plan_yearly">YEARLY</string>
-    <string name="paywall_plan_week">1-WEEK PASS</string>
-    <string name="paywall_plan_lifetime">LIFETIME</string>
-    <string name="pro_plan_yearly_renews">%s per year. Renews automatically.</string>
-    <string name="paywall_weekly_equivalent">about %s a week</string>
-    <string name="paywall_first_charge">No charge today. First payment on %s.</string>
-    <string name="paywall_legal">Cancel anytime in Google Play &gt; Subscriptions. Basic cleaning works without a subscription.</string>
-    <string name="honest_title">You don\'t need Pro right now.</string>
-    <string name="honest_body">Pro would clear only %s more on this phone. I won\'t waste your money.</string>
-    <string name="honest_body_zero">Right now Pro would clear nothing extra on this phone; your first big cleanup is on us. I won\'t waste your money.</string>
-    <string name="honest_ok">OK</string>
-    <string name="honest_see_plans">See plans anyway</string>
     <string name="limit_header">TODAY %1$d / %2$d DECISIONS</string>
     <string name="limit_title">That\'s it for today. You marked %s.</string>
     <string name="limit_title_none">That\'s it for today.</string>
     <string name="limit_clear">Clear %s</string>
-    <string name="limit_pro">Keep going without limits</string>
     <string name="limit_tomorrow">I\'ll continue tomorrow</string>
-    <string name="pro_owned_yearly">Yearly plan</string>
-    <string name="pro_owned_week">1-week pass</string>
-    <string name="pro_owned_lifetime">Lifetime</string>
-    <string name="pro_owned_not_renewing">Subscription · not renewing</string>
-    <string name="pro_month_label">THIS MONTH WITH PRO</string>
-    <string name="pro_month_cleared">Cleared %s</string>
-    <string name="pro_month_none">You haven\'t cleared anything with Pro this month.</string>
-    <string name="pro_add_time">Add a week · %s</string>
-    <string name="pro_on_cancel_note">You can cancel anytime in Google Play &gt; Subscriptions. Pro stays on until the end of the period.</string>
     <string name="plan_tier_now_title">Ready to clear</string>
     <string name="plan_tier_now_body">App leftovers, old APKs, exact copies.</string>
     <string name="plan_tier_now_action">Clean up</string>
-    <string name="plan_tier_pick_title">My pick</string>
-    <string name="plan_tier_pick_locked">Your first big cleanup was on us. One-tap cleanup is in Pro; picking files yourself is always open.</string>
-    <string name="plan_tier_pick_by_hand">Pick one by one</string>
-    <string name="plan_tier_pick_one_tap">Clear with one tap</string>
     <string name="plan_ask_one_by_one">Show one by one</string>
-    <plurals name="pro_gain_pick">
-        <item quantity="one">%d file of my picks, one tap</item>
-        <item quantity="other">%d files of my picks, one tap</item>
-    </plurals>
-    <plurals name="pro_gain_video">
-        <item quantity="one">%d big video shrinks</item>
-        <item quantity="other">%d big videos shrink</item>
-    </plurals>
-    <plurals name="pro_card_try">
-        <item quantity="one">Try Pro for %d day</item>
-        <item quantity="other">Try Pro for %d days</item>
-    </plurals>
-    <plurals name="paywall_photos">
-        <item quantity="one">About %,d photo\'s worth of space.</item>
-        <item quantity="other">About %,d photos\' worth of space.</item>
-    </plurals>
-    <plurals name="pro_plan_yearly_trial_renews">
-        <item quantity="one">%1$d-day trial, then %2$s per year. Renews automatically.</item>
-        <item quantity="other">%1$d-day trial, then %2$s per year. Renews automatically.</item>
-    </plurals>
-    <plurals name="limit_body">
-        <item quantity="one">Without Pro you decide on %d file a day. The count starts over tomorrow; cleaning by hand in Tools is always open.</item>
-        <item quantity="other">Without Pro you decide on %d files a day. The count starts over tomorrow; cleaning by hand in Tools is always open.</item>
-    </plurals>
-    <plurals name="plan_ask_daily">
-        <item quantity="one">%d decision today; unlimited with Pro</item>
-        <item quantity="other">%d decisions today; unlimited with Pro</item>
-    </plurals>
     <string name="watch_channel_storage">Storage full alerts</string>
     <string name="watch_channel_weekly">Weekly summary</string>
     <string name="watch_channel_growth">Fast growth</string>
@@ -822,7 +723,6 @@
     <string name="watch_week_added">%s added</string>
     <string name="watch_week_freed">Space freed this week: %s</string>
     <string name="watch_week_pending">I\'ll show this once the first week is in.</string>
-    <string name="watch_breakdown_pro">See what piled up</string>
     <string name="watch_toggle_threshold">Warn me before it fills</string>
     <string name="watch_toggle_threshold_sub">When %1$s and %2$s full.</string>
     <string name="watch_toggle_weekly">Weekly summary</string>
@@ -850,10 +750,6 @@
     <plurals name="watch_week_days">
         <item quantity="one">in the last %1$d day</item>
         <item quantity="other">in the last %1$d days</item>
-    </plurals>
-    <plurals name="watch_pro_sent">
-        <item quantity="one">The watch told you %1$d time this month</item>
-        <item quantity="other">The watch told you %1$d times this month</item>
     </plurals>
 
     <!-- Faz 3A-2 Video shrinking -->
@@ -955,8 +851,6 @@
     <string name="similar_model_missing">The photo model could not start on this phone, so nothing was grouped.</string>
     <string name="similar_open_first">Open the first group</string>
     <string name="similar_approve_all">Approve all groups</string>
-    <string name="similar_free_note">The first %1$d groups are open to everyone. Nothing moves until you approve.</string>
-    <string name="similar_sub_pro">from group %1$d on: Pro</string>
     <string name="similar_sub_alike">look alike</string>
     <string name="similar_within_seconds">taken within %1$d s</string>
     <string name="similar_within_minutes">taken within %1$d min</string>
@@ -1004,10 +898,6 @@
     <plurals name="similar_approve_all_locked">
         <item quantity="one">Open %d group one by one first</item>
         <item quantity="other">Open %d groups one by one first</item>
-    </plurals>
-    <plurals name="pro_gain_similar">
-        <item quantity="one">%d similar frame goes</item>
-        <item quantity="other">%d similar frames go</item>
     </plurals>
     <plurals name="watch_notif_similar_title">
         <item quantity="one">%d new similar photo</item>
@@ -1080,8 +970,6 @@
     <string name="plan_reason_your_call">You decide each one.</string>
     <string name="plan_next">Next step: %1$s</string>
     <string name="plan_reached">Goal reached.</string>
-    <string name="plan_free_footer">The plan is open to everyone. Without PRO steps at most %1$s opens.</string>
-    <string name="plan_free_enough">You reach your goal without PRO too.</string>
     <string name="plan_change">Change goal</string>
     <string name="filters_tools">Ready-made filters</string>
     <string name="filters_tools_sub">Type, source, date, size</string>
@@ -1126,16 +1014,6 @@
         <item quantity="other">Show %d files</item>
     </plurals>
 
-    <!-- Sales optimization -->
-    <string name="paywall_other_option">Other option: one payment</string>
-    <string name="offer_label">ONE TIME</string>
-    <string name="offer_title">First year %1$s. Then %2$s a year.</string>
-    <string name="offer_accept">Get Pro · %1$s</string>
-    <string name="offer_decline">No, thanks</string>
-    <string name="trial_channel">Account</string>
-    <string name="trial_reminder_title">Your trial ends tomorrow</string>
-    <string name="trial_reminder_body">If you don’t want to continue, cancel in Google Play > Subscriptions.</string>
-    <string name="pro_total_cleared">So far: %1$s</string>
     <!-- Faz 3C -->
     <string name="plan_nothing_yet">I haven’t found anything to clear yet. Scan your phone first.</string>
 
@@ -1145,20 +1023,47 @@
     <!-- Faz 3A-1 -->
     <string name="watch_kind_decreased">%s less</string>
 
-    <!-- Faz 4 -->
-    <string name="paywall_benefit_pick">My picks cleared with one tap</string>
-    <string name="paywall_benefit_decisions">No daily limit on photo decisions</string>
-    <string name="paywall_benefit_watch">Every Watch alert: WhatsApp, new videos, weekly summary</string>
-    <string name="paywall_benefit_plan">Every step of your personal plan</string>
 
-    <!-- Faz 4: in-app legal texts 2.0 -->
-    <string name="privacy_policy_body_v200">Smart Cleaner has no internet permission and sends no data off this phone. It shows no ads and has no analytics or crash reporting.\n\nScans, video shrinking and photo analysis happen on this phone. Similar photos, blurry or dark shots, closed eyes and photo types are found with on-device models. There is no face recognition and no face data is kept. Photos never leave the phone.\n\nAll files access is used for storage management: junk, duplicates, large files, downloads, APKs, WhatsApp media and video shrinking. Usage Access is optional and only reads app storage and cache statistics.\n\nStorage Watch checks storage sizes in the background about once a day and notifies you only if you turned it on. The personal plan counts your keep and delete choices on this phone only; you can reset them in What I learned.\n\nPurchases are processed by Google Play; the app never receives payment details. Subscriptions renew until you cancel in Google Play > Subscriptions. A trial is charged when it ends unless you cancel before.\n\nMost cleaned files wait 7 days in the app’s Trash; files deleted permanently cannot be restored. Settings and history stay in local app storage until you clear app data or uninstall the app.</string>
-    <string name="terms_of_service_body_v200">Smart Cleaner provides on-device storage analysis, file management, video shrinking, photo review and storage alerts. Results are recommendations, not backups; review selections before deleting.\n\nAndroid still protects other apps’ private data. Smart Cleaner does not claim to boost RAM, cool the CPU or create fictional performance gains.\n\nMost cleaned files wait 7 days in Trash; files deleted permanently cannot be restored. A shrunk video replaces the original only after you approve it.\n\nPro is sold through Google Play. Subscriptions renew automatically until you cancel in Google Play > Subscriptions; the week pass and the one-time purchase do not renew. Refunds follow Google Play’s policies. Basic cleaning works without Pro.</string>
 
-    <!-- pro_pending -->
-    <string name="pro_unverified">I couldn’t verify Pro. Open Google Play and try again.</string>
 
     <!-- similar_eyes_open -->
     <string name="similar_tap_to_keep">Tap another frame to keep it instead.</string>
     <string name="photo_changed_rescan">This photo has changed. Scan again.</string>
+
+    <!-- Ads, rewarded videos and legal texts -->
+    <string name="ad_label">Ad</string>
+    <string name="ad_privacy_preferences">Ad privacy choices</string>
+    <plurals name="ad_free_left">
+        <item quantity="one">No ads for %1$d more minute</item>
+        <item quantity="other">No ads for %1$d more minutes</item>
+    </plurals>
+    <string name="reward_badge">Opens with a short video</string>
+    <string name="reward_watch">Watch the video</string>
+    <string name="reward_loading">Loading the video…</string>
+    <string name="reward_continue">Continue</string>
+    <string name="reward_note">The video is an ad. You get this when it finishes.</string>
+    <string name="reward_no_video_grace">There’s no video to show right now, so this one is on me.</string>
+    <string name="reward_no_video">There’s no video to show right now. Please try again a little later.</string>
+    <string name="reward_decisions_title">%1$d more decisions today</string>
+    <string name="reward_decisions_body">Watch one short video and keep going. Cleaning in Tools and “My pick” never need one.</string>
+    <string name="reward_shrink_title">Shrink all the videos you picked</string>
+    <string name="reward_shrink_body">One short video starts one round. Your originals stay until you approve each smaller copy.</string>
+    <string name="reward_similar_title">Every similar group for 24 hours</string>
+    <string name="reward_similar_body">One short video opens all groups, and “Approve all groups” too. Nothing moves until you approve.</string>
+    <string name="reward_alerts_title">All storage alerts for %1$d days</string>
+    <string name="reward_alerts_body">One short video turns on the weekly summary and the alerts for WhatsApp, new big videos and similar photos.</string>
+    <string name="reward_ad_free_title">No ads for %1$d minutes</string>
+    <string name="reward_ad_free_body">Watch one short video. Banners and full-screen ads then stay away.</string>
+    <string name="limit_note">The count starts over tomorrow. Cleaning by hand in Tools is always open.</string>
+    <string name="limit_more">Get %1$d more with a video</string>
+    <plurals name="plan_ask_today">
+        <item quantity="one">%d decision today</item>
+        <item quantity="other">%d decisions today</item>
+    </plurals>
+    <string name="watch_breakdown_more">See what piled up</string>
+    <string name="watch_extras_until">Extra alerts are on until %1$s</string>
+    <string name="similar_today_note">%1$d groups a day, all of them with a short video. Nothing moves until you approve.</string>
+    <string name="similar_sub_video">opens with a short video</string>
+    <string name="privacy_policy_body_v300">Broomy AI works on this phone. Your photos, videos, files and file names never leave it, and there is no account.\n\nScans, video shrinking and photo analysis happen on this phone. Similar photos, blurry or dark shots, closed eyes and photo types are found with on-device models. There is no face recognition and no face data is kept.\n\nThe app is supported by ads from Google AdMob. To show and measure ads and prevent fraud, Google may collect the advertising ID, IP address with approximate location, how you interact with ads, and diagnostic data. Google never gets your files or the results of a scan. Where the law requires it you are asked for consent first, and you can change your choice in Settings > Ad privacy choices. Google’s on-device components may also send Google usage and performance data about themselves, never your photos.\n\nAll files access is used for storage management: junk, duplicates, large files, downloads, APKs, WhatsApp media and video shrinking. Usage Access is optional and only reads app storage and cache statistics.\n\nStorage Watch checks storage sizes in the background about once a day and notifies you only if you turned it on. The personal plan counts your keep and delete choices on this phone only; you can reset them in What I learned.\n\nMost cleaned files wait 7 days in the app’s Trash; files deleted permanently cannot be restored. Settings and history stay in local app storage until you clear app data or uninstall the app.</string>
+    <string name="terms_of_service_body_v300">Broomy AI provides on-device storage analysis, file management, video shrinking, photo review and storage alerts. Results are recommendations, not backups; review selections before deleting.\n\nAndroid still protects other apps’ private data. Broomy AI does not claim to boost RAM, cool the CPU or create fictional performance gains.\n\nMost cleaned files wait 7 days in Trash; files deleted permanently cannot be restored. A shrunk video replaces the original only after you approve it.\n\nThe app is supported by ads and sells nothing. Some extras open for a while after you choose to watch a video ad; the screen says what you get before the video starts. Rewards stay on this phone, have no cash value and cannot be transferred. Cleaning works without watching any video.</string>
 </resources>

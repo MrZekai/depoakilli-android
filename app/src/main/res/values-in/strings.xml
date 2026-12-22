@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">Smart Cleaner</string>
+    <string name="app_name">Broomy AI</string>
     <string name="tab_clean">Bersihkan</string>
     <string name="tab_tools">Alat</string>
     <string name="home_storage_percent">%1$d%%</string>
@@ -14,7 +14,7 @@
     <string name="cache_access_required">Akses cache tidak aktif</string>
     <string name="cache_grant_action">Izinkan pemindaian cache</string>
     <string name="cache_refresh">Segarkan</string>
-    <string name="cache_own_app">Tembolok Smart Cleaner</string>
+    <string name="cache_own_app">Tembolok Broomy AI</string>
     <string name="cache_own_app_subtitle">%1$s dapat dilepas secara langsung dan aman</string>
     <string name="scan_focus_smart">Hasil pembersihan cerdas</string>
     <string name="scan_focus_junk">Pembersih File Sampah</string>
@@ -57,11 +57,11 @@
     <string name="back">Kembali</string>
     <string name="cancel">Batalkan</string>
     <string name="whatsapp_access_title">Aktifkan akses penyimpanan untuk WhatsApp</string>
-    <string name="whatsapp_access_description">WhatsApp Cleaner membaca WhatsApp dan WhatsApp Business berbagi Media langsung di dalam Smart Cleaner setelah Android memberikan akses Semua file. Tidak ada pemilih folder yang digunakan.</string>
+    <string name="whatsapp_access_description">WhatsApp Cleaner membaca WhatsApp dan WhatsApp Business berbagi Media langsung di dalam Broomy AI setelah Android memberikan akses Semua file. Tidak ada pemilih folder yang digunakan.</string>
     <string name="whatsapp_choose_folder">Aktifkan akses penyimpanan penuh</string>
-    <string name="whatsapp_access_once">Android menunjukkan pengaturan akses Semua file khusus hanya ketika izin diperlukan. Setelah itu, pemindaian WhatsApp tetap berada di dalam Smart Cleaner.</string>
+    <string name="whatsapp_access_once">Android menunjukkan pengaturan akses Semua file khusus hanya ketika izin diperlukan. Setelah itu, pemindaian WhatsApp tetap berada di dalam Broomy AI.</string>
     <string name="whatsapp_ready_title">WhatsApp Media sudah siap</string>
-    <string name="whatsapp_ready_description">Pindai WhatsApp dan WhatsApp Business Media bersama langsung di dalam Smart Cleaner dan tinjau setiap kategori sebelum dihapus.</string>
+    <string name="whatsapp_ready_description">Pindai WhatsApp dan WhatsApp Business Media bersama langsung di dalam Broomy AI dan tinjau setiap kategori sebelum dihapus.</string>
     <string name="whatsapp_scan_action">Pindai file WhatsApp</string>
     <string name="whatsapp_scanning_title">Menganalisis Media WhatsApp</string>
     <string name="whatsapp_scanning_description">Membaca WhatsApp Media bersama secara langsung, mengklasifikasikan file dan menyiapkan pratinjau…</string>
@@ -90,26 +90,26 @@
     <string name="settings_title">Pengaturan</string>
     <string name="rate_us">Nilai kami</string>
     <string name="send_feedback">Kirim masukan</string>
-    <string name="share_app">Bagikan Smart Cleaner</string>
+    <string name="share_app">Bagikan Broomy AI</string>
     <string name="privacy_policy">Kebijakan Privasi</string>
     <string name="terms_of_service">Ketentuan Layanan</string>
     <string name="about_app">Tentang</string>
-    <string name="legal_contact">Pengembang: MrZekai\nKontak privasi dan dukungan: %1$s</string>
-    <string name="feedback_subject">Umpan balik Smart Cleaner</string>
+    <string name="legal_contact">Pengembang: Bahadır Bangı\nKontak privasi dan dukungan: %1$s</string>
+    <string name="feedback_subject">Umpan balik Broomy AI</string>
     <string name="feedback_template">Perangkat: %1$s %2$s\nAndroid: %3$s\n\nUmpan Balik: \n</string>
-    <string name="share_app_message">Smart Cleaner menganalisis penyimpanan dengan aman di perangkatmu: %1$s</string>
-    <string name="about_app_body_v050">Smart Cleaner %1$s\n\nSmart Cleaner adalah aplikasi manajemen penyimpanan dan pemeliharaan. Ini memindai penyimpanan bersama di perangkat untuk mencari sampah, duplikat persis, file besar, unduhan lama, penginstal APK, item ulasan media, dan media WhatsApp. App Cache Manager menggunakan aliran pembersihan cache sistem resmi Android; Android mungkin memerlukan konfirmasi sistem.\n\nPaket: com.mrzekai.depoakilli</string>
-    <string name="all_files_access_clean_screen">Smart Cleaner membutuhkan akses Semua file Android untuk memindai penyimpanan bersama secara menyeluruh tanpa membuatmu memilih folder satu per satu.</string>
+    <string name="share_app_message">Broomy AI menganalisis penyimpanan dengan aman di perangkatmu: %1$s</string>
+    <string name="about_app_body_v050">Broomy AI %1$s\n\nBroomy AI adalah aplikasi manajemen penyimpanan dan pemeliharaan. Ini memindai penyimpanan bersama di perangkat untuk mencari sampah, duplikat persis, file besar, unduhan lama, penginstal APK, item ulasan media, dan media WhatsApp. App Cache Manager menggunakan aliran pembersihan cache sistem resmi Android; Android mungkin memerlukan konfirmasi sistem.\n\nPaket: com.bangiapps.aicleaner</string>
+    <string name="all_files_access_clean_screen">Broomy AI membutuhkan akses Semua file Android untuk memindai penyimpanan bersama secara menyeluruh tanpa membuatmu memilih folder satu per satu.</string>
     <string name="all_files_access_description">Diperlukan untuk manajemen file inti dan mesin pemeliharaan: sampah, duplikat, file besar, unduhan, media bersama APK dan WhatsApp.</string>
     <string name="all_files_access_title">Akses manajemen penyimpanan penuh</string>
     <string name="app_manager_subtitle">Tinjau aplikasi yang dapat diluncurkan, ukuran penyimpanan, cache, dan opsi pencopotan pemasangan Android</string>
     <string name="app_manager_title">Manajer Aplikasi</string>
-    <string name="app_manager_usage_description">Akses Penggunaan memungkinkan Smart Cleaner menampilkan total penyimpanan aplikasi dan informasi yang terakhir digunakan. Konten aplikasi pribadi tidak dibaca.</string>
+    <string name="app_manager_usage_description">Akses Penggunaan memungkinkan Broomy AI menampilkan total penyimpanan aplikasi dan informasi yang terakhir digunakan. Konten aplikasi pribadi tidak dibaca.</string>
     <string name="app_manager_usage_title">Aktifkan statistik penggunaan aplikasi</string>
     <plurals name="apps_found">
         <item quantity="other">Aplikasi %1$d ditemukan</item>
     </plurals>
-    <string name="cache_access_explanation_v050">Akses Penggunaan memungkinkan Smart Cleaner mengukur cache di seluruh aplikasi yang dapat diluncurkan dan melaporkan total cache perangkat tanpa membaca konten aplikasi pribadi.</string>
+    <string name="cache_access_explanation_v050">Akses Penggunaan memungkinkan Broomy AI mengukur cache di seluruh aplikasi yang dapat diluncurkan dan melaporkan total cache perangkat tanpa membaca konten aplikasi pribadi.</string>
     <string name="category_junk">File sampah</string>
     <string name="category_junk_description">Artefak unduhan temporer, thumbnail, dan tidak lengkap yang lama</string>
     <string name="category_large_files">File besar</string>
@@ -117,7 +117,7 @@
     <string name="duplicates_tool_subtitle_v050">Temukan duplikat persis yang diverifikasi berdasarkan konten; satu yang asli selalu disimpan</string>
     <string name="large_files_tool_subtitle_v050">Temukan file lebih dari 100 MB — video, arsip, APK, audio, dokumen, dan lainnya</string>
     <string name="message_all_files_granted">Akses manajemen penyimpanan penuh sudah siap.</string>
-    <string name="message_all_files_required">Aktifkan akses Semua file sehingga Smart Cleaner dapat melakukan pemindaian penyimpanan perangkat secara penuh.</string>
+    <string name="message_all_files_required">Aktifkan akses Semua file sehingga Broomy AI dapat melakukan pemindaian penyimpanan perangkat secara penuh.</string>
     <string name="message_all_files_required_for_cache">Pembersihan cache mendalam memerlukan Android Semua file diakses terlebih dahulu.</string>
     <string name="message_cache_system_unavailable">Pembersihan cache tidak dapat dikonfirmasi. Pilih aplikasi di bawah dan buka pengaturan Android untuk menghapus cache-nya.</string>
     <string name="message_whatsapp_not_found">Tidak ditemukan folder Media WhatsApp atau WhatsApp Business yang didukung di penyimpanan bersama.</string>
@@ -130,7 +130,7 @@
     <plurals name="reason_thumbnail_cache">
         <item quantity="other">Bukan foto asli: cache pratinjau • Usia dalam hari: %1$d</item>
     </plurals>
-    <string name="safe_ai_cleaning_description_v050">Smart Cleaner menganalisis penyimpanan bersama yang dapat diakses di perangkat, menerapkan aturan pembersihan konservatif, memverifikasi duplikat yang tepat berdasarkan konten, dan membiarkan file buatan pengguna tidak dipilih kecuali penghapusan jelas aman.</string>
+    <string name="safe_ai_cleaning_description_v050">Broomy AI menganalisis penyimpanan bersama yang dapat diakses di perangkat, menerapkan aturan pembersihan konservatif, memverifikasi duplikat yang tepat berdasarkan konten, dan membiarkan file buatan pengguna tidak dipilih kecuali penghapusan jelas aman.</string>
     <string name="scan_focus_downloads">Unduhan</string>
     <string name="scan_focus_media">Pembersih Media</string>
     <string name="scan_limit_note_v050">Batas keamanan 200.000 file yang diindeks telah tercapai. Hasilnya nyata tetapi perangkat berisi lebih banyak file daripada yang diindeks oleh pass ini.</string>
@@ -146,9 +146,9 @@
     <string name="uninstall">Copot pemasangan</string>
     <string name="whatsapp_category_statuses">Status</string>
     <string name="whatsapp_category_statuses_description">Media status WhatsApp sementara disimpan di penyimpanan bersama</string>
-    <string name="whatsapp_cleaner_subtitle_v050">Pindai WhatsApp dan WhatsApp Business Media bersama langsung di dalam Smart Cleaner</string>
+    <string name="whatsapp_cleaner_subtitle_v050">Pindai WhatsApp dan WhatsApp Business Media bersama langsung di dalam Broomy AI</string>
     <string name="security_center_title">Izin &amp; privasi</string>
-    <string name="security_center_subtitle">Kelola akses Android dan lihat kegunaan Smart Cleaner.</string>
+    <string name="security_center_subtitle">Kelola akses Android dan lihat kegunaan Broomy AI.</string>
     <string name="security_storage_access">Akses penyimpanan</string>
     <string name="security_usage_access">Akses Penggunaan</string>
     <string name="security_storage_access_desc">Digunakan untuk pemindaian penyimpanan bersama, pembersihan file, pengunduhan, media APK dan WhatsApp.</string>
@@ -271,7 +271,7 @@
     <string name="cleanup_result_zero">Tidak ada ruang tambahan yang direklamasi.</string>
     <string name="cleanup_result_storage_snapshot">Cuplikan ruang bebas: %1$s → %2$s</string>
     <string name="disclosure_usage_title">Mengapa Akses Penggunaan?</string>
-    <string name="disclosure_usage_body">Akses Penggunaan bersifat opsional. Dengan izin ini Smart Cleaner dapat membaca total penyimpanan/cache aplikasi yang dilaporkan Android dan waktu terakhir digunakan, sehingga kamu bisa meninjau aplikasi besar atau yang tidak dipakai. Konten pribadi di dalam aplikasi tersebut tidak dibaca dan data yang dilindungi tidak dihapus diam-diam.</string>
+    <string name="disclosure_usage_body">Akses Penggunaan bersifat opsional. Dengan izin ini Broomy AI dapat membaca total penyimpanan/cache aplikasi yang dilaporkan Android dan waktu terakhir digunakan, sehingga kamu bisa meninjau aplikasi besar atau yang tidak dipakai. Konten pribadi di dalam aplikasi tersebut tidak dibaca dan data yang dilindungi tidak dihapus diam-diam.</string>
     <string name="cache_modern_total_label">Total cache aplikasi</string>
     <plurals name="cache_modern_measured_apps">
         <item quantity="other">Aplikasi %1$d diukur</item>
@@ -292,7 +292,7 @@
     <string name="cache_modern_individual_warning">Hapus cache berbeda dengan Hapus penyimpanan / Hapus data. Jangan hapus data aplikasi kecuali kamu memang ingin menyetel ulang aplikasi tersebut.</string>
     <string name="cache_modern_open_android">Buka pengaturan aplikasi Android</string>
     <string name="cache_modern_clean_now">Bersihkan sekarang</string>
-    <string name="cache_modern_safety_note">Smart Cleaner mengukur cache yang dilaporkan oleh Android. Itu tidak secara diam-diam menghapus file pribadi aplikasi lain; pembersihan individu selesai dari layar aplikasi resmi Android.</string>
+    <string name="cache_modern_safety_note">Broomy AI mengukur cache yang dilaporkan oleh Android. Itu tidak secara diam-diam menghapus file pribadi aplikasi lain; pembersihan individu selesai dari layar aplikasi resmi Android.</string>
     <string name="cleanup_result_system_cache_title">Pembersihan cache Android selesai</string>
     <string name="cleanup_result_system_cache_unmeasured">Android menyelesaikan pembersihan cache. Pengurangan byte yang andal tidak tersedia pada perangkat ini.</string>
     <string name="cleanup_result_app_cache_title">Cache %1$s dibersihkan</string>
@@ -304,7 +304,7 @@
     <string name="permissions_privacy_policy_subtitle">Lihat cara file, izin, dan pemrosesan di perangkat ditangani.</string>
     <string name="storage_change_title">Perubahan penyimpanan</string>
     <string name="storage_change_hero_label">APA YANG BERUBAH?</string>
-    <string name="storage_change_hero_no_baseline">Buat pengukuran pertama di sini. Smart Cleaner menyimpan snapshot penyimpanan nyata; tidak ada riwayat yang dikarang.</string>
+    <string name="storage_change_hero_no_baseline">Buat pengukuran pertama di sini. Broomy AI menyimpan snapshot penyimpanan nyata; tidak ada riwayat yang dikarang.</string>
     <string name="storage_change_hero_baseline">Baseline pertama sudah siap. Analisis selanjutnya akan menunjukkan perbedaannya.</string>
     <string name="storage_change_hero_more_used">%1$s lebih banyak penyimpanan perangkat yang digunakan</string>
     <string name="storage_change_hero_less_used">%1$s lebih sedikit penyimpanan perangkat yang digunakan</string>
@@ -316,7 +316,7 @@
     <string name="storage_change_difference">Perbedaan</string>
     <string name="storage_change_types_title">Perubahan file bersama</string>
     <string name="storage_change_types_empty">Tidak ada perubahan jenis file yang terdeteksi</string>
-    <string name="storage_change_types_empty_subtitle">Kedua analisis tersebut melaporkan total yang sama untuk jenis file bersama yang dapat dipindai oleh Smart Cleaner.</string>
+    <string name="storage_change_types_empty_subtitle">Kedua analisis tersebut melaporkan total yang sama untuk jenis file bersama yang dapat dipindai oleh Broomy AI.</string>
     <string name="storage_change_apps_title">Perubahan cache aplikasi</string>
     <string name="storage_change_current_amount">Jumlah saat ini: %1$s</string>
     <string name="storage_change_app_cache_current">Cache saat ini: %1$s</string>
@@ -444,7 +444,7 @@
     <string name="access_not_granted">Akses tidak diberikan. Kamu bisa mengizinkannya di Pengaturan.</string>
     <string name="open_settings">Buka setelan</string>
     <plurals name="trash_folder_missing_body">
-        <item quantity="other">Perangkat ini tidak mengizinkan Smart Cleaner membuat folder Sampah, jadi %1$d file tidak dapat disimpan untuk diurungkan. Hapus permanen? Tindakan ini tidak dapat diurungkan.</item>
+        <item quantity="other">Perangkat ini tidak mengizinkan Broomy AI membuat folder Sampah, jadi %1$d file tidak dapat disimpan untuk diurungkan. Hapus permanen? Tindakan ini tidak dapat diurungkan.</item>
     </plurals>
     <string name="plan_group_whatsapp_old_video">Video WhatsApp lama</string>
     <string name="plan_group_whatsapp_old_image">Foto WhatsApp lama</string>
@@ -610,107 +610,16 @@
     <plurals name="verify_selected_exact">
         <item quantity="other">%1$d salinan persis dipilih</item>
     </plurals>
-    <string name="pro_title">Smart Cleaner Pro</string>
-    <string name="pro_loading">Memuat paket…</string>
-    <string name="pro_coming_soon_title">Segera hadir</string>
-    <string name="pro_coming_soon_body">Paket Pro belum tersedia. Semua di aplikasi tetap berfungsi seperti sebelumnya.</string>
-    <string name="pro_active_title">Pro aktif</string>
-    <string name="pro_pending">Pembelianmu menunggu pembayaran. Pro aktif setelah Google Play menyelesaikannya.</string>
-    <string name="pro_plan_yearly">%s / tahun</string>
-    <string name="pro_plan_week">%s / 1 minggu</string>
-    <string name="pro_plan_week_detail">Prabayar. Berakhir sendiri, tidak diperpanjang.</string>
-    <string name="pro_plan_lifetime">%s sekali bayar</string>
-    <string name="pro_plan_lifetime_detail">Satu kali bayar. Tanpa perpanjangan.</string>
-    <string name="pro_buy_yearly">Mulai %s per tahun</string>
-    <string name="pro_buy_week">1 minggu %s · tidak diperpanjang</string>
-    <string name="pro_buy_lifetime">Bayar %s sekali</string>
-    <string name="pro_restore">Pulihkan pembelian</string>
-    <string name="pro_manage">Kelola langganan</string>
-    <string name="pro_message_activated">Pro aktif. Terima kasih!</string>
-    <string name="pro_message_pending">Pembelian tertunda. Pro aktif setelah pembayaran selesai.</string>
-    <string name="pro_message_restored">Pembelian dipulihkan. Pro aktif.</string>
-    <string name="pro_message_nothing_to_restore">Tidak ada pembelian Pro di akun Google ini.</string>
-    <string name="pro_message_failed">Pembelian tidak dapat diselesaikan. Coba lagi.</string>
-    <string name="pro_message_unavailable">Penagihan Google Play sedang tidak tersedia.</string>
-    <plurals name="pro_buy_trial">
-        <item quantity="other">Coba %1$d hari, lalu %2$s/tahun</item>
-    </plurals>
-    <string name="pro_message_restore_failed">Pembelian tidak dapat diperiksa. Coba lagi.</string>
-    <string name="pro_badge">PRO</string>
     <string name="home_plan_sub_ready">bisa kukosongkan. %s pertama siap:</string>
-    <string name="pro_card_title">%s lagi dengan Pro</string>
-    <string name="pro_card_title_about">Sekitar %s lagi dengan Pro</string>
-    <string name="pro_value_about">sekitar %s</string>
-    <string name="pro_card_see">Lihat Pro</string>
-    <string name="pro_fill_now">SEKARANG</string>
-    <string name="pro_fill_with_pro">DENGAN PRO</string>
-    <string name="pro_fill_full">%s penuh</string>
-    <string name="pro_fill_note">Diukur di ponsel ini.</string>
-    <string name="pro_fill_note_estimate">Diukur di ponsel ini. Hemat video bersifat perkiraan.</string>
-    <string name="paywall_close">Tutup</string>
-    <string name="paywall_title">Kosongkan %s lagi</string>
-    <string name="paywall_title_one_tap">Kosongkan %s sekali ketuk</string>
-    <string name="paywall_title_unknown">Kosongkan ruang lebih cepat</string>
-    <string name="paywall_sub">Diukur di ponsel ini. Fotomu tidak pernah keluar darinya.</string>
-    <string name="paywall_chip_undo">Bisa diurungkan 7 hari</string>
-    <string name="paywall_chip_on_phone">Tetap di ponsel</string>
-    <string name="paywall_chip_cancel">Batalkan kapan saja</string>
-    <string name="paywall_plan_yearly">TAHUNAN</string>
-    <string name="paywall_plan_week">PASS 1 MINGGU</string>
-    <string name="paywall_plan_lifetime">SEUMUR HIDUP</string>
-    <string name="pro_plan_yearly_renews">%s per tahun. Diperpanjang otomatis.</string>
-    <string name="paywall_weekly_equivalent">sekitar %s per minggu</string>
-    <string name="paywall_first_charge">Tidak ada biaya hari ini. Pembayaran pertama %s.</string>
-    <string name="paywall_legal">Batalkan kapan saja di Google Play &gt; Langganan. Pembersihan dasar berfungsi tanpa langganan.</string>
-    <string name="honest_title">Kamu belum butuh Pro sekarang.</string>
-    <string name="honest_body">Pro hanya akan mengosongkan %s lagi di ponsel ini. Aku tidak akan membuang uangmu.</string>
-    <string name="honest_body_zero">Saat ini Pro tidak akan mengosongkan ruang tambahan di ponsel ini; pembersihan besar pertamamu dari kami. Aku tidak akan membuang uangmu.</string>
-    <string name="honest_ok">Oke</string>
-    <string name="honest_see_plans">Tetap lihat paket</string>
     <string name="limit_header">HARI INI %1$d / %2$d KEPUTUSAN</string>
     <string name="limit_title">Cukup untuk hari ini. Kamu menandai %s.</string>
     <string name="limit_title_none">Cukup untuk hari ini.</string>
     <string name="limit_clear">Bersihkan %s</string>
-    <string name="limit_pro">Lanjut tanpa batas</string>
     <string name="limit_tomorrow">Lanjut besok</string>
-    <string name="pro_owned_yearly">Paket tahunan</string>
-    <string name="pro_owned_week">Pass 1 minggu</string>
-    <string name="pro_owned_lifetime">Seumur hidup</string>
-    <string name="pro_owned_not_renewing">Langganan · tidak diperpanjang</string>
-    <string name="pro_month_label">BULAN INI DENGAN PRO</string>
-    <string name="pro_month_cleared">Mengosongkan %s</string>
-    <string name="pro_month_none">Bulan ini kamu belum mengosongkan apa pun dengan Pro.</string>
-    <string name="pro_add_time">Tambah seminggu · %s</string>
-    <string name="pro_on_cancel_note">Kamu bisa membatalkan kapan saja di Google Play &gt; Langganan. Pro tetap aktif hingga akhir periode.</string>
     <string name="plan_tier_now_title">Siap dibersihkan</string>
     <string name="plan_tier_now_body">Sisa aplikasi, APK lama, salinan persis.</string>
     <string name="plan_tier_now_action">Bersihkan</string>
-    <string name="plan_tier_pick_title">Pilihanku</string>
-    <string name="plan_tier_pick_locked">Pembersihan besar pertamamu dari kami. Pembersihan sekali ketuk ada di Pro; memilih file sendiri selalu bisa.</string>
-    <string name="plan_tier_pick_by_hand">Pilih satu per satu</string>
-    <string name="plan_tier_pick_one_tap">Bersihkan sekali ketuk</string>
     <string name="plan_ask_one_by_one">Tampilkan satu per satu</string>
-    <plurals name="pro_gain_pick">
-        <item quantity="other">%d file pilihanku, sekali ketuk</item>
-    </plurals>
-    <plurals name="pro_gain_video">
-        <item quantity="other">%d video besar diperkecil</item>
-    </plurals>
-    <plurals name="pro_card_try">
-        <item quantity="other">Coba Pro %d hari</item>
-    </plurals>
-    <plurals name="paywall_photos">
-        <item quantity="other">Ruang untuk sekitar %,d foto.</item>
-    </plurals>
-    <plurals name="pro_plan_yearly_trial_renews">
-        <item quantity="other">Uji coba %1$d hari, lalu %2$s per tahun. Diperpanjang otomatis.</item>
-    </plurals>
-    <plurals name="limit_body">
-        <item quantity="other">Tanpa Pro kamu memutuskan %d file per hari. Hitungan mulai lagi besok; pembersihan manual di Alat selalu bisa.</item>
-    </plurals>
-    <plurals name="plan_ask_daily">
-        <item quantity="other">%d keputusan hari ini; tanpa batas dengan Pro</item>
-    </plurals>
     <string name="watch_channel_storage">Peringatan penyimpanan penuh</string>
     <string name="watch_channel_weekly">Ringkasan mingguan</string>
     <string name="watch_channel_growth">Pertumbuhan cepat</string>
@@ -750,7 +659,6 @@
     <string name="watch_week_added">Bertambah %s</string>
     <string name="watch_week_freed">Ruang yang lega minggu ini: %s</string>
     <string name="watch_week_pending">Akan kutampilkan setelah minggu pertama lewat.</string>
-    <string name="watch_breakdown_pro">Lihat apa yang menumpuk</string>
     <string name="watch_toggle_threshold">Beri tahu sebelum penuh</string>
     <string name="watch_toggle_threshold_sub">Saat %1$s dan %2$s penuh.</string>
     <string name="watch_toggle_weekly">Ringkasan mingguan</string>
@@ -775,9 +683,6 @@
     </plurals>
     <plurals name="watch_week_days">
         <item quantity="other">dalam %1$d hari terakhir</item>
-    </plurals>
-    <plurals name="watch_pro_sent">
-        <item quantity="other">Penjaga memberi tahu %1$d kali bulan ini</item>
     </plurals>
 
     <!-- Faz 3A-2 Video shrinking -->
@@ -871,8 +776,6 @@
     <string name="similar_model_missing">Model foto tak bisa jalan di ponsel ini; tak ada yang dikelompokkan.</string>
     <string name="similar_open_first">Buka grup pertama</string>
     <string name="similar_approve_all">Setujui semua grup</string>
-    <string name="similar_free_note">%1$d grup pertama terbuka untuk semua. Tak ada yang dipindah tanpa persetujuanmu.</string>
-    <string name="similar_sub_pro">mulai grup ke-%1$d: Pro</string>
     <string name="similar_sub_alike">mirip</string>
     <string name="similar_within_seconds">diambil dalam %1$d dtk</string>
     <string name="similar_within_minutes">diambil dalam %1$d mnt</string>
@@ -912,9 +815,6 @@
     </plurals>
     <plurals name="similar_approve_all_locked">
         <item quantity="other">Buka dulu %d grup satu per satu</item>
-    </plurals>
-    <plurals name="pro_gain_similar">
-        <item quantity="other">%d foto mirip pergi</item>
     </plurals>
     <plurals name="watch_notif_similar_title">
         <item quantity="other">%d foto mirip baru</item>
@@ -984,8 +884,6 @@
     <string name="plan_reason_your_call">Kamu putuskan tiap satu.</string>
     <string name="plan_next">Langkah berikutnya: %1$s</string>
     <string name="plan_reached">Target tercapai.</string>
-    <string name="plan_free_footer">Rencana terbuka untuk semua. Tanpa langkah PRO paling banyak %1$s.</string>
-    <string name="plan_free_enough">Targetmu tercapai tanpa PRO juga.</string>
     <string name="plan_change">Ubah target</string>
     <string name="filters_tools">Filter siap pakai</string>
     <string name="filters_tools_sub">Jenis, sumber, tanggal, ukuran</string>
@@ -1028,16 +926,6 @@
         <item quantity="other">Tampilkan %d file</item>
     </plurals>
 
-    <!-- Sales optimization -->
-    <string name="paywall_other_option">Opsi lain: sekali bayar</string>
-    <string name="offer_label">SEKALI SAJA</string>
-    <string name="offer_title">Tahun pertama %1$s. Lalu %2$s per tahun.</string>
-    <string name="offer_accept">Ambil Pro · %1$s</string>
-    <string name="offer_decline">Tidak, terima kasih</string>
-    <string name="trial_channel">Akun</string>
-    <string name="trial_reminder_title">Masa uji cobamu berakhir besok</string>
-    <string name="trial_reminder_body">Jika tak ingin lanjut, batalkan di Google Play > Langganan.</string>
-    <string name="pro_total_cleared">Sejauh ini: %1$s</string>
     <!-- Faz 3C -->
     <string name="plan_nothing_yet">Belum ada yang bisa dibersihkan. Pindai ponselmu dulu.</string>
 
@@ -1047,20 +935,45 @@
     <!-- Faz 3A-1 -->
     <string name="watch_kind_decreased">berkurang %s</string>
 
-    <!-- Faz 4 -->
-    <string name="paywall_benefit_pick">Pilihanku dibersihkan sekali ketuk</string>
-    <string name="paywall_benefit_decisions">Tanpa batas harian untuk keputusan foto</string>
-    <string name="paywall_benefit_watch">Semua peringatan Penjaga: WhatsApp, video baru, ringkasan mingguan</string>
-    <string name="paywall_benefit_plan">Semua langkah rencana pribadimu</string>
 
-    <!-- Faz 4: in-app legal texts 2.0 -->
-    <string name="privacy_policy_body_v200">Smart Cleaner tidak memiliki izin internet dan tidak mengirim data apa pun keluar dari ponsel ini. Tidak menampilkan iklan dan tidak berisi analitik atau laporan error.\n\nPemindaian, pengecilan video, dan analisis foto berlangsung di ponsel ini. Foto mirip, jepretan buram atau gelap, mata terpejam, dan jenis foto ditemukan dengan model di perangkat. Tidak ada pengenalan wajah dan tidak ada data wajah yang disimpan. Foto tidak pernah keluar dari ponsel.\n\nAkses semua file dipakai untuk mengelola penyimpanan: file sampah, duplikat, file besar, unduhan, APK, media WhatsApp, dan pengecilan video. Akses penggunaan bersifat opsional dan hanya membaca statistik penyimpanan dan cache aplikasi.\n\nPenjaga memeriksa ukuran penyimpanan di latar belakang sekitar sekali sehari dan hanya memberi tahu jika kamu menyalakannya. Rencana pribadi menghitung pilihan simpan dan hapusmu hanya di ponsel ini; kamu bisa meresetnya di Yang kupelajari.\n\nPembelian diproses oleh Google Play; aplikasi tidak pernah menerima data pembayaran. Langganan diperpanjang sampai kamu membatalkannya di Google Play > Langganan. Uji coba ditagih saat berakhir kecuali dibatalkan sebelumnya.\n\nSebagian besar file yang dibersihkan menunggu 7 hari di Sampah aplikasi; file yang dihapus permanen tidak bisa dipulihkan. Pengaturan dan riwayat tetap di penyimpanan lokal aplikasi sampai kamu menghapus data aplikasi atau mencopot pemasangannya.</string>
-    <string name="terms_of_service_body_v200">Smart Cleaner menyediakan analisis penyimpanan di perangkat, pengelolaan file, pengecilan video, peninjauan foto, dan peringatan penyimpanan. Hasilnya adalah saran, bukan cadangan; periksa pilihanmu sebelum menghapus.\n\nAndroid tetap melindungi data pribadi aplikasi lain. Smart Cleaner tidak mengklaim mempercepat RAM, mendinginkan CPU, atau menciptakan peningkatan performa palsu.\n\nSebagian besar file yang dibersihkan menunggu 7 hari di Sampah; file yang dihapus permanen tidak bisa dipulihkan. Video yang dikecilkan menggantikan aslinya hanya setelah kamu menyetujuinya.\n\nPro dijual melalui Google Play. Langganan diperpanjang otomatis sampai kamu membatalkannya di Google Play > Langganan; pass mingguan dan pembelian sekali bayar tidak diperpanjang. Pengembalian dana mengikuti kebijakan Google Play. Pembersihan dasar tetap berfungsi tanpa Pro.</string>
 
-    <!-- pro_pending -->
-    <string name="pro_unverified">Aku tidak bisa memverifikasi Pro. Buka Google Play lalu coba lagi.</string>
 
     <!-- similar_eyes_open -->
     <string name="similar_tap_to_keep">Ketuk foto lain untuk menyimpannya.</string>
     <string name="photo_changed_rescan">Foto ini sudah berubah. Pindai lagi.</string>
+
+    <!-- Ads, rewarded videos and legal texts -->
+    <string name="ad_label">Iklan</string>
+    <string name="ad_privacy_preferences">Pilihan privasi iklan</string>
+    <plurals name="ad_free_left">
+        <item quantity="other">Tanpa iklan selama %1$d menit lagi</item>
+    </plurals>
+    <string name="reward_badge">Terbuka dengan video pendek</string>
+    <string name="reward_watch">Tonton video</string>
+    <string name="reward_loading">Memuat video…</string>
+    <string name="reward_continue">Lanjutkan</string>
+    <string name="reward_note">Video ini adalah iklan. Kamu mendapatkannya saat video selesai.</string>
+    <string name="reward_no_video_grace">Saat ini tidak ada video untuk ditampilkan, jadi kali ini aku buka tanpa video.</string>
+    <string name="reward_no_video">Saat ini tidak ada video untuk ditampilkan. Coba lagi nanti.</string>
+    <string name="reward_decisions_title">%1$d keputusan lagi hari ini</string>
+    <string name="reward_decisions_body">Tonton satu video pendek dan lanjutkan. Membersihkan di Alat dan “Saranku” tidak pernah butuh video.</string>
+    <string name="reward_shrink_title">Perkecil semua video pilihanmu</string>
+    <string name="reward_shrink_body">Satu video pendek memulai satu putaran. File asli tetap ada sampai kamu menyetujui tiap salinan kecil.</string>
+    <string name="reward_similar_title">Semua grup mirip selama 24 jam</string>
+    <string name="reward_similar_body">Satu video pendek membuka semua grup, juga “Setujui semua grup”. Tidak ada yang dipindahkan sebelum kamu setuju.</string>
+    <string name="reward_alerts_title">Semua peringatan penyimpanan selama %1$d hari</string>
+    <string name="reward_alerts_body">Satu video pendek menyalakan ringkasan mingguan dan peringatan untuk WhatsApp, video besar baru, dan foto mirip.</string>
+    <string name="reward_ad_free_title">Tanpa iklan selama %1$d menit</string>
+    <string name="reward_ad_free_body">Tonton satu video pendek. Setelah itu banner dan iklan layar penuh tidak muncul.</string>
+    <string name="limit_note">Hitungan dimulai lagi besok. Membersihkan secara manual di Alat selalu bisa.</string>
+    <string name="limit_more">%1$d lagi dengan video</string>
+    <plurals name="plan_ask_today">
+        <item quantity="other">%d keputusan hari ini</item>
+    </plurals>
+    <string name="watch_breakdown_more">Lihat apa yang menumpuk</string>
+    <string name="watch_extras_until">Peringatan tambahan aktif sampai %1$s</string>
+    <string name="similar_today_note">%1$d grup per hari, semuanya dengan video pendek. Tidak ada yang dipindahkan sebelum kamu setuju.</string>
+    <string name="similar_sub_video">terbuka dengan video pendek</string>
+    <string name="privacy_policy_body_v300">Broomy AI bekerja di ponsel ini. Foto, video, file, dan nama filemu tidak pernah keluar dari ponsel, dan tidak ada akun.\n\nPemindaian, pengecilan video, dan analisis foto berlangsung di ponsel ini. Foto mirip, jepretan buram atau gelap, mata terpejam, dan jenis foto ditemukan dengan model di perangkat. Tidak ada pengenalan wajah dan tidak ada data wajah yang disimpan.\n\nAplikasi ini didukung oleh iklan dari Google AdMob. Untuk menampilkan dan mengukur iklan serta mencegah penipuan, Google dapat mengumpulkan ID iklan, alamat IP dengan perkiraan lokasi, interaksimu dengan iklan, dan data diagnostik. Google tidak pernah menerima file atau hasil pemindaianmu. Jika diwajibkan hukum, persetujuanmu diminta lebih dulu, dan kamu bisa mengubah pilihanmu di Pengaturan > Pilihan privasi iklan. Komponen Google di perangkat juga dapat mengirim ke Google data penggunaan dan performa tentang dirinya sendiri, tidak pernah fotomu.\n\nAkses semua file dipakai untuk mengelola penyimpanan: file sampah, duplikat, file besar, unduhan, APK, media WhatsApp, dan pengecilan video. Akses penggunaan bersifat opsional dan hanya membaca statistik penyimpanan dan cache aplikasi.\n\nPenjaga memeriksa ukuran penyimpanan di latar belakang sekitar sekali sehari dan hanya memberi tahu jika kamu menyalakannya. Rencana pribadi menghitung pilihan simpan dan hapusmu hanya di ponsel ini; kamu bisa meresetnya di Yang kupelajari.\n\nSebagian besar file yang dibersihkan menunggu 7 hari di Sampah aplikasi; file yang dihapus permanen tidak bisa dipulihkan. Pengaturan dan riwayat tetap di penyimpanan lokal aplikasi sampai kamu menghapus data aplikasi atau mencopot pemasangannya.</string>
+    <string name="terms_of_service_body_v300">Broomy AI menyediakan analisis penyimpanan di perangkat, pengelolaan file, pengecilan video, peninjauan foto, dan peringatan penyimpanan. Hasilnya adalah saran, bukan cadangan; periksa pilihanmu sebelum menghapus.\n\nAndroid tetap melindungi data pribadi aplikasi lain. Broomy AI tidak mengklaim mempercepat RAM, mendinginkan CPU, atau menciptakan peningkatan performa palsu.\n\nSebagian besar file yang dibersihkan menunggu 7 hari di Sampah; file yang dihapus permanen tidak bisa dipulihkan. Video yang dikecilkan menggantikan aslinya hanya setelah kamu menyetujuinya.\n\nAplikasi ini didukung iklan dan tidak menjual apa pun. Beberapa fitur ekstra terbuka untuk sementara setelah kamu memilih menonton iklan video; layar menyebutkan apa yang kamu dapat sebelum video dimulai. Hadiah tetap di ponsel ini, tidak bernilai uang, dan tidak bisa dipindahtangankan. Pembersihan tetap berfungsi tanpa menonton video apa pun.</string>
 </resources>

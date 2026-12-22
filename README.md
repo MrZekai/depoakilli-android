@@ -1,4 +1,4 @@
-# Smart Cleaner / Akıllı Temizleyici
+# Broomy AI / Akıllı Temizleyici
 
 Android 11+ storage-management and file-maintenance app. Current version: **2.0.0** (Pro through Google Play Billing; no ads, no internet permission).
 
@@ -14,11 +14,11 @@ Android 11+ storage-management and file-maintenance app. Current version: **2.0.
 - Android's official device-cache cleanup action
 - App Manager with Android-confirmed uninstall
 
-User-created files remain review-first. Smart Cleaner does not claim silent private-cache deletion, protected third-party app termination, device-wide RAM boosting, CPU cooling, or fabricated performance gains.
+User-created files remain review-first. Broomy AI does not claim silent private-cache deletion, protected third-party app termination, device-wide RAM boosting, CPU cooling, or fabricated performance gains.
 
 ## Pro, privacy and diagnostics (2.0)
 
-- Smart Cleaner Pro through Google Play Billing (yearly subscription with a trial where offered, one-week pass, one-time purchase)
+- Broomy AI Pro through Google Play Billing (yearly subscription with a trial where offered, one-week pass, one-time purchase)
 - no ads, no analytics, no crash reporting; the INTERNET permission is removed and the build gate checks it
 - video shrinking, similar/blurry photos, photo types and the personal plan run on the device
 - local-only Android logging
@@ -45,10 +45,10 @@ root-cause analysis: `docs/BUILD_ENVIRONMENT_JDK17.md`.
 
 | Variant | Package | Billing | Signing | Purpose |
 |---|---|---|---|---|
-| `debug` | `com.mrzekai.depoakilli.debug` | Demo plans (debug only) | Stable repository QA key | Local development only |
-| `qa` | `com.mrzekai.depoakilli.qa` | Play test | Stable repository QA key | Installable smoke-test APK |
-| `closedTest` | `com.mrzekai.depoakilli` | Play (license testers) | Play upload key | Google Play closed testing |
-| `release` | `com.mrzekai.depoakilli` | Play | Play upload key | Production rollout |
+| `debug` | `com.bangiapps.aicleaner.debug` | Demo plans (debug only) | Stable repository QA key | Local development only |
+| `qa` | `com.bangiapps.aicleaner.qa` | Play test | Stable repository QA key | Installable smoke-test APK |
+| `closedTest` | `com.bangiapps.aicleaner` | Play (license testers) | Play upload key | Google Play closed testing |
+| `release` | `com.bangiapps.aicleaner` | Play | Play upload key | Production rollout |
 
 All release-like variants are non-debuggable and use R8 plus resource shrinking.
 

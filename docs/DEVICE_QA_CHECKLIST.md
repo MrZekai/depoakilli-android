@@ -5,10 +5,10 @@ Record device model, Android version, app version, available storage, WhatsApp/B
 ## 1. First-run access and recovery
 
 - Launch with All Files Access disabled. Home and Tools must explain why storage-management access is needed; Smart Scan must not fabricate results.
-- Grant All Files Access through Android's official settings screen, return to Smart Cleaner, and confirm the app resumes to its own UI without a folder picker.
+- Grant All Files Access through Android's official settings screen, return to Broomy AI, and confirm the app resumes to its own UI without a folder picker.
 - Revoke All Files Access while the app is backgrounded, return, and confirm scans are gated safely rather than crashing.
 - Grant and revoke Usage Access. Cache/App Manager sizes may become unavailable, but file cleaning must continue to work.
-- On Android 13+, open app-language settings from Smart Cleaner. On Android 11–12, the fallback must open device language settings instead of crashing.
+- On Android 13+, open app-language settings from Broomy AI. On Android 11–12, the fallback must open device language settings instead of crashing.
 
 ## 2. Smart Scan / Deep Cleaner
 
@@ -35,7 +35,7 @@ Record device model, Android version, app version, available storage, WhatsApp/B
 - Create same-size but different-content files; they must not be reported as exact duplicates.
 - Test very large files and confirm streaming hashing does not load the whole file into memory or freeze the UI.
 
-## 5. WhatsApp Cleaner — entirely in Smart Cleaner after access
+## 5. WhatsApp Cleaner — entirely in Broomy AI after access
 
 - With All Files Access granted, open WhatsApp Cleaner. It must NOT launch `OpenDocumentTree`, Android's folder picker or SAF directory navigation.
 - Test WhatsApp and WhatsApp Business under supported `Android/media` layouts.
@@ -49,10 +49,10 @@ Record device model, Android version, app version, available storage, WhatsApp/B
 ## 6. Deep App Cache
 
 - Grant Usage Access and compare measured app cache/storage sizes with Android Settings for several launcher apps. Small timing differences are acceptable; fabricated totals are not.
-- Trigger Deep App Cache cleanup. Android's official `ACTION_CLEAR_APP_CACHE` confirmation may appear; Smart Cleaner must not claim silent deletion of protected internal caches.
-- Cancel the system action and confirm Smart Cleaner does not report bytes as deleted.
+- Trigger Deep App Cache cleanup. Android's official `ACTION_CLEAR_APP_CACHE` confirmation may appear; Broomy AI must not claim silent deletion of protected internal caches.
+- Cancel the system action and confirm Broomy AI does not report bytes as deleted.
 - Complete the supported system action and refresh cache measurements.
-- Clear Smart Cleaner's own cache separately and verify it is explicitly labelled as this app's cache, never as the phone-wide cache cleaner.
+- Clear Broomy AI's own cache separately and verify it is explicitly labelled as this app's cache, never as the phone-wide cache cleaner.
 
 ## 7. Large Files / Media Cleaner / Storage Analyzer
 
@@ -66,7 +66,7 @@ Record device model, Android version, app version, available storage, WhatsApp/B
 
 - With Usage Access granted, verify visible launcher apps show package/name and available storage/cache/last-use data where Android permits it.
 - The implementation must not depend on `QUERY_ALL_PACKAGES`.
-- Trigger uninstall and verify Android's official uninstall confirmation handles the operation; cancellation must return safely to Smart Cleaner.
+- Trigger uninstall and verify Android's official uninstall confirmation handles the operation; cancellation must return safely to Broomy AI.
 
 ## 9. Memory and lifecycle safety
 
@@ -96,6 +96,6 @@ Record device model, Android version, app version, available storage, WhatsApp/B
 - `python scripts/validate-project.py` must pass.
 - `testDebugUnitTest`, `lintDebug`, `assembleQa`, QA signing, and QA binary verification must all pass in normal GitHub Actions.
 - The manual `Play Closed Test AAB + APK` workflow must pass `lintClosedTest`, `bundleClosedTest`, `assembleClosedTest`, signing comparison, and binary verification.
-- Install `SmartCleaner-ClosedTest-v44.apk` for the final direct-device check and verify `0.5.23-closedtest1` / versionCode `44` / package `com.mrzekai.depoakilli`.
-- Upload only `SmartCleaner-ClosedTest-v44.aab` to Play Console.
+- Install `BroomyAI-ClosedTest-v44.apk` for the final direct-device check and verify `0.5.23-closedtest1` / versionCode `44` / package `com.bangiapps.aicleaner`.
+- Upload only `BroomyAI-ClosedTest-v44.aab` to Play Console.
 - Do not promote to Production until the physical-device cases above are recorded on Android 11, 12, 13, 14, 15 and 16 where devices are available.

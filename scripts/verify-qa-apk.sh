@@ -27,7 +27,7 @@ REPORT="$OUT/summary.txt"
 
 "$AAPT" dump badging "$APK" > "$BADGING"
 "$AAPT" dump permissions "$APK" > "$PERMS"
-check_permission_allowlist "QA APK" "$PERMS" com.mrzekai.depoakilli.qa
+check_permission_allowlist "QA APK" "$PERMS" com.bangiapps.aicleaner.qa
 "$AAPT" dump xmltree "$APK" AndroidManifest.xml > "$MANIFEST"
 unzip -l "$APK" > "$ZIP_LIST"
 
@@ -41,7 +41,7 @@ unzip -l "$APK" \
   | sort -nr \
   | head -n 40 > "$LARGEST"
 
-grep -q "package: name='com.mrzekai.depoakilli.qa'" "$BADGING" \
+grep -q "package: name='com.bangiapps.aicleaner.qa'" "$BADGING" \
   || fail "QA package mismatch"
 if grep -q "application-debuggable" "$BADGING"; then
   fail "Slim QA APK must not be debuggable"
@@ -58,7 +58,7 @@ done
 # Faz 3A-2: a foreground service only for shrinking videos (user tap):
 # exactly FOREGROUND_SERVICE + _DATA_SYNC + _MEDIA_PROCESSING, our own service.
 # VIDEO_COMPRESSION_FGS off (task 2.4): no foreground service at all.
-fgs_on="$(grep -c 'const val VIDEO_COMPRESSION_FGS = true' "$(dirname "$0")/../app/src/main/java/com/mrzekai/depoakilli/video/VideoRunMode.kt" || true)"
+fgs_on="$(grep -c 'const val VIDEO_COMPRESSION_FGS = true' "$(dirname "$0")/../app/src/main/java/com/bangiapps/aicleaner/video/VideoRunMode.kt" || true)"
 fgs_expected="android.permission.FOREGROUND_SERVICE android.permission.FOREGROUND_SERVICE_DATA_SYNC android.permission.FOREGROUND_SERVICE_MEDIA_PROCESSING "
 [ "$fgs_on" = "1" ] || fgs_expected=""
 fgs_perms="$(grep -Eo 'android\.permission\.FOREGROUND_SERVICE[A-Z_]*' "$PERMS" | sort -u | tr '\n' ' ' || true)"
@@ -69,14 +69,10 @@ fi
 if grep -Fq "CctBackendFactory" "$MANIFEST"; then
   fail "the datatransport CCT backend is still registered (would try the network)"
 fi
-# Faz 3C: the app needs no internet (Play Billing talks to the Play Store app).
-if grep -Eq 'android\.permission\.INTERNET([^_A-Z]|$)' "$PERMS"; then
-  fail "QA APK still asks for the internet permission"
-fi
 if [ "$fgs_on" = "1" ]; then
-  grep -Fq "com.mrzekai.depoakilli.video.VideoCompressionService" "$MANIFEST" \
+  grep -Fq "com.bangiapps.aicleaner.video.VideoCompressionService" "$MANIFEST" \
     || fail "QA APK is missing the video shrinking service"
-elif grep -Fq "com.mrzekai.depoakilli.video.VideoCompressionService" "$MANIFEST"; then
+elif grep -Fq "com.bangiapps.aicleaner.video.VideoCompressionService" "$MANIFEST"; then
   fail "the video service is declared although VIDEO_COMPRESSION_FGS is off"
 fi
 
@@ -89,19 +85,18 @@ do
   fi
 done
 
-# 2.0: no ad SDK in the QA binary either.
-if grep -Fq 'ca-app-pub-' "$DEX_STRINGS"; then
-  fail "AdMob id found in QA binary"
+# QA builds show Google's sample ads only.
+if ! grep -Fq 'ca-app-pub-3940256099942544' "$MANIFEST"; then
+  fail "QA APK has no sample AdMob application id"
 fi
-for forbidden in 'Lcom/google/android/gms/ads/' 'Lcom/google/android/ump/'; do
-  if grep -Fq "$forbidden" "$DEX_STRINGS"; then
-    fail "ad SDK classes found in QA binary: $forbidden"
-  fi
-done
+if grep -Eo 'ca-app-pub-[0-9]{16}' "$DEX_STRINGS" | grep -Fvxq 'ca-app-pub-3940256099942544'; then
+  fail "a live AdMob id found in the QA binary"
+fi
+python3 "$(dirname "${BASH_SOURCE[0]}")/check_16kb.py" "$APK" | tee "$OUT/16kb.txt" || fail "native libraries are not ready for 16 KB pages"
 
 APK_BYTES="$(wc -c < "$APK" | tr -d ' ')"
 {
-  echo "Smart Cleaner slim QA APK audit: PASS"
+  echo "Broomy AI slim QA APK audit: PASS"
   echo "APK: $APK"
   echo "APK bytes: $APK_BYTES"
   echo
