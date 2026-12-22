@@ -6,6 +6,10 @@
          server; files, photos, names and scan results never leave the phone. -->
     <uses-permission android:name="android.permission.INTERNET" />
 
+    <!-- WorkManager puts the Trash purge and the Storage Watch job back after a
+         restart. Declared here because the merge with the ad SDK drops it. -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
     <!-- Faz 3A-2: shrinking videos runs in a foreground service the user starts
          with a tap; mediaProcessing on Android 15+, dataSync on Android 11–14. -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
