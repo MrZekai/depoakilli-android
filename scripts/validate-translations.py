@@ -70,19 +70,21 @@ for locale in ("en", "tr", "es", "pt-BR", "de", "fr", "it", "ru", "id", "ar"):
         counts.append(count)
         if count != int(stated) or count > {"Title": 30, "Short description": 80, "Full description": 4000}[name]:
             errors.append(f"listing-{locale}/{name}: invalid length/count {count}")
-        if name == "Title" and value != "Broomy AI: Storage Manager":
+        if re.search(r"\bfree\b|ücretsiz|bedava|gratis|gratuit|gratuito|kostenlos|umsonst|бесплатн|مجان", value, re.I):
+            errors.append(f"listing-{locale}/{name}: no 'free' in the store text")
+        if name == "Title" and value != "Broomy AI: Phone Cleaner":
             errors.append(f"listing-{locale}: title changed")
     print(f"listing-{locale}: title={counts[0]}, short={counts[1]}, full={counts[2]}")
 
-# Faz 4.3: the 2.0 release note, TR and EN: under 500 characters, no "free"
+# The release note, TR and EN: under 500 characters, no "free"
 # and no price.
 for locale in ("en-US", "tr-TR"):
-    note = (ROOT / f"store-assets/whatsnew-2.0-{locale}.txt").read_text(encoding="utf-8").strip()
+    note = (ROOT / f"store-assets/whatsnew-{locale}.txt").read_text(encoding="utf-8").strip()
     if len(note) >= 500:
-        errors.append(f"whatsnew-2.0-{locale}: {len(note)} characters (limit 500)")
+        errors.append(f"whatsnew-{locale}: {len(note)} characters (limit 500)")
     if re.search(r"\bfree\b|ücretsiz|bedava|gratis|[$€£₺]|\bprice\b|fiyat", note, re.I):
-        errors.append(f"whatsnew-2.0-{locale}: no 'free' and no price")
-    print(f"whatsnew-2.0-{locale}: {len(note)} characters")
+        errors.append(f"whatsnew-{locale}: no 'free' and no price")
+    print(f"whatsnew-{locale}: {len(note)} characters")
 
 if errors:
     raise SystemExit("\n".join(errors))

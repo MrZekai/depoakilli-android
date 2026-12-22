@@ -251,7 +251,7 @@ def video_service_foreground():
 
 
 def video_log(tail=25):
-    own = adb("logcat", "-d", "-v", "brief", "SmartCleanerVideo:V", "*:S").splitlines()
+    own = adb("logcat", "-d", "-v", "brief", "CleanerVideo:V", "*:S").splitlines()
     rest = adb("logcat", "-d", "-v", "brief", "TransformerInternal:V", "MediaCodec:E", "CCodec:E", "*:S").splitlines()
     return (" | ".join(own[-tail:])[:2000] + " || " + " | ".join(l[:300] for l in rest[-8:]))[:4000]
 
@@ -292,7 +292,7 @@ def video_section():
     if not listed:
         log("video log: " + video_log())
         return
-    check("Z5: Pro olmayan için düğme PRO rozetli, 'Try one at no cost' var", find(r"^Try one at no cost$"))
+    check("Z5: 'Try one at no cost' var", find(r"^Try one at no cost$"))
     check("Z5: notlar (orijinal onaya kadar kalır)", scroll_to(r"^Originals stay until you see the result and approve\.$", 3))
 
     # Start, then Stop: nothing changes, the free try stays.
@@ -620,45 +620,35 @@ def main():
     check("Sorulacak dosyalar (video) izinsiz silinmedi",
           "qa-a-video.mp4" in sh("ls /sdcard/Movies") and "qa-b-video.mp4" in sh("ls /sdcard/Movies"))
 
-    # 10. 2.0 Faz 1: no ads; Settings > Broomy AI Pro opens the Pro page
-    # (no Play products on the emulator: "Coming soon"), Restore answers, and the
-    # app works in airplane mode.
+    # 10. Ads: the build may ask for the advertising id, and sells nothing.
     pkg_dump = sh(f"dumpsys package {PKG}")
-    check("Reklam kimliği izni yok (AD_ID / ACCESS_ADSERVICES_AD_ID)",
-          "permission.AD_ID" not in pkg_dump and "ADSERVICES_AD_ID" not in pkg_dump)
-    check("Ödeme izni var (com.android.vending.BILLING)", "com.android.vending.BILLING" in pkg_dump)
+    check("Reklam kimliği izni var, ödeme izni yok",
+          "permission.AD_ID" in pkg_dump and "com.android.vending.BILLING" not in pkg_dump)
 
-    def open_settings_pro(tag):
-        to_home()
-        row = None
-        for _ in range(3):  # a just-finished scan can swallow the first tap
-            gear = wait_for(r"^Settings$", 10)
-            if not gear:
-                break
-            tap(gear)
-            row = wait_for(r"^Broomy AI Pro$", 8)
-            if row:
-                break
-            log(f"settings tap ({tag}): {resumed_activity()[-60:]} :: " + " | ".join(texts())[:300])
-        check(f"Ayarlar'da 'Broomy AI Pro' satırı var ({tag})", row, screenshot=shot(f"settings-pro-row-{tag}"))
-        if row:
-            tap(row)
-        return bool(row)
-
-    def paywall_checks(tag):
-        """Y2: ✕ from the first frame, restore, legal line; Back closes."""
+    def reward_sheet(tag, title):
+        """The sheet says what opens and that the video is an ad; it can be refused."""
+        sheet = wait_for(title, 12, dismiss=False)
         nodes = dump()
-        close = find(r"^Close$", nodes)
-        check(f"Y2 paywall: ✕ ilk anda görünür ({tag})", close, screenshot=shot(f"paywall-{tag}"))
-        check(f"Y2 paywall: 'Restore purchases' sağ üstte ({tag})", find(r"^Restore purchases$", nodes))
-        legal = scroll_to(r"^Cancel anytime in Google Play", 4)
-        check(f"Y2 paywall: iptal/yasal satır okunuyor ({tag})", legal)
-        plans = find(r"^(Coming soon|.+ / year)$")
-        check(f"Y2 paywall: planlar ya da 'Coming soon' ({tag})", plans, note=getattr(plans, "label", ""))
-        return bool(close)
+        check(f"Ödül sayfası: ne kazanılacağı yazıyor ({tag})", sheet, screenshot=shot(f"reward-{tag}"))
+        check(f"Ödül sayfası: 'Not now' ile reddedilebiliyor ({tag})", find(r"^Not now$", nodes))
+        action = wait_for(r"^(Watch the video|Continue)$", 25, dismiss=False)
+        check(f"Ödül sayfası: video ya da 'bu seferlik benden' geliyor ({tag})", action, note=getattr(action, "label", ""))
+        return action
 
-    # 11. Faz 2: honest paywall (Y3), paywall open/close (Y2), daily limit (Y4),
-    # the free first "My pick" and the Pro gate after it (Y7), Home card (Y1).
+    def take_reward(action):
+        """Plays Google's sample video to the end, or takes the reward without one."""
+        tap(action)
+        deadline = time.time() + 90
+        while time.time() < deadline:
+            time.sleep(3)
+            if "AdActivity" not in resumed_activity():
+                return True
+            close = find(r"^(close|close ad|kapat|.*close button)$", dump())
+            if close and time.time() > deadline - 55:
+                tap(close)
+        return "AdActivity" not in resumed_activity()
+
+    # 11. The daily limit and its reward, and "My pick" that never needs a video.
     seed_pick("p0", 300)
     seed_swipe_videos(22)
     sh(f"pm clear {PKG}")
@@ -670,32 +660,12 @@ def main():
         tap(n)
     wait_for(r"^(?-i:CLEAN UP)$", 180)
 
-    # Y3: before the free first cleanup is spent, Pro adds nothing here.
-    if open_settings_pro("y3"):
-        honest = wait_for(r"^You don't need Pro right now\.$", 15, dismiss=False)
-        check("Y3: kazanç < 2 GB iken 'You don't need Pro right now.'", honest, screenshot=shot("y3-honest"))
-        see = scroll_to(r"^See plans anyway$", 3)
-        if see:
-            tap(see)
-            if paywall_checks("from-y3"):
-                back()
-                check("Y2: sistem geri tuşu paywall'u kapatıyor", wait_for(r"^You don't need Pro right now\.$", 10, dismiss=False),
-                      screenshot=shot("y2-back-closed"))
-                tap_text(r"^See plans anyway$", 10)
-                close = wait_for(r"^Close$", 10, dismiss=False)
-                if close:
-                    tap(close)
-                check("Y2: ✕ paywall'u kapatıyor", wait_for(r"^You don't need Pro right now\.$", 10, dismiss=False))
-        else:
-            check("Y3: 'See plans anyway' var", False)
-        back()
-
     # Y4: 20 decisions, then the daily-limit sheet.
     to_home()
     if tap_text(r"^See what else I found$", 20):
         ask = scroll_to(r"^Show one by one$", 6)
         check("Y7: 'I'll ask you' kartında günlük karar satırı",
-              find(r"20 decisions today; unlimited with Pro"), screenshot=shot("y7-ask-card"))
+              find(r"20 decisions today"), screenshot=shot("y7-ask-card"))
         if ask:
             tap(ask)
             decided = 0
@@ -710,10 +680,17 @@ def main():
             nodes = dump()
             check("Y4: 20. kararda günlük sınır sayfası", sheet and find(r"^TODAY 20 / 20 DECISIONS$", nodes),
                   note=f"karar: {decided}", screenshot=shot("y4-limit"))
-            check("Y4: ana düğme işaretlenenleri temizle, ikincil 'Keep going without limits'",
-                  find(r"^Clear .+$", nodes) and find(r"^Keep going without limits$", nodes))
+            check("Y4: ana düğme işaretlenenleri temizle, ikincil 'Get 20 more with a video'",
+                  find(r"^Clear .+$", nodes) and find(r"^Get 20 more with a video$", nodes))
             check("Y4: 21. kart gösterilmiyor (DELETE yok)", not find(r"^DELETE$", nodes))
-            tap_text(r"^I'll continue tomorrow$", 10)
+            more = find(r"^Get 20 more with a video$", nodes)
+            if more:
+                tap(more)
+                action = reward_sheet("decisions", r"^20 more decisions today$")
+                if action:
+                    take_reward(action)
+                    check("Ödülden sonra 21. karar verilebiliyor", wait_for(r"^DELETE$", 20, dismiss=False), screenshot=shot("reward-decisions-after"))
+            back()
         else:
             check("Y7: 'Show one by one' düğmesi var", False, screenshot=shot("y7-no-ask"))
         to_home()
@@ -727,55 +704,41 @@ def main():
             tap_text(r"^Yes, clean up$", 20) or tap_text(r"^Move .+ to Trash$", 10)
             check("Y7: ilk 'Önerim' temizliği bitti", wait_for(r"^Done$", 90), screenshot=shot("y7-first-done"))
             tap_text(r"^Done$", 10)
-    # New files the app would pick: after the free first cleanup, one tap is Pro.
+    # New files the app would pick: one tap stays open to everyone.
     seed_pick("p1", 1100)
-    seed_pick("p2", 1150)
     to_home()
     if tap_text(r"^See what else I found$", 20):
         rescan = scroll_to(r"^Scan again$", 14)
         if rescan:
             tap(rescan)
-        wait_for(r"^(Show one by one|Clear with one tap|Move .+ to Trash)$", 180, dismiss=False)
-        locked = scroll_to(r"^Clear with one tap$", 4)
-        nodes = dump()
-        check("Y7: ikinci 'Önerim' Pro'da (PRO rozeti, 'Pick one by one' + 'Clear with one tap')",
-              locked and find(r"^Pick one by one$", nodes) and find(r"^PRO$", nodes), screenshot=shot("y7-locked"))
-        if locked:
-            tap(locked)
-            check("Y7: 'Clear with one tap' paywall'u açıyor", wait_for(r"^Close$", 10, dismiss=False), screenshot=shot("y7-paywall"))
-            back()
+        wait_for(r"^(Show one by one|Move .+ to Trash)$", 180, dismiss=False)
+        check("İkinci 'Önerim' temizliği de videosuz açık", scroll_to(r"^Move .+ to Trash$", 4), screenshot=shot("pick-again"))
         to_home()
 
-    # Y1: Home card with Pro's measured extra (>= 2 GB), "Not now" hides it.
-    # Only the one-tap row (Faz 2): "Clear X with one tap"; with a Pro-only row: "X more with Pro".
-    card_rx = r"^(.+ more with Pro|Clear .+ with one tap)$"
-    card = scroll_to(card_rx, 4)
-    check("Y1: Home'da 'X more with Pro' kartı (kazanç >= 2 GB)", card, screenshot=shot("y1-card"))
-    if card:
-        cta = find(r"^(Try Pro for .+|See Pro)$")
-        if cta:
-            tap(cta)
-            check("Y1: kart düğmesi paywall'u açıyor", wait_for(r"^Close$", 10, dismiss=False))
-            back()
-        not_now = scroll_to(r"^Not now$", 4)
-        if not_now:
-            tap(not_now)
-        time.sleep(1)
-        check("Y1: 'Not now' kartı gizliyor", not find(card_rx), screenshot=shot("y1-hidden"))
+    # The ad-free hour from Settings: the sheet, the reward, the minutes left.
+    def open_settings_row(pattern):
+        to_home()
+        for _ in range(3):  # a just-finished scan can swallow the first tap
+            gear = wait_for(r"^Settings$", 10)
+            if not gear:
+                return None
+            tap(gear)
+            row = wait_for(pattern, 8)
+            if row:
+                return row
+        return None
 
-    # Settings > Pro with a real gain opens the paywall; restore answers there.
-    if open_settings_pro("paywall"):
-        if paywall_checks("from-settings"):
-            restore = find(r"^Restore purchases$")
-            if restore:
-                tap(restore)
-                msg = wait_for(r"(No Pro purchase was found|Google Play billing is not available|Purchases restored|could not be checked)", 25, dismiss=False)
-                check("'Satın alımları geri yükle' bir sonuç mesajı veriyor", msg,
-                      note=getattr(msg, "label", ""), screenshot=shot("pro-restore"))
-            back()
-    check("Ana ekranda reklam yok ('Test Ad' / 'Ad' etiketi yok)",
-          not find(r"^(Test Ad|Ad|Sponsored)$") and "AdActivity" not in resumed_activity(),
-          screenshot=shot("home-no-ads"))
+    row = open_settings_row(r"^No ads for 60 minutes$")
+    check("Ayarlar'da 'No ads for 60 minutes' satırı var", row, screenshot=shot("settings-ad-free"))
+    if row:
+        tap(row)
+        action = reward_sheet("ad-free", r"^No ads for 60 minutes$")
+        if action:
+            take_reward(action)
+            check("Reklamsız süre işliyor ('No ads for N more minutes')",
+                  wait_for(r"^No ads for \d+ more minutes$", 20, dismiss=False), screenshot=shot("ad-free-on"))
+        to_home()
+        check("Reklamsız sürede Home'da reklam yok", not find(r"^(Test Ad|Ad)$"), screenshot=shot("home-ad-free"))
 
     # 12. Faz 3A-1 Storage Watch: off by default (no job, no notice); turned on
     # only by the user; a "no" to notifications keeps the app working; a
@@ -874,9 +837,11 @@ def main():
         tap(home_offline)
     check("Uçak modunda tarama bitiyor (plan 'CLEAN UP' geldi)", wait_for(r"^(?-i:CLEAN UP)$", 180, dismiss=False),
           screenshot=shot("scan-airplane"))
-    if open_settings_pro("airplane"):
-        check("Uçak modunda Ayarlar > Pro açılıyor (Y3 ya da paywall)",
-              wait_for(r"^(You don't need Pro right now\.|Close)$", 20, dismiss=False), screenshot=shot("pro-airplane"))
+    # Offline there is no video: the reward is given anyway, nobody is stuck.
+    row = open_settings_row(r"^No ads for 60 minutes$")
+    if row:
+        tap(row)
+        check("Uçak modunda ödül videosuz veriliyor ('Continue')", wait_for(r"^Continue$", 25, dismiss=False), screenshot=shot("reward-airplane"))
         back()
     sh("cmd connectivity airplane-mode disable")
     time.sleep(2)
@@ -898,15 +863,15 @@ def main():
     check("Arapça (sağdan sola): Home açılıyor", len(texts()) > 3, screenshot=shot("home-arabic"))
     sh(f"cmd locale set-app-locales {PKG} --locales en 2>/dev/null")
 
-    # Faz 4.1/5: Settings links — Privacy and Terms open the 2.0 texts in the
-    # app, and the Manage subscription address opens in Play or a browser.
+    # Faz 4.1/5: Settings links — Privacy and Terms open the current texts in the
+    # app.
     sh(f"am force-stop {PKG}")
     launch()
     to_home()
     gear = wait_for(r"^Settings$", 15)
     if gear:
         tap(gear)
-    for label, expected in (("Privacy Policy", r"no internet permission"), ("Terms of Service", r"Google Play > Subscriptions")):
+    for label, expected in (("Privacy Policy", r"Google AdMob"), ("Terms of Service", r"supported by ads and sells nothing")):
         # Settings > "Privacy & terms" opens a sheet with the pages.
         sheet = scroll_to(r"^Privacy & terms$", 10)
         if sheet:
@@ -915,15 +880,10 @@ def main():
         if row:
             tap(row)
         page = wait_for(expected, 10, dismiss=False) or scroll_to(expected, 6)
-        check(f"Ayarlar: '{label}' 2.0 metnini açıyor", page, screenshot=shot(f"legal-{label.split()[0].lower()}"))
+        check(f"Ayarlar: '{label}' güncel metni açıyor", page, screenshot=shot(f"legal-{label.split()[0].lower()}"))
         if row:
             back()
             time.sleep(1)
-    manage = "https://play.google.com/store/account/subscriptions?sku=pro&package=com.bangiapps.aicleaner"
-    resolved = sh(f"cmd package resolve-activity --brief -a android.intent.action.VIEW -d '{manage}'")
-    check("Ayarlar: 'Aboneliği yönet' adresini açan bir uygulama var (ölü bağlantı yok)",
-          "No activity found" not in resolved and "/" in resolved.strip().splitlines()[-1], note=resolved.strip()[-160:])
-
     # Crash check.
     crashes = adb("logcat", "-d", "-b", "crash")
     crashed = PKG in crashes

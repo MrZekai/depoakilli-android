@@ -655,6 +655,12 @@ fun CleanerApp(
                         modifier = Modifier,
                     )
 
+                    DetailScreen.WATCH -> com.bangiapps.aicleaner.ui.watch.WatchScreen(
+                        ui = watchUi,
+                        actions = watchActions,
+                        modifier = Modifier,
+                    )
+
                     DetailScreen.VIDEOS -> if (shrinkApp != null) {
                         com.bangiapps.aicleaner.ui.video.VideoShrinkFlow(
                             repo = shrinkApp.videoShrink,

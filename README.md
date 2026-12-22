@@ -1,6 +1,6 @@
-# Broomy AI / Akıllı Temizleyici
+# Broomy AI: Phone Cleaner
 
-Android 11+ storage-management and file-maintenance app. Current version: **2.0.0** (Pro through Google Play Billing; no ads, no internet permission).
+Android 11+ phone cleaner with on-device AI photo review. Current version: **1.0.0**. Supported by ads (AdMob); nothing is sold.
 
 ## Product scope
 
@@ -16,12 +16,12 @@ Android 11+ storage-management and file-maintenance app. Current version: **2.0.
 
 User-created files remain review-first. Broomy AI does not claim silent private-cache deletion, protected third-party app termination, device-wide RAM boosting, CPU cooling, or fabricated performance gains.
 
-## Pro, privacy and diagnostics (2.0)
+## Ads, privacy and diagnostics
 
-- Broomy AI Pro through Google Play Billing (yearly subscription with a trial where offered, one-week pass, one-time purchase)
-- no ads, no analytics, no crash reporting; the INTERNET permission is removed and the build gate checks it
-- video shrinking, similar/blurry photos, photo types and the personal plan run on the device
-- local-only Android logging
+- five rewarded videos the user asks for, plus a few limited other ads: `docs/AD_PLACEMENTS.md`
+- only the ad and consent SDKs use the network; files, photos, names and scan results stay on the phone
+- video shrinking, similar and blurry photos, photo types and the personal plan run on the device
+- no analytics, no crash reporting; local-only Android logging
 
 ## Build environment
 
@@ -43,12 +43,12 @@ root-cause analysis: `docs/BUILD_ENVIRONMENT_JDK17.md`.
 
 ## Build identities
 
-| Variant | Package | Billing | Signing | Purpose |
+| Variant | Package | Ads | Signing | Purpose |
 |---|---|---|---|---|
-| `debug` | `com.bangiapps.aicleaner.debug` | Demo plans (debug only) | Stable repository QA key | Local development only |
-| `qa` | `com.bangiapps.aicleaner.qa` | Play test | Stable repository QA key | Installable smoke-test APK |
-| `closedTest` | `com.bangiapps.aicleaner` | Play (license testers) | Play upload key | Google Play closed testing |
-| `release` | `com.bangiapps.aicleaner` | Play | Play upload key | Production rollout |
+| `debug` | `com.bangiapps.aicleaner.debug` | Google's samples | Stable repository QA key | Local development only |
+| `qa` | `com.bangiapps.aicleaner.qa` | Google's samples | Stable repository QA key | Installable smoke-test APK |
+| `closedTest` | `com.bangiapps.aicleaner` | Google's samples | Play upload key | Google Play closed testing |
+| `release` | `com.bangiapps.aicleaner` | `app/admob.properties` | Play upload key | Production rollout |
 
 All release-like variants are non-debuggable and use R8 plus resource shrinking.
 
@@ -64,6 +64,6 @@ The manual `Play Closed Test AAB + APK` workflow requires:
 
 It runs project validation, dependency metadata checks, unit tests, `lintClosedTest`, `bundleClosedTest`, `assembleClosedTest`, signature comparison, package/version inspection, merged-manifest checks, and sample-ad verification.
 
-Upload the signed AAB generated for version 1.0.4 (versionCode 50) to the appropriate Play track. The APK is for direct device verification; mapping and audit files are diagnostics.
+The APK is for direct device checks; mapping and audit files are diagnostics.
 
 See `docs/DEVICE_QA_CHECKLIST.md`, `docs/PERMISSIONS.md`, `docs/CLEANER_ENGINE.md` and `PLAY_RELEASE_CHECKLIST.md`.

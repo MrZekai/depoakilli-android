@@ -70,7 +70,6 @@ class WatchStore(context: Context) {
             .putBoolean(K_FIRED90, s.threshold.fired90)
             .putBoolean(K_FIRED95, s.threshold.fired95)
             .putInt(K_WEEKLY_WEEK, s.lastWeeklyWeek)
-            .putBoolean(K_PRO, s.lastKnownPro)
             .putBoolean(K_NOTIF_ASKED, s.notificationAsked)
             .putBoolean(K_HIBERNATION, s.hibernationExplained)
             .putBoolean(K_PROMO, s.promoDone)
@@ -101,7 +100,6 @@ class WatchStore(context: Context) {
         }.getOrDefault(emptyList()),
         threshold = ThresholdState(prefs.getBoolean(K_FIRED90, false), prefs.getBoolean(K_FIRED95, false)),
         lastWeeklyWeek = prefs.getInt(K_WEEKLY_WEEK, 0),
-        lastKnownPro = prefs.getBoolean(K_PRO, false),
         notificationAsked = prefs.getBoolean(K_NOTIF_ASKED, false),
         hibernationExplained = prefs.getBoolean(K_HIBERNATION, false),
         promoDone = prefs.getBoolean(K_PROMO, false),
@@ -150,7 +148,6 @@ class WatchStore(context: Context) {
         private const val K_FIRED90 = "fired90"
         private const val K_FIRED95 = "fired95"
         private const val K_WEEKLY_WEEK = "weekly_week"
-        private const val K_PRO = "last_known_pro"
         private const val K_NOTIF_ASKED = "notification_asked"
         private const val K_HIBERNATION = "hibernation_explained"
         private const val K_PROMO = "promo_done"

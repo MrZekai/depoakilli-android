@@ -258,7 +258,6 @@ class CleanerViewModel internal constructor(
         val last = state.swipeReviewGroup?.let(state.swipeStates::get)?.decisions?.lastOrNull()
         updateSwipe { it.undo() }
         if (last != null) {
-            proDecisionIds -= last.id
             rewardStore?.undoDecision()
         }
         if (last != null && !last.delete) {

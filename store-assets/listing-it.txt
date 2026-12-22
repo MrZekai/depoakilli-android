@@ -1,44 +1,51 @@
 ## it
 
-Title (30):
-Broomy AI: Storage Manager
+Title (24):
+Broomy AI: Phone Cleaner
 
 Short description (74):
-Gestisci lo spazio: file inutili, duplicati, file grandi e cache delle app
+Pulizia telefono con IA: foto simili e doppie, video pesanti, file inutili
 
-Full description (3435):
-Spazio di archiviazione del telefono pieno? Broomy AI è un pulitore del telefono e un gestore di archiviazione per Android. Smart Clean esegue la scansione di file spazzatura, video di grandi dimensioni, download, programmi di installazione APK e duplicati. Esamina i risultati, seleziona i file e conferma prima dell'eliminazione.
+Full description (3033):
+Memoria del telefono piena? Broomy AI è un’app di pulizia per telefono che trova cosa occupa davvero spazio e ti aiuta a recuperarlo. La pulizia foto con IA raggruppa gli scatti simili e suggerisce il migliore da tenere. Una sola scansione trova anche video pesanti, file spazzatura, duplicati e vecchi download.
 
-<b>Nessun abbonamento. Nessun conto. I tuoi file rimangono sul tuo telefono.</b>
-Supportato dalla pubblicità, senza registrazione o piano a pagamento. La scansione e la pulizia vengono eseguite sul tuo dispositivo. File, nomi di file e percorsi non vengono mai caricati.
+<b>Le tue foto non lasciano mai il telefono.</b> I modelli di IA funzionano sul dispositivo. Nessun account, nessuna registrazione, nessun caricamento.
 
-<b>Smart Clean: una scansione, risposte chiare</b>
-Vedi lo spazio di pulizia suggerito. Vengono preselezionati solo i rifiuti a basso rischio e le copie extra verificate con un originale conservato. Rivedi, seleziona e confermi l'eliminazione. I suggerimenti per la casa evidenziano file di grandi dimensioni, APK e supporti WhatsApp.
+<b>Pulizia foto con IA</b>
+• Foto simili: raffiche e scatti quasi identici in gruppi, con la più nitida segnata da tenere
+• Occhi chiusi: guarda in quale scatto del gruppo tutti hanno gli occhi aperti
+• Foto sfocate e scure, una per una
+• Tipi di foto: screenshot, documenti e meme che si accumulano nella galleria
 
-<b>Strumenti di pulizia</b>
-Pulitore della posta indesiderata: file temporanei, vecchie miniature e download non completati.
-Ricerca file di grandi dimensioni: file oltre 100 MB, inclusi video, archivi e APK.
-Download e pulitore APK: esamina i vecchi download e programmi di installazione. L'eliminazione di un APK non disinstalla l'app.
-Ricerca duplicati: trova copie di foto, video e documenti. Le copie esatte sono verificate dal contenuto; viene conservato un originale. Le corrispondenze possibili più ampie richiedono una revisione.
-Screenshot e revisione multimediale: sfoglia screenshot, foto e video di grandi dimensioni.
-Cache delle app e gestione delle app: visualizza le dimensioni della cache, utilizza lo strumento di pulizia del sistema ufficiale di Android ed esamina le app di grandi dimensioni o inutilizzate.
-Supporti WhatsApp: rivedi immagini, video, note vocali, documenti e stati da WhatsApp e WhatsApp Business per categoria.
+<b>Comprimi i video senza eliminarli</b>
+I video pesanti riempiono il telefono più in fretta di qualsiasi altra cosa. Broomy AI crea una copia più leggera, riproduce le due affiancate e sostituisce l’originale solo dopo il tuo ok.
 
-<b>Strumenti per la conservazione</b>
-Analizzatore di archiviazione: visualizza lo spazio utilizzato da foto, video, audio, documenti, archivi e APK.
-Modifica dello spazio di archiviazione: confronta due scansioni per vedere le modifiche nell'utilizzo dello spazio di archiviazione.
+<b>Pulisci con un tocco</b>
+• Pulizia file spazzatura: residui, file temporanei e download incompleti
+• Ricerca duplicati: copie esatte verificate dal contenuto, e un originale resta sempre
+• Ricerca file di grandi dimensioni: video, archivi e vecchi installer APK
+• Pulizia WhatsApp: foto, video, messaggi vocali e documenti divisi per tipo
+• Cache e gestione app: quali app occupano più memoria e quali non apri mai
 
-<b>Un pulitore onesto: mantieni il controllo</b>
-Nessuna promessa fuorviante o avvertimenti spaventosi. Seleziona i file e conferma la cancellazione. Esaminare ciascuna categoria prima della pulizia. I file eliminati non possono essere ripristinati.
+<b>Annulla entro 7 giorni</b>
+La maggior parte dei file puliti va prima nel Cestino dell’app. Hai cambiato idea? Ripristinali entro 7 giorni. Niente viene eliminato senza il tuo consenso.
 
-<b>Perché l'app richiede l'accesso a tutti i file</b>
-La gestione dei file è lo scopo principale di Broomy AI. L'autorizzazione di accesso a tutti i file di Android consente la scansione di cartelle, la ricerca di duplicati e la gestione di APK, archivi e documenti. L'app lo spiega prima di chiedere. Disabilita l'accesso in qualsiasi momento nelle impostazioni Android. Non è mai possibile accedere a Android/data e Android/obb.
-L'accesso opzionale all'utilizzo mostra l'archiviazione dell'app, le dimensioni della cache e l'ultimo utilizzo.
+<b>Una memoria che resta pulita</b>
+• La Sentinella della memoria ti avvisa prima che il telefono si riempia
+• L’analisi della memoria mostra dove è finito lo spazio e cosa è cresciuto dall’ultima scansione
+• Un piano personale: scegli quanto spazio ti serve e segui i passaggi
 
-<b>Annunci e consenso</b>
-Gli annunci Google AdMob supportano Broomy AI. Esamina le scelte relative al consenso degli annunci nell'app. Un video opzionale nasconde gli annunci per 60 minuti.
+<b>Un’app di pulizia onesta</b>
+Nessun finto acceleratore, nessuna promessa sulla batteria, nessun allarme spaventoso. Ogni numero è misurato sul tuo telefono.
 
-Disponibile in italiano, inglese, turco, spagnolo, portoghese (Brasile), tedesco, francese, russo, indonesiano e arabo. Da Android 11.
+<b>Sostenuta dalla pubblicità</b>
+Broomy AI mostra annunci e non ha nulla da comprare. La pulizia non dipende mai dalla visione di un video. Alcuni extra, come più decisioni una per una, la compressione di più video insieme o 60 minuti senza altri annunci, si sbloccano con un breve video se scegli di guardarlo.
 
-Rivedi, seleziona e conferma per rimuovere i file che non ti servono più.
-Broomy AI non è affiliato con WhatsApp o Meta.
+<b>Perché chiede l’accesso a tutti i file</b>
+Trovare duplicati, file grandi, APK e residui in tutte le cartelle è il cuore di un gestore della memoria, e Android richiede questa autorizzazione. L’app te lo spiega prima e puoi disattivarla quando vuoi. I dati privati delle altre app non vengono mai toccati. L’accesso ai dati di utilizzo è facoltativo e mostra le dimensioni delle app e quelle inutilizzate.
+
+Funziona su Android 11 e successivi, in italiano, inglese, turco, spagnolo, portoghese, tedesco, francese, russo, indonesiano e arabo.
+
+Scansiona il telefono e scopri quanto spazio puoi recuperare.
+
+Broomy AI non è affiliata a WhatsApp né a Meta.
