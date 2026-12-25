@@ -3,12 +3,24 @@ name: Device QA
 # Runs the QA APK on an Android emulator and checks the screens the owner
 # would otherwise test by hand. Test-only: no app code, no Gradle dependency,
 # no release keys (the QA build uses the stable QA test certificate).
+# Dakika tasarrufu: her PR guncellemesinde degil, yalniz uygulama kodu main'e
+# girince ya da elle baslatilinca calisir. Yayin oncesi elle calistir.
 on:
-  pull_request:
+  push:
+    branches: [main]
+    paths:
+      - 'app/**'
+      - 'scripts/device-qa/**'
+      - '.github/workflows/device-qa.yml'
   workflow_dispatch:
 
 permissions:
   contents: read
+
+# Ayni dalda yeni calisma baslayinca eskisi iptal edilir (dakika tasarrufu).
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   device-qa:
