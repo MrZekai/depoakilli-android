@@ -13,13 +13,12 @@ Son güncelleme: 31 Aralık 2026
 
 ## Kesinleşmiş kararlar
 - 17 Aralık 2026 (sahip): kendi hesabından yeni uygulama; adda "AI"; abonelik yok; Pro kapıları ödüllü reklam kapısı; yeni AdMob, site, paket ve imza anahtarı.
+- 31 Aralık 2026 (sahip): ad "Broomy AI", iş bu depoda sürer, yeni imza anahtarı (marka tescil sorgusu yapılmadı).
 - Temizlik hiçbir zaman reklama bağlı değildir.
 - Ön seçili hiçbir dosya geri dönüşsüz silinmez (tek istisna: galerinin yeniden ürettiği önizlemeler).
 
 ## Onay bekleyenler
-1. "Broomy AI" adı (marka tescil sorgusu yapılmadı).
-2. Yeni depo mu, bu depo mu (GitHub bağlantısının depo açma yetkisi yok).
-3. Mağaza metninin girişi ve afiş başlığı (aşağıda P0-2).
+1. Mağaza metninin girişi ve afiş başlığı (aşağıda P0-2).
 
 ## P0: yayın, güvenlik, politika
 
@@ -28,7 +27,7 @@ Son güncelleme: 31 Aralık 2026
 | P0-1 | AdMob uygulama kimliği, 5 birim, izin mesajı | Sahipten bekleniyor | `validateRelease` geçer | `app/admob.properties` | Boşken yayın paketi üretilmez |
 | P0-2 | "Tüm dosyalara erişim" beyanı ve onu destekleyen mağaza metni | Öneri hazır, onay bekliyor | Tanıtımın ilk cümlesi dosya/depolama yönetimini söyler; beyan videosu hazır | `store-assets/listing-*`, afiş | Red. Google "dosya yönetimi"ni sayıyor, temizleyiciyi adıyla saymıyor, "medya erişimi"ni geçersiz sayıyor. Metin ve afiş şu an fotoğrafla açılıyor |
 | P0-3 | Destek e-postası ve site adresi | Sahipten bekleniyor | `{{SUPPORT_EMAIL}}` hiçbir dosyada kalmaz, site açılır | `docs/site/*.html`, politikalar | Beyan formu gönderilemez |
-| P0-4 | Yeni imza anahtarı | Ad onayına bağlı | `scripts/upload-cert-sha256.txt` dolu, `RELEASE_BINARY_GATE_PASS` | CI sırları | Anahtar kaybı |
+| P0-4 | Yeni imza anahtarı | Üretildi, sahibine verildi; yayın iş akışına bağlanacak | `RELEASE_BINARY_GATE_PASS` | CI sırları | Anahtar kaybı |
 | P0-5 | Gerçek telefon testi | Yapılmadı | `QA_METRICS.md` içindeki açık liste kapanır | Telefon | Reklam, izin formu ve modeller yalnız emülatörde görüldü |
 | P0-6 | İkonun kökeni | Sahipten tek cümle bekleniyor | `ASSET_SOURCES.md` satırı KANITLI | ikon, afiş | Ticari kullanım hakkı yazılı değil |
 
@@ -36,7 +35,7 @@ Son güncelleme: 31 Aralık 2026
 
 | No | İş | Durum | Kabul ölçütü | Dosya / sistem | Risk |
 |---|---|---|---|---|---|
-| P1-1 | Yeni mağaza ekran görüntüleri (10 dil) | Ad onayına bağlı | Gerçek ekranlar, ödeme karesi yok | `store-assets/` | Eski görseller eski uygulamaya ait |
+| P1-1 | Yeni mağaza ekran görüntüleri (10 dil) | Yapılacak | Gerçek ekranlar, ödeme karesi yok | `store-assets/` | Eski görseller eski uygulamaya ait |
 | P1-2 | "Önerim" içindeki 180 günden eski belgeler | Karar bekliyor | Belgeler tek tek sorulur ya da böyle kalır | `CleanModels.kt` `SUGGESTED` | Çöp'e gitse de "faturamı sildi" yorumu |
 | P1-3 | 30.000 fotoğraflı gerçek telefonda süre ve ısı | Yapılmadı | Süre `QA_METRICS.md`'de | `SimilarFinder.kt` | Uzun tarama |
 | P1-4 | ru, ar, id metinlerini ana dili olan biri okur | Yapılmadı | Düzeltmeler işlenir | `values-*` | Çeviri kokusu |
@@ -51,6 +50,6 @@ Son güncelleme: 31 Aralık 2026
 - 22 Ara 2026: yeni kimlik, abonelik yerine ödüllü videolar, AdMob ve izin formu, 16 KB denetimi, mağaza metinleri.
 
 ## Sonraki oturumun ilk 3 adımı
-1. Ad onayı gelince imza anahtarını üret, sahibine ver, parmak izini kaydet.
+1. Sahibin telefon testinden gelen bulguları düzelt.
 2. AdMob kimlikleri, e-posta ve site adresini işle; yayın paketini (`release-aab.yml`) çalıştır.
 3. Onaylanan mağaza girişini 10 dile işle, ekran görüntülerini üret.
