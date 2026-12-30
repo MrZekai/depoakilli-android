@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.text.selection.SelectionContainer
@@ -68,6 +69,7 @@ import com.bangiapps.aicleaner.ui.common.SheetTitle
 import com.bangiapps.aicleaner.ui.common.bidiWrap
 import com.bangiapps.aicleaner.ui.theme.AppWeights
 import com.bangiapps.aicleaner.ui.theme.Lime
+import com.bangiapps.aicleaner.ui.theme.Ink
 import com.bangiapps.aicleaner.ui.theme.OnBlack
 import com.bangiapps.aicleaner.ui.theme.OnBlackSoft
 
@@ -159,7 +161,7 @@ internal fun SettingsDetailScreen(
     if (showLegal) {
         AppSheet(onDismiss = { showLegal = false }) {
             SheetTitle(stringResource(R.string.settings_privacy_terms))
-            listOf(LegalPage.PRIVACY, LegalPage.TERMS, LegalPage.ABOUT).forEach { page ->
+            LegalPage.entries.forEach { page ->
                 CardRow(
                     title = stringResource(page.titleRes),
                     onClick = {
@@ -370,13 +372,23 @@ internal fun FeedbackDialog(
 
 @Composable
 internal fun LegalDetailScreen(page: LegalPage, info: DeviceInfoSnapshot, modifier: Modifier = Modifier) {
+    val assets = LocalContext.current.assets
+    // Paragraph by paragraph: one Text with several licences would be slow to lay out.
+    val licenses = remember(page) {
+        if (page != LegalPage.LICENSES) {
+            emptyList()
+        } else {
+            runCatching { assets.open("licenses.txt").bufferedReader().use { it.readText() } }.getOrDefault("").trim().split(Regex("\n\\s*\n"))
+        }
+    }
     val policyBody = when (page) {
         LegalPage.PRIVACY -> stringResource(R.string.privacy_policy_body_v300)
         LegalPage.TERMS -> stringResource(R.string.terms_of_service_body_v300)
         LegalPage.ABOUT -> stringResource(R.string.about_app_body_v050, info.appVersion)
+        LegalPage.LICENSES -> ""
     }
     val supportEmail = BuildConfig.SUPPORT_EMAIL.trim()
-    val body = if (page != LegalPage.ABOUT && supportEmail.isNotBlank()) {
+    val body = if (page in setOf(LegalPage.PRIVACY, LegalPage.TERMS) && supportEmail.isNotBlank()) {
         policyBody + "\n\n" + stringResource(R.string.legal_contact, supportEmail)
     } else {
         policyBody
@@ -388,7 +400,10 @@ internal fun LegalDetailScreen(page: LegalPage, info: DeviceInfoSnapshot, modifi
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
             item { PageTitle(stringResource(page.titleRes), size = 32) }
-            item {
+            items(licenses) { paragraph ->
+                Text(paragraph, color = Ink, fontSize = 13.sp, lineHeight = 18.sp)
+            }
+            if (body.isNotEmpty()) item {
                 BlackCard(contentPadding = PaddingValues(18.dp)) {
                     Text(body, color = OnBlack, fontSize = 15.sp, lineHeight = 22.sp)
                 }

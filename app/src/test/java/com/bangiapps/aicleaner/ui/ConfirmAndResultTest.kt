@@ -78,11 +78,17 @@ class ConfirmAndResultTest {
     }
 
     @Test
-    fun `installers and exact copies go to Trash, recreated junk is deleted for good`() {
+    fun `preselected files go to Trash, only recreated previews are deleted for good`() {
         assertEquals(DeleteMode.TRASH, CleanupGroup.APK_INSTALLED.deleteMode)
         assertEquals(DeleteMode.TRASH, CleanupGroup.DUPLICATE_SAFE.deleteMode)
         assertEquals(DeleteMode.PERMANENT, CleanupGroup.THUMBNAILS.deleteMode)
-        assertEquals(DeleteMode.PERMANENT, CleanupGroup.TEMP_FILES.deleteMode)
+        // Converted: a .tmp or unfinished file is chosen by name and age only, never by
+        // content (it can be a draft or a half-saved photo), so it needs a way back.
+        assertEquals(DeleteMode.TRASH, CleanupGroup.TEMP_FILES.deleteMode)
+        assertEquals(
+            setOf(CleanupGroup.THUMBNAILS),
+            CleanupGroup.entries.filter { it.auto && it.deleteMode == DeleteMode.PERMANENT }.toSet(),
+        )
     }
 
     @Test
@@ -97,7 +103,7 @@ class ConfirmAndResultTest {
 
     @Test
     fun `a permanent-only selection never promises restore`() {
-        val split = DeleteSplit.of(listOf(item("a", CleanupGroup.THUMBNAILS, 10), item("b", CleanupGroup.TEMP_FILES, 11)))
+        val split = DeleteSplit.of(listOf(item("a", CleanupGroup.THUMBNAILS, 10), item("b", CleanupGroup.SYSTEM_TRASH, 11)))
         assertEquals(DeleteSplit.Sheet.PERMANENT, split.sheet)
         assertFalse(split.showsRestoreLine)
         assertTrue(split.showsPermanentLine)
@@ -111,7 +117,7 @@ class ConfirmAndResultTest {
                 item("a", CleanupGroup.DUPLICATE_SAFE, 200),
                 item("b", CleanupGroup.APK_INSTALLED, 36),
                 item("c", CleanupGroup.THUMBNAILS, 15),
-                item("d", CleanupGroup.TEMP_FILES, 6),
+                item("d", CleanupGroup.SYSTEM_TRASH, 6),
             ),
         )
         assertEquals(DeleteSplit.Sheet.MIXED, split.sheet)

@@ -61,6 +61,8 @@ class TrashStore(
      */
     private val lock: Any = lockFor(indexFile)
 
+    private val clockFile = File(indexFile.parentFile, "trash_clock")
+
     fun moveToTrash(file: File, volumeRoot: File, group: CleanupGroup): TrashEntry? =
         (moveToTrashIfUnchanged(file, volumeRoot, group, expectedBytes = null, expectedModifiedMillis = null) as? TrashMove.Moved)?.entry
 
@@ -87,6 +89,7 @@ class TrashStore(
 
     private fun moveLocked(file: File, volumeRoot: File, group: CleanupGroup): TrashEntry? {
         val directory = trashDirectory(volumeRoot) ?: return null
+        lookAtClock(nowMillis())
         val size = file.length()
         val modified = file.lastModified()
         val id = UUID.randomUUID().toString()
@@ -160,8 +163,10 @@ class TrashStore(
 
     /** Deletes entries older than the retention period and orphaned trash files. */
     fun purgeExpired(now: Long = nowMillis()): Long = synchronized(lock) {
-        val entries = load()
-        val (expired, kept) = entries.partition { it.expiresAtMillis() <= now }
+        val clock = lookAtClock(now)
+        // Trashed while the clock was ahead: without this it would never expire.
+        val entries = load().map { if (it.deletedAtMillis > now + TimeUnit.DAYS.toMillis(1)) it.copy(deletedAtMillis = now) else it }
+        val (expired, kept) = entries.partition { clock.mayPurge(now) && it.expiresAtMillis() <= now }
         var freed = 0L
         val stillPresent = ArrayList(kept)
         for (entry in expired) {
@@ -178,6 +183,15 @@ class TrashStore(
         stillPresent += orphanEntries(stillPresent)
         save(stillPresent)
         freed
+    }
+
+    private fun lookAtClock(now: Long): TrashClock {
+        val before = TrashClock.read(clockFile)
+        val after = before.observe(now)
+        if (after != before) TrashClock.write(clockFile, after)
+        // The suspicion is settled once a purge may run.
+        if (after.suspectSince > 0L && after.mayPurge(now)) TrashClock.write(clockFile, TrashClock(lastSeen = now))
+        return after
     }
 
     /** Permanently deletes the given entries (all when [ids] is null); returns bytes really removed. */
@@ -314,7 +328,7 @@ class TrashStore(
         const val TRASH_DIRECTORY = ".BroomyTrash"
         private const val NO_MEDIA = ".nomedia"
         private const val README = "README.txt"
-        private const val README_TEXT = "Broomy AI trash. Files here are removed automatically. Safe to delete.\n"
+        private const val README_TEXT = "Broomy AI trash. Restore these files in the app; each is removed 7 days after it was moved here. Deleting them here removes them for good.\n"
         private const val SIDECAR_SUFFIX = ".entry"
         private val SYSTEM_FILES = setOf(NO_MEDIA, README)
     }

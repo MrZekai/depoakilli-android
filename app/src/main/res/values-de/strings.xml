@@ -99,6 +99,7 @@
     <string name="privacy_policy">Datenschutzrichtlinie</string>
     <string name="terms_of_service">Nutzungsbedingungen</string>
     <string name="about_app">Info</string>
+    <string name="open_source_licenses">Open-Source-Lizenzen</string>
     <string name="legal_contact">Entwickler: Bahadır Bangı\nDatenschutz- und Supportkontakt: %1$s</string>
     <string name="feedback_subject">Broomy AI Feedback</string>
     <string name="feedback_template">Gerät: %1$s %2$s\nAndroid: %3$s\n\nFeedback:\n</string>

@@ -94,6 +94,7 @@
     <string name="privacy_policy">Kebijakan Privasi</string>
     <string name="terms_of_service">Ketentuan Layanan</string>
     <string name="about_app">Tentang</string>
+    <string name="open_source_licenses">Lisensi sumber terbuka</string>
     <string name="legal_contact">Pengembang: Bahadır Bangı\nKontak privasi dan dukungan: %1$s</string>
     <string name="feedback_subject">Umpan balik Broomy AI</string>
     <string name="feedback_template">Perangkat: %1$s %2$s\nAndroid: %3$s\n\nUmpan Balik: \n</string>

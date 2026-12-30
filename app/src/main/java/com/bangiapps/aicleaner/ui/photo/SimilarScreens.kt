@@ -319,12 +319,14 @@ private fun ListScreen(
                     scope.launch {
                         var moved = 0L
                         var changed = 0
+                        var movedCount = 0
                         groups.forEach { g ->
                             val result = repo.moveToTrash(g, SimilarRules.chosenForTrash(g, emptyList()))
                             moved += result.movedBytes
                             changed += result.changed
+                            movedCount += result.moved
                         }
-                        Toast.makeText(context, context.resources.getQuantityString(R.plurals.similar_moved, count, count, ByteFormatter.format(moved)), Toast.LENGTH_SHORT).show()
+                        if (movedCount > 0) Toast.makeText(context, context.resources.getQuantityString(R.plurals.similar_moved, movedCount, movedCount, ByteFormatter.format(moved)), Toast.LENGTH_SHORT).show()
                         if (changed > 0) Toast.makeText(context, changedText, Toast.LENGTH_LONG).show()
                     }
                 }) { Text(pluralStringResource(R.plurals.similar_move_button, count, count, ByteFormatter.format(bytes))) }
@@ -584,7 +586,7 @@ private fun GroupScreen(
                             actions.onGroupCleaned()
                             Toast.makeText(
                                 context,
-                                context.resources.getQuantityString(R.plurals.similar_moved, chosen.size, chosen.size, ByteFormatter.format(moved)),
+                                context.resources.getQuantityString(R.plurals.similar_moved, result.moved, result.moved, ByteFormatter.format(moved)),
                                 Toast.LENGTH_SHORT,
                             ).show()
                         }

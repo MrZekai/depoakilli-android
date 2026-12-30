@@ -109,6 +109,7 @@
     <string name="privacy_policy">Политика конфиденциальности</string>
     <string name="terms_of_service">Условия использования</string>
     <string name="about_app">О приложении</string>
+    <string name="open_source_licenses">Лицензии открытого ПО</string>
     <string name="legal_contact">Разработчик: Bahadır Bangı\nКонтактное лицо по вопросам конфиденциальности и поддержки: %1$s.</string>
     <string name="feedback_subject">Отзыв о Broomy AI</string>
     <string name="feedback_template">Устройство: %1$s %2$s\nAndroid: %3$s\n\nОбратная связь:\n</string>
@@ -131,9 +132,9 @@
     <string name="category_junk">Ненужные файлы</string>
     <string name="category_junk_description">Старые временные артефакты, миниатюры и незавершенные загрузки</string>
     <string name="category_large_files">Большие файлы</string>
-    <string name="category_large_files_description">Файлы размером более 100 MB в доступном общем хранилище.</string>
+    <string name="category_large_files_description">Файлы размером более 100 МБ в доступном общем хранилище.</string>
     <string name="duplicates_tool_subtitle_v050">Находить точные дубликаты, проверенные по контенту; всегда сохраняется один оригинал</string>
-    <string name="large_files_tool_subtitle_v050">Найдите файлы более 100 MB — видео, архив, APK, аудио, документы и многое другое.</string>
+    <string name="large_files_tool_subtitle_v050">Найдите файлы более 100 МБ — видео, архив, APK, аудио, документы и многое другое.</string>
     <string name="message_all_files_granted">Полный доступ к управлению хранилищем готов.</string>
     <string name="message_all_files_required">Включите доступ ко всем файлам, чтобы Broomy AI мог выполнить полное сканирование хранилища устройства.</string>
     <string name="message_all_files_required_for_cache">Для глубокой очистки кэша сначала нужен доступ ко всем файлам Android.</string>

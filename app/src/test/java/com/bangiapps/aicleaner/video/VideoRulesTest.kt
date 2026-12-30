@@ -281,6 +281,16 @@ class VideoRulesTest {
         assertFalse(PendingRules.canApplyToRest(approvedByHand = 1, remaining = 0))
     }
 
+    @Test fun `the smaller copy is never removed when it is the only one left`() {
+        val item = PendingOutput("/v/a.mp4", "/v/a_sc.mp4", createdMillis = 0L, originalBytes = 1_000L, outputBytes = 300L, estimatedSavingBytes = 700L)
+        assertFalse(PendingRules.mayDiscardCopy(item, originalBytesNow = 0L))
+        assertFalse(PendingRules.mayDiscardCopy(item, originalBytesNow = 12L))
+        assertTrue(PendingRules.mayDiscardCopy(item, originalBytesNow = 1_000L))
+        assertFalse(PendingRules.copyIntact(item, copyBytesNow = 0L))
+        assertFalse(PendingRules.copyIntact(item, copyBytesNow = 299L))
+        assertTrue(PendingRules.copyIntact(item, copyBytesNow = 300L))
+    }
+
     @Test fun `estimate accuracy`() {
         assertEquals(1.1, PendingRules.accuracy(1_100 * mb, 1 * gb)!!, 1e-9)
         assertNull(PendingRules.accuracy(1, 0))

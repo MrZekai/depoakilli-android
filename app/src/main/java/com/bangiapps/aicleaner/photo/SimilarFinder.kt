@@ -10,6 +10,7 @@ import android.util.Size
 import com.bangiapps.aicleaner.data.ExcludedFoldersStore
 import com.bangiapps.aicleaner.data.KeptItemsStore
 import com.bangiapps.aicleaner.data.TrashStore
+import com.bangiapps.aicleaner.data.VolumeRoots
 import java.io.File
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.currentCoroutineContext
@@ -251,7 +252,12 @@ class SimilarFinder(private val context: Context) {
     private fun query(limit: Int): Pair<List<PhotoItem>, Int> {
         val kept = runCatching { KeptItemsStore.create(context).keys() }.getOrDefault(emptySet())
         val excluded = runCatching { ExcludedFoldersStore.create(context).folders() }.getOrDefault(emptyList())
-        val storage = context.getSystemService(StorageManager::class.java)
+        val volumes = VolumeRoots(
+            directories = runCatching {
+                context.getSystemService(StorageManager::class.java).storageVolumes.mapNotNull { it.directory?.absolutePath }
+            }.getOrDefault(emptyList()),
+            fallback = Environment.getExternalStorageDirectory().absolutePath,
+        )
         val out = ArrayList<PhotoItem>()
         var total = 0
         val projection = arrayOf(
@@ -304,8 +310,7 @@ class SimilarFinder(private val context: Context) {
                         scannedBytes = file.length(),
                         scannedModifiedMillis = fileModified,
                     )
-                    val volumeRoot = runCatching { storage?.getStorageVolume(file)?.directory?.absolutePath }.getOrNull()
-                        ?: Environment.getExternalStorageDirectory().absolutePath
+                    val volumeRoot = volumes.of(file)
                     val skip = SimilarRules.excluded(
                         item,
                         inTrash = relative.split('/').any { it.equals(TrashStore.TRASH_DIRECTORY, ignoreCase = true) },

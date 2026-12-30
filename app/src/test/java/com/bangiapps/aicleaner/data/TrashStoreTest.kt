@@ -54,7 +54,7 @@ class TrashStoreTest {
         assertFalse(file.exists())
         assertTrue(File(entry.trashPath).isFile)
         assertTrue(File(volume, ".BroomyTrash/.nomedia").exists())
-        assertTrue(File(volume, ".BroomyTrash/README.txt").readText().contains("Safe to delete"))
+        assertTrue(File(volume, ".BroomyTrash/README.txt").readText().contains("removes them for good"))
         assertEquals(listOf(file.absolutePath), removed)
         assertEquals(11L, trash.trashBytes())
 
@@ -103,10 +103,66 @@ class TrashStoreTest {
         assertTrue(trash.entries().any { it.trashPath == orphan.absolutePath })
         trash.purgeExpired()
         assertTrue(orphan.exists())
-        now += TimeUnit.DAYS.toMillis(8)
-        trash.purgeExpired()
+        // Converted: the daily job looks at the clock every day (a jump of 8 days is held back, see below).
+        repeat(8) {
+            now += TimeUnit.DAYS.toMillis(1)
+            trash.purgeExpired()
+        }
         assertFalse(orphan.exists())
         assertTrue(File(volume, ".BroomyTrash/README.txt").exists())
+    }
+
+    @Test
+    fun `a clock that jumps ahead removes nothing, and setting it right cancels the alarm`() {
+        val real = now
+        val trash = store()
+        trash.moveToTrash(write("a.bin", "12345"), volume, CleanupGroup.LARGE_OTHER)
+        now = real + TimeUnit.DAYS.toMillis(900)
+        assertEquals(0L, trash.purgeExpired())
+        now += TimeUnit.HOURS.toMillis(2)
+        assertEquals(0L, trash.purgeExpired())
+        // Corrected: the usual 7 days go on.
+        now = real + TimeUnit.DAYS.toMillis(1)
+        assertEquals(0L, trash.purgeExpired())
+        repeat(5) {
+            now += TimeUnit.DAYS.toMillis(1)
+            assertEquals(0L, trash.purgeExpired())
+        }
+        now += TimeUnit.DAYS.toMillis(1)
+        assertEquals(5L, trash.purgeExpired())
+    }
+
+    @Test
+    fun `after a long pause expired files go one day later`() {
+        val trash = store()
+        trash.moveToTrash(write("a.bin", "12345"), volume, CleanupGroup.LARGE_OTHER)
+        now += TimeUnit.DAYS.toMillis(30)
+        assertEquals(0L, trash.purgeExpired())
+        now += TimeUnit.DAYS.toMillis(4)
+        assertEquals(5L, trash.purgeExpired())
+    }
+
+    @Test
+    fun `a file trashed while the clock was ahead still expires`() {
+        val real = now
+        val trash = store()
+        now = real + TimeUnit.DAYS.toMillis(900)
+        trash.moveToTrash(write("a.bin", "12345"), volume, CleanupGroup.LARGE_OTHER)
+        now = real
+        var freed = 0L
+        repeat(9) {
+            now += TimeUnit.DAYS.toMillis(1)
+            freed += trash.purgeExpired()
+        }
+        assertEquals(5L, freed)
+    }
+
+    @Test
+    fun `the volume of a path is its longest root`() {
+        val roots = VolumeRoots(listOf("/storage/emulated/0", "/storage/1234-ABCD/"), fallback = "/storage/emulated/0")
+        assertEquals("/storage/1234-ABCD", roots.of(File("/storage/1234-ABCD/DCIM/a.jpg")))
+        assertEquals("/storage/emulated/0", roots.of(File("/storage/emulated/0/DCIM/a.jpg")))
+        assertEquals("/storage/emulated/0", roots.of(File("/storage/emulated/01/a.jpg")))
     }
 
     @Test

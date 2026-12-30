@@ -552,6 +552,17 @@ else:
     import hashlib
     if hashlib.sha256(model.read_bytes()).hexdigest() != "bbbb4c51a55a53905af1daec995ca1aae355046f8839bb8c9f5ce9271394bc40":
         errors.append("assets/models/similar_embedder.tflite is not the measured MediaPipe mobilenet_v3_small embedder")
+# Red team 31 Dec 2026: never leave the user without the last copy of a file.
+for guard_file, guard in (
+    ("photo/SimilarRepository.kt", "if (!SimilarRules.keeperStillThere(group.keeper))"),
+    ("video/VideoJobs.kt", "PendingRules.mayDiscardCopy(pending, File(pending.originalPath).length()) && OutputFiles.deleteOutput(output)"),
+    ("video/VideoShrinkRepository.kt", "if (!PendingRules.copyIntact(item, File(item.outputPath).length()))"),
+    ("data/TrashStore.kt", "clock.mayPurge(now) && it.expiresAtMillis() <= now"),
+):
+    if guard not in read("app/src/main/java/com/bangiapps/aicleaner/" + guard_file):
+        errors.append(f"missing data-loss guard in {guard_file}: {guard}")
+if not (ROOT / "app/src/main/assets/licenses.txt").is_file():
+    errors.append("the open source licence notices must ship with the app (assets/licenses.txt)")
 # Faz 3B-2: closed eyes only inside similar groups (never "delete the
 # closed-eye photo" on its own); bad shots and types only one by one, never in
 # a bulk approval, never a Pro gain row; each behind its switch.

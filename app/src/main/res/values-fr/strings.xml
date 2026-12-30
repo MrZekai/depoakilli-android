@@ -104,6 +104,7 @@
     <string name="privacy_policy">Politique de confidentialité</string>
     <string name="terms_of_service">Conditions d\'utilisation</string>
     <string name="about_app">À propos</string>
+    <string name="open_source_licenses">Licences open source</string>
     <string name="legal_contact">Développeur : Bahadır Bangı\nContact de confidentialité et d\'assistance : %1$s</string>
     <string name="feedback_subject">Commentaires sur Broomy AI</string>
     <string name="feedback_template">Appareil : %1$s %2$s\nAndroid : %3$s\n\nCommentaires :\n</string>
@@ -125,9 +126,9 @@
     <string name="category_junk">Fichiers indésirables</string>
     <string name="category_junk_description">Anciens artefacts de téléchargement temporaires, miniatures et incomplets</string>
     <string name="category_large_files">Fichiers volumineux</string>
-    <string name="category_large_files_description">Fichiers de plus de 100 MB sur un stockage partagé accessible</string>
+    <string name="category_large_files_description">Fichiers de plus de 100 Mo sur un stockage partagé accessible</string>
     <string name="duplicates_tool_subtitle_v050">Trouver des doublons exacts vérifiés par le contenu ; un original est toujours conservé</string>
-    <string name="large_files_tool_subtitle_v050">Trouve les fichiers de plus de 100 MB — vidéos, archives, APK, audio, documents et plus encore</string>
+    <string name="large_files_tool_subtitle_v050">Trouve les fichiers de plus de 100 Mo — vidéos, archives, APK, audio, documents et plus encore</string>
     <string name="message_all_files_granted">L’accès complet à la gestion du stockage est prêt.</string>
     <string name="message_all_files_required">Active l’accès à tous les fichiers pour que Broomy AI puisse analyser complètement le stockage de l’appareil.</string>
     <string name="message_all_files_required_for_cache">Le nettoyage approfondi du cache nécessite Android. Tous les fichiers doivent d\'abord être accédés.</string>

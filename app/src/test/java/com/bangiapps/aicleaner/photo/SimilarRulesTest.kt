@@ -23,6 +23,17 @@ class SimilarRulesTest {
     }
 
     @Test
+    fun `the others only go while the photo that stays is really there`() {
+        val file = File.createTempFile("keeper", ".jpg").apply { writeText("photo") }
+        val keeper = PhotoItem(1, file.absolutePath, "DCIM/Camera", file.name, file.length(), file.lastModified(), 0L, 10, 10)
+        assertTrue(SimilarRules.keeperStillThere(keeper))
+        file.writeText("another photo")
+        assertFalse(SimilarRules.keeperStillThere(keeper))
+        file.delete()
+        assertFalse(SimilarRules.keeperStillThere(keeper))
+    }
+
+    @Test
     fun `dHash sets a bit when the left pixel is darker`() {
         val rising = IntArray(72) { it % 9 }
         assertEquals(-1L, SimilarRules.dHash(rising))

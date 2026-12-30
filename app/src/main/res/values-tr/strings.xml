@@ -98,6 +98,7 @@
     <string name="privacy_policy">Gizlilik Politikası</string>
     <string name="terms_of_service">Hizmet Şartları</string>
     <string name="about_app">Hakkında</string>
+    <string name="open_source_licenses">Açık kaynak lisansları</string>
     <string name="legal_contact">Geliştirici: Bahadır Bangı\nGizlilik ve destek iletişimi: %1$s</string>
     <string name="feedback_subject">Broomy AI geri bildirimi</string>
     <string name="feedback_template">Cihaz: %1$s %2$s\nAndroid: %3$s\n\nGeri bildirim:\n</string>

@@ -506,14 +506,16 @@ class DeviceRepository(
 
     /**
      * Faz 3A-2: the user approved a shrunk copy; the original goes to the
-     * app's Trash (7 days, restorable), never deleted here. Null when it could
+     * app's Trash (7 days, restorable), never deleted here. Null when it is no
+     * longer the video that was shrunk ([expectedBytes]) or could
      * not be moved (the original then stays where it was).
      */
-    suspend fun moveShrunkOriginalToTrash(path: String): TrashEntry? = withContext(Dispatchers.IO) {
+    suspend fun moveShrunkOriginalToTrash(path: String, expectedBytes: Long): TrashEntry? = withContext(Dispatchers.IO) {
         val file = File(path)
         val root = sharedStorageRoots().firstOrNull { file.absolutePath.startsWith(it.absolutePath + File.separator) }
             ?: return@withContext null
-        trashStore.moveToTrash(file, root, CleanupGroup.LARGE_VIDEO)?.also { invalidateStorageIndex() }
+        val move = trashStore.moveToTrashIfUnchanged(file, root, CleanupGroup.LARGE_VIDEO, expectedBytes, expectedModifiedMillis = null)
+        (move as? TrashMove.Moved)?.entry?.also { invalidateStorageIndex() }
     }
 
     /**

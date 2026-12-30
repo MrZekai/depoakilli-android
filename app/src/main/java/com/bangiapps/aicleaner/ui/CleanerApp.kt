@@ -78,6 +78,7 @@ internal enum class DetailScreen(@StringRes val titleRes: Int) {
     PRIVACY(R.string.privacy_policy),
     TERMS(R.string.terms_of_service),
     ABOUT(R.string.about_app),
+    LICENSES(R.string.open_source_licenses),
     WATCH(R.string.watch_screen_title),
 
     /** Faz 3A-2 Z5–Z8: shrinking big videos without deleting. */
@@ -260,6 +261,7 @@ fun CleanerApp(
             LegalPage.PRIVACY -> DetailScreen.PRIVACY
             LegalPage.TERMS -> DetailScreen.TERMS
             LegalPage.ABOUT -> DetailScreen.ABOUT
+            LegalPage.LICENSES -> DetailScreen.LICENSES
         }
     }
 
@@ -276,7 +278,7 @@ fun CleanerApp(
             detailScreen == DetailScreen.CLEAN_RESULTS && state.smartCategoryReview != null -> {
                 viewModel.closeSmartCategoryReview()
             }
-            detailScreen in setOf(DetailScreen.PRIVACY, DetailScreen.TERMS, DetailScreen.ABOUT) &&
+            detailScreen in setOf(DetailScreen.PRIVACY, DetailScreen.TERMS, DetailScreen.ABOUT, DetailScreen.LICENSES) &&
                 legalReturnScreen != null -> {
                 detailScreen = legalReturnScreen
                 legalReturnScreen = null
@@ -770,10 +772,12 @@ fun CleanerApp(
 
                     DetailScreen.PRIVACY,
                     DetailScreen.TERMS,
+                    DetailScreen.LICENSES,
                     DetailScreen.ABOUT -> LegalDetailScreen(
                         page = when (detailScreen) {
                             DetailScreen.PRIVACY -> LegalPage.PRIVACY
                             DetailScreen.TERMS -> LegalPage.TERMS
+                            DetailScreen.LICENSES -> LegalPage.LICENSES
                             else -> LegalPage.ABOUT
                         },
                         info = state.deviceInfo,

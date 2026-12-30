@@ -14,11 +14,11 @@ Code: `data/AiCleaningEngine.kt` (rules), `data/CleaningThresholds.kt` (every th
 |---|---|---|---|---|
 | 1 | WhatsApp databases/backups, `.crypt*`, `msgstore*` | never a candidate | | |
 | 1b | `.trashed-<time>-name` (Android's own trash) | `SYSTEM_TRASH` | no | permanent |
-| 1c | `.pending-<time>-name` ≥ 7 days, not in Android/media | `TEMP_FILES` | yes | permanent |
+| 1c | `.pending-<time>-name` ≥ 7 days, not in Android/media | `TEMP_FILES` | yes | Trash |
 | 2 | WhatsApp: Status ≥ 2 d → Sent ≥ 30 d → video ≥ 25 MB → voice note ≥ 180 d → video ≥ 90 d → image ≥ 180 d → Documents ≥ 90 d → audio ≥ 180 d (stickers, profile photos never) | `WHATSAPP_*` | no | Trash |
 | 3 | `.thumbnails` in DCIM/Pictures/Movies/Music | `THUMBNAILS` | yes | permanent |
 | 4 | `.crdownload/.part/.download` in Downloads ≥ 14 d | `PARTIAL_DOWNLOADS` | yes | Trash |
-| 5 | `.tmp/.temp` ≥ 7 d outside Android/media | `TEMP_FILES` | yes | permanent |
+| 5 | `.tmp/.temp` ≥ 7 d outside Android/media | `TEMP_FILES` | yes | Trash |
 | 6 | APK: same/newer version installed → `APK_INSTALLED`, older of several → `APK_OLD_VERSION`, else `APK_OTHER` | APK groups | installed only | |
 | 7 | Screen recordings ≥ 30 d | `SCREEN_RECORDING` | no | Trash |
 | 8 | Screenshots ≥ 30 d | `SCREENSHOT` | no | Trash |

@@ -7,6 +7,7 @@ import android.provider.MediaStore
 import com.bangiapps.aicleaner.data.ExcludedFoldersStore
 import com.bangiapps.aicleaner.data.KeptItemsStore
 import com.bangiapps.aicleaner.data.TrashStore
+import com.bangiapps.aicleaner.data.VolumeRoots
 import java.io.File
 import org.json.JSONObject
 
@@ -35,7 +36,12 @@ class VideoCandidateFinder(private val context: Context) {
         val hevc = VideoProbe.hevcEncoderAvailable()
         val kept = runCatching { KeptItemsStore.create(context).keys() }.getOrDefault(emptySet())
         val excluded = runCatching { ExcludedFoldersStore.create(context).folders() }.getOrDefault(emptyList())
-        val storage = context.getSystemService(StorageManager::class.java)
+        val volumes = VolumeRoots(
+            directories = runCatching {
+                context.getSystemService(StorageManager::class.java).storageVolumes.mapNotNull { it.directory?.absolutePath }
+            }.getOrDefault(emptyList()),
+            fallback = Environment.getExternalStorageDirectory().absolutePath,
+        )
         val candidates = mutableListOf<Candidate>()
         var looked = 0
         val projection = arrayOf(
@@ -60,8 +66,7 @@ class VideoCandidateFinder(private val context: Context) {
                     if (!file.isFile) continue
                     looked++
                     val relative = cursor.getString(pathIndex).orEmpty().trim('/')
-                    val volumeRoot = runCatching { storage?.getStorageVolume(file)?.directory?.absolutePath }.getOrNull()
-                        ?: Environment.getExternalStorageDirectory().absolutePath
+                    val volumeRoot = volumes.of(file)
                     val meta = cache.get(file) ?: VideoProbe.read(file, relative, cursor.getString(mimeIndex))?.also { cache.put(it) }
                     meta ?: continue
                     val sibling = File(file.parentFile, VideoRules.outputName(file.name))

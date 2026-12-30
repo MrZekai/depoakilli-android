@@ -16,7 +16,15 @@ QUANTITIES = {"de": {"one", "other"}, "fr": {"one", "many", "other"},
               "in": {"other"}, "ar": {"zero", "one", "two", "few", "many", "other"}}
 errors = []
 
+# Converted: the unit must still match, but in the form Android itself shows in
+# that language (Formatter prints "Mo" in French and "МБ" in Russian).
+LOCAL_UNITS = {"fr": {"MB": "Mo", "GB": "Go"}, "ru": {"MB": "МБ", "GB": "ГБ"}}
+
 def compare(source, target, label):
+    for unit, local in LOCAL_UNITS.get(label.split("/")[0], {}).items():
+        if re.search(rf"\b{unit}\b", target or ""):
+            errors.append(f"{label}: write {local} instead of {unit}")
+        target = re.sub(rf"\b{local}\b", unit, target or "")
     for name, pattern in (("placeholders", FORMAT), ("brands/units", BRANDS),
                           ("markup", re.compile(r"</?[^>]+>")),
                           ("line escapes", re.compile(r"\\[nrt]"))):

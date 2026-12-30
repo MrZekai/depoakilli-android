@@ -1,6 +1,7 @@
 package com.bangiapps.aicleaner.photo
 
 import com.bangiapps.aicleaner.data.CleaningThresholds
+import java.io.File
 
 /** One photo as MediaStore and the file system describe it. */
 data class PhotoItem(
@@ -357,6 +358,14 @@ object SimilarRules {
     /** What goes to the Trash: offered frames the user did not uncheck; never the keeper. */
     fun chosenForTrash(group: SimilarGroup, keptToo: Collection<Long>): List<PhotoItem> =
         group.others.filter { it.id !in keptToo && it.id != group.keeper.id }
+
+    /**
+     * The photo that stays is still on the phone, unchanged. Checked right before
+     * the others move: a keeper removed in the gallery since the scan would
+     * otherwise leave no copy of the moment outside the Trash.
+     */
+    fun keeperStillThere(keeper: PhotoItem, file: File = File(keeper.path)): Boolean =
+        file.isFile && file.length() == keeper.scannedBytes && file.lastModified() == keeper.scannedModifiedMillis
 
     /** "Approve all groups": after [VIEW_BEFORE_APPROVE_ALL] groups seen one by one. */
     fun approveAllEnabled(groupsViewed: Int): Boolean = groupsViewed >= VIEW_BEFORE_APPROVE_ALL

@@ -341,6 +341,18 @@ object PendingRules {
         pending.filter { nowMillis - it.createdMillis >= EXPIRE_MILLIS }
 
     /**
+     * The smaller copy may be removed only while the full original is still on
+     * the phone. When the user removed the original himself, the copy is the
+     * only one left and stays.
+     */
+    fun mayDiscardCopy(item: PendingOutput, originalBytesNow: Long): Boolean =
+        originalBytesNow > 0L && originalBytesNow == item.originalBytes
+
+    /** The copy the user approved is still there, whole ([copyBytesNow] is 0 for a missing file). */
+    fun copyIntact(item: PendingOutput, copyBytesNow: Long): Boolean =
+        copyBytesNow > 0L && copyBytesNow == item.outputBytes
+
+    /**
      * "Apply to the other N videos" works only after the first video was
      * approved by hand, and approving needs the small copy played at least once.
      */

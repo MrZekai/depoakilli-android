@@ -75,6 +75,7 @@ internal enum class LegalPage(@StringRes val titleRes: Int) {
     PRIVACY(R.string.privacy_policy),
     TERMS(R.string.terms_of_service),
     ABOUT(R.string.about_app),
+    LICENSES(R.string.open_source_licenses),
 }
 
 /** What a Tools row shows on its right (D4). */

@@ -2,6 +2,7 @@ package com.bangiapps.aicleaner.video
 
 import android.content.Context
 import com.bangiapps.aicleaner.data.DeviceRepository
+import java.io.File
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -52,7 +53,13 @@ class VideoShrinkRepository(context: Context, val pending: PendingOutputStore) {
 
     /** Moves the original to the Trash; the copy stays. Returns the Trash entry id, or null if it could not be moved. */
     suspend fun approve(item: PendingOutput): String? = withContext(Dispatchers.IO) {
-        val entry = DeviceRepository(appContext).moveShrunkOriginalToTrash(item.originalPath) ?: return@withContext null
+        // The original only goes while the approved copy is really there: the user
+        // may have removed the copy in the gallery since it was made.
+        if (!PendingRules.copyIntact(item, File(item.outputPath).length())) {
+            pending.remove(item.outputPath)
+            return@withContext null
+        }
+        val entry = DeviceRepository(appContext).moveShrunkOriginalToTrash(item.originalPath, item.originalBytes) ?: return@withContext null
         pending.remove(item.outputPath)
         finder.markShrunk(item.originalPath)
         entry.id

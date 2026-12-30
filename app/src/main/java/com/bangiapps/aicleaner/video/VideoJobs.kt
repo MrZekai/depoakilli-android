@@ -84,10 +84,10 @@ class PendingOutputStore(context: Context) {
         return expired.size
     }
 
-    /** "Keep the original, delete the smaller one": only the copy goes. */
+    /** "Keep the original, delete the smaller one": only the copy goes, and only while the original is there. */
     fun discardCopy(pending: PendingOutput) {
         val output = File(pending.outputPath)
-        if (OutputFiles.deleteOutput(output)) {
+        if (PendingRules.mayDiscardCopy(pending, File(pending.originalPath).length()) && OutputFiles.deleteOutput(output)) {
             MediaScannerConnection.scanFile(appContext, arrayOf(output.absolutePath), null, null)
         }
         remove(pending.outputPath)

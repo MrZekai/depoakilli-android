@@ -144,7 +144,7 @@ class SimilarRepository(private val appContext: Context) {
     }
 
     /** Bytes moved, and how many chosen photos changed since the scan and stayed (audit 2.0 v64, item 3). */
-    data class PhotoMove(val movedBytes: Long, val changed: Int)
+    data class PhotoMove(val movedBytes: Long, val changed: Int, val moved: Int = 0)
 
     /**
      * Moves the chosen frames to the app's Trash (7 days, restorable). The
@@ -153,9 +153,13 @@ class SimilarRepository(private val appContext: Context) {
      */
     suspend fun moveToTrash(group: SimilarGroup, chosen: List<PhotoItem>): PhotoMove = withContext(Dispatchers.IO) {
         val safe = chosen.filter { it.id != group.keeper.id }
+        if (!SimilarRules.keeperStillThere(group.keeper)) {
+            drop(group)
+            return@withContext PhotoMove(0L, safe.size)
+        }
         val result = DeviceRepository(appContext).moveCheckedToTrash(safe.map(::scanned), CleanupGroup.SIMILAR_PHOTO)
         if (result.entries.isNotEmpty() || result.changed > 0) drop(group)
-        PhotoMove(result.movedBytes, result.changed)
+        PhotoMove(result.movedBytes, result.changed, result.entries.size)
     }
 
     private fun scanned(item: PhotoItem) = DeviceRepository.ScannedFile(item.path, item.scannedBytes, item.scannedModifiedMillis)

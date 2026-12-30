@@ -871,7 +871,8 @@ def main():
     gear = wait_for(r"^Settings$", 15)
     if gear:
         tap(gear)
-    for label, expected in (("Privacy Policy", r"Google AdMob"), ("Terms of Service", r"supported by ads and sells nothing")):
+    for label, expected in (("Privacy Policy", r"Google AdMob"), ("Terms of Service", r"supported by ads and sells nothing"),
+                            ("Open source licenses", r"Broomy AI uses the work of others")):
         # Settings > "Privacy & terms" opens a sheet with the pages.
         sheet = scroll_to(r"^Privacy & terms$", 10)
         if sheet:

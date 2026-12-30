@@ -119,6 +119,7 @@
     <string name="privacy_policy">سياسة الخصوصية</string>
     <string name="terms_of_service">شروط الخدمة</string>
     <string name="about_app">حول التطبيق</string>
+    <string name="open_source_licenses">تراخيص المصادر المفتوحة</string>
     <string name="legal_contact">المطور: Bahadır Bangı\n جهة اتصال الخصوصية والدعم: %1$s</string>
     <string name="feedback_subject">ملاحظات حول Broomy AI</string>
     <string name="feedback_template">الجهاز: %1$s %2$s\nAndroid: %3$s\n\nالتعليقات:\n</string>

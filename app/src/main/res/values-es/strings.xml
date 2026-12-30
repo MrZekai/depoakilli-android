@@ -101,6 +101,7 @@
     <string name="privacy_policy">Política de privacidad</string>
     <string name="terms_of_service">Términos del servicio</string>
     <string name="about_app">Acerca de</string>
+    <string name="open_source_licenses">Licencias de código abierto</string>
     <string name="legal_contact">Desarrollador: Bahadır Bangı\nContacto de privacidad y soporte: %1$s</string>
     <string name="feedback_subject">Comentarios de Broomy AI</string>
     <string name="feedback_template">Dispositivo: %1$s %2$s\nAndroid: %3$s\n\nComentarios:\n</string>
