@@ -29,4 +29,4 @@ Android 11+: the official `StorageManager.ACTION_CLEAR_APP_CACHE` action, which 
 https://developer.android.com/reference/android/os/storage/StorageManager#ACTION_CLEAR_APP_CACHE
 
 ## Not requested
-`QUERY_ALL_PACKAGES`, `MANAGE_MEDIA`, `POST_NOTIFICATIONS`, location, `READ_MEDIA_*`, Accessibility Service, `KILL_BACKGROUND_PROCESSES`, privileged `CLEAR_APP_CACHE`, and legacy write-storage permissions.
+`QUERY_ALL_PACKAGES`, `MANAGE_MEDIA`, location, `READ_MEDIA_*`, Accessibility Service, `KILL_BACKGROUND_PROCESSES`, privileged `CLEAR_APP_CACHE`, and legacy write-storage permissions.
