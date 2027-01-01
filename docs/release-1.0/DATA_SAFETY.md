@@ -36,3 +36,5 @@ Web browsing, Crash logs.
 | Ads | Yes, my app contains ads |
 | Advertising ID | Yes; purposes: Advertising or marketing, Analytics, Fraud prevention |
 | Target audience | 13 and over (not directed to children) |
+
+In-app purchase: one one-time product (`ad_free_forever`). Google Play handles the payment; the app receives only the purchase state, so "Financial info" stays unticked. DOĞRULANMALI: check the form wording again at submission.

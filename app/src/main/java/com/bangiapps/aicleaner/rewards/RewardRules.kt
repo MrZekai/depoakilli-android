@@ -42,6 +42,9 @@ object RewardRules {
     const val WATCH_MILLIS = WATCH_DAYS * 24L * 60L * 60L * 1000L
     const val AD_FREE_MINUTES = 60
 
+    /** More than this in a day is no longer a favour to the user. Debug builds allow more, so tests can open every gate. */
+    val VIDEOS_PER_DAY = if (com.bangiapps.aicleaner.BuildConfig.DEBUG) 20 else 3
+
     /**
      * When no video can be shown (no connection, nothing to serve), the reward
      * is given anyway this many times a day, so nobody is stuck behind an ad
@@ -74,6 +77,9 @@ data class RewardState(
     val similarUntil: Long = 0L,
     val watchUntil: Long = 0L,
     val grace: DayCounter = DayCounter(),
+    val videos: DayCounter = DayCounter(),
+    /** The ad removal is owned; set by the activity, never stored here. */
+    val unlocked: Boolean = false,
     /** A cleanup has succeeded on this phone (opens the one-time Storage Watch card). */
     val cleanedOnce: Boolean = false,
 ) {
@@ -83,14 +89,16 @@ data class RewardState(
 
     fun decisionsLeft(today: Long): Int = (decisionLimit(today) - decisionsToday(today)).coerceAtLeast(0)
 
+    fun videosLeft(today: Long): Boolean = videos.used(today) < RewardRules.VIDEOS_PER_DAY
+
     fun similarOpen(nowMillis: Long): Boolean =
-        RewardRules.remaining(similarUntil, nowMillis, RewardRules.SIMILAR_MILLIS) > 0L
+        unlocked || RewardRules.remaining(similarUntil, nowMillis, RewardRules.SIMILAR_MILLIS) > 0L
 
     fun similarGroupsLeft(nowMillis: Long, today: Long): Int =
         if (similarOpen(nowMillis)) Int.MAX_VALUE else (RewardRules.FREE_GROUPS_PER_DAY - similarGroups.used(today)).coerceAtLeast(0)
 
     fun watchOpen(nowMillis: Long): Boolean =
-        RewardRules.remaining(watchUntil, nowMillis, RewardRules.WATCH_MILLIS) > 0L
+        unlocked || RewardRules.remaining(watchUntil, nowMillis, RewardRules.WATCH_MILLIS) > 0L
 
     fun graceLeft(today: Long): Boolean = grace.used(today) < RewardRules.GRACE_PER_DAY
 

@@ -6,10 +6,13 @@ Phone Cleaner AI Robot
 Short description (70):
 Limpeza de celular com IA: fotos parecidas e duplicadas, vídeos e lixo
 
-Full description (3038):
+Full description (3424):
 Armazenamento do celular cheio? Phone Cleaner AI Robot é um limpador de celular que descobre o que realmente ocupa espaço e ajuda você a recuperá-lo. A limpeza de fotos com IA agrupa as imagens parecidas e sugere a melhor para guardar. Uma única análise também encontra vídeos grandes, arquivos inúteis, duplicados e downloads antigos.
 
 <b>Suas fotos nunca saem do celular.</b> Os modelos de IA rodam no próprio aparelho. Sem conta, sem cadastro, sem envio de arquivos.
+
+<b>Proteção de documentos</b>
+O robô lê no celular o texto das suas capturas de tela, PDFs e documentos. Recibos, papéis do banco, documentos de identidade, passagens e códigos de recuperação ficam fora de qualquer sugestão de limpeza, e cada sugestão diz por que está ali. Ele pode deixar passar algum, então quem decide é sempre você. Ele lê letras latinas.
 
 <b>Limpeza de fotos com IA</b>
 • Fotos parecidas: sequências e cliques quase idênticos em grupos, com a mais nítida marcada para guardar
@@ -39,7 +42,7 @@ A maioria dos arquivos limpos vai primeiro para a Lixeira do app. Mudou de ideia
 Sem falso acelerador, sem promessas de bateria, sem alertas assustadores. Todo número é medido no seu celular.
 
 <b>Mantido por anúncios</b>
-Phone Cleaner AI Robot exibe anúncios e não tem nada para comprar. A limpeza nunca depende de assistir a um vídeo. Alguns extras, como mais decisões uma a uma, comprimir vários vídeos de uma vez ou 60 minutos sem outros anúncios, são liberados com um vídeo curto, se você quiser assistir.
+Phone Cleaner AI Robot exibe anúncios. Uma compra única opcional remove os anúncios de vez. A limpeza nunca depende de assistir a um vídeo. Alguns extras, como mais decisões uma a uma, comprimir vários vídeos de uma vez ou 60 minutos sem outros anúncios, são liberados com um vídeo curto, se você quiser assistir.
 
 <b>Por que pede acesso a todos os arquivos</b>
 Encontrar duplicados, arquivos grandes, APKs e restos em todas as pastas é a essência de um gerenciador de armazenamento, e o Android exige essa permissão para isso. O app explica antes, e você pode desativar quando quiser. Dados privados de outros apps nunca são tocados. O acesso de uso é opcional e mostra o tamanho dos apps e os que você não usa.

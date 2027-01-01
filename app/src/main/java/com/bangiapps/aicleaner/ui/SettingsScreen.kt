@@ -20,6 +20,7 @@ import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Android
 import androidx.compose.material.icons.outlined.AutoAwesome
+import androidx.compose.material.icons.outlined.Block
 import androidx.compose.material.icons.outlined.BookmarkBorder
 import androidx.compose.material.icons.outlined.FolderOff
 import androidx.compose.material.icons.outlined.Language
@@ -84,6 +85,9 @@ internal fun SettingsDetailScreen(
     /** Minutes left without ads (0: none). */
     adFreeMinutes: Int = 0,
     onAdFree: () -> Unit = {},
+    /** The one-time purchase is owned. */
+    adsRemoved: Boolean = false,
+    onRemoveAds: () -> Unit = {},
     /** Shown where the law asks for a way back to the ad consent form. */
     onAdPrivacy: (() -> Unit)? = null,
     onOpenLanguageSettings: () -> Unit,
@@ -200,6 +204,12 @@ internal fun SettingsDetailScreen(
             item(key = "settings-pro") {
                 SettingsGroup {
                     CardRow(
+                        title = stringResource(if (adsRemoved) R.string.buy_owned else R.string.buy_title),
+                        icon = Icons.Outlined.Block,
+                        onClick = if (adsRemoved) null else onRemoveAds,
+                    )
+                    CardDivider()
+                    if (!adsRemoved) CardRow(
                         title = if (adFreeMinutes > 0) {
                             pluralStringResource(R.plurals.ad_free_left, adFreeMinutes, adFreeMinutes)
                         } else {
@@ -210,7 +220,7 @@ internal fun SettingsDetailScreen(
                         onClick = if (adFreeMinutes > 0) null else onAdFree,
                         showArrow = adFreeMinutes == 0,
                     )
-                    CardDivider()
+                    if (!adsRemoved) CardDivider()
                     CardRow(
                         title = stringResource(R.string.watch_settings_row),
                         status = if (watchOn) on else off,

@@ -18,7 +18,7 @@ Review every selection before confirming. Most cleaned files wait 7 days in the 
 
 ## Ads and rewards
 
-Phone Cleaner AI Robot is supported by ads and sells nothing. Some extras open for a limited time after you choose to watch a video ad: more one-by-one decisions, a video-shrinking round, all similar-photo groups, extra storage alerts or a period without other ads. The app says what you get before the video starts, and you can always decline. Rewards are kept on your phone, have no cash value, cannot be transferred and end when their time is over, when you clear the app's data or when you uninstall it. Cleaning works without watching any video.
+Phone Cleaner AI Robot is supported by ads. Removing them is an optional one-time purchase through Google Play; Google handles the payment and its refund rules apply. Owners get every extra below without a video. Some extras open for a limited time after you choose to watch a video ad: more one-by-one decisions, a video-shrinking round, all similar-photo groups, extra storage alerts or a period without other ads. The app says what you get before the video starts, and you can always decline. Rewards are kept on your phone, have no cash value, cannot be transferred and end when their time is over, when you clear the app's data or when you uninstall it. Cleaning works without watching any video.
 
 ## Acceptable use and availability
 

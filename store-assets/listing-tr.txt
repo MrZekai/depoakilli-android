@@ -6,10 +6,13 @@ Phone Cleaner AI Robot
 Short description (78):
 Yapay zekâlı telefon temizleyici: benzer foto, büyük video, çöp ve kopya dosya
 
-Full description (2962):
+Full description (3323):
 Depolama alanı mı doldu? Phone Cleaner AI Robot, neyin gerçekten yer kapladığını bulan ve o alanı geri kazandıran bir telefon temizleyicidir. Yapay zekâ destekli fotoğraf temizleyici benzer kareleri gruplar ve saklanacak en iyisini önerir. Tek tarama büyük videoları, gereksiz dosyaları, kopyaları ve eski indirilenleri de bulur.
 
 <b>Fotoğrafların telefonundan çıkmaz.</b> Yapay zekâ modelleri cihazda çalışır. Hesap yok, kayıt yok, yükleme yok.
+
+<b>Belge koruması</b>
+Robot; ekran görüntülerindeki, PDF’lerdeki ve belgelerdeki yazıyı telefonunda okur. Fişler, banka belgeleri, kimlikler, biletler ve kurtarma kodları hiçbir temizlik önerisine girmez; her önerinin yanında nedeni yazar. Birini gözden kaçırabilir, o yüzden kararı hep sen verirsin. Latin harflerini okur.
 
 <b>Yapay zekâ ile fotoğraf temizliği</b>
 • Benzer fotoğraflar: seri çekimler ve neredeyse aynı kareler gruplanır, en net olanı saklanmak üzere işaretlenir
@@ -39,7 +42,7 @@ Temizlediğin dosyaların çoğu önce uygulamanın Çöp kutusuna gider. Fikrin
 Sahte hızlandırma yok, pil vaadi yok, korkutan uyarı yok. Gördüğün her sayı telefonunda ölçülür.
 
 <b>Reklam desteklidir</b>
-Phone Cleaner AI Robot reklam gösterir, satın alınacak bir şey yoktur. Temizlik hiçbir zaman video izlemeye bağlı değildir. Daha fazla tek tek karar, birkaç videoyu birden küçültme ya da 60 dakika boyunca diğer reklamları kapatma gibi birkaç ek, sen istersen kısa bir videoyla açılır.
+Phone Cleaner AI Robot reklam gösterir. İsteğe bağlı, tek seferlik bir satın alma onları tamamen kaldırır. Temizlik hiçbir zaman video izlemeye bağlı değildir. Daha fazla tek tek karar, birkaç videoyu birden küçültme ya da 60 dakika boyunca diğer reklamları kapatma gibi birkaç ek, sen istersen kısa bir videoyla açılır.
 
 <b>Neden Tüm dosyalara erişim istiyor?</b>
 Bütün klasörlerde kopyaları, büyük dosyaları, APK'ları ve kalıntıları bulmak bir depolama yöneticisinin temel işidir ve Android bunun için bu izni ister. Uygulama önce nedenini açıklar; izni istediğin zaman kapatabilirsin. Diğer uygulamaların özel verilerine dokunulmaz. Kullanım erişimi isteğe bağlıdır; uygulama boyutlarını ve kullanılmayan uygulamaları gösterir.

@@ -33,7 +33,6 @@ import com.bangiapps.aicleaner.R
 import com.bangiapps.aicleaner.ads.CleanupResultAdSurface
 import com.bangiapps.aicleaner.model.ByteFormatter
 import com.bangiapps.aicleaner.model.PlanGroup
-import com.bangiapps.aicleaner.rewards.RewardRules
 import com.bangiapps.aicleaner.ui.common.GiantNumber
 import com.bangiapps.aicleaner.ui.common.LinkButton
 import com.bangiapps.aicleaner.ui.common.PageFrame
@@ -66,7 +65,7 @@ internal fun CleanupResultDialog(
     onReviewNext: () -> Unit = {},
     nextSuggestedBytes: Long = 0L,
     onOpenSuggested: () -> Unit = {},
-    /** Offers the ad-free hour while ads show; null hides the row. */
+    /** Opens the one-time purchase while ads show; null hides the row. */
     onAdFree: (() -> Unit)? = null,
 ) {
     var confirmEmptyTrash by remember { mutableStateOf(false) }
@@ -233,7 +232,7 @@ internal fun CleanupResultDialog(
                 }
                 if (onAdFree != null) {
                     LinkButton(
-                        text = stringResource(R.string.reward_ad_free_title, RewardRules.AD_FREE_MINUTES),
+                        text = stringResource(R.string.buy_title),
                         onClick = onAdFree,
                         modifier = Modifier.fillMaxWidth(),
                     )

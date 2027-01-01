@@ -10,7 +10,7 @@ Phone Cleaner AI Robot (`com.bangiapps.aicleaner`) Bangi Apps tarafından sunulu
 - Tarama, video küçültme ve fotoğraf analizi telefonunuzda yapılır.
 - Uygulama Google AdMob reklamlarıyla desteklenir. Reklam göstermek için Google aşağıda sayılan bazı cihaz verilerini toplar.
 - Yasanın gerektirdiği yerlerde, kişisel veriler reklam için kullanılmadan önce izniniz istenir; seçiminizi istediğiniz zaman değiştirebilirsiniz.
-- Uygulama hiçbir şey satmaz.
+- Satılan tek şey, reklamları kaldıran isteğe bağlı, tek seferlik bir Google Play satın almasıdır. Ödemeyi Google yürütür; uygulama yalnızca satın alıp almadığınızı öğrenir.
 
 ## Cihazda erişilen ve işlenen veriler
 
@@ -21,6 +21,8 @@ Kullanım erişimi isteğe bağlıdır. Verilirse Android'in bildirdiği uygulam
 **Video küçültme.** Siz başlattığınızda uygulama videonun daha küçük bir kopyasını telefonunuzda üretir. Siz kopyayı onaylayana kadar özgün dosya yerinde kalır; onaydan sonra uygulamanın Çöp kutusuna taşınır.
 
 **Fotoğraf analizi.** Benzer fotoğraflar, bulanık ya da karanlık kareler, bir gruptaki kapalı gözler ve fotoğraf türleri (ör. belge, ekran görüntüsü) telefonunuzda bulunur. Uygulama küçük önizlemeleri karşılaştırır, netlik ve parlaklığı ölçer ve cihazda çalışan modeller kullanır: benzerlik için bir görüntü modeli, yalnız gözlerin açık olup olmadığını okumak için Google ML Kit yüz algılama ve fotoğraf türü için ML Kit görüntü etiketleme. Yüz tanıma yoktur: uygulama fotoğraftaki kişinin kim olduğunu belirlemez ve yüz verisi saklamaz. Fotoğraflar ve önizlemeler telefondan çıkmaz. Yüz ve etiket modelleri cihazda Google Play hizmetleri tarafından sağlanır.
+
+**Belge koruması.** Belgelerinizi korumak için uygulama; ekran görüntülerindeki, PDF’lerdeki ve diğer belgelerdeki yazıyı Google ML Kit metin tanıma ile telefonunuzda okur. Yalnızca bulduğu belge türünü (ör. "fiş") saklar, yazıyı hiç saklamaz. Bir belgeyi gözden kaçırabilir.
 
 **Kişisel plan.** Uygulama, önerilerini sıralamak için hangi tür dosyaları tuttuğunuzu ya da sildiğinizi yalnız telefonda sayar. Bu sayıları Ayarlar > Öğrendiklerim'de görebilir ve sıfırlayabilirsiniz.
 
@@ -45,7 +47,7 @@ Google bu verileri reklam göstermek, sınırlamak, ölçmek ve sahteciliği ön
 
 ## Üçüncü taraf bileşenler
 
-Google ML Kit ve Google Play hizmetleri (cihazda yüz bulma ve görsel etiketleme) ile MediaPipe (cihazda görsel benzerliği) fotoğrafları telefonunuzda inceler. Bu Google bileşenleri kendi performans ve kullanım bilgilerini Google'a gönderebilir; fotoğraflarınızı ve sonuçları göndermez. Uygulamanın kendine ait bir analiz ya da çökme raporlama hizmeti yoktur.
+Google ML Kit ve Google Play hizmetleri (cihazda yüz bulma, görsel etiketleme ve metin tanıma) ile MediaPipe (cihazda görsel benzerliği) fotoğrafları telefonunuzda inceler. Bu Google bileşenleri kendi performans ve kullanım bilgilerini Google'a gönderebilir; fotoğraflarınızı ve sonuçları göndermez. Uygulamanın kendine ait bir analiz ya da çökme raporlama hizmeti yoktur.
 
 ## Dosya silme ve cihazda saklama
 

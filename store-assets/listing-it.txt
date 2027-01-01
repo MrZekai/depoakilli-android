@@ -6,10 +6,13 @@ Phone Cleaner AI Robot
 Short description (74):
 Pulizia telefono con IA: foto simili e doppie, video pesanti, file inutili
 
-Full description (3085):
+Full description (3463):
 Memoria del telefono piena? Phone Cleaner AI Robot è un’app di pulizia per telefono che trova cosa occupa davvero spazio e ti aiuta a recuperarlo. La pulizia foto con IA raggruppa gli scatti simili e suggerisce il migliore da tenere. Una sola scansione trova anche video pesanti, file spazzatura, duplicati e vecchi download.
 
 <b>Le tue foto non lasciano mai il telefono.</b> I modelli di IA funzionano sul dispositivo. Nessun account, nessuna registrazione, nessun caricamento.
+
+<b>Protezione dei documenti</b>
+Il robot legge sul telefono il testo di screenshot, PDF e documenti. Ricevute, carte della banca, documenti d’identità, biglietti e codici di recupero restano fuori da ogni suggerimento di pulizia, e ogni suggerimento ti dice perché è lì. Qualcosa può sfuggirgli, quindi decidi sempre tu. Legge le lettere latine.
 
 <b>Pulizia foto con IA</b>
 • Foto simili: raffiche e scatti quasi identici in gruppi, con la più nitida segnata da tenere
@@ -39,7 +42,7 @@ La maggior parte dei file puliti va prima nel Cestino dell’app. Hai cambiato i
 Nessun finto acceleratore, nessuna promessa sulla batteria, nessun allarme spaventoso. Ogni numero è misurato sul tuo telefono.
 
 <b>Sostenuta dalla pubblicità</b>
-Phone Cleaner AI Robot mostra annunci e non ha nulla da comprare. La pulizia non dipende mai dalla visione di un video. Alcuni extra, come più decisioni una per una, la compressione di più video insieme o 60 minuti senza altri annunci, si sbloccano con un breve video se scegli di guardarlo.
+Phone Cleaner AI Robot mostra annunci. Un acquisto una tantum facoltativo li rimuove per sempre. La pulizia non dipende mai dalla visione di un video. Alcuni extra, come più decisioni una per una, la compressione di più video insieme o 60 minuti senza altri annunci, si sbloccano con un breve video se scegli di guardarlo.
 
 <b>Perché chiede l’accesso a tutti i file</b>
 Trovare duplicati, file grandi, APK e residui in tutte le cartelle è il cuore di un gestore della memoria, e Android richiede questa autorizzazione. L’app te lo spiega prima e puoi disattivarla quando vuoi. I dati privati delle altre app non vengono mai toccati. L’accesso ai dati di utilizzo è facoltativo e mostra le dimensioni delle app e quelle inutilizzate.

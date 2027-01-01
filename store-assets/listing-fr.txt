@@ -6,10 +6,13 @@ Phone Cleaner AI Robot
 Short description (73):
 Nettoyeur de téléphone IA : photos similaires, doublons, vidéos, fichiers
 
-Full description (3321):
+Full description (3737):
 Stockage du téléphone saturé ? Phone Cleaner AI Robot est un nettoyeur de téléphone qui trouve ce qui prend vraiment de la place et t’aide à la récupérer. Son nettoyeur de photos IA regroupe les clichés similaires et suggère le meilleur à garder. Une seule analyse trouve aussi les grosses vidéos, les fichiers inutiles, les doublons et les anciens téléchargements.
 
 <b>Tes photos ne quittent jamais ton téléphone.</b> Les modèles d’IA tournent sur l’appareil. Pas de compte, pas d’inscription, aucun envoi.
+
+<b>Protection des documents</b>
+Le robot lit sur le téléphone le texte de tes captures d’écran, PDF et documents. Les reçus, papiers bancaires, pièces d’identité, billets et codes de récupération sont écartés de toute suggestion de nettoyage, et chaque suggestion t’explique pourquoi elle est là. Il peut en manquer un, c’est donc toujours toi qui décides. Il lit l’alphabet latin.
 
 <b>Nettoyeur de photos IA</b>
 • Photos similaires : rafales et clichés quasi identiques en groupes, avec la plus nette marquée à garder
@@ -39,7 +42,7 @@ La plupart des fichiers nettoyés passent d’abord par la Corbeille de l’appl
 Pas de faux accélérateur, pas de promesse sur la batterie, pas d’alerte anxiogène. Chaque chiffre est mesuré sur ton téléphone.
 
 <b>Financé par la publicité</b>
-Phone Cleaner AI Robot affiche des publicités et n’a rien à vendre. Le nettoyage ne dépend jamais du visionnage d’une vidéo. Quelques bonus, comme plus de décisions une par une, la compression de plusieurs vidéos à la fois ou 60 minutes sans autres publicités, s’ouvrent avec une courte vidéo si tu choisis de la regarder.
+Phone Cleaner AI Robot affiche des publicités. Un achat unique facultatif les retire définitivement. Le nettoyage ne dépend jamais du visionnage d’une vidéo. Quelques bonus, comme plus de décisions une par une, la compression de plusieurs vidéos à la fois ou 60 minutes sans autres publicités, s’ouvrent avec une courte vidéo si tu choisis de la regarder.
 
 <b>Pourquoi l’accès à tous les fichiers</b>
 Trouver les doublons, les gros fichiers, les APK et les résidus dans tous les dossiers est le cœur d’un gestionnaire de stockage, et Android exige cette autorisation pour cela. L’appli l’explique d’abord, et tu peux la désactiver à tout moment. Les données privées des autres applis ne sont jamais touchées. L’accès aux données d’utilisation est facultatif et affiche la taille des applis et celles que tu n’utilises pas.

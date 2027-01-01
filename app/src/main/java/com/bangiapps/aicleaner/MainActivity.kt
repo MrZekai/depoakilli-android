@@ -136,7 +136,7 @@ class MainActivity : ComponentActivity() {
         if (savedInstanceState == null) {
             appOpenAds.onColdStart(
                 activity = this,
-                adsAllowedNow = consentManager.canRequestAds.value && !app.adFreeWindow.isActiveNow(),
+                adsAllowedNow = consentManager.canRequestAds.value && !noAdsNow(),
                 otherFullScreenActive = { app.fullScreenAdActive.value },
             )
         }
@@ -157,7 +157,13 @@ class MainActivity : ComponentActivity() {
             val fullScreenAd by app.fullScreenAdActive.collectAsStateWithLifecycle()
             val appOpenCover by appOpenAds.coverVisible.collectAsStateWithLifecycle()
             val rewardState by app.rewards.state.collectAsStateWithLifecycle()
-            val adFree = adFreeRemaining > 0L
+            val purchase by app.adFreePurchase.state.collectAsStateWithLifecycle()
+            var purchaseOpen by androidx.compose.runtime.saveable.rememberSaveable { androidx.compose.runtime.mutableStateOf(false) }
+            val openPurchase = {
+                app.adFreePurchase.loadPrice()
+                purchaseOpen = true
+            }
+            val adFree = purchase.owned || adFreeRemaining > 0L
             LaunchedEffect(canRequestAds, adFree) {
                 interstitialAds.setAdsAllowed(canRequestAds && !adFree)
                 appOpenAds.setAdsAllowed(canRequestAds && !adFree)
@@ -165,7 +171,7 @@ class MainActivity : ComponentActivity() {
                 rewardedAds.setAdsAllowed(canRequestAds)
             }
             LaunchedEffect(adFree) {
-                while (adFree) {
+                while (adFree && !purchase.owned) {
                     delay(30_000L)
                     app.adFreeWindow.refresh()
                 }
@@ -177,12 +183,22 @@ class MainActivity : ComponentActivity() {
                 CleanerApp(
                     viewModel = cleanerViewModel,
                     rewards = RewardHost(
-                        state = rewardState,
+                        state = rewardState.copy(unlocked = purchase.owned),
                         adFreeRemainingMillis = adFreeRemaining,
                         adsVisible = canRequestAds && !adFree && !fullScreenAd && !appOpenCover,
                         fullScreenAdActive = fullScreenAd,
                         privacyOptionsRequired = privacyOptionsRequired,
-                        request = { gate, onGranted -> rewardRequest = RewardRequest(gate, onGranted) },
+                        request = { gate, onGranted ->
+                            if (app.adFreePurchase.state.value.owned) {
+                                // Owners get every extra without a video.
+                                if (gate != RewardGate.AD_FREE) storeReward(gate)
+                                onGranted()
+                            } else {
+                                rewardRequest = RewardRequest(gate, onGranted)
+                            }
+                        },
+                        adsRemoved = purchase.owned,
+                        openAdFree = openPurchase,
                         showPrivacyOptions = { consentManager.showPrivacyOptions(this@MainActivity) },
                     ),
                     onRequestAllFilesAccess = ::requestAllFilesAccess,
@@ -222,6 +238,11 @@ class MainActivity : ComponentActivity() {
                             gate = request.gate,
                             videoReady = videoReady,
                             graceLeft = rewardState.graceLeft(RewardStore.today()),
+                            videosLeft = rewardState.videosLeft(RewardStore.today()),
+                            onRemoveAds = {
+                                rewardRequest = null
+                                openPurchase()
+                            },
                             onWatch = { showRewardedVideo(request) },
                             onWithoutVideo = {
                                 app.rewards.countGrace()
@@ -231,6 +252,14 @@ class MainActivity : ComponentActivity() {
                             onDismiss = { rewardRequest = null },
                         )
                     }
+                }
+                if (purchaseOpen) {
+                    com.bangiapps.aicleaner.ui.rewards.AdFreeSheet(
+                        state = purchase,
+                        onBuy = { app.adFreePurchase.buy(this@MainActivity) },
+                        onRestore = { app.adFreePurchase.refresh(asked = true) },
+                        onDismiss = { purchaseOpen = false },
+                    )
                 }
                 if (appOpenCover || fullScreenAd) AppOpenCover()
             }
@@ -247,10 +276,11 @@ class MainActivity : ComponentActivity() {
         interstitialAds.onHostResumed(this)
         rewardedAds.onHostResumed(this)
         app.adFreeWindow.refresh()
+        app.adFreePurchase.refresh()
         appOpenAds.onReturnedToForeground(
             activity = this,
             otherFullScreenActive = app.fullScreenAdActive.value,
-            blocked = reviewPromptInFlight || rewardRequest != null || ShrinkJobs.state.value.running || app.adFreeWindow.isActiveNow(),
+            blocked = reviewPromptInFlight || rewardRequest != null || ShrinkJobs.state.value.running || noAdsNow(),
         )
         refreshWatch()
     }
@@ -297,6 +327,9 @@ class MainActivity : ComponentActivity() {
         appOpenAds.onUserLeftApp()
     }
 
+    /** The ad-free hour runs or the ad removal is owned. */
+    private fun noAdsNow(): Boolean = app.adFreePurchase.state.value.owned || app.adFreeWindow.isActiveNow()
+
     private fun storeReward(gate: RewardGate) {
         if (gate == RewardGate.AD_FREE) app.adFreeWindow.grant() else app.rewards.grant(gate)
     }
@@ -323,6 +356,8 @@ class MainActivity : ComponentActivity() {
             onUserEarnedReward = {
                 earned = true
                 storeReward(request.gate)
+                app.rewards.countVideo()
+                adFrequency.update { AdPolicy.recordRewarded(it, System.currentTimeMillis()) }
             },
             onFinished = {
                 app.fullScreenAdActive.value = false
@@ -336,7 +371,7 @@ class MainActivity : ComponentActivity() {
 
     /** "Done" on a finished cleanup's result: the app's only break with a full-screen ad the user did not ask for. */
     private fun showResultInterstitial() {
-        if (reviewPromptInFlight || rewardRequest != null || app.adFreeWindow.isActiveNow() || !interstitialAds.canShowNow(this)) return
+        if (reviewPromptInFlight || rewardRequest != null || noAdsNow() || !interstitialAds.canShowNow(this)) return
         app.fullScreenAdActive.value = true
         // A short settle time keeps the tap on "Done" from landing on the ad.
         lifecycleScope.launch {

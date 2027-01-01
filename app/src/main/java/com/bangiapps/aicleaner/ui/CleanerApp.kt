@@ -517,8 +517,9 @@ fun CleanerApp(
             AppBottomBar(
                 detailScreenOpen = detailScreen != null,
                 bannerAllowed = bannerAllowed,
-                // C6: the black swipe screen keeps a black navigation bar.
-                darkNavigationArea = swipeVisible,
+                // C6: the navigation area continues the card the swipe review stands on.
+                cardNavigationArea = detailScreen == DetailScreen.CLEAN_RESULTS &&
+                    state.swipeReviewGroup?.let(state.swipeStates::get) != null,
                 selectedTabIndex = selectedTabIndex,
                 onSelectTab = { selectedTabIndex = it },
             )
@@ -625,6 +626,8 @@ fun CleanerApp(
                     DetailScreen.SETTINGS -> SettingsDetailScreen(
                         adFreeMinutes = ((rewards.adFreeRemainingMillis + 59_999L) / 60_000L).toInt(),
                         onAdFree = { rewards.request(RewardGate.AD_FREE) {} },
+                        adsRemoved = rewards.adsRemoved,
+                        onRemoveAds = rewards.openAdFree,
                         onAdPrivacy = rewards.showPrivacyOptions.takeIf { rewards.privacyOptionsRequired },
                         onOpenLanguageSettings = onOpenLanguageSettings,
                         onRateApp = onRateApp,
@@ -1026,7 +1029,7 @@ fun CleanerApp(
                             it.safeBytes < CleaningThresholds.PLAN_MIN_BYTES
                     }
                     ?.suggestedBytes ?: 0L,
-                onAdFree = if (rewards.adsVisible) ({ rewards.request(RewardGate.AD_FREE) {} }) else null,
+                onAdFree = if (rewards.adsVisible) rewards.openAdFree else null,
                 onOpenSuggested = {
                     dismissResultAndReturn()
                     legalReturnScreen = null

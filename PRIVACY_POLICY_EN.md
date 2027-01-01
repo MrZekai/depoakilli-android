@@ -10,7 +10,7 @@ Phone Cleaner AI Robot (`com.bangiapps.aicleaner`) is provided by Bangi Apps. Pr
 - All scanning, video shrinking and photo analysis happen on your phone.
 - The app is supported by ads from Google AdMob. To show ads, Google collects some device data, listed below.
 - Where the law requires it, you are asked for consent before any personal data is used for ads, and you can change your choice at any time.
-- The app sells nothing.
+- The only thing for sale is an optional one-time purchase through Google Play that removes ads. Google handles the payment; the app only learns whether you own it.
 
 ## Data accessed and processed on the device
 
@@ -21,6 +21,8 @@ Usage Access is optional. When granted, it is used for Android-reported app stor
 **Video shrinking.** When you start it, the app makes a smaller copy of a video on your phone. The original stays until you approve the copy; it then moves to the app's Trash.
 
 **Photo analysis.** Similar photos, blurry or dark shots, closed eyes in a group and photo types (for example documents or screenshots) are found on your phone. The app compares small thumbnails, measures sharpness and brightness, and uses on-device models: an image model for similarity, Google ML Kit face detection only to read whether eyes are open, and ML Kit image labeling for photo types. There is no face recognition: the app never identifies who is in a photo and keeps no face data. Photos and thumbnails never leave the phone. The face and label models are provided on the device by Google Play services.
+
+**Document protection.** To protect your documents, the app reads the text in screenshots, PDF files and other documents on your phone with Google ML Kit text recognition. It keeps only the kind of document it found (for example "receipt"), never the text. It can miss a document.
 
 **Personal plan.** The app counts, on the phone, which kinds of files you keep or delete, only to order its suggestions. You can see these numbers and reset them in Settings > What I learned.
 
@@ -45,7 +47,7 @@ Google uses this data to show, limit and measure ads and to prevent fraud. It is
 
 ## Third-party components
 
-Google ML Kit and Google Play services (on-device face detection and image labeling) and MediaPipe (on-device image similarity) analyze photos on your phone. These Google components may send Google performance and usage information about themselves; they do not send your photos or the results. The app has no analytics or crash-reporting service of its own.
+Google ML Kit and Google Play services (on-device face detection, image labeling and text recognition) and MediaPipe (on-device image similarity) analyze photos on your phone. These Google components may send Google performance and usage information about themselves; they do not send your photos or the results. The app has no analytics or crash-reporting service of its own.
 
 ## File deletion and local retention
 

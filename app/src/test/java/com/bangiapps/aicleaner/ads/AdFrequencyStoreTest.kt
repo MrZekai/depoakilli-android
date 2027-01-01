@@ -16,17 +16,17 @@ class AdFrequencyStoreTest {
         AdPolicy.canShowInterstitial(state, now, utc)
 
     @Test
-    fun `interstitial respects the three minute interval`() {
+    fun `interstitial respects the ten minute interval`() {
         val shown = AdPolicy.recordInterstitial(returning, start, utc)
-        assertFalse(can(shown, start + 179_000))
-        assertTrue(can(shown, start + 180_000))
+        assertFalse(can(shown, start + 599_000))
+        assertTrue(can(shown, start + 600_000))
     }
 
     @Test
-    fun `two interstitials three minutes apart in one session`() {
+    fun `two interstitials ten minutes apart in one session`() {
         assertTrue(can(returning, start))
         val first = AdPolicy.recordInterstitial(returning, start, utc)
-        assertTrue(can(first, start + 180_000))
+        assertTrue(can(first, start + 600_000))
     }
 
     @Test
@@ -36,7 +36,7 @@ class AdFrequencyStoreTest {
         repeat(AdPolicy.INTERSTITIAL_MAX_PER_DAY) {
             assertTrue(can(s, now))
             s = AdPolicy.recordInterstitial(s, now, utc)
-            now += 190_000
+            now += 610_000
         }
         assertFalse(can(s, now))
         val tomorrow = (AdPolicy.dayOf(now, utc) + 1) * day + 1
@@ -51,6 +51,13 @@ class AdFrequencyStoreTest {
         assertTrue(can(afterRewarded, start + 60_000))
         val afterAppOpen = AdPolicy.recordAppOpen(returning, start, utc)
         assertFalse(can(afterAppOpen, start + 30_000))
+    }
+
+    @Test
+    fun `no unasked full screen ad on a day a video was chosen`() {
+        val watched = AdPolicy.recordRewarded(returning, start, utc)
+        assertFalse(can(watched, start + 3_600_000))
+        assertTrue(can(watched, start + day))
     }
 
     @Test

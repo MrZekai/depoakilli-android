@@ -199,7 +199,7 @@ for forbidden in (
         errors.append(f"forbidden manifest capability present: {forbidden}")
 
 # ------------------------------------------------------------------
-# Build contract (AdMob and the consent form, nothing for sale).
+# Build contract (AdMob and the consent form, one one-time product).
 # ------------------------------------------------------------------
 build_file = read("app/build.gradle.kts")
 # T3.6: version constants come from Gradle, not from this script.
@@ -247,8 +247,14 @@ for key in ("appId", "banner", "interstitial", "rewarded", "appOpen", "native"):
 if "1380972808968213" in admob_file:
     errors.append("the AdMob ids of the old app must not be reused")
 catalog = read("gradle/libs.versions.toml")
-if "billingclient" in catalog or "billing" in build_file.lower():
-    errors.append("the app sells nothing: no Google Play Billing")
+# Converted (was: nothing for sale; owner's decision, 2 Jan 2027): exactly one
+# one-time product that removes ads. No subscription, one file talks to Play.
+purchase_src = read("app/src/main/java/com/bangiapps/aicleaner/billing/AdFreePurchase.kt")
+if 'const val PRODUCT = "ad_free_forever"' not in purchase_src or "ProductType.SUBS" in purchase_src:
+    errors.append("the only product is the one-time ad removal (ad_free_forever)")
+for expected in ("acknowledgePurchase", "PurchaseState.PURCHASED", "enablePendingPurchases"):
+    if expected not in purchase_src:
+        errors.append(f"missing purchase rule: {expected}")
 
 # ------------------------------------------------------------------
 # Core storage-manager engine remains real.
@@ -360,15 +366,26 @@ for source in (ROOT / "app/src").rglob("*.kt"):
     text = source.read_text(encoding="utf-8")
     if source.parent.name != "ads" and ("com.google.android.gms.ads" in text or "com.google.android.ump" in text):
         errors.append(f"only the ads package may use the ad SDK: {source.relative_to(ROOT)}")
-    if "com.android.billingclient" in text:
-        errors.append(f"nothing is sold: {source.relative_to(ROOT)}")
+    if source.name != "AdFreePurchase.kt" and "com.android.billingclient" in text:
+        errors.append(f"only AdFreePurchase.kt may use Play Billing: {source.relative_to(ROOT)}")
 consent_src = read("app/src/main/java/com/bangiapps/aicleaner/ads/ConsentManager.kt")
 if "consentInformation.canRequestAds()" not in consent_src or "loadAndShowConsentFormIfRequired" not in consent_src:
     errors.append("ads must wait for the consent form where the law asks for it")
 ad_policy = read("app/src/main/java/com/bangiapps/aicleaner/ads/AdPolicy.kt")
-for expected in ("INTERSTITIAL_MAX_PER_DAY = 4", "INTERSTITIAL_MIN_INTERVAL_SEC = 180L", "FULLSCREEN_GAP_SEC = 60L", "if (s.cleanupsCompleted == 0 && s.launchCount <= 1) return false"):
+for expected in ("APP_OPEN_ENABLED = false", "if (s.rewardedDay == s.day) return false", "INTERSTITIAL_MAX_PER_DAY = 2", "INTERSTITIAL_MIN_INTERVAL_SEC = 600L", "FULLSCREEN_GAP_SEC = 60L", "if (s.cleanupsCompleted == 0 && s.launchCount <= 1) return false"):
     if expected not in ad_policy:
         errors.append(f"missing ad limit: {expected}")
+# The document shield: a file it has not cleared is never suggested, documents are
+# in no list, the text is never stored, and no video stands before it.
+shield_dir = ROOT / "app/src/main/java/com/bangiapps/aicleaner/shield"
+if "shield.allowsSuggestion" not in read("app/src/main/java/com/bangiapps/aicleaner/model/CleanupPlan.kt"):
+    errors.append("a file the shield has not cleared must never be suggested")
+if "val summary = withContext(Dispatchers.Default) { shielded(scanned) }" not in read("app/src/main/java/com/bangiapps/aicleaner/ui/CleanerScanLayer.kt"):
+    errors.append("documents must leave the list before a scan result is shown")
+for kt in shield_dir.rglob("*.kt"):
+    for forbidden in ("RewardGate", "moveToTrash", "deleteDirectItems", "java.net"):
+        if forbidden in kt.read_text(encoding="utf-8"):
+            errors.append(f"{kt.name}: the shield only reads ({forbidden})")
 reward_rules = read("app/src/main/java/com/bangiapps/aicleaner/rewards/RewardRules.kt")
 for expected in ("DAILY_DECISIONS = 20", "EXTRA_DECISIONS = 20", "FREE_GROUPS_PER_DAY = 3", "WATCH_DAYS = 7", "AD_FREE_MINUTES = 60",
                  "GRACE_PER_DAY = 2", "if (today > day) DayCounter(today, 0) else this"):
@@ -1201,9 +1218,12 @@ for legal_document, needed in (
     for expected in needed:
         if expected not in legal_body:
             errors.append(f"{legal_document} must mention: {expected}")
-    for banned in ("subscription", "abonelik", "Google Play Billing"):
+    # Converted (was: no purchase at all): the one-time purchase is explained, no subscription is.
+    if "Google Play" not in legal_body or not re.search(r"one-time purchase|tek seferlik", legal_body):
+        errors.append(f"{legal_document} must explain the one-time purchase")
+    for banned in ("subscription", "abonelik", "sells nothing", "hiçbir şey satmaz"):
         if banned in legal_body.lower():
-            errors.append(f"{legal_document} still mentions purchases: {banned}")
+            errors.append(f"{legal_document} says something untrue about purchases: {banned}")
 for privacy_document in ("PRIVACY_POLICY_EN.md", "PRIVACY_POLICY_TR.md"):
     privacy_body = read(privacy_document)
     if "retention" not in privacy_body.lower() and "saklama" not in privacy_body.lower():
@@ -1582,7 +1602,7 @@ for expected in (
     "com.bangiapps.aicleaner",
     "EXPECTED_VERSION_NAME",
     "versionCode='$EXPECTED_VERSION_CODE'",
-    # The binary gate proves which AdMob ids are inside and that nothing is sold.
+    # The binary gate proves which AdMob ids are inside and that the purchase is declared.
     "must use only Google's sample ad ids",
     "com.android.vending.BILLING",
     "check_16kb.py",

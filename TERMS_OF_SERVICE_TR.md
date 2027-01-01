@@ -18,7 +18,7 @@ Onaylamadan önce her seçimi gözden geçirin. Temizlenen dosyaların çoğu 7 
 
 ## Reklamlar ve ödüller
 
-Phone Cleaner AI Robot reklamlarla desteklenir ve hiçbir şey satmaz. Bazı ekler, siz bir video reklam izlemeyi seçtikten sonra sınırlı bir süre açılır: daha fazla tek tek karar, bir video küçültme turu, tüm benzer fotoğraf grupları, ek depolama uyarıları ya da diğer reklamların çıkmadığı bir süre. Uygulama ne alacağınızı video başlamadan söyler ve her zaman reddedebilirsiniz. Ödüller telefonunuzda tutulur, para değeri yoktur, devredilemez; süreleri dolunca, uygulama verilerini temizleyince ya da uygulamayı kaldırınca biter. Temizlik hiçbir video izlemeden de çalışır.
+Phone Cleaner AI Robot reklamlarla desteklenir. Reklamları kaldırmak Google Play üzerinden isteğe bağlı, tek seferlik bir satın almadır; ödemeyi Google yürütür ve Google’ın iade kuralları geçerlidir. Satın alanlara aşağıdaki ekler video izlemeden açılır. Bazı ekler, siz bir video reklam izlemeyi seçtikten sonra sınırlı bir süre açılır: daha fazla tek tek karar, bir video küçültme turu, tüm benzer fotoğraf grupları, ek depolama uyarıları ya da diğer reklamların çıkmadığı bir süre. Uygulama ne alacağınızı video başlamadan söyler ve her zaman reddedebilirsiniz. Ödüller telefonunuzda tutulur, para değeri yoktur, devredilemez; süreleri dolunca, uygulama verilerini temizleyince ya da uygulamayı kaldırınca biter. Temizlik hiçbir video izlemeden de çalışır.
 
 ## Kabul edilebilir kullanım ve erişilebilirlik
 

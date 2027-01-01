@@ -620,10 +620,10 @@ def main():
     check("Sorulacak dosyalar (video) izinsiz silinmedi",
           "qa-a-video.mp4" in sh("ls /sdcard/Movies") and "qa-b-video.mp4" in sh("ls /sdcard/Movies"))
 
-    # 10. Ads: the build may ask for the advertising id, and sells nothing.
+    # 10. Ads: the build may ask for the advertising id, and declares the one-time ad removal.
     pkg_dump = sh(f"dumpsys package {PKG}")
     check("Reklam kimliği izni var, ödeme izni yok",
-          "permission.AD_ID" in pkg_dump and "com.android.vending.BILLING" not in pkg_dump)
+          "permission.AD_ID" in pkg_dump and "com.android.vending.BILLING" in pkg_dump)
 
     def reward_sheet(tag, title):
         """The sheet says what opens and that the video is an ad; it can be refused."""
@@ -871,7 +871,7 @@ def main():
     gear = wait_for(r"^Settings$", 15)
     if gear:
         tap(gear)
-    for label, expected in (("Privacy Policy", r"Google AdMob"), ("Terms of Service", r"supported by ads and sells nothing"),
+    for label, expected in (("Privacy Policy", r"Google AdMob"), ("Terms of Service", r"optional one-time purchase"),
                             ("Open source licenses", r"Phone Cleaner AI Robot uses the work of others")):
         # Settings > "Privacy & terms" opens a sheet with the pages.
         sheet = scroll_to(r"^Privacy & terms$", 10)

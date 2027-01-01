@@ -6,10 +6,13 @@ Phone Cleaner AI Robot
 Short description (74):
 Pembersih HP AI: foto mirip & ganda, video besar, file sampah, penyimpanan
 
-Full description (3109):
+Full description (3494):
 Penyimpanan HP penuh? Phone Cleaner AI Robot adalah pembersih HP yang menemukan apa yang sebenarnya memakan ruang dan membantumu mendapatkannya kembali. Pembersih foto AI mengelompokkan jepretan mirip dan menyarankan yang terbaik untuk disimpan. Satu pemindaian juga menemukan video besar, file sampah, file ganda, dan unduhan lama.
 
 <b>Fotomu tidak pernah keluar dari HP.</b> Model AI berjalan di perangkat. Tanpa akun, tanpa daftar, tanpa unggah.
+
+<b>Perlindungan dokumen</b>
+Robot membaca teks dalam tangkapan layar, PDF, dan dokumenmu di ponsel. Struk, surat bank, kartu identitas, tiket, dan kode pemulihan tidak dimasukkan ke saran pembersihan mana pun, dan tiap saran memberi tahu kenapa ia ada di sana. Ia bisa saja melewatkan satu, jadi kamu yang selalu memutuskan. Ia membaca huruf Latin.
 
 <b>Pembersih foto AI</b>
 • Foto mirip: foto beruntun dan jepretan nyaris sama dalam grup, yang paling tajam ditandai untuk disimpan
@@ -39,7 +42,7 @@ Sebagian besar file yang dibersihkan masuk dulu ke Sampah aplikasi. Berubah piki
 Tanpa penguat kecepatan palsu, tanpa janji soal baterai, tanpa peringatan menakutkan. Setiap angka diukur di HP-mu.
 
 <b>Didukung iklan</b>
-Phone Cleaner AI Robot menampilkan iklan dan tidak menjual apa pun. Pembersihan tidak pernah mengharuskanmu menonton video. Beberapa tambahan, seperti lebih banyak keputusan satu per satu, mengecilkan beberapa video sekaligus, atau 60 menit tanpa iklan lain, terbuka lewat video singkat jika kamu mau menontonnya.
+Phone Cleaner AI Robot menampilkan iklan. Satu pembelian opsional sekali bayar menghapusnya selamanya. Pembersihan tidak pernah mengharuskanmu menonton video. Beberapa tambahan, seperti lebih banyak keputusan satu per satu, mengecilkan beberapa video sekaligus, atau 60 menit tanpa iklan lain, terbuka lewat video singkat jika kamu mau menontonnya.
 
 <b>Mengapa meminta akses ke semua file</b>
 Menemukan file ganda, file besar, APK, dan file sisa di semua folder adalah inti pengelola penyimpanan, dan Android mewajibkan izin ini. Aplikasi menjelaskannya dulu, dan kamu bisa mematikannya kapan saja. Data pribadi aplikasi lain tidak pernah disentuh. Akses penggunaan bersifat opsional dan menampilkan ukuran aplikasi serta aplikasi yang tidak dipakai.

@@ -58,6 +58,10 @@ data class RewardHost(
     /** Opens the reward sheet; the second argument runs once the reward is there. */
     val request: (RewardGate, () -> Unit) -> Unit = { _, _ -> },
     val showPrivacyOptions: () -> Unit = {},
+    /** The one-time purchase is owned: no ads, and extras open without a video. */
+    val adsRemoved: Boolean = false,
+    /** Opens the purchase sheet. */
+    val openAdFree: () -> Unit = {},
 )
 
 /** Marks what a short video opens: a Accent chip with a play sign. */
@@ -82,6 +86,9 @@ internal fun RewardSheet(
     gate: RewardGate,
     videoReady: Boolean,
     graceLeft: Boolean,
+    /** False once today's videos are used up. */
+    videosLeft: Boolean,
+    onRemoveAds: () -> Unit,
     onWatch: () -> Unit,
     onWithoutVideo: () -> Unit,
     onDismiss: () -> Unit,
@@ -106,6 +113,7 @@ internal fun RewardSheet(
             SheetTitle(title)
             SheetBody(body)
             when {
+                !videosLeft -> SheetBody(stringResource(R.string.reward_daily_done), soft = true)
                 videoReady -> {
                     SheetBody(stringResource(R.string.reward_note), soft = true)
                     PillButton(
@@ -125,6 +133,7 @@ internal fun RewardSheet(
                 }
                 else -> SheetBody(stringResource(R.string.reward_no_video), soft = true)
             }
+            LinkButton(stringResource(R.string.buy_title), onClick = onRemoveAds, color = OnCard, modifier = Modifier.fillMaxWidth())
             LinkButton(stringResource(R.string.action_not_now), onClick = onDismiss, color = OnCard, modifier = Modifier.fillMaxWidth())
         }
     }

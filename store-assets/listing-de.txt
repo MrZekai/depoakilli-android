@@ -6,10 +6,13 @@ Phone Cleaner AI Robot
 Short description (76):
 KI Handy Cleaner: ähnliche Fotos, große Videos, Datenmüll & doppelte Dateien
 
-Full description (3106):
+Full description (3491):
 Handyspeicher voll? Phone Cleaner AI Robot ist ein Handy Cleaner, der findet, was wirklich Platz belegt, und dir hilft, ihn zurückzuholen. Der KI-Fotocleaner gruppiert ähnliche Aufnahmen und schlägt die beste zum Behalten vor. Ein Scan findet auch große Videos, Datenmüll, doppelte Dateien und alte Downloads.
 
 <b>Deine Fotos verlassen nie dein Handy.</b> Die KI-Modelle laufen auf dem Gerät. Kein Konto, keine Anmeldung, kein Upload.
+
+<b>Dokumentenschutz</b>
+Der Roboter liest auf dem Handy den Text in deinen Screenshots, PDFs und Dokumenten. Belege, Bankunterlagen, Ausweise, Tickets und Wiederherstellungscodes werden nie zum Bereinigen vorgeschlagen, und jeder Vorschlag sagt dir, warum er da ist. Er kann etwas übersehen, darum entscheidest immer du. Er liest lateinische Buchstaben.
 
 <b>KI-Fotocleaner</b>
 • Ähnliche Fotos: Serienbilder und fast gleiche Aufnahmen in Gruppen, das schärfste Bild zum Behalten markiert
@@ -39,7 +42,7 @@ Die meisten bereinigten Dateien landen zuerst im Papierkorb der App. Anders übe
 Kein falscher Beschleuniger, keine Akku-Versprechen, keine Panikwarnungen. Jede Zahl wird auf deinem Handy gemessen.
 
 <b>Werbefinanziert</b>
-Phone Cleaner AI Robot zeigt Werbung und hat nichts zu kaufen. Das Aufräumen hängt nie davon ab, ein Video anzusehen. Ein paar Extras, etwa mehr Einzelentscheidungen, mehrere Videos gleichzeitig verkleinern oder 60 Minuten ohne andere Werbung, öffnen sich mit einem kurzen Video, wenn du es ansehen möchtest.
+Phone Cleaner AI Robot zeigt Werbung. Ein optionaler einmaliger Kauf entfernt sie dauerhaft. Das Aufräumen hängt nie davon ab, ein Video anzusehen. Ein paar Extras, etwa mehr Einzelentscheidungen, mehrere Videos gleichzeitig verkleinern oder 60 Minuten ohne andere Werbung, öffnen sich mit einem kurzen Video, wenn du es ansehen möchtest.
 
 <b>Warum Zugriff auf alle Dateien nötig ist</b>
 Duplikate, große Dateien, APKs und Datenreste in allen Ordnern zu finden ist der Kern eines Speichermanagers, und Android verlangt dafür diese Berechtigung. Die App erklärt sie vorher, und du kannst sie jederzeit abschalten. Private Daten anderer Apps werden nie angerührt. Der Nutzungszugriff ist optional und zeigt App-Größen und ungenutzte Apps.

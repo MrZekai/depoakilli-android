@@ -33,7 +33,7 @@ import com.bangiapps.aicleaner.ui.theme.PageBg
 internal fun AppBottomBar(
     detailScreenOpen: Boolean,
     bannerAllowed: Boolean,
-    darkNavigationArea: Boolean = false,
+    cardNavigationArea: Boolean = false,
     selectedTabIndex: Int,
     onSelectTab: (Int) -> Unit,
 ) {
@@ -71,7 +71,7 @@ internal fun AppBottomBar(
     } else {
         Column(
             modifier = Modifier
-                .background(if (darkNavigationArea) CardBg else PageBg)
+                .background(if (cardNavigationArea) CardBg else PageBg)
                 .navigationBarsPadding(),
         ) {
             if (bannerAllowed) {

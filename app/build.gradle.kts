@@ -231,6 +231,8 @@ dependencies {
     implementation(libs.mlkit.face.detection)
     implementation(libs.mlkit.image.labeling)
     implementation(libs.mlkit.text.recognition)
+    // One one-time product: removing ads.
+    implementation(libs.android.billing)
     // The daily trash purge.
     implementation(libs.androidx.work.runtime)
 

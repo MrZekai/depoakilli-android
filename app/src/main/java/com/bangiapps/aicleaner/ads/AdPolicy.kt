@@ -13,6 +13,8 @@ data class AdFrequencyState(
     val lastFullScreenAt: Long = 0L,
     val launchCount: Int = 0,
     val cleanupsCompleted: Int = 0,
+    /** The day a rewarded video was last watched to its end. */
+    val rewardedDay: Long = Long.MIN_VALUE,
 )
 
 /**
@@ -22,12 +24,14 @@ data class AdFrequencyState(
  * finished cleanup's result.
  */
 object AdPolicy {
+    /** Off in the first version: nothing may stand between opening the app and its work. */
+    const val APP_OPEN_ENABLED = false
     const val APP_OPEN_MIN_LAUNCH = 1
     const val APP_OPEN_MIN_INTERVAL_HOURS = 2L
     const val APP_OPEN_MAX_PER_DAY = 4
     const val APP_OPEN_MAX_WAIT_MS = 3000L
-    const val INTERSTITIAL_MIN_INTERVAL_SEC = 180L
-    const val INTERSTITIAL_MAX_PER_DAY = 4
+    const val INTERSTITIAL_MIN_INTERVAL_SEC = 600L
+    const val INTERSTITIAL_MAX_PER_DAY = 2
     const val FULLSCREEN_GAP_SEC = 60L
     const val NATIVE_LIST_MIN_ROWS = 6
     /** List ads are the small, row-sized card; the large one stays on the result screen. */
@@ -55,6 +59,8 @@ object AdPolicy {
         val s = normalized(state, nowMillis, zone)
         // First session: never before the first cleanup.
         if (s.cleanupsCompleted == 0 && s.launchCount <= 1) return false
+        // Who chose to watch a video today gets no ad they did not ask for.
+        if (s.rewardedDay == s.day) return false
         if (s.interstitialsToday >= INTERSTITIAL_MAX_PER_DAY) return false
         if (s.lastInterstitialAt > 0L &&
             nowMillis - s.lastInterstitialAt < TimeUnit.SECONDS.toMillis(INTERSTITIAL_MIN_INTERVAL_SEC)
@@ -85,6 +91,9 @@ object AdPolicy {
         val s = normalized(state, nowMillis, zone)
         return s.copy(appOpensToday = s.appOpensToday + 1, lastAppOpenAt = nowMillis, lastFullScreenAt = nowMillis)
     }
+
+    fun recordRewarded(state: AdFrequencyState, nowMillis: Long, zone: TimeZone = TimeZone.getDefault()): AdFrequencyState =
+        state.copy(rewardedDay = dayOf(nowMillis, zone), lastFullScreenAt = nowMillis)
 
     /** Any full-screen ad (including the rewarded video) counts for the 60 s gap. */
     fun recordFullScreen(state: AdFrequencyState, nowMillis: Long): AdFrequencyState =

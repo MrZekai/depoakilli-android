@@ -147,8 +147,8 @@ audit_binary() {
   elif ! grep -Fq "$sample" "$manifest" || grep -Eo 'ca-app-pub-[0-9]{16}' "$dex_strings" | grep -Fvxq -e "$sample" -e "$placeholder"; then
     fail "$label must use only Google's sample ad ids"
   fi
-  if grep -Fq 'com.android.vending.BILLING' "$permissions"; then
-    fail "$label asks for Google Play Billing, but the app sells nothing"
+  if ! grep -Fq 'com.android.vending.BILLING' "$permissions"; then
+    fail "$label does not declare Google Play Billing (one-time ad removal)"
   fi
   grep -Fq "$SUPPORT_EMAIL" "$dex_strings" \
     || fail "$label does not contain the configured support contact"

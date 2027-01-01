@@ -16,6 +16,7 @@ class AdFrequencyStore(context: Context) {
         lastFullScreenAt = prefs.getLong(LAST_FULLSCREEN, 0L),
         launchCount = prefs.getInt(LAUNCHES, 0),
         cleanupsCompleted = prefs.getInt(CLEANUPS, 0),
+        rewardedDay = prefs.getLong(REWARDED_DAY, Long.MIN_VALUE),
     )
 
     @Synchronized
@@ -30,6 +31,7 @@ class AdFrequencyStore(context: Context) {
             .putLong(LAST_FULLSCREEN, next.lastFullScreenAt)
             .putInt(LAUNCHES, next.launchCount)
             .putInt(CLEANUPS, next.cleanupsCompleted)
+            .putLong(REWARDED_DAY, next.rewardedDay)
             .apply()
         return next
     }
@@ -46,6 +48,7 @@ class AdFrequencyStore(context: Context) {
         const val LAST_APP_OPEN = "last_app_open_at"
         const val LAST_FULLSCREEN = "last_fullscreen_at"
         const val LAUNCHES = "launch_count"
+        const val REWARDED_DAY = "rewarded_day"
         const val CLEANUPS = "cleanups_completed"
     }
 }

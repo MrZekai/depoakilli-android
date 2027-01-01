@@ -38,6 +38,9 @@ class CleanerApplication : Application() {
     /** Faz 3B-1 similar photos (looks only while the app is in front). */
     val similarPhotos: com.bangiapps.aicleaner.photo.SimilarRepository by lazy { com.bangiapps.aicleaner.photo.SimilarRepository(this) }
 
+    /** "Remove ads for good": the one thing the app sells. */
+    val adFreePurchase: com.bangiapps.aicleaner.billing.AdFreePurchase by lazy { com.bangiapps.aicleaner.billing.AdFreePurchase(this) }
+
     /** Keeps receipts, bank and ID papers out of every cleaning list. */
     val shield: com.bangiapps.aicleaner.shield.ShieldRepository by lazy { com.bangiapps.aicleaner.shield.ShieldRepository(this) }
 
