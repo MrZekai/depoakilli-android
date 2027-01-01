@@ -2,7 +2,7 @@
 
 Last updated: December 23, 2026 (version 1.0)
 
-Broomy AI (`com.bangiapps.aicleaner`) is provided by Bahadır Bangı. Contact: {{SUPPORT_EMAIL}}.
+Broomy AI (`com.bangiapps.aicleaner`) is provided by Bangi Apps. Contact: {{SUPPORT_EMAIL}}.
 
 ## Service
 
@@ -22,7 +22,7 @@ Broomy AI is supported by ads and sells nothing. Some extras open for a limited 
 
 ## Acceptable use and availability
 
-Do not use Broomy AI to access or delete data you are not authorized to manage, to interfere with a device or service, or in violation of applicable law. The app is provided on an as-available basis. To the extent permitted by law, Bahadır Bangı does not guarantee uninterrupted operation, a specific amount of recoverable storage or recovery of deleted files.
+Do not use Broomy AI to access or delete data you are not authorized to manage, to interfere with a device or service, or in violation of applicable law. The app is provided on an as-available basis. To the extent permitted by law, Bangi Apps does not guarantee uninterrupted operation, a specific amount of recoverable storage or recovery of deleted files.
 
 ## Changes and contact
 

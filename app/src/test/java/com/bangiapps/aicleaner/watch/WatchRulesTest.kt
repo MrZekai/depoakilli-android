@@ -49,7 +49,7 @@ class WatchRulesTest {
     )
 
     @Test
-    fun `new similar photos - Pro only, from 20 frames, after new videos`() {
+    fun `new similar photos - with the reward only, from 20 frames, after new videos`() {
         assertEquals(emptyList<WatchTopic>(), WatchRules.candidates(input(similar = 19)))
         assertEquals(listOf(WatchTopic.NEW_SIMILAR), WatchRules.candidates(input(similar = 20)))
         assertEquals(emptyList<WatchTopic>(), WatchRules.candidates(input(similar = 50, extrasOpen = false)))
@@ -183,7 +183,7 @@ class WatchRulesTest {
     }
 
     @Test
-    fun `when Pro ends, Pro notices stop quietly and the free threshold stays`() {
+    fun `when the reward ends, its notices stop quietly and the free threshold stays`() {
         val g = growth(3 * gb, whatsApp = 2 * gb)
         assertEquals(listOf(WatchTopic.THRESHOLD_95), WatchRules.candidates(input(extrasOpen = false, threshold = WatchTopic.THRESHOLD_95, growth = g)))
         assertEquals(WatchDecision.Nothing, WatchRules.decide(input(extrasOpen = false, growth = g)))

@@ -17,7 +17,7 @@ errors: list[str] = []
 J = "app/src/main/java/com/bangiapps/aicleaner/"
 SPLIT_SOURCES = {
     J + "ui/WhatsAppCleanerScreen.kt": [J + "ui/whatsapp/"],
-    J + "ui/PremiumCleanerToolScreen.kt": [J + "ui/tools/"],
+    J + "ui/CleanerToolScreen.kt": [J + "ui/tools/"],
     J + "ui/AppCacheManagerScreen.kt": [J + "ui/AppCacheComponents.kt"],
     J + "ui/DeviceCenterScreen.kt": [J + "ui/SettingsScreen.kt", J + "ui/AppManagerScreen.kt"],
     J + "ui/CleanerApp.kt": [J + "ui/AppBottomBar.kt", J + "ui/CleanScreenRouter.kt", J + "ui/AppDialogs.kt"],
@@ -140,7 +140,7 @@ required = [
     "app/src/main/java/com/bangiapps/aicleaner/ui/HomeVisualTokens.kt",
     "app/src/main/java/com/bangiapps/aicleaner/ui/DeviceCenterScreen.kt",
     "app/src/main/java/com/bangiapps/aicleaner/ui/AppCacheManagerScreen.kt",
-    "app/src/main/java/com/bangiapps/aicleaner/ui/PremiumCleanerToolScreen.kt",
+    "app/src/main/java/com/bangiapps/aicleaner/ui/CleanerToolScreen.kt",
     "app/src/main/java/com/bangiapps/aicleaner/ui/SmartCleanResultsScreen.kt",
     "app/src/main/java/com/bangiapps/aicleaner/ui/WhatsAppCleanerScreen.kt",
     "app/src/main/res/values/strings.xml",
@@ -158,7 +158,7 @@ required = [
     "PRIVACY_POLICY_TR.md",
     "TERMS_OF_SERVICE_EN.md",
     "TERMS_OF_SERVICE_TR.md",
-    "keystore/depoakilli-ci-qa.jks",
+    "keystore/ci-test.jks",
 ]
 for relative in required:
     require(relative)
@@ -1186,7 +1186,7 @@ for legal_document in (
     "TERMS_OF_SERVICE_TR.md",
 ):
     legal_body = read(legal_document)
-    for expected in ("Bahadır Bangı", "{{SUPPORT_EMAIL}}"):
+    for expected in ("Bangi Apps", "{{SUPPORT_EMAIL}}"):
         if expected not in legal_body:
             errors.append(f"{legal_document} is missing publication invariant: {expected}")
 # Converted (was: no ad wording): the policies name AdMob, the advertising ID and
@@ -1292,9 +1292,9 @@ for expected in (
     if expected not in whatsapp_ui:
         errors.append(f"missing WhatsApp review invariant: {expected}")
 
-premium_tools = read("app/src/main/java/com/bangiapps/aicleaner/ui/PremiumCleanerToolScreen.kt")
+premium_tools = read("app/src/main/java/com/bangiapps/aicleaner/ui/CleanerToolScreen.kt")
 for expected in (
-    "PremiumCleanerToolScreen",
+    "CleanerToolScreen",
     "DeleteConfirmDialog(",
     "MediaPreviewContent(",
 ):
@@ -1634,10 +1634,10 @@ for expected in ("SUPPORT_EMAIL", "ANDROID_KEYSTORE_BASE64"):
 # ------------------------------------------------------------------
 # QA signing + CI contract.
 # ------------------------------------------------------------------
-qa_keystore = ROOT / "keystore/depoakilli-ci-qa.jks"
+qa_keystore = ROOT / "keystore/ci-test.jks"
 if qa_keystore.is_file():
     digest = hashlib.sha256(qa_keystore.read_bytes()).hexdigest()
-    if digest != "d6e453480cd6e99fb7bbfd7192eef1719328979f09d6dba383249dbc46b5eac8":
+    if digest != "b6f0de31b66e2bb03bc07946a35d84a24792bc139a8608d67edba5e25e985a1a":
         errors.append("QA keystore bytes changed; update-signing continuity would break")
 
 workflow = read(".github/workflows/android-ci.yml")

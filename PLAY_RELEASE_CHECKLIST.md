@@ -1,7 +1,7 @@
 # Broomy AI 1.0: Play release checklist
 
-Package `com.bangiapps.aicleaner`. A new app: nothing of the old app (package,
-upload key, AdMob ids, site) is reused.
+Package `com.bangiapps.aicleaner`. It has its own
+upload key, AdMob ids and site.
 
 ## Before the signed AAB
 - `app/admob.properties`: the app id and five ad units (banner, interstitial, rewarded, app open, native advanced) of the new AdMob app.

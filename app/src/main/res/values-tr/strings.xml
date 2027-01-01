@@ -99,7 +99,7 @@
     <string name="terms_of_service">Hizmet Şartları</string>
     <string name="about_app">Hakkında</string>
     <string name="open_source_licenses">Açık kaynak lisansları</string>
-    <string name="legal_contact">Geliştirici: Bahadır Bangı\nGizlilik ve destek iletişimi: %1$s</string>
+    <string name="legal_contact">Geliştirici: Bangi Apps\nGizlilik ve destek iletişimi: %1$s</string>
     <string name="feedback_subject">Broomy AI geri bildirimi</string>
     <string name="feedback_template">Cihaz: %1$s %2$s\nAndroid: %3$s\n\nGeri bildirim:\n</string>
     <string name="share_app_message">Broomy AI depolamayı cihazında güvenle analiz eder: %1$s</string>
@@ -243,27 +243,27 @@
     <string name="whatsapp_audio_preview_error">Bu ses dosyası bu cihazda oynatılamadı.</string>
 
 
-    <string name="premium_tool_nothing_found">İncelenecek öğe bulunamadı</string>
-    <string name="premium_tool_nothing_found_detail">Erişilebilir paylaşılan depolamada bu araca uygun dosya bulunamadı.</string>
-    <string name="premium_sort_largest">En büyük</string>
-    <string name="premium_sort_newest">En yeni</string>
-    <string name="premium_sort_selected">Seçili</string>
-    <string name="premium_duplicates_subtitle">Aynı içeriğe sahip kopyalar gruplanır; orijinali koruyup yalnız fazladan kopyaları silebilirsin.</string>
-    <string name="premium_large_subtitle">Silmeden önce depolamada en çok yer kullanan dosyaları görsel olarak incele.</string>
-    <string name="premium_apk_subtitle">Yüklü uygulamalara dokunmadan indirilen Android kurulum paketlerini incele.</string>
-    <string name="premium_media_subtitle">Ekran görüntülerini, büyük medyaları ve birebir kopya fotoğraf veya videoları tek görsel çalışma alanında incele.</string>
-    <string name="premium_junk_subtitle">İndirilenler dışındaki geçici dosya ve küçük resim kalıntılarını incele. İndirme kalıntıları İndirilenler’de kalır.</string>
-    <string name="premium_downloads_subtitle">Kişisel dosyaları otomatik seçmeden eski indirmeleri ve yarım kalmış indirme kalıntılarını incele.</string>
-    <string name="premium_deep_subtitle">Ana depolama kategorilerini tek geçişte geniş kapsamlı incele. Düşük güvenli kişisel dosyalar yalnız inceleme olarak kalır.</string>
-    <string name="premium_duplicates_original_safe">Orijinaller hiçbir zaman seçilmez.</string>
-    <string name="premium_duplicate_unknown_original">korunan orijinal</string>
-    <string name="premium_apk_installer_note">Buradaki APK’yı silmek yalnız kurulum dosyasını kaldırır. Telefonda yüklü uygulamayı kaldırmaz.</string>
-    <string name="premium_apk_old">Eski kurulum paketleri</string>
-    <string name="premium_apk_recent">Yeni kurulum paketleri</string>
-    <string name="premium_documents_archives">Belgeler ve arşivler</string>
-    <string name="premium_media_review">Diğer medya incelemesi</string>
+    <string name="tool_tool_nothing_found">İncelenecek öğe bulunamadı</string>
+    <string name="tool_tool_nothing_found_detail">Erişilebilir paylaşılan depolamada bu araca uygun dosya bulunamadı.</string>
+    <string name="tool_sort_largest">En büyük</string>
+    <string name="tool_sort_newest">En yeni</string>
+    <string name="tool_sort_selected">Seçili</string>
+    <string name="tool_duplicates_subtitle">Aynı içeriğe sahip kopyalar gruplanır; orijinali koruyup yalnız fazladan kopyaları silebilirsin.</string>
+    <string name="tool_large_subtitle">Silmeden önce depolamada en çok yer kullanan dosyaları görsel olarak incele.</string>
+    <string name="tool_apk_subtitle">Yüklü uygulamalara dokunmadan indirilen Android kurulum paketlerini incele.</string>
+    <string name="tool_media_subtitle">Ekran görüntülerini, büyük medyaları ve birebir kopya fotoğraf veya videoları tek görsel çalışma alanında incele.</string>
+    <string name="tool_junk_subtitle">İndirilenler dışındaki geçici dosya ve küçük resim kalıntılarını incele. İndirme kalıntıları İndirilenler’de kalır.</string>
+    <string name="tool_downloads_subtitle">Kişisel dosyaları otomatik seçmeden eski indirmeleri ve yarım kalmış indirme kalıntılarını incele.</string>
+    <string name="tool_deep_subtitle">Ana depolama kategorilerini tek geçişte geniş kapsamlı incele. Düşük güvenli kişisel dosyalar yalnız inceleme olarak kalır.</string>
+    <string name="tool_duplicates_original_safe">Orijinaller hiçbir zaman seçilmez.</string>
+    <string name="tool_duplicate_unknown_original">korunan orijinal</string>
+    <string name="tool_apk_installer_note">Buradaki APK’yı silmek yalnız kurulum dosyasını kaldırır. Telefonda yüklü uygulamayı kaldırmaz.</string>
+    <string name="tool_apk_old">Eski kurulum paketleri</string>
+    <string name="tool_apk_recent">Yeni kurulum paketleri</string>
+    <string name="tool_documents_archives">Belgeler ve arşivler</string>
+    <string name="tool_media_review">Diğer medya incelemesi</string>
 
-    <string name="premium_duplicate_more_groups">Diğer kopya grupları</string>
+    <string name="tool_duplicate_more_groups">Diğer kopya grupları</string>
 
     <string name="smart_unused_apps_title">Kullanılmayan uygulamalar</string>
     <string name="smart_unused_apps_permission">Uzun süredir kullanılmayan uygulamaları belirlemek için Kullanım Erişimi gerekir.</string>
@@ -386,7 +386,7 @@
     <string name="storage_change_analysis_scope">Gerçek bir paylaşılan depolama analizi çalıştırır ve Depolama Değişimi için yeni bir anlık görüntü kaydeder. Bu işlem temizlik yapmaz.</string>
     <string name="storage_change_progress">Dosya: %1$d • Taranan klasör: %2$d</string>
     <string name="nothing_selected_hint">Temizlemek için dosya seç</string>
-    <string name="premium_duplicate_copy_of">%1$s kopyası</string>
+    <string name="tool_duplicate_copy_of">%1$s kopyası</string>
     <string name="cache_modern_not_measured">Ölçülmedi – Kullanım Erişimi’ne izin ver</string>
     <string name="app_info">Uygulama bilgisi</string>
     <string name="feedback_dialog_body">Bize aşağıdaki adresten yazabilirsin. Adresi kopyalayabilir veya bir e-posta uygulaması açabilirsin.</string>
@@ -606,7 +606,7 @@
         <item quantity="one">%1$d dosya inceleniyor…</item>
         <item quantity="other">%1$d dosya inceleniyor…</item>
     </plurals>
-    <plurals name="premium_duplicate_copies">
+    <plurals name="tool_duplicate_copies">
         <item quantity="one">%1$d kopya · %2$s</item>
         <item quantity="other">%1$d kopya · %2$s</item>
     </plurals>

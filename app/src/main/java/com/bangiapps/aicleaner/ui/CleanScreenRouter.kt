@@ -7,7 +7,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import com.bangiapps.aicleaner.model.CleanCategory
 import com.bangiapps.aicleaner.model.ScanFocus
-import com.bangiapps.aicleaner.ui.tools.PremiumCleanerToolScreen
+import com.bangiapps.aicleaner.ui.tools.CleanerToolScreen
 
 @Composable
 internal fun CleanScreen(
@@ -101,7 +101,7 @@ internal fun CleanScreen(
     }
 
     // Every remaining focus is a tool scan (the old generic results list is removed, T3.1).
-    PremiumCleanerToolScreen(
+    CleanerToolScreen(
         state = state,
         onRequestAllFilesAccess = onRequestAllFilesAccess,
         onScan = onScan,

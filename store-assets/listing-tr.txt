@@ -6,7 +6,7 @@ Broomy AI: Phone Cleaner
 Short description (78):
 Yapay zekâlı telefon temizleyici: benzer foto, büyük video, çöp ve kopya dosya
 
-Full description (2965):
+Full description (2910):
 Depolama alanı mı doldu? Broomy AI, neyin gerçekten yer kapladığını bulan ve o alanı geri kazandıran bir telefon temizleyicidir. Yapay zekâ destekli fotoğraf temizleyici benzer kareleri gruplar ve saklanacak en iyisini önerir. Tek tarama büyük videoları, gereksiz dosyaları, kopyaları ve eski indirilenleri de bulur.
 
 <b>Fotoğrafların telefonundan çıkmaz.</b> Yapay zekâ modelleri cihazda çalışır. Hesap yok, kayıt yok, yükleme yok.
@@ -45,8 +45,6 @@ Broomy AI reklam gösterir, satın alınacak bir şey yoktur. Temizlik hiçbir z
 Bütün klasörlerde kopyaları, büyük dosyaları, APK'ları ve kalıntıları bulmak bir depolama yöneticisinin temel işidir ve Android bunun için bu izni ister. Uygulama önce nedenini açıklar; izni istediğin zaman kapatabilirsin. Diğer uygulamaların özel verilerine dokunulmaz. Kullanım erişimi isteğe bağlıdır; uygulama boyutlarını ve kullanılmayan uygulamaları gösterir.
 
 Android 11 ve üzerinde; Türkçe, İngilizce, İspanyolca, Portekizce, Almanca, Fransızca, İtalyanca, Rusça, Endonezce ve Arapça çalışır.
-
-Türk girişimci Bahadır Bangı tarafından geliştirildi.
 
 Telefonunu tara, ne kadar yer kazanabileceğini gör.
 

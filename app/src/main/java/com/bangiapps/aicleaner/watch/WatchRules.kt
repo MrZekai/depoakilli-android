@@ -71,9 +71,9 @@ data class WatchSettings(
     val thresholdAlerts: Boolean = true,
     val weeklySummary: Boolean = true,
     val whatsAppAlerts: Boolean = true,
-    /** Faz 3A-2: on by default like the other Pro alerts (they only run while Pro is on). */
+    /** Faz 3A-2: on by default like the other reward alerts (they only run while the reward is active). */
     val newVideoAlerts: Boolean = true,
-    /** Faz 3B-1: on by default; runs only while Pro is on; counts from the last in-app look. */
+    /** Faz 3B-1: on by default; runs only while the reward is active; counts from the last in-app look. */
     val newSimilarAlerts: Boolean = true,
 )
 
@@ -213,7 +213,7 @@ object WatchRules {
         ) {
             list += WatchTopic.WEEKLY
         }
-        // Pro alerts stop quietly when Pro is not (or no longer) on.
+        // Reward alerts stop quietly when the reward is not (or no longer) active.
         return list.filter { input.extrasOpen || !it.extra }
     }
 

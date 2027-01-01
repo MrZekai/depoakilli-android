@@ -6,10 +6,10 @@ release AAB aynı uygulama değildir ve aynı anahtarı kullanmaz.
 ## QA APK
 
 - Paket kimliği: `com.bangiapps.aicleaner.qa`
-- Görünen ad: `Broomy AI` / `Akıllı Temizleyici`
-- Anahtar: `keystore/depoakilli-ci-qa.jks`
+- Görünen ad: `Broomy AI`
+- Anahtar: `keystore/ci-test.jks`
 - Sertifika SHA-256:
-  `50:8E:01:21:97:DA:76:D5:16:BA:D2:48:80:B6:7C:6F:06:7F:CD:64:6C:51:A0:43:A1:1C:0C:34:5E:6E:AD:54`
+  `34:F3:7E:50:70:CB:F2:55:59:B5:98:B9:8E:A8:FE:6E:0F:3E:61:E6:F0:D7:6B:03:32:97:DE:65:41:66:32:EE`
 
 QA anahtarı yalnız `.qa` paketini imzalar. Bu anahtar bilerek repoda tutulur;
 production veya Google Play anahtarı değildir. Böylece her GitHub Actions

@@ -2,7 +2,7 @@
 
 Last updated: December 23, 2026 (version 1.0)
 
-Broomy AI (`com.bangiapps.aicleaner`) is provided by Bahadır Bangı. Privacy and support contact: {{SUPPORT_EMAIL}}.
+Broomy AI (`com.bangiapps.aicleaner`) is provided by Bangi Apps. Privacy and support contact: {{SUPPORT_EMAIL}}.
 
 ## Summary
 

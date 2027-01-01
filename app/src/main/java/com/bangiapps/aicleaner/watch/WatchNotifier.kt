@@ -20,7 +20,7 @@ import java.text.NumberFormat
 
 /**
  * The thin Android layer of the watch notices. What to send is decided in
- * [WatchRules]; here it is only written and posted. A notice never sells Pro,
+ * [WatchRules]; here it is only written and posted. A notice never advertises,
  * never announces a discount and never opens a purchase screen: a tap opens the
  * related screen, where the user starts anything themselves.
  */

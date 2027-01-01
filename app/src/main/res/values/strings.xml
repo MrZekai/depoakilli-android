@@ -99,7 +99,7 @@
     <string name="terms_of_service">Terms of Service</string>
     <string name="about_app">About</string>
     <string name="open_source_licenses">Open source licenses</string>
-    <string name="legal_contact">Developer: Bahadır Bangı\nPrivacy and support contact: %1$s</string>
+    <string name="legal_contact">Developer: Bangi Apps\nPrivacy and support contact: %1$s</string>
     <string name="feedback_subject">Broomy AI feedback</string>
     <string name="feedback_template">Device: %1$s %2$s\nAndroid: %3$s\n\nFeedback:\n</string>
     <string name="share_app_message">Broomy AI analyzes storage safely on your device: %1$s</string>
@@ -243,27 +243,27 @@
     <string name="whatsapp_audio_preview_error">This audio file could not be played on this device.</string>
 
 
-    <string name="premium_tool_nothing_found">Nothing to review</string>
-    <string name="premium_tool_nothing_found_detail">No matching files were found in accessible shared storage.</string>
-    <string name="premium_sort_largest">Largest</string>
-    <string name="premium_sort_newest">Newest</string>
-    <string name="premium_sort_selected">Selected</string>
-    <string name="premium_duplicates_subtitle">Exact-content matches are grouped so you can keep the original and remove only extra copies.</string>
-    <string name="premium_large_subtitle">Review the files using the most storage before deciding what should be removed.</string>
-    <string name="premium_apk_subtitle">Review downloaded Android installer packages without affecting installed apps.</string>
-    <string name="premium_media_subtitle">Review screenshots, large media and exact duplicate photos or videos in one visual workspace.</string>
-    <string name="premium_junk_subtitle">Review temporary files and thumbnail artifacts outside Downloads. Download leftovers stay in Downloads.</string>
-    <string name="premium_downloads_subtitle">Review older downloads and incomplete download artifacts without auto-selecting personal files.</string>
-    <string name="premium_deep_subtitle">Broad one-pass review across the main storage categories. Lower-confidence personal files stay review-only.</string>
-    <string name="premium_duplicates_original_safe">Originals are never selected.</string>
-    <string name="premium_duplicate_unknown_original">protected original</string>
-    <string name="premium_apk_installer_note">Deleting an APK here removes only the installer file. It does not uninstall the app already installed on your phone.</string>
-    <string name="premium_apk_old">Older installers</string>
-    <string name="premium_apk_recent">Recent installers</string>
-    <string name="premium_documents_archives">Documents &amp; archives</string>
-    <string name="premium_media_review">Other media review</string>
+    <string name="tool_tool_nothing_found">Nothing to review</string>
+    <string name="tool_tool_nothing_found_detail">No matching files were found in accessible shared storage.</string>
+    <string name="tool_sort_largest">Largest</string>
+    <string name="tool_sort_newest">Newest</string>
+    <string name="tool_sort_selected">Selected</string>
+    <string name="tool_duplicates_subtitle">Exact-content matches are grouped so you can keep the original and remove only extra copies.</string>
+    <string name="tool_large_subtitle">Review the files using the most storage before deciding what should be removed.</string>
+    <string name="tool_apk_subtitle">Review downloaded Android installer packages without affecting installed apps.</string>
+    <string name="tool_media_subtitle">Review screenshots, large media and exact duplicate photos or videos in one visual workspace.</string>
+    <string name="tool_junk_subtitle">Review temporary files and thumbnail artifacts outside Downloads. Download leftovers stay in Downloads.</string>
+    <string name="tool_downloads_subtitle">Review older downloads and incomplete download artifacts without auto-selecting personal files.</string>
+    <string name="tool_deep_subtitle">Broad one-pass review across the main storage categories. Lower-confidence personal files stay review-only.</string>
+    <string name="tool_duplicates_original_safe">Originals are never selected.</string>
+    <string name="tool_duplicate_unknown_original">protected original</string>
+    <string name="tool_apk_installer_note">Deleting an APK here removes only the installer file. It does not uninstall the app already installed on your phone.</string>
+    <string name="tool_apk_old">Older installers</string>
+    <string name="tool_apk_recent">Recent installers</string>
+    <string name="tool_documents_archives">Documents &amp; archives</string>
+    <string name="tool_media_review">Other media review</string>
 
-    <string name="premium_duplicate_more_groups">More duplicate groups</string>
+    <string name="tool_duplicate_more_groups">More duplicate groups</string>
 
     <string name="smart_unused_apps_title">Unused apps</string>
     <string name="smart_unused_apps_permission">Usage Access is needed to identify apps that have not been used for a long time.</string>
@@ -386,7 +386,7 @@
     <string name="storage_change_analysis_scope">Runs a real shared-storage analysis and saves a new snapshot for Storage Change. No cleanup is performed by this action.</string>
     <string name="storage_change_progress">Files: %1$d • Folders scanned: %2$d</string>
     <string name="nothing_selected_hint">Select files to clean</string>
-    <string name="premium_duplicate_copy_of">Copy of %1$s</string>
+    <string name="tool_duplicate_copy_of">Copy of %1$s</string>
     <string name="cache_modern_not_measured">Not measured – allow Usage Access</string>
     <string name="app_info">App info</string>
     <string name="feedback_dialog_body">Write to us at the address below. You can copy it or open an email app.</string>
@@ -606,7 +606,7 @@
         <item quantity="one">Checking %1$d file…</item>
         <item quantity="other">Checking %1$d files…</item>
     </plurals>
-    <plurals name="premium_duplicate_copies">
+    <plurals name="tool_duplicate_copies">
         <item quantity="one">%1$d copy · %2$s</item>
         <item quantity="other">%1$d copies · %2$s</item>
     </plurals>

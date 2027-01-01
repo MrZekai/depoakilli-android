@@ -4,10 +4,10 @@ set -uo pipefail
 export LC_ALL=C
 
 apk_path="${1:-app/build/outputs/apk/debug/app-debug.apk}"
-qa_keystore="keystore/depoakilli-ci-qa.jks"
-qa_alias="depoakilliQa"
-qa_store_password="depoakilli-qa"
-pinned_digest="508e012197da76d516bad24880b67c6f067fcd646c51a043a11c0c345e6ead54"
+qa_keystore="keystore/ci-test.jks"
+qa_alias="citest"
+qa_store_password="public-ci-test"
+pinned_digest="34f37e5070cbf25559b598b98ea8fe6e0f3e61e6f0d76b033297de65416632ee"
 
 fail() {
     echo "::error::$1"

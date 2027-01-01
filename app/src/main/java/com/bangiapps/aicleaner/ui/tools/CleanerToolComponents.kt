@@ -92,7 +92,7 @@ internal const val TOOL_ROWS_PER_SECTION = 20
  * banner here. Bulk selection keeps the isBulkSelectable rules.
  */
 @Composable
-internal fun PremiumToolResults(
+internal fun CleanerToolResults(
     focus: ScanFocus,
     summary: ScanSummary,
     cleanupInProgress: Boolean,
@@ -138,7 +138,7 @@ internal fun PremiumToolResults(
             items = items,
         )
     }
-    val otherSections = premiumSections(focus, summary.copy(items = otherItems))
+    val otherSections = toolSections(focus, summary.copy(items = otherItems))
     val sections = listOfNotNull(pickSection) + otherSections
     val activeDetail = sections.firstOrNull { it.key == detailKey }
     val previewItem = summary.items.firstOrNull { it.id == previewId }
@@ -148,7 +148,7 @@ internal fun PremiumToolResults(
     BackHandler(enabled = activeDetail != null) { detailKey = null }
 
     if (previewItem != null) {
-        PremiumToolPreviewDialog(
+        CleanerToolPreviewDialog(
             item = previewItem,
             accent = config.accent,
             onToggleSelection = { onToggleItem(previewItem.id) },
@@ -169,7 +169,7 @@ internal fun PremiumToolResults(
     }
 
     if (activeDetail != null) {
-        PremiumToolDetailPage(
+        CleanerToolDetailPage(
             section = activeDetail,
             sortMode = sortMode,
             cleanupInProgress = cleanupInProgress,
@@ -224,15 +224,15 @@ internal fun PremiumToolResults(
                             PageLabel(stringResource(R.string.verify_select_progress, verifyPercent), strong = true)
                         }
                         if (focus == ScanFocus.DUPLICATES) {
-                            PageLabel(stringResource(R.string.premium_duplicates_original_safe))
+                            PageLabel(stringResource(R.string.tool_duplicates_original_safe))
                         }
                         if (focus == ScanFocus.APKS) {
-                            PageLabel(stringResource(R.string.premium_apk_installer_note))
+                            PageLabel(stringResource(R.string.tool_apk_installer_note))
                         }
                     }
                 }
                 item(key = "tool-sort") {
-                    PremiumSortRow(sortMode = sortMode, onChange = { sortName = it.name })
+                    ToolSortRow(sortMode = sortMode, onChange = { sortName = it.name })
                 }
 
                 if (summary.items.isEmpty()) {
@@ -242,13 +242,13 @@ internal fun PremiumToolResults(
                             contentPadding = PaddingValues(22.dp),
                         ) {
                             Text(
-                                stringResource(R.string.premium_tool_nothing_found),
+                                stringResource(R.string.tool_tool_nothing_found),
                                 color = OnBlack,
                                 fontWeight = AppWeights.Title,
                                 fontSize = 18.sp,
                             )
                             Text(
-                                stringResource(R.string.premium_tool_nothing_found_detail),
+                                stringResource(R.string.tool_tool_nothing_found_detail),
                                 color = OnBlackSoft,
                                 fontSize = 14.sp,
                             )
@@ -503,7 +503,7 @@ internal fun ToolFileRow(
                     // were the original (QA v43 #07).
                     item.protectedDuplicateName?.let { original ->
                         Text(
-                            stringResource(R.string.premium_duplicate_copy_of, original),
+                            stringResource(R.string.tool_duplicate_copy_of, original),
                             color = Lime,
                             fontSize = 12.sp,
                             maxLines = 1,
@@ -530,7 +530,7 @@ internal fun ToolFileRow(
 }
 
 @Composable
-internal fun PremiumSortRow(sortMode: ToolSortMode, onChange: (ToolSortMode) -> Unit) {
+internal fun ToolSortRow(sortMode: ToolSortMode, onChange: (ToolSortMode) -> Unit) {
     LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         items(ToolSortMode.entries) { mode ->
             val selected = sortMode == mode
@@ -545,9 +545,9 @@ internal fun PremiumSortRow(sortMode: ToolSortMode, onChange: (ToolSortMode) -> 
                 Text(
                     stringResource(
                         when (mode) {
-                            ToolSortMode.LARGEST -> R.string.premium_sort_largest
-                            ToolSortMode.NEWEST -> R.string.premium_sort_newest
-                            ToolSortMode.SELECTED -> R.string.premium_sort_selected
+                            ToolSortMode.LARGEST -> R.string.tool_sort_largest
+                            ToolSortMode.NEWEST -> R.string.tool_sort_newest
+                            ToolSortMode.SELECTED -> R.string.tool_sort_selected
                         },
                     ),
                     color = if (selected) Lime else Ink,

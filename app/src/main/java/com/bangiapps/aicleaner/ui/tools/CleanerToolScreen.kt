@@ -77,7 +77,7 @@ internal data class ToolSection(
 )
 
 @Composable
-internal fun PremiumCleanerToolScreen(
+internal fun CleanerToolScreen(
     state: CleanerUiState,
     onRequestAllFilesAccess: () -> Unit,
     onScan: () -> Unit,
@@ -91,13 +91,13 @@ internal fun PremiumCleanerToolScreen(
 ) {
     Surface(modifier = modifier.fillMaxSize(), color = ToolBackground, contentColor = com.bangiapps.aicleaner.ui.theme.Ink) {
         when {
-            !state.hasAllFilesAccess -> PremiumToolAccessRequired(
+            !state.hasAllFilesAccess -> CleanerToolAccessRequired(
                 focus = state.scanFocus,
                 onRequest = onRequestAllFilesAccess,
             )
-            state.scanning -> PremiumToolScanning(state, onCancelScan)
-            !state.lastScanCompleted -> PremiumToolEmpty(state.scanFocus, onScan)
-            else -> PremiumToolResults(
+            state.scanning -> CleanerToolScanning(state, onCancelScan)
+            !state.lastScanCompleted -> CleanerToolEmpty(state.scanFocus, onScan)
+            else -> CleanerToolResults(
                 focus = state.scanFocus,
                 summary = state.summary,
                 cleanupInProgress = state.cleanupInProgress,
@@ -119,7 +119,7 @@ internal fun PremiumCleanerToolScreen(
 }
 
 @Composable
-internal fun PremiumToolAccessRequired(
+internal fun CleanerToolAccessRequired(
     focus: ScanFocus,
     onRequest: () -> Unit,
 ) {
@@ -150,12 +150,12 @@ internal fun PremiumToolAccessRequired(
 
 /** A tool scan in progress: the shared "Found so far" look (measured bytes only). */
 @Composable
-internal fun PremiumToolScanning(state: CleanerUiState, onCancel: () -> Unit = {}) {
+internal fun CleanerToolScanning(state: CleanerUiState, onCancel: () -> Unit = {}) {
     com.bangiapps.aicleaner.ui.smart.SmartScanningState(state = state, onCancel = onCancel, modifier = Modifier)
 }
 
 @Composable
-internal fun PremiumMetricCard(
+internal fun ToolMetricCard(
     value: String,
     label: String,
     icon: ImageVector,
@@ -182,7 +182,7 @@ internal fun PremiumMetricCard(
 }
 
 @Composable
-internal fun PremiumToolEmpty(focus: ScanFocus, onScan: () -> Unit) {
+internal fun CleanerToolEmpty(focus: ScanFocus, onScan: () -> Unit) {
     val config = toolConfig(focus)
     Box(Modifier.fillMaxSize().padding(22.dp), contentAlignment = Alignment.Center) {
         Card(

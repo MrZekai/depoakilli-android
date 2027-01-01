@@ -52,7 +52,7 @@ internal data class DeviceRefreshSnapshot(
 )
 
 data class CleanerUiState(
-    /** Free tier memory (first free cleanup, today's decisions, monthly Pro bytes). */
+    /** Reward memory (first cleanup, today's decisions, active rewards). */
     val rewards: com.bangiapps.aicleaner.rewards.RewardState = com.bangiapps.aicleaner.rewards.RewardState(),
     val storage: StorageSnapshot = StorageSnapshot(),
     val memory: MemorySnapshot = MemorySnapshot(),

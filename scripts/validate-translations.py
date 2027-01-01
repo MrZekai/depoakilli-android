@@ -10,7 +10,7 @@ RES = ROOT / "app/src/main/res"
 SOURCE = [n for n in ET.parse(RES / "values/strings.xml").getroot()
           if n.get("translatable") != "false"]
 FORMAT = re.compile(r"%(?:\d+\$)?[-#+ 0,(]*\d*(?:\.\d+)?[a-zA-Z%]")
-BRANDS = re.compile(r"Broomy AI|Smart Clean(?!ing)|SMART CLEANER|SMART CLEAN(?!ING)|WhatsApp Business|WhatsApp|WHATSAPP|Google AdMob|Android/data|Android/obb|Android|APK|\b(?:MB|GB)\b")
+BRANDS = re.compile(r"Broomy AI|WhatsApp Business|WhatsApp|WHATSAPP|Google AdMob|Android/data|Android/obb|Android|APK|\b(?:MB|GB)\b")
 QUANTITIES = {"de": {"one", "other"}, "fr": {"one", "many", "other"},
               "it": {"one", "many", "other"}, "ru": {"one", "few", "many", "other"},
               "in": {"other"}, "ar": {"zero", "one", "two", "few", "many", "other"}}

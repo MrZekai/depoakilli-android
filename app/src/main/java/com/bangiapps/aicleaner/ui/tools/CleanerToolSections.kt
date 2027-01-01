@@ -34,7 +34,7 @@ import java.util.Date
 import java.util.concurrent.TimeUnit
 
 @Composable
-internal fun premiumSections(focus: ScanFocus, summary: ScanSummary): List<ToolSection> {
+internal fun toolSections(focus: ScanFocus, summary: ScanSummary): List<ToolSection> {
     val items = summary.items
     fun section(
         key: String,
@@ -54,7 +54,7 @@ internal fun premiumSections(focus: ScanFocus, summary: ScanSummary): List<ToolS
         ScanFocus.DUPLICATES -> {
             // Group by the protected original's URI: two different originals
             // that merely share a file name must not be merged into one group.
-            val unknownOriginal = stringResource(R.string.premium_duplicate_unknown_original)
+            val unknownOriginal = stringResource(R.string.tool_duplicate_unknown_original)
             val grouped = items
                 .groupBy { it.protectedDuplicateUri ?: it.protectedDuplicateName.orEmpty() }
                 .values
@@ -69,7 +69,7 @@ internal fun premiumSections(focus: ScanFocus, summary: ScanSummary): List<ToolS
                     list = list,
                     accent = if (index % 2 == 0) ToolPurple else ToolCyan,
                     subtitle = pluralStringResource(
-                        R.plurals.premium_duplicate_copies,
+                        R.plurals.tool_duplicate_copies,
                         list.size,
                         list.size,
                         ByteFormatter.format(list.sumOf(CleanableItem::sizeBytes)),
@@ -79,7 +79,7 @@ internal fun premiumSections(focus: ScanFocus, summary: ScanSummary): List<ToolS
             val remaining = grouped.drop(5).flatten()
             if (remaining.isEmpty()) visibleGroups else visibleGroups + section(
                 key = "duplicate-more",
-                title = stringResource(R.string.premium_duplicate_more_groups),
+                title = stringResource(R.string.tool_duplicate_more_groups),
                 list = remaining,
                 accent = ToolGreen,
             )
@@ -92,7 +92,7 @@ internal fun premiumSections(focus: ScanFocus, summary: ScanSummary): List<ToolS
             listOfNotNull(
                 videos.takeIf { it.isNotEmpty() }?.let { section("large-videos", stringResource(R.string.storage_type_videos), it, ToolPurple) },
                 images.takeIf { it.isNotEmpty() }?.let { section("large-images", stringResource(R.string.storage_type_images), it, ToolCyan) },
-                docs.takeIf { it.isNotEmpty() }?.let { section("large-docs", stringResource(R.string.premium_documents_archives), it, ToolAmber) },
+                docs.takeIf { it.isNotEmpty() }?.let { section("large-docs", stringResource(R.string.tool_documents_archives), it, ToolAmber) },
                 other.takeIf { it.isNotEmpty() }?.let { section("large-other", stringResource(R.string.storage_type_other), it, ToolGreen) },
             )
         }
@@ -101,8 +101,8 @@ internal fun premiumSections(focus: ScanFocus, summary: ScanSummary): List<ToolS
             val old = items.filter { ageDays(it.modifiedAtMillis, now) >= 30 }
             val recent = items - old.toSet()
             listOfNotNull(
-                old.takeIf { it.isNotEmpty() }?.let { section("apk-old", stringResource(R.string.premium_apk_old), it, ToolGreen) },
-                recent.takeIf { it.isNotEmpty() }?.let { section("apk-recent", stringResource(R.string.premium_apk_recent), it, ToolCyan) },
+                old.takeIf { it.isNotEmpty() }?.let { section("apk-old", stringResource(R.string.tool_apk_old), it, ToolGreen) },
+                recent.takeIf { it.isNotEmpty() }?.let { section("apk-recent", stringResource(R.string.tool_apk_recent), it, ToolCyan) },
             )
         }
         ScanFocus.MEDIA -> {
@@ -115,7 +115,7 @@ internal fun premiumSections(focus: ScanFocus, summary: ScanSummary): List<ToolS
                 images.takeIf { it.isNotEmpty() }?.let { section("media-images", stringResource(R.string.storage_type_images), it, ToolCyan) },
                 videos.takeIf { it.isNotEmpty() }?.let { section("media-videos", stringResource(R.string.storage_type_videos), it, ToolPurple) },
                 duplicateMedia.takeIf { it.isNotEmpty() }?.let { section("media-dupes", stringResource(R.string.category_duplicates), it, ToolGreen) },
-                other.takeIf { it.isNotEmpty() }?.let { section("media-other", stringResource(R.string.premium_media_review), it, ToolAmber) },
+                other.takeIf { it.isNotEmpty() }?.let { section("media-other", stringResource(R.string.tool_media_review), it, ToolAmber) },
             )
         }
         ScanFocus.JUNK -> listOfNotNull(
@@ -160,14 +160,14 @@ internal fun setSectionSelection(
 }
 
 internal fun toolConfig(focus: ScanFocus): ToolVisualConfig = when (focus) {
-    ScanFocus.DUPLICATES -> ToolVisualConfig(R.string.scan_focus_duplicates, R.string.premium_duplicates_subtitle, Icons.Outlined.ContentCopy, ToolPurple, ToolCyan)
-    ScanFocus.LARGE_FILES -> ToolVisualConfig(R.string.scan_focus_large, R.string.premium_large_subtitle, Icons.Outlined.VideoFile, ToolAmber, ToolCyan)
-    ScanFocus.APKS -> ToolVisualConfig(R.string.scan_focus_apks, R.string.premium_apk_subtitle, Icons.Outlined.Android, ToolGreen, ToolCyan)
-    ScanFocus.MEDIA -> ToolVisualConfig(R.string.scan_focus_media, R.string.premium_media_subtitle, Icons.Outlined.PhotoLibrary, ToolCyan, ToolPurple)
+    ScanFocus.DUPLICATES -> ToolVisualConfig(R.string.scan_focus_duplicates, R.string.tool_duplicates_subtitle, Icons.Outlined.ContentCopy, ToolPurple, ToolCyan)
+    ScanFocus.LARGE_FILES -> ToolVisualConfig(R.string.scan_focus_large, R.string.tool_large_subtitle, Icons.Outlined.VideoFile, ToolAmber, ToolCyan)
+    ScanFocus.APKS -> ToolVisualConfig(R.string.scan_focus_apks, R.string.tool_apk_subtitle, Icons.Outlined.Android, ToolGreen, ToolCyan)
+    ScanFocus.MEDIA -> ToolVisualConfig(R.string.scan_focus_media, R.string.tool_media_subtitle, Icons.Outlined.PhotoLibrary, ToolCyan, ToolPurple)
     ScanFocus.SCREENSHOTS -> ToolVisualConfig(R.string.category_screenshots, R.string.screenshots_tool_subtitle, Icons.Outlined.PhotoLibrary, ToolCyan, ToolCyan)
-    ScanFocus.JUNK -> ToolVisualConfig(R.string.scan_focus_junk, R.string.premium_junk_subtitle, Icons.Outlined.DeleteSweep, ToolCyan, ToolGreen)
-    ScanFocus.DOWNLOADS -> ToolVisualConfig(R.string.scan_focus_downloads, R.string.premium_downloads_subtitle, Icons.Outlined.Download, ToolAmber, ToolCyan)
-    ScanFocus.DEEP -> ToolVisualConfig(R.string.scan_focus_deep, R.string.premium_deep_subtitle, Icons.Outlined.AutoAwesome, ToolGreen, ToolPurple)
+    ScanFocus.JUNK -> ToolVisualConfig(R.string.scan_focus_junk, R.string.tool_junk_subtitle, Icons.Outlined.DeleteSweep, ToolCyan, ToolGreen)
+    ScanFocus.DOWNLOADS -> ToolVisualConfig(R.string.scan_focus_downloads, R.string.tool_downloads_subtitle, Icons.Outlined.Download, ToolAmber, ToolCyan)
+    ScanFocus.DEEP -> ToolVisualConfig(R.string.scan_focus_deep, R.string.tool_deep_subtitle, Icons.Outlined.AutoAwesome, ToolGreen, ToolPurple)
     else -> ToolVisualConfig(R.string.scan_focus_smart, R.string.safe_ai_cleaning_description_v050, Icons.Outlined.CleaningServices, ToolCyan, ToolGreen)
 }
 

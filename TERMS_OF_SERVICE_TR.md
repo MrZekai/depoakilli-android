@@ -2,7 +2,7 @@
 
 Son güncelleme: 23 Aralık 2026 (sürüm 1.0)
 
-Broomy AI (`com.bangiapps.aicleaner`) Bahadır Bangı tarafından sunulur. İletişim: {{SUPPORT_EMAIL}}.
+Broomy AI (`com.bangiapps.aicleaner`) Bangi Apps tarafından sunulur. İletişim: {{SUPPORT_EMAIL}}.
 
 ## Hizmet
 
@@ -22,7 +22,7 @@ Broomy AI reklamlarla desteklenir ve hiçbir şey satmaz. Bazı ekler, siz bir v
 
 ## Kabul edilebilir kullanım ve erişilebilirlik
 
-Broomy AI'ı yönetme yetkiniz olmayan verilere erişmek ya da onları silmek, bir cihazı ya da hizmeti bozmak veya yürürlükteki hukuka aykırı amaçlarla kullanmayın. Uygulama "olduğu gibi" sunulur. Yasanın izin verdiği ölçüde Bahadır Bangı kesintisiz çalışma, belirli bir boş alan miktarı ya da silinen dosyaların kurtarılmasını garanti etmez.
+Broomy AI'ı yönetme yetkiniz olmayan verilere erişmek ya da onları silmek, bir cihazı ya da hizmeti bozmak veya yürürlükteki hukuka aykırı amaçlarla kullanmayın. Uygulama "olduğu gibi" sunulur. Yasanın izin verdiği ölçüde Bangi Apps kesintisiz çalışma, belirli bir boş alan miktarı ya da silinen dosyaların kurtarılmasını garanti etmez.
 
 ## Değişiklikler ve iletişim
 

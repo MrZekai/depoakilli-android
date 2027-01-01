@@ -13,12 +13,16 @@ Son güncelleme: 31 Aralık 2026
 
 ## Kesinleşmiş kararlar
 - 17 Aralık 2026 (sahip): kendi hesabından yeni uygulama; adda "AI"; abonelik yok; Pro kapıları ödüllü reklam kapısı; yeni AdMob, site, paket ve imza anahtarı.
-- 31 Aralık 2026 (sahip): ad "Broomy AI", iş bu depoda sürer, yeni imza anahtarı (marka tescil sorgusu yapılmadı).
+- 31 Aralık 2026 (sahip): iş bu depoda sürer, yeni imza anahtarı.
+- 1 Ocak 2027 (sahip): "Broomy AI" adı geri alındı; ad aranan kelimelerle başlar ve AI ile biter (tercih: Smart Cleaner AI). AI süs değil, uygulamanın baş oyuncusu olacak. Ödüllü reklam gelirin öznesi, geçiş reklamı kalır, isteyen reklamsız sürüme geçebilir. Ad, AI özellikleri ve reklamsız model için önce ChatGPT, DeepSeek ve Gemini'ye sorulur.
+- 1 Ocak 2027 (sahip): kişisel ad hiçbir yerde geçmez, yalnız "Bangi Apps".
 - Temizlik hiçbir zaman reklama bağlı değildir.
 - Ön seçili hiçbir dosya geri dönüşsüz silinmez (tek istisna: galerinin yeniden ürettiği önizlemeler).
 
 ## Onay bekleyenler
-1. Mağaza metninin girişi ve afiş başlığı (aşağıda P0-2).
+1. Yeni ad, AI özellikleri, reklamsız model (üç yapay zekânın cevabı bekleniyor). Mağazada birebir "Smart Cleaner AI" adlı uygulama var.
+2. İkon: eski uygulamanınkiyle aynı görsel, yenisi çizilecek.
+3. Mağaza metninin girişi ve afiş başlığı (aşağıda P0-2).
 
 ## P0: yayın, güvenlik, politika
 
@@ -50,6 +54,6 @@ Son güncelleme: 31 Aralık 2026
 - 22 Ara 2026: yeni kimlik, abonelik yerine ödüllü videolar, AdMob ve izin formu, 16 KB denetimi, mağaza metinleri.
 
 ## Sonraki oturumun ilk 3 adımı
-1. Sahibin telefon testinden gelen bulguları düzelt.
+1. Üç yapay zekânın cevabını puanla, adı ve AI özelliklerini kesinleştir, uygula.
 2. AdMob kimlikleri, e-posta ve site adresini işle; yayın paketini (`release-aab.yml`) çalıştır.
 3. Onaylanan mağaza girişini 10 dile işle, ekran görüntülerini üret.

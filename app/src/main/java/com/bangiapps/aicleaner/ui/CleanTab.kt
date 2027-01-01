@@ -86,7 +86,7 @@ internal fun CleanTab(
     onOpenAppsSection: () -> Unit = onOpenFindings,
     /** Faz 3A-1 Z1: "Watch on · last check …" under the giant button. */
     watchLine: (@Composable () -> Unit)? = null,
-    /** Faz 3A-1 Z1: this week's card or the one-time offer; never with the Y1 Pro card. */
+    /** Faz 3A-1 Z1: this week's card or the one-time offer. */
     watchCard: (@Composable () -> Unit)? = null,
 ) {
     val showingPlan = state.scanFocus == ScanFocus.SMART && state.summary.scannedFileCount > 0

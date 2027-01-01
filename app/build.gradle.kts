@@ -46,7 +46,7 @@ val releaseKeystorePath = providers.environmentVariable("ANDROID_KEYSTORE_PATH")
 val releaseKeystorePassword = providers.environmentVariable("ANDROID_KEYSTORE_PASSWORD")
 val releaseKeyAlias = providers.environmentVariable("ANDROID_KEY_ALIAS")
 val releaseKeyPassword = providers.environmentVariable("ANDROID_KEY_PASSWORD")
-val qaKeystore = rootProject.file("keystore/depoakilli-ci-qa.jks")
+val qaKeystore = rootProject.file("keystore/ci-test.jks")
 
 android {
     namespace = "com.bangiapps.aicleaner"
@@ -82,9 +82,9 @@ android {
     signingConfigs {
         getByName("debug") {
             storeFile = qaKeystore
-            storePassword = "depoakilli-qa"
-            keyAlias = "depoakilliQa"
-            keyPassword = "depoakilli-qa"
+            storePassword = "public-ci-test"
+            keyAlias = "citest"
+            keyPassword = "public-ci-test"
         }
         if (
             releaseKeystorePath.isPresent &&

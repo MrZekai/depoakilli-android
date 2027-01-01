@@ -2,7 +2,7 @@
 
 Son güncelleme: 23 Aralık 2026 (sürüm 1.0)
 
-Broomy AI (`com.bangiapps.aicleaner`) Bahadır Bangı tarafından sunulur. Gizlilik ve destek iletişimi: {{SUPPORT_EMAIL}}.
+Broomy AI (`com.bangiapps.aicleaner`) Bangi Apps tarafından sunulur. Gizlilik ve destek iletişimi: {{SUPPORT_EMAIL}}.
 
 ## Özet
 

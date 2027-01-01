@@ -67,7 +67,7 @@ import com.bangiapps.aicleaner.ui.theme.OnBlackSoft
 
 /** Every file of one group (opened with "View all"); the same rows as the tool list. */
 @Composable
-internal fun PremiumToolDetailPage(
+internal fun CleanerToolDetailPage(
     section: ToolSection,
     sortMode: ToolSortMode,
     cleanupInProgress: Boolean,
@@ -104,7 +104,7 @@ internal fun PremiumToolDetailPage(
                 modifier = Modifier.weight(1f),
                 contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 16.dp),
             ) {
-                item(key = "detail-sort") { PremiumSortRow(sortMode = sortMode, onChange = onSortMode) }
+                item(key = "detail-sort") { ToolSortRow(sortMode = sortMode, onChange = onSortMode) }
                 item(key = "detail-head") { ToolSectionHeader(section = section, onToggleAll = onToggleAll) }
                 sorted.forEachIndexed { index, item ->
                     item(key = "detail-row-" + item.id) {
@@ -130,7 +130,7 @@ internal fun PremiumToolDetailPage(
 }
 
 @Composable
-internal fun PremiumToolPreviewDialog(
+internal fun CleanerToolPreviewDialog(
     item: CleanableItem,
     accent: Color,
     onToggleSelection: () -> Unit,
