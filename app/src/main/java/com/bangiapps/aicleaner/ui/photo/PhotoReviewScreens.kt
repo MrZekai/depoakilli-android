@@ -46,17 +46,17 @@ import com.bangiapps.aicleaner.model.ByteFormatter
 import com.bangiapps.aicleaner.photo.PhotoReviewRules
 import com.bangiapps.aicleaner.photo.ReviewPhoto
 import com.bangiapps.aicleaner.photo.SimilarRepository
-import com.bangiapps.aicleaner.ui.common.BlackCard
 import com.bangiapps.aicleaner.ui.common.CardDivider
 import com.bangiapps.aicleaner.ui.common.PillButton
 import com.bangiapps.aicleaner.ui.common.PillStyle
+import com.bangiapps.aicleaner.ui.common.SurfaceCard
 import com.bangiapps.aicleaner.ui.media.rememberThumbnail
+import com.bangiapps.aicleaner.ui.theme.Accent
 import com.bangiapps.aicleaner.ui.theme.AppWeights
-import com.bangiapps.aicleaner.ui.theme.BlackChip
+import com.bangiapps.aicleaner.ui.theme.CardChip
 import com.bangiapps.aicleaner.ui.theme.Ink
-import com.bangiapps.aicleaner.ui.theme.Lime
-import com.bangiapps.aicleaner.ui.theme.OnBlack
-import com.bangiapps.aicleaner.ui.theme.OnBlackSoft
+import com.bangiapps.aicleaner.ui.theme.OnCard
+import com.bangiapps.aicleaner.ui.theme.OnCardSoft
 import java.io.File
 import java.text.DateFormat
 import java.util.Date
@@ -97,26 +97,26 @@ internal fun PhotoReviewScreen(
         if (current == null) {
             Text(stringResource(R.string.review_all_done), color = Ink, fontSize = 26.sp, lineHeight = 31.sp, fontWeight = AppWeights.Giant, modifier = Modifier.semantics { heading() })
             Spacer(Modifier.height(16.dp))
-            PillButton(text = stringResource(R.string.review_done), onClick = onDone, style = PillStyle.BLACK_LIME)
+            PillButton(text = stringResource(R.string.review_done), onClick = onDone, style = PillStyle.PAGE_ACTION)
             return
         }
-        BlackCard(modifier = Modifier.weight(1f), contentPadding = PaddingValues(16.dp)) {
+        SurfaceCard(modifier = Modifier.weight(1f), contentPadding = PaddingValues(16.dp)) {
             Column(Modifier.fillMaxSize()) {
                 ReviewImage(current, Modifier.weight(1f).fillMaxWidth())
                 Spacer(Modifier.height(12.dp))
-                Text(reviewTitle(current), color = OnBlack, fontSize = 19.sp, fontWeight = AppWeights.Giant)
+                Text(reviewTitle(current), color = OnCard, fontSize = 19.sp, fontWeight = AppWeights.Giant)
                 Text(
                     listOf(
                         DateFormat.getDateInstance(DateFormat.MEDIUM).format(Date(current.item.takenMillis)),
                         ByteFormatter.format(current.item.sizeBytes),
                         current.item.folder.trim('/').substringAfterLast('/'),
                     ).joinToString(" · ") + ". " + stringResource(if (current.badKind != null) R.string.review_keep_if_meant else R.string.review_keep_if_needed),
-                    color = OnBlackSoft,
+                    color = OnCardSoft,
                     fontSize = 13.sp,
                     lineHeight = 18.sp,
                 )
                 if (current.important) {
-                    Text(stringResource(R.string.review_important), color = Lime, fontSize = 14.sp, fontWeight = AppWeights.Title, modifier = Modifier.padding(top = 4.dp))
+                    Text(stringResource(R.string.review_important), color = Accent, fontSize = 14.sp, fontWeight = AppWeights.Title, modifier = Modifier.padding(top = 4.dp))
                 }
             }
         }
@@ -161,7 +161,7 @@ internal fun PhotoReviewScreen(
                         }
                     }
                 },
-                style = PillStyle.BLACK_LIME,
+                style = PillStyle.PAGE_ACTION,
                 enabled = !busy,
                 busy = busy,
                 modifier = Modifier.weight(1f),
@@ -195,7 +195,7 @@ private fun reviewTitle(photo: ReviewPhoto): String = stringResource(
 private fun ReviewImage(photo: ReviewPhoto, modifier: Modifier) {
     val uri = remember(photo.item.path) { Uri.fromFile(File(photo.item.path)).toString() }
     val bitmap by rememberThumbnail(uri, "image/jpeg")
-    Box(modifier.clip(RoundedCornerShape(16.dp)).background(BlackChip)) {
+    Box(modifier.clip(RoundedCornerShape(16.dp)).background(CardChip)) {
         bitmap?.let { Image(it, contentDescription = null, contentScale = ContentScale.Fit, modifier = Modifier.fillMaxSize()) }
     }
 }
@@ -212,7 +212,7 @@ internal fun PhotoTypesScreen(
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp, vertical = 8.dp)) {
         Text(stringResource(R.string.types_title), color = Ink, fontSize = 38.sp, lineHeight = 42.sp, fontWeight = AppWeights.Giant, modifier = Modifier.semantics { heading() })
         Text(stringResource(R.string.types_body), color = Ink, fontSize = 16.sp, lineHeight = 21.sp, fontWeight = AppWeights.Strong, modifier = Modifier.padding(top = 6.dp, bottom = 14.dp))
-        BlackCard(contentPadding = PaddingValues(vertical = 4.dp)) {
+        SurfaceCard(contentPadding = PaddingValues(vertical = 4.dp)) {
             // Only kinds that have photos (an empty "0 photos · 0 B" row says nothing).
             var rows = 0
             if (documents.isNotEmpty()) {
@@ -252,7 +252,7 @@ internal fun PhotoTypesScreen(
         PillButton(
             text = stringResource(R.string.types_show),
             onClick = onShow,
-            style = PillStyle.BLACK_LIME,
+            style = PillStyle.PAGE_ACTION,
             enabled = documents.isNotEmpty() || memes.isNotEmpty(),
         )
     }
@@ -267,7 +267,7 @@ private fun TypeRow(title: String, subtitle: String, bytes: Long, sample: Review
             .padding(horizontal = 16.dp, vertical = 14.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Box(Modifier.size(52.dp).clip(RoundedCornerShape(10.dp)).background(BlackChip)) {
+        Box(Modifier.size(52.dp).clip(RoundedCornerShape(10.dp)).background(CardChip)) {
             if (sample != null) {
                 val uri = remember(sample.item.path) { Uri.fromFile(File(sample.item.path)).toString() }
                 val bitmap by rememberThumbnail(uri, "image/jpeg")
@@ -276,23 +276,23 @@ private fun TypeRow(title: String, subtitle: String, bytes: Long, sample: Review
         }
         Spacer(Modifier.width(12.dp))
         Column(Modifier.weight(1f)) {
-            Text(title, color = OnBlack, fontSize = 16.sp, fontWeight = AppWeights.Title)
-            Text(subtitle, color = OnBlackSoft, fontSize = 12.sp, lineHeight = 16.sp)
+            Text(title, color = OnCard, fontSize = 16.sp, fontWeight = AppWeights.Title)
+            Text(subtitle, color = OnCardSoft, fontSize = 12.sp, lineHeight = 16.sp)
         }
-        Text(ByteFormatter.format(bytes), color = Lime, fontSize = 15.sp, fontWeight = AppWeights.Giant)
+        Text(ByteFormatter.format(bytes), color = Accent, fontSize = 15.sp, fontWeight = AppWeights.Giant)
     }
 }
 
 /** Entry cards on the similar-photo list (Faz 3B-2). */
 @Composable
 internal fun ReviewEntryCard(title: String, subtitle: String, bytes: Long, onClick: () -> Unit) {
-    BlackCard(modifier = Modifier.clickable(role = Role.Button, onClick = onClick), contentPadding = PaddingValues(16.dp)) {
+    SurfaceCard(modifier = Modifier.clickable(role = Role.Button, onClick = onClick), contentPadding = PaddingValues(16.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
-                Text(title, color = OnBlack, fontSize = 16.sp, fontWeight = AppWeights.Title)
-                Text(subtitle, color = OnBlackSoft, fontSize = 12.sp, lineHeight = 16.sp)
+                Text(title, color = OnCard, fontSize = 16.sp, fontWeight = AppWeights.Title)
+                Text(subtitle, color = OnCardSoft, fontSize = 12.sp, lineHeight = 16.sp)
             }
-            Text(ByteFormatter.format(bytes), color = Lime, fontSize = 15.sp, fontWeight = AppWeights.Giant)
+            Text(ByteFormatter.format(bytes), color = Accent, fontSize = 15.sp, fontWeight = AppWeights.Giant)
         }
     }
 }

@@ -1,13 +1,13 @@
 ## tr
 
-Title (24):
-Broomy AI: Phone Cleaner
+Title (22):
+Phone Cleaner AI Robot
 
 Short description (78):
 Yapay zekâlı telefon temizleyici: benzer foto, büyük video, çöp ve kopya dosya
 
-Full description (2910):
-Depolama alanı mı doldu? Broomy AI, neyin gerçekten yer kapladığını bulan ve o alanı geri kazandıran bir telefon temizleyicidir. Yapay zekâ destekli fotoğraf temizleyici benzer kareleri gruplar ve saklanacak en iyisini önerir. Tek tarama büyük videoları, gereksiz dosyaları, kopyaları ve eski indirilenleri de bulur.
+Full description (2962):
+Depolama alanı mı doldu? Phone Cleaner AI Robot, neyin gerçekten yer kapladığını bulan ve o alanı geri kazandıran bir telefon temizleyicidir. Yapay zekâ destekli fotoğraf temizleyici benzer kareleri gruplar ve saklanacak en iyisini önerir. Tek tarama büyük videoları, gereksiz dosyaları, kopyaları ve eski indirilenleri de bulur.
 
 <b>Fotoğrafların telefonundan çıkmaz.</b> Yapay zekâ modelleri cihazda çalışır. Hesap yok, kayıt yok, yükleme yok.
 
@@ -18,7 +18,7 @@ Depolama alanı mı doldu? Broomy AI, neyin gerçekten yer kapladığını bulan
 • Fotoğraf türleri: galeride biriken ekran görüntüleri, belgeler ve mizah görselleri
 
 <b>Videoları silmeden küçült</b>
-Telefonu en hızlı dolduran şey büyük videolardır. Broomy AI daha küçük bir kopya yapar, ikisini yan yana oynatır ve asıl videoyu yalnız sen onaylarsan değiştirir.
+Telefonu en hızlı dolduran şey büyük videolardır. Phone Cleaner AI Robot daha küçük bir kopya yapar, ikisini yan yana oynatır ve asıl videoyu yalnız sen onaylarsan değiştirir.
 
 <b>Tek dokunuşla temizlik</b>
 • Çöp temizleyici: kalıntılar, geçici dosyalar ve yarım kalan indirmeler
@@ -39,7 +39,7 @@ Temizlediğin dosyaların çoğu önce uygulamanın Çöp kutusuna gider. Fikrin
 Sahte hızlandırma yok, pil vaadi yok, korkutan uyarı yok. Gördüğün her sayı telefonunda ölçülür.
 
 <b>Reklam desteklidir</b>
-Broomy AI reklam gösterir, satın alınacak bir şey yoktur. Temizlik hiçbir zaman video izlemeye bağlı değildir. Daha fazla tek tek karar, birkaç videoyu birden küçültme ya da 60 dakika boyunca diğer reklamları kapatma gibi birkaç ek, sen istersen kısa bir videoyla açılır.
+Phone Cleaner AI Robot reklam gösterir, satın alınacak bir şey yoktur. Temizlik hiçbir zaman video izlemeye bağlı değildir. Daha fazla tek tek karar, birkaç videoyu birden küçültme ya da 60 dakika boyunca diğer reklamları kapatma gibi birkaç ek, sen istersen kısa bir videoyla açılır.
 
 <b>Neden Tüm dosyalara erişim istiyor?</b>
 Bütün klasörlerde kopyaları, büyük dosyaları, APK'ları ve kalıntıları bulmak bir depolama yöneticisinin temel işidir ve Android bunun için bu izni ister. Uygulama önce nedenini açıklar; izni istediğin zaman kapatabilirsin. Diğer uygulamaların özel verilerine dokunulmaz. Kullanım erişimi isteğe bağlıdır; uygulama boyutlarını ve kullanılmayan uygulamaları gösterir.
@@ -48,4 +48,4 @@ Android 11 ve üzerinde; Türkçe, İngilizce, İspanyolca, Portekizce, Almanca,
 
 Telefonunu tara, ne kadar yer kazanabileceğini gör.
 
-Broomy AI'ın WhatsApp ya da Meta ile bağlantısı yoktur.
+Phone Cleaner AI Robot'un WhatsApp ya da Meta ile bağlantısı yoktur.

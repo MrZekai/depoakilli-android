@@ -7,7 +7,7 @@ import org.junit.Test
 
 class ContrastTest {
     @Test
-    fun `every Faz 5 text and background pair meets WCAG AA`() {
+    fun `every text and background pair meets WCAG AA`() {
         ContrastTokens.DesignPairs.forEach { (text, background) ->
             val ratio = ContrastTokens.contrastRatio(text, background)
             assertTrue("ratio $ratio for $text on $background", ratio >= 4.5)
@@ -23,8 +23,8 @@ class ContrastTest {
     }
 
     @Test
-    fun `the six pairs of the design are all checked`() {
-        assertTrue(ContrastTokens.DesignPairs.size == 6)
+    fun `the ten pairs of the design are all checked`() {
+        assertTrue(ContrastTokens.DesignPairs.size == 10)
     }
 
     @Test
@@ -34,27 +34,25 @@ class ContrastTest {
     }
 
     @Test
-    fun `white on Lime is a forbidden pair because it fails AA`() {
+    fun `white on the page, turquoise and mint is forbidden because it fails AA`() {
         ContrastTokens.ForbiddenPairs.forEach { (text, background) ->
             assertTrue(ContrastTokens.contrastRatio(text, background) < 4.5)
         }
     }
 
     /**
-     * B3: on the Lime pages a heading placed straight in a list item (not in a
-     * black card) must not be white. Every list on a Lime page is checked; the
-     * black swipe screen is the one page with a black background.
+     * B3: on the ice pages a heading placed straight in a list item must never
+     * be white. Every screen is checked; no page is dark.
      */
     @Test
-    fun `no white text sits straight on a Lime page`() {
+    fun `no white text sits straight on a page`() {
         val root = listOf("src/main/java/com/bangiapps/aicleaner/ui", "app/src/main/java/com/bangiapps/aicleaner/ui")
             .map(::File)
             .first { it.isDirectory }
-        val blackPages = setOf("SwipeReviewScreen.kt")
         val itemText = Regex("""\bitem\s*(?:\([^)]*\))?\s*\{\s*Text\(((?:[^()]|\([^()]*\))*)\)""")
-        val white = Regex("""color\s*=\s*(OnBlack\b(?!Soft)|Color\.White)""")
+        val white = Regex("""color\s*=\s*(OnAccent\b|Color\.White)""")
         val offenders = root.walkTopDown()
-            .filter { it.isFile && it.extension == "kt" && it.name !in blackPages }
+            .filter { it.isFile && it.extension == "kt" }
             .flatMap { file ->
                 val source = file.readText()
                 itemText.findAll(source)

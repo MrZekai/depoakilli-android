@@ -1,6 +1,8 @@
 package com.bangiapps.aicleaner.ui
 
-import com.bangiapps.aicleaner.rewards.RewardStore
+import kotlinx.coroutines.flow.drop
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
 import android.app.Application
 import androidx.lifecycle.viewModelScope
 import com.bangiapps.aicleaner.CleanerApplication
@@ -12,6 +14,7 @@ import com.bangiapps.aicleaner.model.CleanCategory
 import com.bangiapps.aicleaner.model.CleanableItem
 import com.bangiapps.aicleaner.model.CleanupGroup
 import com.bangiapps.aicleaner.model.swipeItemsFor
+import com.bangiapps.aicleaner.rewards.RewardStore
 import com.bangiapps.aicleaner.ui.review.SwipeReviewState
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
@@ -32,6 +35,16 @@ class CleanerViewModel internal constructor(
     init {
         rewardStore?.let { store ->
             viewModelScope.launch { store.state.collect { snapshot -> _state.update { it.copy(rewards = snapshot) } } }
+        }
+        shieldApp?.shield?.let { shield ->
+            viewModelScope.launch {
+                shield.state.map { it.generation }.distinctUntilChanged().drop(1).collect {
+                    if (_state.value.cleanupInProgress) return@collect
+                    _state.update { state ->
+                        state.copy(summary = shielded(state.summary), planSummary = state.planSummary?.let(::shielded))
+                    }
+                }
+            }
         }
         restoreSavedState()
         refreshDeviceState()
@@ -84,6 +97,17 @@ class CleanerViewModel internal constructor(
             }
             refreshUserChoices()
         }
+    }
+
+    /** Back in front: read on where the shield stopped. */
+    fun resumeShield() {
+        shieldApp?.shield?.read(_state.value.summary.items)
+    }
+
+    /** "It's not a document": the file comes back as one to ask about. */
+    fun releaseDocument(item: CleanableItem) {
+        shieldApp?.shield?.release(item)
+        _state.update { it.copy(message = getApplication<Application>().getString(R.string.shield_released)) }
     }
 
     fun includeFolder(folder: ExcludedFolder) {

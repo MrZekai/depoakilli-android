@@ -39,20 +39,20 @@ import com.bangiapps.aicleaner.R
 import com.bangiapps.aicleaner.model.CleanableItem
 import com.bangiapps.aicleaner.model.ScanFocus
 import com.bangiapps.aicleaner.model.ToolSuggestion
-import com.bangiapps.aicleaner.ui.smartSummary
 import com.bangiapps.aicleaner.ui.*
-import com.bangiapps.aicleaner.ui.theme.OnBlack
+import com.bangiapps.aicleaner.ui.smartSummary
+import com.bangiapps.aicleaner.ui.theme.OnCard
 
-// Faz 5 palette: Lime page, black cards, one Lime accent, Coral only for permanent deletes.
-internal val ToolBackground = com.bangiapps.aicleaner.ui.theme.Lime
-internal val ToolCard = com.bangiapps.aicleaner.ui.theme.Black
-internal val ToolCardAlt = com.bangiapps.aicleaner.ui.theme.BlackChip
-internal val ToolTextSecondary = com.bangiapps.aicleaner.ui.theme.OnBlackSoft
-internal val ToolGreen = com.bangiapps.aicleaner.ui.theme.Lime
-internal val ToolCyan = com.bangiapps.aicleaner.ui.theme.Lime
-internal val ToolPurple = com.bangiapps.aicleaner.ui.theme.Lime
-internal val ToolAmber = com.bangiapps.aicleaner.ui.theme.Lime
-internal val ToolRed = com.bangiapps.aicleaner.ui.theme.Coral
+// Faz 5 palette: Accent page, black cards, one Accent accent, Danger only for permanent deletes.
+internal val ToolBackground = com.bangiapps.aicleaner.ui.theme.PageBg
+internal val ToolCard = com.bangiapps.aicleaner.ui.theme.CardBg
+internal val ToolCardAlt = com.bangiapps.aicleaner.ui.theme.CardChip
+internal val ToolTextSecondary = com.bangiapps.aicleaner.ui.theme.OnCardSoft
+internal val ToolGreen = com.bangiapps.aicleaner.ui.theme.Accent
+internal val ToolCyan = com.bangiapps.aicleaner.ui.theme.Accent
+internal val ToolPurple = com.bangiapps.aicleaner.ui.theme.Accent
+internal val ToolAmber = com.bangiapps.aicleaner.ui.theme.Accent
+internal val ToolRed = com.bangiapps.aicleaner.ui.theme.Danger
 
 internal enum class ToolSortMode {
     LARGEST,
@@ -138,7 +138,7 @@ internal fun CleanerToolAccessRequired(
                 Surface(color = config.accent.copy(alpha = .16f), shape = CircleShape) {
                     Icon(config.icon, contentDescription = null, tint = config.accent, modifier = Modifier.padding(20.dp).size(46.dp))
                 }
-                Text(stringResource(R.string.all_files_access_title), color = OnBlack, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Black)
+                Text(stringResource(R.string.all_files_access_title), color = OnCard, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Black)
                 Text(stringResource(R.string.all_files_access_clean_screen), color = ToolTextSecondary)
                 Button(onClick = onRequest, modifier = Modifier.fillMaxWidth()) {
                     Text(stringResource(R.string.grant_access))
@@ -166,7 +166,7 @@ internal fun ToolMetricCard(
         modifier = modifier.height(92.dp),
         colors = CardDefaults.cardColors(containerColor = ToolCard),
         shape = RoundedCornerShape(21.dp),
-        border = BorderStroke(1.dp, OnBlack.copy(alpha = .07f)),
+        border = BorderStroke(1.dp, OnCard.copy(alpha = .07f)),
     ) {
         Row(Modifier.fillMaxSize().padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
             Surface(color = accent.copy(alpha = .15f), shape = RoundedCornerShape(14.dp)) {
@@ -174,7 +174,7 @@ internal fun ToolMetricCard(
             }
             Spacer(Modifier.width(10.dp))
             Column {
-                Text(value, color = OnBlack, fontSize = 22.sp, fontWeight = FontWeight.Black)
+                Text(value, color = OnCard, fontSize = 22.sp, fontWeight = FontWeight.Black)
                 Text(label, color = ToolTextSecondary, style = MaterialTheme.typography.labelMedium)
             }
         }
@@ -198,7 +198,7 @@ internal fun CleanerToolEmpty(focus: ScanFocus, onScan: () -> Unit) {
                 Surface(color = config.accent.copy(alpha = .14f), shape = CircleShape) {
                     Icon(config.icon, contentDescription = null, tint = config.accent, modifier = Modifier.padding(22.dp).size(48.dp))
                 }
-                Text(stringResource(config.titleRes), color = OnBlack, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Black)
+                Text(stringResource(config.titleRes), color = OnCard, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Black)
                 Text(stringResource(config.subtitleRes), color = ToolTextSecondary)
                 Button(onClick = onScan, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.start_scan)) }
             }

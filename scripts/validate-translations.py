@@ -10,7 +10,7 @@ RES = ROOT / "app/src/main/res"
 SOURCE = [n for n in ET.parse(RES / "values/strings.xml").getroot()
           if n.get("translatable") != "false"]
 FORMAT = re.compile(r"%(?:\d+\$)?[-#+ 0,(]*\d*(?:\.\d+)?[a-zA-Z%]")
-BRANDS = re.compile(r"Broomy AI|WhatsApp Business|WhatsApp|WHATSAPP|Google AdMob|Android/data|Android/obb|Android|APK|\b(?:MB|GB)\b")
+BRANDS = re.compile(r"Phone Cleaner AI Robot|WhatsApp Business|WhatsApp|WHATSAPP|Google AdMob|Android/data|Android/obb|Android|APK|\b(?:MB|GB)\b")
 QUANTITIES = {"de": {"one", "other"}, "fr": {"one", "many", "other"},
               "it": {"one", "many", "other"}, "ru": {"one", "few", "many", "other"},
               "in": {"other"}, "ar": {"zero", "one", "two", "few", "many", "other"}}
@@ -80,7 +80,7 @@ for locale in ("en", "tr", "es", "pt-BR", "de", "fr", "it", "ru", "id", "ar"):
             errors.append(f"listing-{locale}/{name}: invalid length/count {count}")
         if re.search(r"\bfree\b|ücretsiz|bedava|gratis|gratuit|gratuito|kostenlos|umsonst|бесплатн|مجان", value, re.I):
             errors.append(f"listing-{locale}/{name}: no 'free' in the store text")
-        if name == "Title" and value != "Broomy AI: Phone Cleaner":
+        if name == "Title" and value != "Phone Cleaner AI Robot":
             errors.append(f"listing-{locale}: title changed")
     print(f"listing-{locale}: title={counts[0]}, short={counts[1]}, full={counts[2]}")
 

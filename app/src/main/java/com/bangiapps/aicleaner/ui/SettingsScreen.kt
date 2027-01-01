@@ -1,8 +1,5 @@
 package com.bangiapps.aicleaner.ui
 
-import com.bangiapps.aicleaner.rewards.RewardRules
-import androidx.compose.ui.res.pluralStringResource
-import androidx.compose.material.icons.outlined.PlayArrow
 import android.content.ClipData
 import android.content.ClipboardManager
 import androidx.compose.foundation.layout.Arrangement
@@ -16,8 +13,8 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material.icons.Icons
@@ -28,6 +25,7 @@ import androidx.compose.material.icons.outlined.FolderOff
 import androidx.compose.material.icons.outlined.Language
 import androidx.compose.material.icons.outlined.MailOutline
 import androidx.compose.material.icons.outlined.NotificationsActive
+import androidx.compose.material.icons.outlined.PlayArrow
 import androidx.compose.material.icons.outlined.Policy
 import androidx.compose.material.icons.outlined.QueryStats
 import androidx.compose.material.icons.outlined.Share
@@ -48,6 +46,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -55,8 +54,8 @@ import androidx.compose.ui.unit.sp
 import com.bangiapps.aicleaner.BuildConfig
 import com.bangiapps.aicleaner.R
 import com.bangiapps.aicleaner.model.DeviceInfoSnapshot
+import com.bangiapps.aicleaner.rewards.RewardRules
 import com.bangiapps.aicleaner.ui.common.AppSheet
-import com.bangiapps.aicleaner.ui.common.BlackCard
 import com.bangiapps.aicleaner.ui.common.CardDivider
 import com.bangiapps.aicleaner.ui.common.CardRow
 import com.bangiapps.aicleaner.ui.common.LinkButton
@@ -66,15 +65,16 @@ import com.bangiapps.aicleaner.ui.common.PillButton
 import com.bangiapps.aicleaner.ui.common.PillStyle
 import com.bangiapps.aicleaner.ui.common.SheetBody
 import com.bangiapps.aicleaner.ui.common.SheetTitle
+import com.bangiapps.aicleaner.ui.common.SurfaceCard
 import com.bangiapps.aicleaner.ui.common.bidiWrap
+import com.bangiapps.aicleaner.ui.theme.Accent
 import com.bangiapps.aicleaner.ui.theme.AppWeights
-import com.bangiapps.aicleaner.ui.theme.Lime
 import com.bangiapps.aicleaner.ui.theme.Ink
-import com.bangiapps.aicleaner.ui.theme.OnBlack
-import com.bangiapps.aicleaner.ui.theme.OnBlackSoft
+import com.bangiapps.aicleaner.ui.theme.OnCard
+import com.bangiapps.aicleaner.ui.theme.OnCardSoft
 
 /**
- * Settings (T5.10) on Lime: black groups of 52 dp rows with a Lime status
+ * Settings (T5.10) on Accent: black groups of 52 dp rows with a Accent status
  * and an arrow — the ad-free hour; access and language; kept files and
  * folders not suggested; rate, share, feedback and privacy & terms.
  */
@@ -124,12 +124,12 @@ internal fun SettingsDetailScreen(
                     confirmClearKept = false
                     onClearKeptItems()
                 },
-                style = PillStyle.LIME,
+                style = PillStyle.PRIMARY,
             )
             LinkButton(
                 stringResource(R.string.cancel),
                 onClick = { confirmClearKept = false },
-                color = OnBlack,
+                color = OnCard,
                 modifier = Modifier.fillMaxWidth(),
             )
         }
@@ -141,17 +141,17 @@ internal fun SettingsDetailScreen(
             excludedFolders.forEach { folder ->
                 Row(Modifier.fillMaxWidth().heightIn(min = 52.dp), verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {
-                        Text(folder.name, color = OnBlack, fontWeight = AppWeights.Strong)
+                        Text(folder.name, color = OnCard, fontWeight = AppWeights.Strong)
                         Text(
                             com.bangiapps.aicleaner.ui.common.bidiWrap(folder.relativePath),
-                            color = OnBlackSoft,
+                            color = OnCardSoft,
                             fontSize = 13.sp,
                         )
                     }
                     LinkButton(
                         stringResource(R.string.settings_excluded_remove),
                         onClick = { onIncludeFolder(folder) },
-                        color = Lime,
+                        color = Accent,
                     )
                 }
             }
@@ -302,7 +302,7 @@ internal fun SettingsDetailScreen(
 /** One black group of settings rows. */
 @Composable
 private fun SettingsGroup(content: @Composable ColumnScope.() -> Unit) {
-    BlackCard(contentPadding = PaddingValues(vertical = 4.dp), content = content)
+    SurfaceCard(contentPadding = PaddingValues(vertical = 4.dp), content = content)
 }
 
 /**
@@ -324,7 +324,7 @@ internal fun FeedbackDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        icon = { Icon(Icons.Outlined.MailOutline, contentDescription = null, tint = Lime) },
+        icon = { Icon(Icons.Outlined.MailOutline, contentDescription = null, tint = Accent) },
         title = { Text(stringResource(R.string.send_feedback), fontWeight = FontWeight.Black) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -334,7 +334,7 @@ internal fun FeedbackDialog(
                         Text(
                             supportEmail,
                             fontWeight = FontWeight.Bold,
-                            color = Lime,
+                            color = Accent,
                         )
                     }
                     if (copied) {
@@ -404,8 +404,8 @@ internal fun LegalDetailScreen(page: LegalPage, info: DeviceInfoSnapshot, modifi
                 Text(paragraph, color = Ink, fontSize = 13.sp, lineHeight = 18.sp)
             }
             if (body.isNotEmpty()) item {
-                BlackCard(contentPadding = PaddingValues(18.dp)) {
-                    Text(body, color = OnBlack, fontSize = 15.sp, lineHeight = 22.sp)
+                SurfaceCard(contentPadding = PaddingValues(18.dp)) {
+                    Text(body, color = OnCard, fontSize = 15.sp, lineHeight = 22.sp)
                 }
             }
         }

@@ -11,6 +11,9 @@ package com.bangiapps.aicleaner.ui.theme
  * | < 640 dp or font ≥ 1.3 |  64 sp | 144 dp |
  */
 data class GiantScale(val numberSp: Int, val buttonDp: Int) {
+    /** Height of Home's storage map: what the page budget leaves beside the 64 dp main button. */
+    val mapDp: Int get() = buttonDp - 76
+
     companion object {
         val LARGE = GiantScale(numberSp = 104, buttonDp = 208)
         val MEDIUM = GiantScale(numberSp = 84, buttonDp = 176)

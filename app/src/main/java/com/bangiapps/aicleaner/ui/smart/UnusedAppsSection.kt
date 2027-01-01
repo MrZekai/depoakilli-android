@@ -47,11 +47,11 @@ import com.bangiapps.aicleaner.data.StoragePathRules
 import com.bangiapps.aicleaner.model.ByteFormatter
 import com.bangiapps.aicleaner.model.InstalledAppEntry
 import com.bangiapps.aicleaner.ui.*
-import com.bangiapps.aicleaner.ui.theme.Black
-import com.bangiapps.aicleaner.ui.theme.Coral
-import com.bangiapps.aicleaner.ui.theme.Lime
-import com.bangiapps.aicleaner.ui.theme.OnBlack
-import com.bangiapps.aicleaner.ui.theme.OnBlackSoft
+import com.bangiapps.aicleaner.ui.theme.Accent
+import com.bangiapps.aicleaner.ui.theme.CardBg
+import com.bangiapps.aicleaner.ui.theme.Danger
+import com.bangiapps.aicleaner.ui.theme.OnCard
+import com.bangiapps.aicleaner.ui.theme.OnCardSoft
 import java.util.concurrent.TimeUnit
 
 internal fun isWhatsAppRelativePath(relativePath: String): Boolean =
@@ -89,7 +89,7 @@ internal fun UnusedAppsSectionCard(
     onAnalyzeApps: () -> Unit,
     onOpenAll: () -> Unit,
 ) {
-    val accent = Lime
+    val accent = Accent
     val totalBytes = apps.sumOf { it.totalBytes }
 
     Card(
@@ -109,7 +109,7 @@ internal fun UnusedAppsSectionCard(
                 Column(Modifier.weight(1f)) {
                     Text(
                         stringResource(R.string.smart_unused_apps_title),
-                        color = OnBlack,
+                        color = OnCard,
                         fontWeight = FontWeight.Black,
                         fontSize = 17.sp,
                     )
@@ -149,7 +149,7 @@ internal fun UnusedAppsSectionCard(
                             Text(
                                 app.label,
                                 modifier = Modifier.weight(1f),
-                                color = OnBlack,
+                                color = OnCard,
                                 fontSize = 12.sp,
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis,
@@ -177,7 +177,7 @@ internal fun UnusedAppsSectionCard(
 
             Text(
                 stringResource(R.string.smart_unused_apps_separate_note),
-                color = OnBlackSoft,
+                color = OnCardSoft,
                 fontSize = 12.sp,
             )
         }
@@ -195,7 +195,7 @@ internal fun UnusedAppsReviewDialog(
         properties = DialogProperties(usePlatformDefaultWidth = false),
     ) {
         Box(
-            modifier = Modifier.fillMaxSize().background(Black.copy(alpha = .88f)).padding(18.dp),
+            modifier = Modifier.fillMaxSize().background(CardBg.copy(alpha = .88f)).padding(18.dp),
             contentAlignment = Alignment.Center,
         ) {
             Card(
@@ -209,7 +209,7 @@ internal fun UnusedAppsReviewDialog(
                 ) {
                     Text(
                         stringResource(R.string.smart_unused_apps_dialog_title),
-                        color = OnBlack,
+                        color = OnCard,
                         fontSize = 21.sp,
                         fontWeight = FontWeight.Black,
                     )
@@ -232,19 +232,19 @@ internal fun UnusedAppsReviewDialog(
                                     verticalAlignment = Alignment.CenterVertically,
                                 ) {
                                     Surface(
-                                        color = Lime.copy(alpha = .14f),
+                                        color = Accent.copy(alpha = .14f),
                                         shape = RoundedCornerShape(12.dp),
                                     ) {
                                         Icon(
                                             Icons.Outlined.Android,
                                             contentDescription = null,
-                                            tint = Lime,
+                                            tint = Accent,
                                             modifier = Modifier.padding(8.dp).size(22.dp),
                                         )
                                     }
                                     Spacer(Modifier.width(10.dp))
                                     Column(Modifier.weight(1f)) {
-                                        Text(app.label, color = OnBlack, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                        Text(app.label, color = OnCard, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
                                         Text(
                                             pluralStringResource(
                                                 R.plurals.smart_unused_apps_last_used,
@@ -254,10 +254,10 @@ internal fun UnusedAppsReviewDialog(
                                             color = SmartTextSecondary,
                                             fontSize = 12.sp,
                                         )
-                                        Text(ByteFormatter.format(app.totalBytes), color = Lime, fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                                        Text(ByteFormatter.format(app.totalBytes), color = Accent, fontSize = 12.sp, fontWeight = FontWeight.Bold)
                                     }
                                     TextButton(onClick = { onUninstallApp(app.packageName) }) {
-                                        Text(stringResource(R.string.uninstall), color = Coral, fontWeight = FontWeight.Bold)
+                                        Text(stringResource(R.string.uninstall), color = Danger, fontWeight = FontWeight.Bold)
                                     }
                                 }
                             }

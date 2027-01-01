@@ -39,7 +39,7 @@ class TrashStoreTest {
     fun `a blocked trash folder is reported and the file stays in place`() {
         val file = write("Movies/clip.mp4", "video-bytes")
         // A plain file where the Trash folder should be: mkdirs cannot succeed.
-        File(volume, ".BroomyTrash").writeText("blocked")
+        File(volume, ".CleanerRobotTrash").writeText("blocked")
         val trash = store()
         assertFalse(trash.canUseTrash(volume))
         assertNull(trash.moveToTrash(file, volume, CleanupGroup.LARGE_VIDEO))
@@ -53,8 +53,8 @@ class TrashStoreTest {
         val entry = assertNotNull(trash.moveToTrash(file, volume, CleanupGroup.LARGE_VIDEO)).let { trash.entries().single() }
         assertFalse(file.exists())
         assertTrue(File(entry.trashPath).isFile)
-        assertTrue(File(volume, ".BroomyTrash/.nomedia").exists())
-        assertTrue(File(volume, ".BroomyTrash/README.txt").readText().contains("removes them for good"))
+        assertTrue(File(volume, ".CleanerRobotTrash/.nomedia").exists())
+        assertTrue(File(volume, ".CleanerRobotTrash/README.txt").readText().contains("removes them for good"))
         assertEquals(listOf(file.absolutePath), removed)
         assertEquals(11L, trash.trashBytes())
 
@@ -93,9 +93,9 @@ class TrashStoreTest {
         assertEquals(5L, trash.purgeExpired())
         assertEquals(1, trash.entries().size)
 
-        val orphan = File(volume, ".BroomyTrash/orphan").apply { writeText("zz") }
+        val orphan = File(volume, ".CleanerRobotTrash/orphan").apply { writeText("zz") }
         orphan.setLastModified(now - TimeUnit.DAYS.toMillis(8))
-        val fresh = File(volume, ".BroomyTrash/fresh").apply { writeText("zz") }
+        val fresh = File(volume, ".CleanerRobotTrash/fresh").apply { writeText("zz") }
         fresh.setLastModified(now)
         // First pass adopts unknown files into the index; nothing is deleted blindly.
         trash.purgeExpired()
@@ -109,7 +109,7 @@ class TrashStoreTest {
             trash.purgeExpired()
         }
         assertFalse(orphan.exists())
-        assertTrue(File(volume, ".BroomyTrash/README.txt").exists())
+        assertTrue(File(volume, ".CleanerRobotTrash/README.txt").exists())
     }
 
     @Test
@@ -252,7 +252,7 @@ class TrashStoreTest {
         assertEquals(movedIds - restoredIds, fresh.map(TrashEntry::id).toSet())
         assertEquals(fresh.size, fresh.map(TrashEntry::id).toSet().size)
         assertTrue(fresh.all { it.originalPath.isNotBlank() && File(it.trashPath).isFile })
-        val trashFiles = File(volume, ".BroomyTrash").listFiles()!!.filter { it.isFile && !it.name.endsWith(".entry") && it.name !in setOf(".nomedia", "README.txt") }
+        val trashFiles = File(volume, ".CleanerRobotTrash").listFiles()!!.filter { it.isFile && !it.name.endsWith(".entry") && it.name !in setOf(".nomedia", "README.txt") }
         assertEquals(fresh.size, trashFiles.size)
         files.forEachIndexed { i, file ->
             val inTrash = fresh.any { it.originalPath == file.absolutePath }
@@ -303,7 +303,7 @@ class TrashStoreTest {
     @Test
     fun `failed rename leaves the file in place`() {
         val file = write("Movies/keep.mp4", "data")
-        val trashDir = File(volume, ".BroomyTrash").apply { mkdirs() }
+        val trashDir = File(volume, ".CleanerRobotTrash").apply { mkdirs() }
         assumeTrue(trashDir.setWritable(false))
         assumeTrue(!trashDir.canWrite())
         assertNull(store().moveToTrash(file, volume, CleanupGroup.LARGE_VIDEO))

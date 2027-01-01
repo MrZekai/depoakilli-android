@@ -44,11 +44,11 @@ import com.bangiapps.aicleaner.model.CleanableItem
 import com.bangiapps.aicleaner.model.CleanupGroup
 import com.bangiapps.aicleaner.model.DeleteMode
 import com.bangiapps.aicleaner.ui.theme.AppWeights
-import com.bangiapps.aicleaner.ui.theme.Black
-import com.bangiapps.aicleaner.ui.theme.Coral
-import com.bangiapps.aicleaner.ui.theme.CoralInk
-import com.bangiapps.aicleaner.ui.theme.OnBlack
-import com.bangiapps.aicleaner.ui.theme.OnBlackSoft
+import com.bangiapps.aicleaner.ui.theme.CardBg
+import com.bangiapps.aicleaner.ui.theme.Danger
+import com.bangiapps.aicleaner.ui.theme.OnCard
+import com.bangiapps.aicleaner.ui.theme.OnCardSoft
+import com.bangiapps.aicleaner.ui.theme.OnDanger
 
 /** One row of the confirmation: name, its folder and, for copies, the original that stays. */
 internal data class DeleteConfirmEntry(
@@ -92,7 +92,7 @@ internal data class DeleteSplit(val trashBytes: Long, val permanentBytes: Long) 
     /** "… goes to Trash, restorable for 7 days" is written for the Trash part only. */
     val showsRestoreLine: Boolean get() = trashBytes > 0L
 
-    /** The Coral line appears only with a permanent amount. */
+    /** The Danger line appears only with a permanent amount. */
     val showsPermanentLine: Boolean get() = permanentBytes > 0L
 
     companion object {
@@ -106,9 +106,9 @@ internal data class DeleteSplit(val trashBytes: Long, val permanentBytes: Long) 
     }
 }
 
-/** The two amounts of a [DeleteSplit]: Trash with its 7 days, then the permanent part in Coral. */
+/** The two amounts of a [DeleteSplit]: Trash with its 7 days, then the permanent part in Danger. */
 @Composable
-internal fun DeleteSplitLines(split: DeleteSplit, restoreColor: Color = OnBlack) {
+internal fun DeleteSplitLines(split: DeleteSplit, restoreColor: Color = OnCard) {
     val days = CleaningThresholds.TRASH_RETENTION_DAYS
     if (split.showsRestoreLine) {
         Text(
@@ -122,7 +122,7 @@ internal fun DeleteSplitLines(split: DeleteSplit, restoreColor: Color = OnBlack)
     if (split.showsPermanentLine) {
         Text(
             stringResource(R.string.confirm_split_permanent, ByteFormatter.format(split.permanentBytes)),
-            color = Coral,
+            color = Danger,
             fontSize = 15.sp,
             lineHeight = 21.sp,
             fontWeight = AppWeights.Strong,
@@ -130,7 +130,7 @@ internal fun DeleteSplitLines(split: DeleteSplit, restoreColor: Color = OnBlack)
     }
 }
 
-/** Black bottom sheet with 34 dp top corners (disclosures and confirmations). */
+/** CardBg bottom sheet with 34 dp top corners (disclosures and confirmations). */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun AppSheet(
@@ -146,8 +146,8 @@ internal fun AppSheet(
         onDismissRequest = { if (dismissible) onDismiss() },
         sheetState = sheetState,
         shape = MakeRoomShapes.Sheet,
-        containerColor = Black,
-        contentColor = OnBlack,
+        containerColor = CardBg,
+        contentColor = OnCard,
     ) {
         Column(
             modifier = Modifier
@@ -165,7 +165,7 @@ internal fun AppSheet(
 /** Title of a sheet: 24 sp, weight 800, light on black. */
 @Composable
 internal fun SheetTitle(text: String) {
-    Text(text, color = OnBlack, fontSize = 24.sp, lineHeight = 30.sp, fontWeight = AppWeights.Title)
+    Text(text, color = OnCard, fontSize = 24.sp, lineHeight = 30.sp, fontWeight = AppWeights.Title)
 }
 
 /** Body text of a sheet. */
@@ -173,7 +173,7 @@ internal fun SheetTitle(text: String) {
 internal fun SheetBody(text: String, soft: Boolean = false) {
     Text(
         text,
-        color = if (soft) OnBlackSoft else OnBlack,
+        color = if (soft) OnCardSoft else OnCard,
         fontSize = 15.sp,
         lineHeight = 21.sp,
         fontWeight = AppWeights.Body,
@@ -182,7 +182,7 @@ internal fun SheetBody(text: String, soft: Boolean = false) {
 
 /**
  * "Move X to Trash?" (T5.3): size in the title, count and the real group
- * names in the body, "restore for 7 days", a link to every file, a Lime
+ * names in the body, "restore for 7 days", a link to every file, a Accent
  * "Yes, clean up" and a text "Cancel". No ad on this sheet.
  */
 @Composable
@@ -222,20 +222,20 @@ internal fun TrashConfirmSheet(
         LinkButton(
             text = pluralStringResource(R.plurals.confirm_see_files, count, count),
             onClick = onSeeAll,
-            color = com.bangiapps.aicleaner.ui.theme.Lime,
+            color = com.bangiapps.aicleaner.ui.theme.Accent,
             modifier = Modifier.padding(start = 0.dp),
         )
         PillButton(
             text = stringResource(R.string.confirm_yes_clean),
             onClick = onConfirm,
-            style = PillStyle.LIME,
+            style = PillStyle.PRIMARY,
             enabled = count > 0,
             busy = inProgress,
         )
         LinkButton(
             text = stringResource(R.string.cancel),
             onClick = onDismiss,
-            color = OnBlack,
+            color = OnCard,
             enabled = !inProgress,
             modifier = Modifier.fillMaxWidth(),
         )
@@ -243,9 +243,9 @@ internal fun TrashConfirmSheet(
 }
 
 /**
- * Permanent delete (T5.3): a Coral warning line, the size in the title, why
+ * Permanent delete (T5.3): a Danger warning line, the size in the title, why
  * Trash cannot be used, and the safe choice as the big button: a large
- * white "Cancel" above a Coral-outlined "Delete permanently".
+ * white "Cancel" above a Danger-outlined "Delete permanently".
  */
 @Composable
 internal fun PermanentDeleteSheet(
@@ -260,14 +260,14 @@ internal fun PermanentDeleteSheet(
         Row(
             modifier = Modifier
                 .clip(RoundedCornerShape(12.dp))
-                .background(Coral)
+                .background(Danger)
                 .padding(horizontal = 12.dp, vertical = 8.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Icon(Icons.Outlined.WarningAmber, contentDescription = null, tint = CoralInk, modifier = Modifier.size(20.dp))
+            Icon(Icons.Outlined.WarningAmber, contentDescription = null, tint = OnDanger, modifier = Modifier.size(20.dp))
             Text(
                 stringResource(R.string.confirm_permanent_flag),
-                color = CoralInk,
+                color = OnDanger,
                 fontWeight = AppWeights.Giant,
                 fontSize = 14.sp,
                 modifier = Modifier.padding(start = 8.dp),
@@ -279,13 +279,13 @@ internal fun PermanentDeleteSheet(
         PillButton(
             text = stringResource(R.string.cancel),
             onClick = onDismiss,
-            style = PillStyle.WHITE,
+            style = PillStyle.STRONG,
             enabled = !inProgress,
         )
         PillButton(
             text = stringResource(R.string.confirm_permanent_action),
             onClick = onDeletePermanently,
-            style = PillStyle.CORAL_OUTLINE,
+            style = PillStyle.DANGER_OUTLINE,
             busy = inProgress,
         )
     }
@@ -301,7 +301,7 @@ internal fun ConfirmFileList(entries: List<DeleteConfirmEntry>) {
             Column(Modifier.padding(vertical = 4.dp)) {
                 Text(
                     entry.name,
-                    color = OnBlack,
+                    color = OnCard,
                     fontSize = 14.sp,
                     fontWeight = AppWeights.Strong,
                     maxLines = 1,
@@ -309,7 +309,7 @@ internal fun ConfirmFileList(entries: List<DeleteConfirmEntry>) {
                 )
                 Text(
                     bidiWrap(entry.folder.ifBlank { "/" }),
-                    color = OnBlackSoft,
+                    color = OnCardSoft,
                     fontSize = 13.sp,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
@@ -317,7 +317,7 @@ internal fun ConfirmFileList(entries: List<DeleteConfirmEntry>) {
                 entry.keptOriginal?.let { original ->
                     Text(
                         stringResource(R.string.duplicate_original_kept, bidiWrap(original)),
-                        color = OnBlackSoft,
+                        color = OnCardSoft,
                         fontSize = 13.sp,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
@@ -365,7 +365,7 @@ internal fun DeleteConfirmDialog(
                     LinkButton(
                         text = pluralStringResource(R.plurals.confirm_see_files, entries.size, entries.size),
                         onClick = { showAll = true },
-                        color = OnBlack,
+                        color = OnCard,
                     )
                 }
             },

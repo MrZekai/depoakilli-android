@@ -3,7 +3,6 @@ package com.bangiapps.aicleaner.photo
 import android.content.Context
 import com.bangiapps.aicleaner.data.DeviceRepository
 import com.bangiapps.aicleaner.model.CleanupGroup
-import org.json.JSONArray
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -13,6 +12,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import org.json.JSONArray
 
 sealed interface SimilarState {
     data object Idle : SimilarState

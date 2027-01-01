@@ -3,48 +3,62 @@ package com.bangiapps.aicleaner.ui.theme
 import androidx.compose.ui.graphics.Color
 
 // ---------------------------------------------------------------------------
-// "Make Room" design language (Faz 5). Lime pages, black cards, one accent.
-// Every text/background pair below is checked for WCAG AA by ContrastTest.
+// Ice, cobalt, turquoise. Ice pages (about 60 %), cobalt actions (25 %),
+// turquoise for the robot and protected files (10 %), mint for success (5 %).
+// No red, orange, purple or neon green. Every text/background pair below is
+// checked for WCAG AA by ContrastTest.
 // ---------------------------------------------------------------------------
 
-/** Page ground (Home, Tools, Trash, Settings, result); accent on black surfaces. */
-val Lime = Color(0xFF2BE878)
+/** Page ground (Home, Tools, Trash, Settings, result). */
+val PageBg = Color(0xFFEFF5FC)
 
-/** Main text and icons on Lime. */
-val Ink = Color(0xFF04210F)
+/** Main brand colour: buttons, links and figures on white cards. */
+val Accent = Color(0xFF2855E7)
 
-/** Secondary text on Lime. */
-val InkSoft = Color(0xFF0B4A25)
+/** Text and icons on [Accent]. */
+val OnAccent = Color(0xFFFFFFFF)
 
-/** Cards, bottom menu, bottom sheets and the giant button. */
-val Black = Color(0xFF07090C)
+/** The robot, its work and what it protects. Text on it is [Ink]. */
+val Turquoise = Color(0xFF00C9B1)
 
-/** Dividers on black surfaces. */
-val BlackLine = Color(0xFF1B2026)
+/** Finished, freed space. Text on it is [Ink]. */
+val Mint = Color(0xFF72EAD5)
 
-/** Icon ground and the selected-tab pill on black surfaces. */
-val BlackChip = Color(0xFF1F2A22)
+/** Main text and icons on the page. */
+val Ink = Color(0xFF102345)
 
-/** Main text on black surfaces. */
-val OnBlack = Color(0xFFF7F9FF)
+/** Secondary text on the page. */
+val InkSoft = Color(0xFF44587C)
 
-/** Secondary text on black surfaces. */
-val OnBlackSoft = Color(0xFF9AA3B2)
+/** Cards, bottom menu and bottom sheets. */
+val CardBg = Color(0xFFFFFFFF)
 
-/** Only for deletes that cannot be undone. */
-val Coral = Color(0xFFFF6B5E)
+/** Dividers on cards. */
+val CardRule = Color(0xFFD6E1FC)
 
-/** Text on Coral. */
-val CoralInk = Color(0xFF2A0703)
+/** Icon ground and the selected-tab pill on cards. */
+val CardChip = Color(0xFFE3EBFD)
 
-/** Ground of the "Ad" label. */
-val AdLabel = Color(0xFFFFB21A)
+/** Main text on cards. */
+val OnCard = Color(0xFF102345)
+
+/** Secondary text on cards. */
+val OnCardSoft = Color(0xFF44587C)
+
+/** Only for deletes that cannot be undone: the darkest surface of the app, never red. */
+val Danger = Color(0xFF102345)
+
+/** Text on [Danger]. */
+val OnDanger = Color(0xFFFFFFFF)
+
+/** A calm notice ("check this") on a card. */
+val Notice = Color(0xFF34508A)
 
 // Chart colours (Storage analysis only) are defined next to their chart in
 // StorageAnalyzerScreen.kt; no other screen uses colours outside this file.
 
-/** Raised card on black. */
-val PlanSelected = Color(0xFF12161C)
+/** Raised card. */
+val CardRaised = Color(0xFFFFFFFF)
 
-/** Lines and borders on black. */
-val CardLine = Color(0xFF2A313B)
+/** Lines and borders on cards. */
+val CardLine = Color(0xFFB9CBF9)

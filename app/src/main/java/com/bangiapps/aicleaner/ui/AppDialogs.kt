@@ -26,10 +26,10 @@ import com.bangiapps.aicleaner.ui.common.PillButton
 import com.bangiapps.aicleaner.ui.common.PillStyle
 import com.bangiapps.aicleaner.ui.common.SheetBody
 import com.bangiapps.aicleaner.ui.common.SheetTitle
-import com.bangiapps.aicleaner.ui.theme.AdLabel
+import com.bangiapps.aicleaner.ui.theme.Accent
 import com.bangiapps.aicleaner.ui.theme.AppWeights
-import com.bangiapps.aicleaner.ui.theme.Lime
-import com.bangiapps.aicleaner.ui.theme.OnBlack
+import com.bangiapps.aicleaner.ui.theme.Notice
+import com.bangiapps.aicleaner.ui.theme.OnCard
 
 /**
  * Files that could not go to Trash: a separate, explicit permanent-delete
@@ -80,13 +80,13 @@ internal fun AccessDisclosureDialog(
                 Icon(
                     Icons.Outlined.Check,
                     contentDescription = null,
-                    tint = Lime,
+                    tint = Accent,
                     modifier = Modifier.size(22.dp),
                 )
                 Spacer(Modifier.width(12.dp))
                 Text(
                     stringResource(promise),
-                    color = OnBlack,
+                    color = OnCard,
                     fontSize = 16.sp,
                     lineHeight = 21.sp,
                     fontWeight = AppWeights.Strong,
@@ -102,7 +102,7 @@ internal fun AccessDisclosureDialog(
         if (!allFiles && DeviceFamily.isXiaomi(Build.MANUFACTURER, Build.BRAND)) {
             Text(
                 stringResource(R.string.disclosure_xiaomi_warning),
-                color = AdLabel,
+                color = Notice,
                 fontSize = 14.sp,
                 lineHeight = 19.sp,
                 fontWeight = AppWeights.Strong,
@@ -111,12 +111,12 @@ internal fun AccessDisclosureDialog(
         PillButton(
             text = stringResource(R.string.action_continue),
             onClick = onContinue,
-            style = PillStyle.LIME,
+            style = PillStyle.PRIMARY,
         )
         LinkButton(
             text = stringResource(R.string.action_not_now),
             onClick = onDismiss,
-            color = OnBlack,
+            color = OnCard,
             modifier = Modifier.fillMaxWidth(),
         )
     }

@@ -1,4 +1,4 @@
-# Broomy AI 1.0: Data safety form (Play Console)
+# Phone Cleaner AI Robot 1.0: Data safety form (Play Console)
 
 Basis: the only parts of the app that use the network are Google Mobile Ads and
 its consent form (UMP). There is no server, analytics or crash reporter. Photos,

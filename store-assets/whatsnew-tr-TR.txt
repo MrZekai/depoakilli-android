@@ -1,4 +1,4 @@
-Broomy AI'ın ilk sürümü.
+Phone Cleaner AI Robot'un ilk sürümü.
 • Yapay zekâ benzer fotoğrafları gruplar, saklanacak en iyisini önerir.
 • Büyük videoları küçült; sen onaylayana kadar aslı yerinde kalır.
 • Gereksiz dosyalar, kopyalar, büyük dosyalar, eski indirilenler ve WhatsApp medyası tek taramada.

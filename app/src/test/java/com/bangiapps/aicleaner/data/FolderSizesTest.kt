@@ -28,7 +28,7 @@ class FolderSizesTest {
                 file("Download", 100),
                 file("", 9_999),
                 file("Android/data/com.app/files", 9_000),
-                file(".BroomyTrash", 8_000),
+                file(".CleanerRobotTrash", 8_000),
                 file("Pictures/.hidden", 7_000),
             ),
         )

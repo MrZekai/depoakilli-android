@@ -1,7 +1,5 @@
 package com.bangiapps.aicleaner.ui
 
-import com.bangiapps.aicleaner.ads.ListNativeAdCard
-import com.bangiapps.aicleaner.ads.AdPolicy
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -58,18 +56,22 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.bangiapps.aicleaner.R
+import com.bangiapps.aicleaner.ads.AdPolicy
+import com.bangiapps.aicleaner.ads.ListNativeAdCard
 import com.bangiapps.aicleaner.model.AppCacheEntry
 import com.bangiapps.aicleaner.model.ByteFormatter
 import com.bangiapps.aicleaner.ui.common.ActionCard
 import com.bangiapps.aicleaner.ui.common.listBottomPadding
-import com.bangiapps.aicleaner.ui.theme.AdLabel
-import com.bangiapps.aicleaner.ui.theme.Black
-import com.bangiapps.aicleaner.ui.theme.BlackChip
+import com.bangiapps.aicleaner.ui.theme.Accent
+import com.bangiapps.aicleaner.ui.theme.CardBg
+import com.bangiapps.aicleaner.ui.theme.CardChip
 import com.bangiapps.aicleaner.ui.theme.Ink
 import com.bangiapps.aicleaner.ui.theme.InkSoft
-import com.bangiapps.aicleaner.ui.theme.Lime
-import com.bangiapps.aicleaner.ui.theme.OnBlack
-import com.bangiapps.aicleaner.ui.theme.OnBlackSoft
+import com.bangiapps.aicleaner.ui.theme.Notice
+import com.bangiapps.aicleaner.ui.theme.OnAccent
+import com.bangiapps.aicleaner.ui.theme.OnCard
+import com.bangiapps.aicleaner.ui.theme.OnCardSoft
+import com.bangiapps.aicleaner.ui.theme.PageBg
 import java.util.Locale
 
 internal enum class CacheSortMode {
@@ -113,7 +115,7 @@ internal fun AppCacheManagerScreen(
     LazyColumn(
         modifier = modifier
             .fillMaxSize()
-            .background(Lime),
+            .background(PageBg),
         contentPadding = PaddingValues(
             start = 18.dp,
             end = 18.dp,
@@ -196,17 +198,17 @@ internal fun AppCacheManagerScreen(
                         },
                         shape = RoundedCornerShape(18.dp),
                         colors = OutlinedTextFieldDefaults.colors(
-                            focusedContainerColor = Black,
-                            unfocusedContainerColor = Black,
-                            focusedTextColor = OnBlack,
-                            unfocusedTextColor = OnBlack,
-                            focusedBorderColor = Lime,
-                            unfocusedBorderColor = Black,
-                            focusedLeadingIconColor = Lime,
-                            unfocusedLeadingIconColor = OnBlackSoft,
-                            focusedPlaceholderColor = OnBlackSoft,
-                            unfocusedPlaceholderColor = OnBlackSoft,
-                            cursorColor = Lime,
+                            focusedContainerColor = CardBg,
+                            unfocusedContainerColor = CardBg,
+                            focusedTextColor = OnCard,
+                            unfocusedTextColor = OnCard,
+                            focusedBorderColor = Accent,
+                            unfocusedBorderColor = CardBg,
+                            focusedLeadingIconColor = Accent,
+                            unfocusedLeadingIconColor = OnCardSoft,
+                            focusedPlaceholderColor = OnCardSoft,
+                            unfocusedPlaceholderColor = OnCardSoft,
+                            cursorColor = Accent,
                         ),
                     )
 
@@ -225,16 +227,16 @@ internal fun AppCacheManagerScreen(
                             },
                             modifier = Modifier.weight(1f),
                             colors = FilterChipDefaults.filterChipColors(
-                                containerColor = Lime,
+                                containerColor = PageBg,
                                 labelColor = Ink,
-                                selectedContainerColor = Black,
-                                selectedLabelColor = Lime,
+                                selectedContainerColor = Accent,
+                                selectedLabelColor = OnAccent,
                             ),
                             border = FilterChipDefaults.filterChipBorder(
                                 enabled = true,
                                 selected = sortMode == CacheSortMode.LARGEST,
                                 borderColor = Ink,
-                                selectedBorderColor = Black,
+                                selectedBorderColor = Accent,
                             ),
                         )
                         FilterChip(
@@ -248,16 +250,16 @@ internal fun AppCacheManagerScreen(
                             },
                             modifier = Modifier.weight(1f),
                             colors = FilterChipDefaults.filterChipColors(
-                                containerColor = Lime,
+                                containerColor = PageBg,
                                 labelColor = Ink,
-                                selectedContainerColor = Black,
-                                selectedLabelColor = Lime,
+                                selectedContainerColor = Accent,
+                                selectedLabelColor = OnAccent,
                             ),
                             border = FilterChipDefaults.filterChipBorder(
                                 enabled = true,
                                 selected = sortMode == CacheSortMode.A_TO_Z,
                                 borderColor = Ink,
-                                selectedBorderColor = Black,
+                                selectedBorderColor = Accent,
                             ),
                         )
                     }
@@ -267,7 +269,7 @@ internal fun AppCacheManagerScreen(
             if (visibleEntries.isEmpty()) {
                 item {
                     Surface(
-                        color = Black,
+                        color = CardBg,
                         shape = RoundedCornerShape(20.dp),
                     ) {
                         Column(
@@ -280,12 +282,12 @@ internal fun AppCacheManagerScreen(
                                 text = stringResource(
                                     if (query.isBlank()) R.string.cache_none_found else R.string.cache_modern_no_result,
                                 ),
-                                color = OnBlack,
+                                color = OnCard,
                                 fontWeight = FontWeight.Bold,
                             )
                             Text(
                                 text = stringResource(R.string.cache_modern_no_result_subtitle),
-                                color = OnBlackSoft,
+                                color = OnCardSoft,
                                 style = MaterialTheme.typography.bodySmall,
                             )
                         }
@@ -342,7 +344,7 @@ internal fun CacheManagerHero(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .background(Black, shape)
+            .background(CardBg, shape)
             .padding(horizontal = 19.dp, vertical = 20.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp),
@@ -353,14 +355,14 @@ internal fun CacheManagerHero(
         ) {
             Text(
                 text = stringResource(R.string.cache_modern_total_label),
-                color = OnBlackSoft,
+                color = OnCardSoft,
                 fontWeight = FontWeight.Bold,
             )
             // Unmeasured is not zero: without Usage Access Android reports
             // nothing, so no figure is shown (QA v43 #03).
             Text(
                 text = if (measured) ByteFormatter.format(totalCacheBytes) else "—",
-                color = Lime,
+                color = Accent,
                 fontSize = 38.sp,
                 lineHeight = 40.sp,
                 fontWeight = FontWeight.Black,
@@ -373,20 +375,20 @@ internal fun CacheManagerHero(
                         scannedAppCount,
                         scannedAppCount,
                     ),
-                    color = OnBlackSoft,
+                    color = OnCardSoft,
                     style = MaterialTheme.typography.bodySmall,
                 )
             } else if (usageAccessMissing) {
                 Text(
                     text = stringResource(R.string.cache_modern_not_measured),
-                    color = AdLabel,
+                    color = Notice,
                     style = MaterialTheme.typography.bodySmall,
                     fontWeight = FontWeight.Bold,
                 )
             }
             Text(
                 text = stringResource(R.string.cache_modern_hero_helper),
-                color = OnBlackSoft,
+                color = OnCardSoft,
                 fontSize = 12.sp,
                 lineHeight = 16.sp,
                 fontWeight = FontWeight.Bold,
@@ -407,7 +409,7 @@ internal fun CacheHeroGraphic() {
             val ring = Size(size.width - stroke, size.height - stroke)
             val topLeft = Offset(stroke / 2f, stroke / 2f)
             drawArc(
-                color = BlackChip,
+                color = CardChip,
                 startAngle = -120f,
                 sweepAngle = 300f,
                 useCenter = false,
@@ -416,7 +418,7 @@ internal fun CacheHeroGraphic() {
                 style = Stroke(stroke, cap = StrokeCap.Round),
             )
             drawArc(
-                color = Lime,
+                color = Accent,
                 startAngle = -120f,
                 sweepAngle = 225f,
                 useCenter = false,
@@ -428,14 +430,14 @@ internal fun CacheHeroGraphic() {
 
         Surface(
             modifier = Modifier.size(62.dp),
-            color = BlackChip,
+            color = CardChip,
             shape = CircleShape,
         ) {
             Box(contentAlignment = Alignment.Center) {
                 Icon(
                     Icons.Outlined.Storage,
                     contentDescription = null,
-                    tint = Lime,
+                    tint = Accent,
                     modifier = Modifier.size(31.dp),
                 )
             }
@@ -454,7 +456,7 @@ internal fun CachePermissionCard(
         body = stringResource(R.string.cache_access_explanation_v050),
         action = stringResource(R.string.cache_grant_action),
         onClick = onClick,
-        iconTint = AdLabel,
+        iconTint = Notice,
     )
 }
 
@@ -467,21 +469,21 @@ internal fun CacheSystemActionCard(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .background(Lime, shape)
+            .background(Accent, shape)
             .clickable(enabled = enabled, onClick = onClick)
             .padding(horizontal = 16.dp, vertical = 15.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Surface(
             modifier = Modifier.size(48.dp),
-            color = Ink.copy(alpha = .12f),
+            color = OnAccent.copy(alpha = .12f),
             shape = CircleShape,
         ) {
             Box(contentAlignment = Alignment.Center) {
                 Icon(
                     Icons.Outlined.CleaningServices,
                     contentDescription = null,
-                    tint = Ink,
+                    tint = OnAccent,
                     modifier = Modifier.size(27.dp),
                 )
             }
@@ -490,13 +492,13 @@ internal fun CacheSystemActionCard(
         Column(Modifier.weight(1f)) {
             Text(
                 text = stringResource(R.string.cache_modern_system_action),
-                color = Ink,
+                color = OnAccent,
                 fontWeight = FontWeight.Black,
                 fontSize = 17.sp,
             )
             Text(
                 text = stringResource(R.string.cache_modern_system_action_subtitle),
-                color = InkSoft,
+                color = OnAccent,
                 fontSize = 13.sp,
                 lineHeight = 17.sp,
             )
@@ -504,7 +506,7 @@ internal fun CacheSystemActionCard(
         Icon(
             Icons.AutoMirrored.Outlined.ArrowForward,
             contentDescription = null,
-            tint = Ink,
+            tint = OnAccent,
         )
     }
 }

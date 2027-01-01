@@ -224,7 +224,7 @@ class VideoCompressor(private val context: Context) {
 }
 
 /**
- * The only place in video/ that deletes a file, and only Broomy AI's own
+ * The only place in video/ that deletes a file, and only Phone Cleaner AI Robot's own
  * copies: "<name>_sc.mp4" and ".<name>.<token>.sc.tmp". An original never passes.
  */
 object OutputFiles {

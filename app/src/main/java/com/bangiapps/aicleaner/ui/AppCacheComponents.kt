@@ -51,12 +51,12 @@ import com.bangiapps.aicleaner.R
 import com.bangiapps.aicleaner.model.AppCacheEntry
 import com.bangiapps.aicleaner.model.ByteFormatter
 import com.bangiapps.aicleaner.ui.common.ActionCard
-import com.bangiapps.aicleaner.ui.theme.AdLabel
-import com.bangiapps.aicleaner.ui.theme.Black
-import com.bangiapps.aicleaner.ui.theme.BlackChip
-import com.bangiapps.aicleaner.ui.theme.Lime
-import com.bangiapps.aicleaner.ui.theme.OnBlack
-import com.bangiapps.aicleaner.ui.theme.OnBlackSoft
+import com.bangiapps.aicleaner.ui.theme.Accent
+import com.bangiapps.aicleaner.ui.theme.CardBg
+import com.bangiapps.aicleaner.ui.theme.CardChip
+import com.bangiapps.aicleaner.ui.theme.Notice
+import com.bangiapps.aicleaner.ui.theme.OnCard
+import com.bangiapps.aicleaner.ui.theme.OnCardSoft
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
@@ -73,7 +73,7 @@ internal fun CacheAppRow(
         modifier = Modifier
             .fillMaxWidth()
             .clickable(onClick = onClick),
-        color = Black,
+        color = CardBg,
         shape = RoundedCornerShape(18.dp),
     ) {
         Row(
@@ -93,7 +93,7 @@ internal fun CacheAppRow(
                     Text(
                         text = app.label,
                         modifier = Modifier.weight(1f),
-                        color = OnBlack,
+                        color = OnCard,
                         fontWeight = FontWeight.Bold,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
@@ -101,7 +101,7 @@ internal fun CacheAppRow(
                     Spacer(Modifier.width(8.dp))
                     Text(
                         text = ByteFormatter.format(app.cacheBytes),
-                        color = Lime,
+                        color = Accent,
                         fontWeight = FontWeight.Black,
                         maxLines = 1,
                     )
@@ -112,7 +112,7 @@ internal fun CacheAppRow(
                         .fillMaxWidth()
                         .height(5.dp)
                         .background(
-                            BlackChip,
+                            CardChip,
                             RoundedCornerShape(999.dp),
                         ),
                 ) {
@@ -121,7 +121,7 @@ internal fun CacheAppRow(
                             .fillMaxWidth(fraction)
                             .height(5.dp)
                             .background(
-                                Lime,
+                                Accent,
                                 RoundedCornerShape(999.dp),
                             ),
                     )
@@ -130,14 +130,14 @@ internal fun CacheAppRow(
             Spacer(Modifier.width(8.dp))
             Surface(
                 modifier = Modifier.size(34.dp),
-                color = BlackChip,
+                color = CardChip,
                 shape = CircleShape,
             ) {
                 Box(contentAlignment = Alignment.Center) {
                     Icon(
                         Icons.AutoMirrored.Outlined.ArrowForward,
                         contentDescription = stringResource(R.string.cache_modern_open_actions),
-                        tint = Lime,
+                        tint = Accent,
                         modifier = Modifier.size(20.dp),
                     )
                 }
@@ -168,7 +168,7 @@ internal fun AsyncAppIcon(
 
     Surface(
         modifier = modifier,
-        color = BlackChip,
+        color = CardChip,
         shape = RoundedCornerShape(13.dp),
     ) {
         Box(contentAlignment = Alignment.Center) {
@@ -185,7 +185,7 @@ internal fun AsyncAppIcon(
                 Icon(
                     Icons.Outlined.Android,
                     contentDescription = null,
-                    tint = Lime,
+                    tint = Accent,
                     modifier = Modifier.size(25.dp),
                 )
             }
@@ -212,7 +212,7 @@ internal fun OwnCacheCard(
 @Composable
 internal fun CacheSafetyNote() {
     Surface(
-        color = Black,
+        color = CardBg,
         shape = RoundedCornerShape(18.dp),
     ) {
         Row(
@@ -224,13 +224,13 @@ internal fun CacheSafetyNote() {
             Icon(
                 Icons.Outlined.Info,
                 contentDescription = null,
-                tint = Lime,
+                tint = Accent,
                 modifier = Modifier.size(20.dp),
             )
             Spacer(Modifier.width(9.dp))
             Text(
                 text = stringResource(R.string.cache_modern_safety_note),
-                color = OnBlackSoft,
+                color = OnCardSoft,
                 fontSize = 12.sp,
                 lineHeight = 16.sp,
             )
@@ -248,8 +248,8 @@ internal fun AppCacheActionSheet(
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         shape = com.bangiapps.aicleaner.ui.common.MakeRoomShapes.Sheet,
-        containerColor = Black,
-        contentColor = OnBlack,
+        containerColor = CardBg,
+        contentColor = OnCard,
     ) {
         Column(
             modifier = Modifier
@@ -267,7 +267,7 @@ internal fun AppCacheActionSheet(
                 Column(Modifier.weight(1f)) {
                     Text(
                         text = app.label,
-                        color = OnBlack,
+                        color = OnCard,
                         fontSize = 20.sp,
                         fontWeight = FontWeight.Black,
                         maxLines = 1,
@@ -278,12 +278,12 @@ internal fun AppCacheActionSheet(
                             R.string.cache_modern_measured_for_app,
                             ByteFormatter.format(app.cacheBytes),
                         ),
-                        color = Lime,
+                        color = Accent,
                         fontWeight = FontWeight.Bold,
                     )
                     Text(
                         text = app.packageName,
-                        color = OnBlackSoft,
+                        color = OnCardSoft,
                         fontSize = 12.sp,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
@@ -292,7 +292,7 @@ internal fun AppCacheActionSheet(
             }
 
             Surface(
-                color = BlackChip,
+                color = CardChip,
                 shape = RoundedCornerShape(18.dp),
             ) {
                 Column(
@@ -303,18 +303,18 @@ internal fun AppCacheActionSheet(
                 ) {
                     Text(
                         text = stringResource(R.string.cache_modern_individual_title),
-                        color = OnBlack,
+                        color = OnCard,
                         fontWeight = FontWeight.Black,
                     )
                     Text(
                         text = stringResource(R.string.cache_modern_individual_steps),
-                        color = OnBlackSoft,
+                        color = OnCardSoft,
                         fontSize = 12.sp,
                         lineHeight = 17.sp,
                     )
                     Text(
                         text = stringResource(R.string.cache_modern_individual_warning),
-                        color = AdLabel,
+                        color = Notice,
                         fontSize = 12.sp,
                         lineHeight = 14.sp,
                     )

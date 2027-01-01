@@ -1,4 +1,4 @@
-Broomy AI uses the work of others. Thank you to everyone who made it.
+Phone Cleaner AI Robot uses the work of others. Thank you to everyone who made it.
 
 Apache License 2.0 (full text below): AndroidX and Jetpack Compose, Media3, WorkManager, Material Icons (The Android Open Source Project); Kotlin and kotlinx.coroutines (JetBrains); MediaPipe Tasks and the MobileNet V3 image embedder model, Guava, Flogger, Google Data Transport (Google).
 

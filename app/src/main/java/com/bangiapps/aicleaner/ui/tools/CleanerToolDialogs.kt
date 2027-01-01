@@ -55,15 +55,16 @@ import com.bangiapps.aicleaner.ui.common.SelectionBar
 import com.bangiapps.aicleaner.ui.common.bidiWrap
 import com.bangiapps.aicleaner.ui.media.MediaPreviewContent
 import com.bangiapps.aicleaner.ui.media.MediaPreviewFile
+import com.bangiapps.aicleaner.ui.theme.Accent
 import com.bangiapps.aicleaner.ui.theme.AppWeights
-import com.bangiapps.aicleaner.ui.theme.Black
-import com.bangiapps.aicleaner.ui.theme.BlackChip
-import com.bangiapps.aicleaner.ui.theme.BlackLine
+import com.bangiapps.aicleaner.ui.theme.CardBg
+import com.bangiapps.aicleaner.ui.theme.CardChip
+import com.bangiapps.aicleaner.ui.theme.CardRule
 import com.bangiapps.aicleaner.ui.theme.Ink
 import com.bangiapps.aicleaner.ui.theme.InkSoft
-import com.bangiapps.aicleaner.ui.theme.Lime
-import com.bangiapps.aicleaner.ui.theme.OnBlack
-import com.bangiapps.aicleaner.ui.theme.OnBlackSoft
+import com.bangiapps.aicleaner.ui.theme.OnAccent
+import com.bangiapps.aicleaner.ui.theme.OnCard
+import com.bangiapps.aicleaner.ui.theme.OnCardSoft
 
 /** Every file of one group (opened with "View all"); the same rows as the tool list. */
 @Composable
@@ -150,7 +151,7 @@ internal fun CleanerToolPreviewDialog(
                 }
 
                 Box(
-                    Modifier.weight(1f).fillMaxWidth().padding(horizontal = 14.dp).clip(RoundedCornerShape(22.dp)).background(Black),
+                    Modifier.weight(1f).fillMaxWidth().padding(horizontal = 14.dp).clip(RoundedCornerShape(22.dp)).background(CardBg),
                     contentAlignment = Alignment.Center,
                 ) {
                     MediaPreviewContent(
@@ -171,7 +172,7 @@ internal fun CleanerToolPreviewDialog(
                             }
                             Spacer(Modifier.width(10.dp))
                             Column(Modifier.weight(1f)) {
-                                Text(item.name, color = OnBlack, fontWeight = FontWeight.Black, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                                Text(item.name, color = OnCard, fontWeight = FontWeight.Black, maxLines = 2, overflow = TextOverflow.Ellipsis)
                                 Text(bidiWrap(compactPath(item.relativePath)), color = ToolTextSecondary, style = MaterialTheme.typography.bodySmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
                             }
                             Column(horizontalAlignment = Alignment.End) {
@@ -182,20 +183,20 @@ internal fun CleanerToolPreviewDialog(
 
                         Surface(
                             modifier = Modifier.fillMaxWidth().clickable(onClick = onToggleSelection),
-                            color = BlackChip,
+                            color = CardChip,
                             shape = RoundedCornerShape(16.dp),
-                            border = BorderStroke(1.dp, if (item.selected) Lime else BlackLine),
+                            border = BorderStroke(1.dp, if (item.selected) Accent else CardRule),
                         ) {
                             Row(Modifier.padding(horizontal = 10.dp, vertical = 9.dp), verticalAlignment = Alignment.CenterVertically) {
                                 Checkbox(
                                     checked = item.selected,
                                     onCheckedChange = { onToggleSelection() },
-                                    colors = CheckboxDefaults.colors(checkedColor = Lime, uncheckedColor = OnBlackSoft, checkmarkColor = Ink),
+                                    colors = CheckboxDefaults.colors(checkedColor = Accent, uncheckedColor = OnCardSoft, checkmarkColor = OnAccent),
                                 )
                                 Spacer(Modifier.width(8.dp))
                                 Column(Modifier.weight(1f)) {
-                                    Text(stringResource(if (item.selected) R.string.whatsapp_included else R.string.whatsapp_not_included), color = OnBlack, fontWeight = FontWeight.Black)
-                                    Text(stringResource(if (item.selected) R.string.whatsapp_remove_from_cleanup else R.string.whatsapp_add_to_cleanup), color = OnBlackSoft, style = MaterialTheme.typography.bodySmall)
+                                    Text(stringResource(if (item.selected) R.string.whatsapp_included else R.string.whatsapp_not_included), color = OnCard, fontWeight = FontWeight.Black)
+                                    Text(stringResource(if (item.selected) R.string.whatsapp_remove_from_cleanup else R.string.whatsapp_add_to_cleanup), color = OnCardSoft, style = MaterialTheme.typography.bodySmall)
                                 }
                             }
                         }
@@ -205,7 +206,7 @@ internal fun CleanerToolPreviewDialog(
                                 Row(Modifier.fillMaxWidth().padding(11.dp), verticalAlignment = Alignment.CenterVertically) {
                                     Icon(Icons.Outlined.Security, contentDescription = null, tint = ToolGreen, modifier = Modifier.size(20.dp))
                                     Spacer(Modifier.width(8.dp))
-                                    Text(stringResource(R.string.duplicate_original_kept, item.protectedDuplicateName), color = OnBlack.copy(alpha = .88f), style = MaterialTheme.typography.bodySmall)
+                                    Text(stringResource(R.string.duplicate_original_kept, item.protectedDuplicateName), color = OnCard.copy(alpha = .88f), style = MaterialTheme.typography.bodySmall)
                                 }
                             }
                         }

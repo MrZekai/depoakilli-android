@@ -108,7 +108,12 @@ abstract class CleanerWhatsAppLayer(
             state.copy(
                 whatsAppSummary = state.whatsAppSummary.copy(
                     items = state.whatsAppSummary.items.map { item ->
-                        if (item.category == category) item.copy(selected = select) else item
+                        when {
+                            item.category != category -> item
+                            // "Select all" never takes a document; the user can still pick it by hand.
+                            select && shieldApp?.shield?.isProtected(item.uri, item.sizeBytes, item.modifiedAtMillis) == true -> item
+                            else -> item.copy(selected = select)
+                        }
                     },
                 ),
             )

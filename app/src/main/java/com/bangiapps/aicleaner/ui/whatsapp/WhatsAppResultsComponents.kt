@@ -71,9 +71,10 @@ import com.bangiapps.aicleaner.ui.common.LinkButton
 import com.bangiapps.aicleaner.ui.common.PillButton
 import com.bangiapps.aicleaner.ui.common.PillStyle
 import com.bangiapps.aicleaner.ui.media.rememberThumbnail
+import com.bangiapps.aicleaner.ui.theme.Accent
 import com.bangiapps.aicleaner.ui.theme.Ink
-import com.bangiapps.aicleaner.ui.theme.Lime
-import com.bangiapps.aicleaner.ui.theme.OnBlack
+import com.bangiapps.aicleaner.ui.theme.OnAccent
+import com.bangiapps.aicleaner.ui.theme.OnCard
 
 @Composable
 internal fun WhatsAppResultsScreen(
@@ -214,9 +215,9 @@ internal fun WhatsAppResultsScreen(
                             Modifier.fillMaxWidth().padding(24.dp),
                             horizontalAlignment = Alignment.CenterHorizontally,
                         ) {
-                            Icon(Icons.Outlined.Info, contentDescription = null, tint = Lime)
+                            Icon(Icons.Outlined.Info, contentDescription = null, tint = Accent)
                             Spacer(Modifier.height(10.dp))
-                            Text(stringResource(R.string.whatsapp_no_files), color = OnBlack, fontWeight = FontWeight.Bold)
+                            Text(stringResource(R.string.whatsapp_no_files), color = OnCard, fontWeight = FontWeight.Bold)
                         }
                     }
                 }
@@ -283,7 +284,7 @@ internal fun WhatsAppHeroCard(summary: WhatsAppLibrarySummary, suggestedBytes: L
             if (suggestedBytes > 0L) {
                 Text(
                     ByteFormatter.format(suggestedBytes),
-                    color = Lime,
+                    color = Accent,
                     fontSize = 40.sp,
                     lineHeight = 46.sp,
                     fontWeight = FontWeight.Black,
@@ -297,7 +298,7 @@ internal fun WhatsAppHeroCard(summary: WhatsAppLibrarySummary, suggestedBytes: L
             } else {
                 Text(
                     stringResource(R.string.tool_no_suggestion),
-                    color = OnBlack,
+                    color = OnCard,
                     fontSize = 20.sp,
                     lineHeight = 26.sp,
                     fontWeight = FontWeight.Black,
@@ -342,7 +343,7 @@ internal fun WhatsAppPickCard(
                     items.size,
                     ByteFormatter.format(items.sumOf(WhatsAppMediaItem::sizeBytes)),
                 ),
-                color = OnBlack,
+                color = OnCard,
                 fontWeight = FontWeight.Black,
                 fontSize = 17.sp,
                 maxLines = 1,
@@ -366,7 +367,7 @@ internal fun WhatsAppPickCard(
             PillButton(
                 text = stringResource(R.string.tool_select_suggested),
                 onClick = onSelectAll,
-                style = PillStyle.LIME,
+                style = PillStyle.PRIMARY,
                 modifier = Modifier.padding(horizontal = 14.dp),
             )
         }
@@ -414,9 +415,9 @@ internal fun DirectionTab(
     modifier: Modifier,
     onClick: () -> Unit,
 ) {
-    // Faz 5: on Lime the selected tab is black with Lime, the others Ink-outlined.
-    val background = if (selected) WaCard else WaBackground
-    val borderColor = if (selected) WaCard else Ink
+    // Faz 5: on Accent the selected tab is black with Accent, the others Ink-outlined.
+    val background = if (selected) Accent else WaBackground
+    val borderColor = if (selected) Accent else Ink
     Surface(
         modifier = modifier.clickable(onClick = onClick),
         color = background,
@@ -428,11 +429,11 @@ internal fun DirectionTab(
             horizontalArrangement = Arrangement.Center,
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Icon(icon, contentDescription = null, tint = if (selected) Lime else Ink, modifier = Modifier.size(18.dp))
+            Icon(icon, contentDescription = null, tint = if (selected) OnAccent else Ink, modifier = Modifier.size(18.dp))
             Spacer(Modifier.width(6.dp))
             Text(
                 title,
-                color = if (selected) Lime else Ink,
+                color = if (selected) OnAccent else Ink,
                 fontWeight = FontWeight.Bold,
                 fontSize = 12.sp,
                 maxLines = 1,
@@ -456,7 +457,7 @@ internal fun WhatsAppGroupSection(
     Card(
         colors = CardDefaults.cardColors(containerColor = WaCard),
         shape = RoundedCornerShape(22.dp),
-        border = androidx.compose.foundation.BorderStroke(1.dp, OnBlack.copy(alpha = .07f)),
+        border = androidx.compose.foundation.BorderStroke(1.dp, OnCard.copy(alpha = .07f)),
     ) {
         Column(
             modifier = Modifier.fillMaxWidth().padding(vertical = 12.dp),
@@ -478,7 +479,7 @@ internal fun WhatsAppGroupSection(
                 Column(Modifier.weight(1f)) {
                     Text(
                         stringResource(groupTitleRes(group)),
-                        color = OnBlack,
+                        color = OnCard,
                         fontWeight = FontWeight.Black,
                         fontSize = 18.sp,
                         maxLines = 1,
@@ -504,7 +505,7 @@ internal fun WhatsAppGroupSection(
                     Icon(
                         Icons.AutoMirrored.Outlined.ArrowForward,
                         contentDescription = stringResource(R.string.whatsapp_view_all),
-                        tint = Lime,
+                        tint = Accent,
                     )
                 }
                 TriStateCheckbox(
@@ -513,7 +514,7 @@ internal fun WhatsAppGroupSection(
                     colors = CheckboxDefaults.colors(
                         checkedColor = accent,
                         uncheckedColor = WaTextSecondary,
-                        checkmarkColor = Ink,
+                        checkmarkColor = OnAccent,
                     ),
                 )
             }
@@ -564,7 +565,7 @@ internal fun MoreItemsCard(
             verticalArrangement = Arrangement.Center,
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            Text("+$remaining", color = OnBlack, fontWeight = FontWeight.Black, fontSize = 20.sp)
+            Text("+$remaining", color = OnCard, fontWeight = FontWeight.Black, fontSize = 20.sp)
             Spacer(Modifier.height(5.dp))
             Text(stringResource(R.string.whatsapp_view_all), color = accent, fontSize = 12.sp)
         }
@@ -592,7 +593,7 @@ internal fun WhatsAppMediaCard(
         colors = CardDefaults.cardColors(containerColor = WaCardSecondary),
         border = androidx.compose.foundation.BorderStroke(
             1.dp,
-            if (item.selected) accent.copy(alpha = .72f) else OnBlack.copy(alpha = .08f),
+            if (item.selected) accent.copy(alpha = .72f) else OnCard.copy(alpha = .08f),
         ),
     ) {
         Column(Modifier.fillMaxSize()) {
@@ -617,7 +618,7 @@ internal fun WhatsAppMediaCard(
                 }
                 if (group == WhatsAppUiGroup.VIDEOS) {
                     Surface(color = WaCard.copy(alpha = .8f), shape = CircleShape) {
-                        Icon(Icons.Outlined.PlayArrow, contentDescription = null, tint = OnBlack, modifier = Modifier.padding(7.dp).size(24.dp))
+                        Icon(Icons.Outlined.PlayArrow, contentDescription = null, tint = OnCard, modifier = Modifier.padding(7.dp).size(24.dp))
                     }
                 }
                 Checkbox(
@@ -626,8 +627,8 @@ internal fun WhatsAppMediaCard(
                     modifier = Modifier.align(Alignment.TopEnd).padding(2.dp),
                     colors = CheckboxDefaults.colors(
                         checkedColor = accent,
-                        uncheckedColor = OnBlack,
-                        checkmarkColor = Ink,
+                        uncheckedColor = OnCard,
+                        checkmarkColor = OnAccent,
                     ),
                 )
                 Surface(
@@ -637,7 +638,7 @@ internal fun WhatsAppMediaCard(
                 ) {
                     Text(
                         ByteFormatter.format(item.sizeBytes),
-                        color = OnBlack,
+                        color = OnCard,
                         fontSize = 12.sp,
                         fontWeight = FontWeight.Bold,
                         modifier = Modifier.padding(horizontal = 6.dp, vertical = 3.dp),
@@ -647,7 +648,7 @@ internal fun WhatsAppMediaCard(
             Column(Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 7.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text(
                     item.name,
-                    color = OnBlack,
+                    color = OnCard,
                     fontWeight = FontWeight.Bold,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
@@ -662,7 +663,7 @@ internal fun WhatsAppMediaCard(
                 if (!compact) {
                     Text(
                         stringResource(if (item.selected) R.string.whatsapp_included else R.string.whatsapp_not_included),
-                        color = if (item.selected) Lime else WaAmber,
+                        color = if (item.selected) Accent else WaAmber,
                         fontSize = 12.sp,
                         fontWeight = FontWeight.Bold,
                         maxLines = 1,

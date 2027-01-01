@@ -18,7 +18,7 @@ import com.bangiapps.aicleaner.model.WhatsAppMediaCategory
 import com.bangiapps.aicleaner.model.WhatsAppMediaItem
 import com.bangiapps.aicleaner.ui.*
 import com.bangiapps.aicleaner.ui.common.FileVisuals
-import com.bangiapps.aicleaner.ui.theme.Lime
+import com.bangiapps.aicleaner.ui.theme.Accent
 import java.text.DateFormat
 import java.util.Date
 
@@ -85,9 +85,9 @@ internal fun groupIcon(group: WhatsAppUiGroup): ImageVector = when (group) {
     WhatsAppUiGroup.DOCUMENTS_OTHER -> Icons.Outlined.Description
 }
 
-/** One accent in the Faz 5 design: Lime on black for every group. */
+/** One accent in the Faz 5 design: Accent on black for every group. */
 @Suppress("UNUSED_PARAMETER")
-internal fun groupAccent(group: WhatsAppUiGroup): Color = Lime
+internal fun groupAccent(group: WhatsAppUiGroup): Color = Accent
 
 @Composable
 internal fun localDate(millis: Long): String = remember(millis) {

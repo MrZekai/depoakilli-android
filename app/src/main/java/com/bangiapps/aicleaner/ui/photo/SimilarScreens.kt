@@ -1,6 +1,5 @@
 package com.bangiapps.aicleaner.ui.photo
 
-import com.bangiapps.aicleaner.rewards.RewardRules
 import android.net.Uri
 import android.widget.Toast
 import androidx.compose.foundation.Image
@@ -65,23 +64,25 @@ import com.bangiapps.aicleaner.photo.SimilarGroup
 import com.bangiapps.aicleaner.photo.SimilarRepository
 import com.bangiapps.aicleaner.photo.SimilarRules
 import com.bangiapps.aicleaner.photo.SimilarState
-import com.bangiapps.aicleaner.ui.common.BlackCard
+import com.bangiapps.aicleaner.rewards.RewardRules
+import com.bangiapps.aicleaner.ui.common.AccentProgressBar
 import com.bangiapps.aicleaner.ui.common.GiantNumber
-import com.bangiapps.aicleaner.ui.common.LimeProgressBar
 import com.bangiapps.aicleaner.ui.common.LinkButton
 import com.bangiapps.aicleaner.ui.common.PageFrame
 import com.bangiapps.aicleaner.ui.common.PillButton
 import com.bangiapps.aicleaner.ui.common.PillStyle
+import com.bangiapps.aicleaner.ui.common.SurfaceCard
 import com.bangiapps.aicleaner.ui.common.rememberGiantScale
 import com.bangiapps.aicleaner.ui.media.rememberThumbnail
 import com.bangiapps.aicleaner.ui.rewards.RewardBadge
+import com.bangiapps.aicleaner.ui.theme.Accent
 import com.bangiapps.aicleaner.ui.theme.AppWeights
-import com.bangiapps.aicleaner.ui.theme.BlackChip
+import com.bangiapps.aicleaner.ui.theme.CardChip
 import com.bangiapps.aicleaner.ui.theme.Ink
 import com.bangiapps.aicleaner.ui.theme.InkSoft
-import com.bangiapps.aicleaner.ui.theme.Lime
-import com.bangiapps.aicleaner.ui.theme.OnBlack
-import com.bangiapps.aicleaner.ui.theme.OnBlackSoft
+import com.bangiapps.aicleaner.ui.theme.OnAccent
+import com.bangiapps.aicleaner.ui.theme.OnCard
+import com.bangiapps.aicleaner.ui.theme.OnCardSoft
 import java.io.File
 import java.text.DateFormat
 import java.util.Date
@@ -209,7 +210,7 @@ private fun ListScreen(
                         Text(stringResource(R.string.similar_looking), color = Ink, fontSize = 16.sp, fontWeight = AppWeights.Strong)
                     }
                     if (looking != null && looking.total > 1) {
-                        LimeProgressBar(
+                        AccentProgressBar(
                             progress = looking.done.toFloat() / looking.total,
                             trackColor = InkSoft.copy(alpha = 0.25f),
                             modifier = Modifier.fillMaxWidth().padding(top = 14.dp),
@@ -252,7 +253,7 @@ private fun ListScreen(
             }
             item(key = "buttons") {
                 Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    PillButton(text = stringResource(R.string.similar_open_first), onClick = { onOpen(0) }, style = PillStyle.BLACK_LIME)
+                    PillButton(text = stringResource(R.string.similar_open_first), onClick = { onOpen(0) }, style = PillStyle.PAGE_ACTION)
                     Box(contentAlignment = Alignment.CenterStart) {
                         PillButton(
                             text = stringResource(R.string.similar_approve_all),
@@ -338,13 +339,13 @@ private fun ListScreen(
 
 @Composable
 private fun GroupCard(group: SimilarGroup, locked: Boolean, onClick: () -> Unit) {
-    BlackCard(modifier = Modifier.clickable(role = Role.Button, onClick = onClick), contentPadding = PaddingValues(16.dp)) {
+    SurfaceCard(modifier = Modifier.clickable(role = Role.Button, onClick = onClick), contentPadding = PaddingValues(16.dp)) {
         Row(verticalAlignment = Alignment.Top) {
             Column(Modifier.weight(1f)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(
                         pluralStringResource(R.plurals.similar_group_title, group.members.size, dateLabel(group.takenMillis), group.members.size),
-                        color = OnBlack,
+                        color = OnCard,
                         fontSize = 16.sp,
                         fontWeight = AppWeights.Title,
                         maxLines = 1,
@@ -355,17 +356,17 @@ private fun GroupCard(group: SimilarGroup, locked: Boolean, onClick: () -> Unit)
                         RewardBadge()
                     }
                 }
-                Text(groupSubtitle(group, locked), color = OnBlackSoft, fontSize = 12.sp, lineHeight = 16.sp, maxLines = 2)
+                Text(groupSubtitle(group, locked), color = OnCardSoft, fontSize = 12.sp, lineHeight = 16.sp, maxLines = 2)
             }
-            Text(ByteFormatter.format(group.trashBytes), color = Lime, fontSize = 15.sp, fontWeight = AppWeights.Giant)
+            Text(ByteFormatter.format(group.trashBytes), color = Accent, fontSize = 15.sp, fontWeight = AppWeights.Giant)
         }
         Spacer(Modifier.height(10.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             PhotoTile(group.keeper, Modifier.size(52.dp), keeper = true, small = true)
             group.others.take(3).forEach { PhotoTile(it, Modifier.size(52.dp), checked = true, small = true) }
             if (group.others.size > 3) {
-                Box(Modifier.size(52.dp).clip(RoundedCornerShape(10.dp)).background(BlackChip), contentAlignment = Alignment.Center) {
-                    Text("+${group.others.size - 3}", color = OnBlack, fontSize = 14.sp, fontWeight = AppWeights.Title)
+                Box(Modifier.size(52.dp).clip(RoundedCornerShape(10.dp)).background(CardChip), contentAlignment = Alignment.Center) {
+                    Text("+${group.others.size - 3}", color = OnCard, fontSize = 14.sp, fontWeight = AppWeights.Title)
                 }
             }
         }
@@ -406,8 +407,8 @@ private fun PhotoTile(
     Box(
         modifier
             .clip(RoundedCornerShape(if (small) 10.dp else 14.dp))
-            .background(BlackChip)
-            .then(if (keeper) Modifier.border(if (small) 3.dp else 2.dp, Lime, RoundedCornerShape(if (small) 10.dp else 14.dp)) else Modifier),
+            .background(CardChip)
+            .then(if (keeper) Modifier.border(if (small) 3.dp else 2.dp, Accent, RoundedCornerShape(if (small) 10.dp else 14.dp)) else Modifier),
     ) {
         bitmap?.let { Image(it, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize()) }
         // Small tiles are too narrow for the word in every language (it was cut to "KEE"):
@@ -422,26 +423,26 @@ private fun PhotoTile(
                 modifier = Modifier
                     .align(Alignment.TopStart)
                     .padding(4.dp)
-                    .background(Lime, RoundedCornerShape(5.dp))
+                    .background(Accent, RoundedCornerShape(5.dp))
                     .padding(horizontal = 4.dp, vertical = 1.dp),
             )
         }
         if (checked) {
             Box(
-                Modifier.align(Alignment.TopEnd).padding(4.dp).size(if (small) 18.dp else 22.dp).background(Lime, CircleShape),
+                Modifier.align(Alignment.TopEnd).padding(4.dp).size(if (small) 18.dp else 22.dp).background(Accent, CircleShape),
                 contentAlignment = Alignment.Center,
             ) {
-                Icon(Icons.Outlined.Check, contentDescription = null, tint = Ink, modifier = Modifier.size(if (small) 13.dp else 16.dp))
+                Icon(Icons.Outlined.Check, contentDescription = null, tint = OnAccent, modifier = Modifier.size(if (small) 13.dp else 16.dp))
             }
         }
         if (label != null) {
             Text(
                 label,
-                color = OnBlack,
+                color = OnCard,
                 fontSize = 12.sp,
                 fontWeight = AppWeights.Title,
                 maxLines = 1,
-                modifier = Modifier.align(Alignment.BottomStart).padding(4.dp).background(BlackChip, RoundedCornerShape(5.dp)).padding(horizontal = 4.dp, vertical = 1.dp),
+                modifier = Modifier.align(Alignment.BottomStart).padding(4.dp).background(CardChip, RoundedCornerShape(5.dp)).padding(horizontal = 4.dp, vertical = 1.dp),
             )
         }
     }
@@ -469,12 +470,12 @@ private fun GroupScreen(
     LaunchedEffect(found.key) { repo.markViewed() }
     val chosen = SimilarRules.chosenForTrash(group, keep)
     val bytes = chosen.sumOf(PhotoItem::sizeBytes)
-    BlackCard(modifier = Modifier.fillMaxSize(), contentPadding = PaddingValues(20.dp)) {
+    SurfaceCard(modifier = Modifier.fillMaxSize(), contentPadding = PaddingValues(20.dp)) {
         Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
                     stringResource(R.string.similar_detail_position, position, total, dateLabel(group.takenMillis)).uppercase(),
-                    color = Lime,
+                    color = Accent,
                     fontSize = 13.sp,
                     fontWeight = AppWeights.Giant,
                     modifier = Modifier.weight(1f),
@@ -486,7 +487,7 @@ private fun GroupScreen(
                         repo.dismiss(group)
                         onNext(true, false)
                     },
-                    color = OnBlackSoft,
+                    color = OnCardSoft,
                 )
             }
             Spacer(Modifier.height(8.dp))
@@ -498,26 +499,26 @@ private fun GroupScreen(
                         stringResource(R.string.similar_eyes_open).takeIf { group.keeper.id !in eyesClosed && group.members.any { it.id in eyesClosed } },
                         ByteFormatter.format(group.keeper.sizeBytes),
                     ).joinToString(" · "),
-                    color = OnBlack,
+                    color = OnCard,
                     fontSize = 13.sp,
                     fontWeight = AppWeights.Title,
                     modifier = Modifier
                         .align(Alignment.BottomStart)
                         .padding(12.dp)
-                        .background(BlackChip, RoundedCornerShape(8.dp))
+                        .background(CardChip, RoundedCornerShape(8.dp))
                         .padding(horizontal = 8.dp, vertical = 4.dp),
                 )
             }
             Text(
                 stringResource(R.string.similar_tap_to_keep),
-                color = OnBlackSoft,
+                color = OnCardSoft,
                 fontSize = 12.sp,
                 modifier = Modifier.padding(top = 6.dp),
             )
             Spacer(Modifier.height(10.dp))
             Text(
                 pluralStringResource(R.plurals.similar_to_trash_label, chosen.size, chosen.size),
-                color = OnBlackSoft,
+                color = OnCardSoft,
                 fontSize = 13.sp,
                 lineHeight = 18.sp,
                 fontWeight = AppWeights.Strong,
@@ -593,14 +594,14 @@ private fun GroupScreen(
                         onNext(moved > 0L || result.changed > 0, moved > 0L && !actions.allOpen)
                     }
                 },
-                style = PillStyle.LIME,
+                style = PillStyle.PRIMARY,
                 enabled = chosen.isNotEmpty() && !busy,
                 busy = busy,
             )
-            LinkButton(stringResource(R.string.similar_skip), onClick = { onNext(false, false) }, color = OnBlack, modifier = Modifier.fillMaxWidth())
+            LinkButton(stringResource(R.string.similar_skip), onClick = { onNext(false, false) }, color = OnCard, modifier = Modifier.fillMaxWidth())
             Text(
                 stringResource(R.string.similar_trash_note),
-                color = OnBlackSoft,
+                color = OnCardSoft,
                 fontSize = 12.sp,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.fillMaxWidth().padding(top = 4.dp),

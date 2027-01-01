@@ -1,4 +1,4 @@
-# Broomy AI: Phone Cleaner
+# Phone Cleaner AI Robot: Phone Cleaner
 
 Android 11+ phone cleaner with on-device AI photo review. Current version: **1.0.0**. Supported by ads (AdMob); nothing is sold.
 
@@ -14,7 +14,7 @@ Android 11+ phone cleaner with on-device AI photo review. Current version: **1.0
 - Android's official device-cache cleanup action
 - App Manager with Android-confirmed uninstall
 
-User-created files remain review-first. Broomy AI does not claim silent private-cache deletion, protected third-party app termination, device-wide RAM boosting, CPU cooling, or fabricated performance gains.
+User-created files remain review-first. Phone Cleaner AI Robot does not claim silent private-cache deletion, protected third-party app termination, device-wide RAM boosting, CPU cooling, or fabricated performance gains.
 
 ## Ads, privacy and diagnostics
 

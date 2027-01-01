@@ -37,14 +37,15 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.bangiapps.aicleaner.R
 import com.bangiapps.aicleaner.model.ByteFormatter
-import com.bangiapps.aicleaner.ui.theme.AdLabel
-import com.bangiapps.aicleaner.ui.theme.Black
-import com.bangiapps.aicleaner.ui.theme.BlackChip
+import com.bangiapps.aicleaner.ui.theme.Accent
+import com.bangiapps.aicleaner.ui.theme.CardBg
+import com.bangiapps.aicleaner.ui.theme.CardChip
 import com.bangiapps.aicleaner.ui.theme.Ink
 import com.bangiapps.aicleaner.ui.theme.InkSoft
-import com.bangiapps.aicleaner.ui.theme.Lime
-import com.bangiapps.aicleaner.ui.theme.OnBlack
-import com.bangiapps.aicleaner.ui.theme.OnBlackSoft
+import com.bangiapps.aicleaner.ui.theme.Notice
+import com.bangiapps.aicleaner.ui.theme.OnCard
+import com.bangiapps.aicleaner.ui.theme.OnCardSoft
+import com.bangiapps.aicleaner.ui.theme.PageBg
 import java.util.concurrent.TimeUnit
 import kotlin.math.abs
 
@@ -63,7 +64,7 @@ internal fun StorageChangeScreen(
     LazyColumn(
         modifier = modifier
             .fillMaxSize()
-            .background(Lime),
+            .background(PageBg),
         contentPadding = PaddingValues(
             start = 18.dp,
             end = 18.dp,
@@ -169,10 +170,10 @@ internal fun StorageChangeScreen(
                     onClick = onAnalyze,
                     modifier = Modifier.fillMaxWidth(),
                     enabled = !refreshing,
-                    // B3: disabled is a dark chip with soft text, readable on Lime.
+                    // B3: disabled is a dark chip with soft text, readable on Accent.
                     colors = ButtonDefaults.buttonColors(
-                        disabledContainerColor = BlackChip,
-                        disabledContentColor = OnBlackSoft,
+                        disabledContainerColor = CardChip,
+                        disabledContentColor = OnCardSoft,
                     ),
                 ) {
                     Icon(Icons.Outlined.Refresh, contentDescription = null)
@@ -209,7 +210,7 @@ private fun StorageChangeHero(report: StorageChangeReport) {
 
     Surface(
         modifier = Modifier.fillMaxWidth(),
-        color = Black,
+        color = CardBg,
         shape = RoundedCornerShape(24.dp),
     ) {
         Row(
@@ -223,7 +224,7 @@ private fun StorageChangeHero(report: StorageChangeReport) {
             ) {
                 Text(
                     text = stringResource(R.string.storage_change_hero_label),
-                    color = OnBlackSoft,
+                    color = OnCardSoft,
                     fontWeight = FontWeight.Bold,
                 )
 
@@ -233,7 +234,7 @@ private fun StorageChangeHero(report: StorageChangeReport) {
                         report.hasComparison -> formatSignedBytes(delta)
                         else -> ByteFormatter.format(current?.usedBytes ?: 0L)
                     },
-                    color = Lime,
+                    color = Accent,
                     fontSize = 34.sp,
                     lineHeight = 38.sp,
                     fontWeight = FontWeight.Black,
@@ -260,7 +261,7 @@ private fun StorageChangeHero(report: StorageChangeReport) {
                         else ->
                             stringResource(R.string.storage_change_hero_no_change)
                     },
-                    color = OnBlackSoft,
+                    color = OnCardSoft,
                     fontSize = 12.sp,
                     lineHeight = 16.sp,
                 )
@@ -271,7 +272,7 @@ private fun StorageChangeHero(report: StorageChangeReport) {
                             R.string.storage_change_last_analysis,
                             storageChangeRelativeLabel(it.analyzedAtMillis),
                         ),
-                        color = Lime,
+                        color = Accent,
                         fontSize = 12.sp,
                         fontWeight = FontWeight.Bold,
                     )
@@ -280,14 +281,14 @@ private fun StorageChangeHero(report: StorageChangeReport) {
 
             Surface(
                 modifier = Modifier.size(82.dp),
-                color = BlackChip,
+                color = CardChip,
                 shape = CircleShape,
             ) {
                 Box(contentAlignment = Alignment.Center) {
                     Icon(
                         Icons.Outlined.Timeline,
                         contentDescription = null,
-                        tint = Lime,
+                        tint = Accent,
                         modifier = Modifier.size(42.dp),
                     )
                 }
@@ -303,7 +304,7 @@ private fun StorageChangeSummaryCard(report: StorageChangeReport) {
 
     Surface(
         modifier = Modifier.fillMaxWidth(),
-        color = Black,
+        color = CardBg,
         shape = RoundedCornerShape(20.dp),
     ) {
         Column(
@@ -312,7 +313,7 @@ private fun StorageChangeSummaryCard(report: StorageChangeReport) {
         ) {
             Text(
                 text = stringResource(R.string.storage_change_device_title),
-                color = OnBlack,
+                color = OnCard,
                 fontSize = 18.sp,
                 fontWeight = FontWeight.Black,
             )
@@ -338,7 +339,7 @@ private fun StorageChangeSummaryCard(report: StorageChangeReport) {
 private fun StorageChangeValueLine(
     label: String,
     value: String,
-    accent: Color = OnBlack,
+    accent: Color = OnCard,
 ) {
     Row(
         modifier = Modifier.fillMaxWidth(),
@@ -347,7 +348,7 @@ private fun StorageChangeValueLine(
     ) {
         Text(
             text = label,
-            color = OnBlackSoft,
+            color = OnCardSoft,
             fontSize = 12.sp,
         )
         Text(
@@ -375,7 +376,7 @@ private fun StorageTypeChangeRow(change: StorageTypeChange) {
 
     Surface(
         modifier = Modifier.fillMaxWidth(),
-        color = Black,
+        color = CardBg,
         shape = RoundedCornerShape(18.dp),
     ) {
         Row(
@@ -402,7 +403,7 @@ private fun StorageTypeChangeRow(change: StorageTypeChange) {
             Column(Modifier.weight(1f)) {
                 Text(
                     text = stringResource(change.type.titleRes),
-                    color = OnBlack,
+                    color = OnCard,
                     fontWeight = FontWeight.Black,
                 )
                 Text(
@@ -410,7 +411,7 @@ private fun StorageTypeChangeRow(change: StorageTypeChange) {
                         R.string.storage_change_current_amount,
                         ByteFormatter.format(change.currentBytes),
                     ),
-                    color = OnBlackSoft,
+                    color = OnCardSoft,
                     fontSize = 12.sp,
                 )
             }
@@ -431,7 +432,7 @@ private fun AppCacheChangeRow(change: AppCacheChange) {
 
     Surface(
         modifier = Modifier.fillMaxWidth(),
-        color = Black,
+        color = CardBg,
         shape = RoundedCornerShape(18.dp),
     ) {
         Row(
@@ -448,7 +449,7 @@ private fun AppCacheChangeRow(change: AppCacheChange) {
             Column(Modifier.weight(1f)) {
                 Text(
                     text = change.label,
-                    color = OnBlack,
+                    color = OnCard,
                     fontWeight = FontWeight.Black,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
@@ -458,7 +459,7 @@ private fun AppCacheChangeRow(change: AppCacheChange) {
                         R.string.storage_change_app_cache_current,
                         ByteFormatter.format(change.currentBytes),
                     ),
-                    color = OnBlackSoft,
+                    color = OnCardSoft,
                     fontSize = 12.sp,
                 )
             }
@@ -480,7 +481,7 @@ private fun EmptyChangeCard(
 ) {
     Surface(
         modifier = Modifier.fillMaxWidth(),
-        color = Black,
+        color = CardBg,
         shape = RoundedCornerShape(20.dp),
     ) {
         Column(
@@ -489,12 +490,12 @@ private fun EmptyChangeCard(
         ) {
             Text(
                 text = title,
-                color = OnBlack,
+                color = OnCard,
                 fontWeight = FontWeight.Black,
             )
             Text(
                 text = subtitle,
-                color = OnBlackSoft,
+                color = OnCardSoft,
                 fontSize = 12.sp,
                 lineHeight = 17.sp,
             )
@@ -506,7 +507,7 @@ private fun EmptyChangeCard(
 private fun StorageChangeTruthNote() {
     Surface(
         modifier = Modifier.fillMaxWidth(),
-        color = Black,
+        color = CardBg,
         shape = RoundedCornerShape(18.dp),
     ) {
         Row(
@@ -516,13 +517,13 @@ private fun StorageChangeTruthNote() {
             Icon(
                 Icons.Outlined.Info,
                 contentDescription = null,
-                tint = Lime,
+                tint = Accent,
                 modifier = Modifier.size(20.dp),
             )
             Spacer(Modifier.size(9.dp))
             Text(
                 text = stringResource(R.string.storage_change_truth_note),
-                color = OnBlackSoft,
+                color = OnCardSoft,
                 fontSize = 12.sp,
                 lineHeight = 14.sp,
             )
@@ -558,9 +559,9 @@ private fun formatSignedBytes(delta: Long): String = when {
 }
 
 private fun deltaColor(delta: Long): Color = when {
-    delta > 0L -> AdLabel
-    delta < 0L -> Lime
-    else -> OnBlackSoft
+    delta > 0L -> Notice
+    delta < 0L -> Accent
+    else -> OnCardSoft
 }
 
 private fun absSafe(value: Long): Long =

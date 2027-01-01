@@ -1,7 +1,5 @@
 package com.bangiapps.aicleaner.ui
 
-import com.bangiapps.aicleaner.rewards.RewardStore
-import com.bangiapps.aicleaner.rewards.RewardRules
 import androidx.compose.foundation.gestures.scrollBy
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
@@ -32,23 +30,25 @@ import com.bangiapps.aicleaner.model.ScanSummary
 import com.bangiapps.aicleaner.model.StorageFileType
 import com.bangiapps.aicleaner.model.StorageReviewSummary
 import com.bangiapps.aicleaner.model.swipeItemsFor
+import com.bangiapps.aicleaner.rewards.RewardRules
+import com.bangiapps.aicleaner.rewards.RewardStore
 import com.bangiapps.aicleaner.ui.common.DeleteConfirmDialog
 import com.bangiapps.aicleaner.ui.common.PageFrame
 import com.bangiapps.aicleaner.ui.media.MediaPreviewFile
 import com.bangiapps.aicleaner.ui.review.SwipeReviewScreen
 import com.bangiapps.aicleaner.ui.review.SwipeReviewState
-import com.bangiapps.aicleaner.ui.smart.PlanTiers
 import com.bangiapps.aicleaner.ui.smart.*
 import com.bangiapps.aicleaner.ui.smart.PLAN_APPS_KEY
+import com.bangiapps.aicleaner.ui.smart.PlanTiers
 import com.bangiapps.aicleaner.ui.smart.cleanupPlanItems
 
-/** Faz 5 palette for the smart screens: Lime page, black cards, Lime accent. */
-internal val SmartBackground = com.bangiapps.aicleaner.ui.theme.Lime
-internal val SmartCard = com.bangiapps.aicleaner.ui.theme.Black
-internal val SmartCardAlt = com.bangiapps.aicleaner.ui.theme.BlackChip
-internal val SmartTextSecondary = com.bangiapps.aicleaner.ui.theme.OnBlackSoft
-internal val SmartCyan = com.bangiapps.aicleaner.ui.theme.Lime
-internal val SmartGreen = com.bangiapps.aicleaner.ui.theme.Lime
+/** Faz 5 palette for the smart screens: Accent page, black cards, Accent accent. */
+internal val SmartBackground = com.bangiapps.aicleaner.ui.theme.PageBg
+internal val SmartCard = com.bangiapps.aicleaner.ui.theme.CardBg
+internal val SmartCardAlt = com.bangiapps.aicleaner.ui.theme.CardChip
+internal val SmartTextSecondary = com.bangiapps.aicleaner.ui.theme.OnCardSoft
+internal val SmartCyan = com.bangiapps.aicleaner.ui.theme.Accent
+internal val SmartGreen = com.bangiapps.aicleaner.ui.theme.Accent
 
 internal data class SmartPreviewFile(
     val uri: String,

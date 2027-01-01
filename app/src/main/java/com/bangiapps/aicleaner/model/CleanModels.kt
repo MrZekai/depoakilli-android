@@ -50,6 +50,8 @@ enum class CleanupGroup(
     LARGE_VIDEO(R.string.plan_group_large_video, 0, R.plurals.reason_large_file, false, DeleteMode.TRASH),
     RAW_COPY(R.string.plan_group_raw_copy, R.string.reason_raw_copy, null, false, DeleteMode.TRASH),
     OLD_VIDEO(R.string.plan_group_old_video, 0, R.plurals.reason_large_file, false, DeleteMode.TRASH),
+    /** The smaller of two videos with the same scenes; found after the scan, always asked about. */
+    VIDEO_COPY(R.string.plan_group_video_copy, R.string.reason_video_copy, null, false, DeleteMode.TRASH, groupSelectable = false),
     SCREEN_RECORDING(R.string.plan_group_screen_recording, 0, R.plurals.reason_screen_recording, false, DeleteMode.TRASH),
     SCREENSHOT(R.string.plan_group_screenshot, 0, R.plurals.reason_old_screenshot, false, DeleteMode.TRASH),
     OTHER_APP_MEDIA(R.string.plan_group_other_app_media, 0, R.plurals.reason_other_app_media, false, DeleteMode.TRASH, groupSelectable = false),
@@ -229,6 +231,11 @@ data class CleanableItem(
     val volumeRoot: String = "",
     val protectedDuplicateRelativePath: String? = null,
     val protectedDuplicateVolumeRoot: String = "",
+    /** What the document shield knows about this file. */
+    val shield: com.bangiapps.aicleaner.shield.ShieldMark = com.bangiapps.aicleaner.shield.ShieldMark.NOT_NEEDED,
+    val documentKind: com.bangiapps.aicleaner.shield.DocumentKind? = null,
+    /** The user keeps files of this kind almost every time, so the app stops suggesting them. */
+    val usuallyKept: Boolean = false,
 )
 
 data class WhatsAppMediaItem(
@@ -343,6 +350,8 @@ data class ScanSummary(
     val hiddenKeptCount: Int = 0,
     /** The tool scan reused the cached storage index, so the user did not wait for it (B7). */
     val fromCachedIndex: Boolean = false,
+    /** Files that look like documents; they are in no list above. */
+    val protectedItems: List<CleanableItem> = emptyList(),
 ) {
     /** Cleanup plan derived from [items]; always reflects the current selection. */
     val plan: CleanupPlan by lazy(LazyThreadSafetyMode.NONE) { buildPlan(items, truncated) }

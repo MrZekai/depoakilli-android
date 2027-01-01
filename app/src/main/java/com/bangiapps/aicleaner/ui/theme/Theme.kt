@@ -9,45 +9,44 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.unit.sp
 
 /**
- * The single theme of the app (Faz 5): Lime pages, black surfaces. There is
- * no separate light/dark variant. Material defaults (cards, sheets, dialogs)
- * pick up the black surface with light text; text placed directly on the
- * Lime page uses [Ink].
+ * The single theme of the app: ice pages, white surfaces, cobalt actions. There
+ * is no separate light/dark variant. Text on pages uses [Ink], text on cards
+ * [OnCard].
  */
 private val AppColors = lightColorScheme(
-    primary = Lime,
-    onPrimary = Ink,
-    primaryContainer = BlackChip,
-    onPrimaryContainer = OnBlack,
-    secondary = Lime,
-    onSecondary = Ink,
-    secondaryContainer = BlackChip,
-    onSecondaryContainer = OnBlack,
-    tertiary = Lime,
+    primary = Accent,
+    onPrimary = OnAccent,
+    primaryContainer = CardChip,
+    onPrimaryContainer = OnCard,
+    secondary = Accent,
+    onSecondary = OnAccent,
+    secondaryContainer = CardChip,
+    onSecondaryContainer = OnCard,
+    tertiary = Turquoise,
     onTertiary = Ink,
-    background = Lime,
+    background = PageBg,
     onBackground = Ink,
-    surface = Black,
-    onSurface = OnBlack,
-    surfaceVariant = BlackChip,
-    onSurfaceVariant = OnBlackSoft,
-    surfaceContainerLowest = Black,
-    surfaceContainerLow = Black,
-    surfaceContainer = Black,
-    surfaceContainerHigh = Black,
-    surfaceContainerHighest = Black,
-    surfaceBright = BlackChip,
-    surfaceDim = Black,
-    inverseSurface = OnBlack,
-    inverseOnSurface = Black,
-    inversePrimary = InkSoft,
-    error = Coral,
-    onError = CoralInk,
-    errorContainer = Coral,
-    onErrorContainer = CoralInk,
-    outline = BlackLine,
-    outlineVariant = BlackLine,
-    scrim = Black,
+    surface = CardBg,
+    onSurface = OnCard,
+    surfaceVariant = CardChip,
+    onSurfaceVariant = OnCardSoft,
+    surfaceContainerLowest = CardBg,
+    surfaceContainerLow = CardBg,
+    surfaceContainer = CardBg,
+    surfaceContainerHigh = CardBg,
+    surfaceContainerHighest = CardBg,
+    surfaceBright = CardChip,
+    surfaceDim = CardBg,
+    inverseSurface = OnCard,
+    inverseOnSurface = CardBg,
+    inversePrimary = Mint,
+    error = Danger,
+    onError = OnDanger,
+    errorContainer = Danger,
+    onErrorContainer = OnDanger,
+    outline = CardRule,
+    outlineVariant = CardRule,
+    scrim = Ink,
 )
 
 @Composable

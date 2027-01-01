@@ -38,7 +38,7 @@ data class RestoreResult(
 
 /**
  * In-app trash. Files are moved with a same-volume rename into
- * `<volume>/.BroomyTrash/<uuid>` and removed after
+ * `<volume>/.CleanerRobotTrash/<uuid>` and removed after
  * [CleaningThresholds.TRASH_RETENTION_DAYS] days. A failed rename leaves the
  * file untouched: there is no copy-and-delete fallback and no silent
  * permanent deletion.
@@ -325,10 +325,10 @@ class TrashStore(
             return locks.computeIfAbsent(key) { Any() }
         }
 
-        const val TRASH_DIRECTORY = ".BroomyTrash"
+        const val TRASH_DIRECTORY = ".CleanerRobotTrash"
         private const val NO_MEDIA = ".nomedia"
         private const val README = "README.txt"
-        private const val README_TEXT = "Broomy AI trash. Restore these files in the app; each is removed 7 days after it was moved here. Deleting them here removes them for good.\n"
+        private const val README_TEXT = "Phone Cleaner AI Robot trash. Restore these files in the app; each is removed 7 days after it was moved here. Deleting them here removes them for good.\n"
         private const val SIDECAR_SUFFIX = ".entry"
         private val SYSTEM_FILES = setOf(NO_MEDIA, README)
     }

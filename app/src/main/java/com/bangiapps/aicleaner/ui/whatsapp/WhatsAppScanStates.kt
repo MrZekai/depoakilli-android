@@ -39,8 +39,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.bangiapps.aicleaner.R
 import com.bangiapps.aicleaner.ui.*
-import com.bangiapps.aicleaner.ui.theme.Lime
-import com.bangiapps.aicleaner.ui.theme.OnBlack
+import com.bangiapps.aicleaner.ui.theme.Accent
+import com.bangiapps.aicleaner.ui.theme.OnCard
 
 @Composable
 internal fun WhatsAppScanningScreen(
@@ -65,7 +65,7 @@ internal fun WhatsAppScanningScreen(
                         CircularProgressIndicator(
                             progress = { progress / 100f },
                             modifier = Modifier.size(132.dp),
-                            color = Lime,
+                            color = Accent,
                             trackColor = WaCardSecondary,
                             strokeWidth = 10.dp,
                         )
@@ -75,13 +75,13 @@ internal fun WhatsAppScanningScreen(
                                 stringResource(R.string.home_storage_percent, progress),
                                 fontSize = 28.sp,
                                 fontWeight = FontWeight.Black,
-                                color = OnBlack,
+                                color = OnCard,
                             )
                         }
                     }
                     Text(
                         stringResource(R.string.whatsapp_scanning_title),
-                        color = OnBlack,
+                        color = OnCard,
                         style = MaterialTheme.typography.titleLarge,
                         fontWeight = FontWeight.Black,
                     )
@@ -100,7 +100,7 @@ internal fun WhatsAppScanningScreen(
                     LinearProgressIndicator(
                         progress = { progress / 100f },
                         modifier = Modifier.fillMaxWidth().height(8.dp).clip(CircleShape),
-                        color = Lime,
+                        color = Accent,
                         trackColor = WaCardSecondary,
                     )
                     Text(
@@ -129,7 +129,7 @@ internal fun ScanPill(icon: ImageVector, textRes: Int, modifier: Modifier) {
             Icon(icon, contentDescription = null, tint = WaCyan, modifier = Modifier.size(20.dp))
             Text(
                 stringResource(textRes),
-                color = OnBlack,
+                color = OnCard,
                 fontSize = 12.sp,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,

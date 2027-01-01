@@ -30,12 +30,12 @@ import com.bangiapps.aicleaner.model.WhatsAppMediaCategory
 import com.bangiapps.aicleaner.model.WhatsAppMediaItem
 import java.io.File
 import java.io.FileInputStream
-import java.nio.file.Files
 import java.lang.ref.SoftReference
+import java.nio.file.Files
+import kotlin.coroutines.coroutineContext
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
-import kotlin.coroutines.coroutineContext
 
 /**
  * Storage-management repository for Cleaner Engine 0.5.
@@ -486,6 +486,32 @@ class DeviceRepository(
             outcome.record(item.id, item.sizeBytes, removal)
         }
         outcome.toDirectResult(directItems.mapTo(hashSetOf(), CleanableItem::id))
+    }
+
+    /**
+     * The smaller copies of [twins] as review files. Each carries the video it
+     * was compared with, so it can only be removed while that one is still
+     * there and unchanged. Kept files and excluded folders stay out.
+     */
+    suspend fun videoCopies(twins: List<com.bangiapps.aicleaner.video.VideoTwin>): List<CleanableItem> = withContext(Dispatchers.IO) {
+        val roots = sharedStorageRoots()
+        fun indexed(path: String): IndexedFile? {
+            val file = File(path).takeIf(File::isFile) ?: return null
+            val root = roots.firstOrNull { file.absolutePath.startsWith(it.absolutePath + File.separator) } ?: return null
+            return indexedFile(root, file)
+        }
+        val items = twins.mapNotNull { twin ->
+            val copy = indexed(twin.copyPath) ?: return@mapNotNull null
+            val kept = indexed(twin.keptPath) ?: return@mapNotNull null
+            copy.toCleanable(aiEngine.assessment(CleanupGroup.VIDEO_COPY, ageDays = 0).copy(reasonArgs = listOf(kept.name))).copy(
+                protectedDuplicateName = kept.name,
+                protectedDuplicateUri = kept.uri,
+                protectedDuplicateSizeBytes = kept.sizeBytes,
+                protectedDuplicateRelativePath = kept.relativePath,
+                protectedDuplicateVolumeRoot = kept.volumeRoot,
+            )
+        }
+        UserChoiceFilter.apply(items, keptItems.keys(), excludedFolders.folders()).items
     }
 
     // V10: files kept in the swipe review.

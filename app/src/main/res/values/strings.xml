@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Broomy AI</string>
+    <string name="app_name">Phone Cleaner AI Robot</string>
     <string name="tab_clean">Clean</string>
     <string name="tab_tools">Tools</string>
     <string name="home_storage_percent">%1$d%%</string>
@@ -13,7 +13,7 @@
     <string name="cache_access_required">Cache access is off</string>
     <string name="cache_grant_action">Allow cache scan</string>
     <string name="cache_refresh">Refresh</string>
-    <string name="cache_own_app">Broomy AI cache</string>
+    <string name="cache_own_app">Phone Cleaner AI Robot cache</string>
     <string name="cache_own_app_subtitle">%1$s can be removed directly and safely</string>
     <string name="scan_focus_smart">Smart clean result</string>
     <string name="scan_focus_junk">Junk Cleaner</string>
@@ -59,11 +59,11 @@
     <string name="back">Back</string>
     <string name="cancel">Cancel</string>
     <string name="whatsapp_access_title">Enable storage access for WhatsApp</string>
-    <string name="whatsapp_access_description">WhatsApp Cleaner reads WhatsApp and WhatsApp Business shared Media directly inside Broomy AI after Android grants All files access. No folder picker is used.</string>
+    <string name="whatsapp_access_description">WhatsApp Cleaner reads WhatsApp and WhatsApp Business shared Media directly inside Phone Cleaner AI Robot after Android grants All files access. No folder picker is used.</string>
     <string name="whatsapp_choose_folder">Enable full storage access</string>
-    <string name="whatsapp_access_once">Android shows the special All files access setting only when permission is needed. After that, WhatsApp scanning stays inside Broomy AI.</string>
+    <string name="whatsapp_access_once">Android shows the special All files access setting only when permission is needed. After that, WhatsApp scanning stays inside Phone Cleaner AI Robot.</string>
     <string name="whatsapp_ready_title">WhatsApp Media is ready</string>
-    <string name="whatsapp_ready_description">Scan WhatsApp and WhatsApp Business shared Media directly inside Broomy AI and review every category before deletion.</string>
+    <string name="whatsapp_ready_description">Scan WhatsApp and WhatsApp Business shared Media directly inside Phone Cleaner AI Robot and review every category before deletion.</string>
     <string name="whatsapp_scan_action">Scan WhatsApp files</string>
     <string name="whatsapp_scanning_title">Analyzing WhatsApp Media</string>
     <string name="whatsapp_scanning_description">Reading WhatsApp shared Media directly, classifying files and preparing previews…</string>
@@ -94,28 +94,28 @@
     <string name="settings_title">Settings</string>
     <string name="rate_us">Rate us</string>
     <string name="send_feedback">Send feedback</string>
-    <string name="share_app">Share Broomy AI</string>
+    <string name="share_app">Share Phone Cleaner AI Robot</string>
     <string name="privacy_policy">Privacy Policy</string>
     <string name="terms_of_service">Terms of Service</string>
     <string name="about_app">About</string>
     <string name="open_source_licenses">Open source licenses</string>
     <string name="legal_contact">Developer: Bangi Apps\nPrivacy and support contact: %1$s</string>
-    <string name="feedback_subject">Broomy AI feedback</string>
+    <string name="feedback_subject">Phone Cleaner AI Robot feedback</string>
     <string name="feedback_template">Device: %1$s %2$s\nAndroid: %3$s\n\nFeedback:\n</string>
-    <string name="share_app_message">Broomy AI analyzes storage safely on your device: %1$s</string>
-    <string name="about_app_body_v050">Broomy AI %1$s\n\nBroomy AI is a storage-management and maintenance app. It scans shared storage on-device for junk, exact duplicates, large files, old downloads, APK installers, media review items and WhatsApp media. App Cache Manager uses Android’s official system cache-cleaning flow; Android may require a system confirmation.\n\nPackage: com.bangiapps.aicleaner</string>
-    <string name="all_files_access_clean_screen">Broomy AI needs Android All files access to scan shared storage comprehensively without making you pick folders one by one.</string>
+    <string name="share_app_message">Phone Cleaner AI Robot analyzes storage safely on your device: %1$s</string>
+    <string name="about_app_body_v050">Phone Cleaner AI Robot %1$s\n\nPhone Cleaner AI Robot is a storage-management and maintenance app. It scans shared storage on-device for junk, exact duplicates, large files, old downloads, APK installers, media review items and WhatsApp media. App Cache Manager uses Android’s official system cache-cleaning flow; Android may require a system confirmation.\n\nPackage: com.bangiapps.aicleaner</string>
+    <string name="all_files_access_clean_screen">Phone Cleaner AI Robot needs Android All files access to scan shared storage comprehensively without making you pick folders one by one.</string>
     <string name="all_files_access_description">Required for the core file-management and maintenance engine: junk, duplicates, large files, downloads, APKs and WhatsApp shared media.</string>
     <string name="all_files_access_title">Full storage management access</string>
     <string name="app_manager_subtitle">Review launchable apps, storage size, cache and Android uninstall options</string>
     <string name="app_manager_title">App Manager</string>
-    <string name="app_manager_usage_description">Usage Access lets Broomy AI show app storage totals and last-used information. Personal app content is not read.</string>
+    <string name="app_manager_usage_description">Usage Access lets Phone Cleaner AI Robot show app storage totals and last-used information. Personal app content is not read.</string>
     <string name="app_manager_usage_title">Enable app usage statistics</string>
     <plurals name="apps_found">
         <item quantity="one">%1$d app found</item>
         <item quantity="other">%1$d apps found</item>
     </plurals>
-    <string name="cache_access_explanation_v050">Usage Access lets Broomy AI measure cache across launchable apps and report the device cache total without reading personal app content.</string>
+    <string name="cache_access_explanation_v050">Usage Access lets Phone Cleaner AI Robot measure cache across launchable apps and report the device cache total without reading personal app content.</string>
     <string name="category_junk">Junk files</string>
     <string name="category_junk_description">Old temporary, thumbnail and incomplete download artifacts</string>
     <string name="category_large_files">Large files</string>
@@ -123,7 +123,7 @@
     <string name="duplicates_tool_subtitle_v050">Find exact duplicates verified by content; one original is always kept</string>
     <string name="large_files_tool_subtitle_v050">Find files over 100 MB — video, archive, APK, audio, documents and more</string>
     <string name="message_all_files_granted">Full storage management access is ready.</string>
-    <string name="message_all_files_required">Enable All files access so Broomy AI can perform a full device storage scan.</string>
+    <string name="message_all_files_required">Enable All files access so Phone Cleaner AI Robot can perform a full device storage scan.</string>
     <string name="message_all_files_required_for_cache">Deep cache cleanup requires Android All files access first.</string>
     <string name="message_cache_system_unavailable">Cache clearing could not be confirmed. Select an app below and open its Android settings to clear its cache.</string>
     <string name="message_whatsapp_not_found">No supported WhatsApp or WhatsApp Business Media folder was found in shared storage.</string>
@@ -139,7 +139,7 @@
         <item quantity="one">Not the original photo: preview cache • Age in days: %1$d</item>
         <item quantity="other">Not the original photo: preview cache • Age in days: %1$d</item>
     </plurals>
-    <string name="safe_ai_cleaning_description_v050">Broomy AI analyzes accessible shared storage on-device, applies conservative cleanup rules, verifies exact duplicates by content and leaves user-created files unselected unless deletion is clearly safe.</string>
+    <string name="safe_ai_cleaning_description_v050">Phone Cleaner AI Robot analyzes accessible shared storage on-device, applies conservative cleanup rules, verifies exact duplicates by content and leaves user-created files unselected unless deletion is clearly safe.</string>
     <string name="scan_focus_downloads">Downloads</string>
     <string name="scan_focus_media">Media Cleaner</string>
     <string name="scan_limit_note_v050">The safety ceiling of 200,000 indexed files was reached. Results are real but the device contains more files than this pass indexed.</string>
@@ -155,9 +155,9 @@
     <string name="uninstall">Uninstall</string>
     <string name="whatsapp_category_statuses">Statuses</string>
     <string name="whatsapp_category_statuses_description">Temporary WhatsApp status media stored in shared storage</string>
-    <string name="whatsapp_cleaner_subtitle_v050">Scan WhatsApp and WhatsApp Business shared Media directly inside Broomy AI</string>
+    <string name="whatsapp_cleaner_subtitle_v050">Scan WhatsApp and WhatsApp Business shared Media directly inside Phone Cleaner AI Robot</string>
     <string name="security_center_title">Permissions &amp; privacy</string>
-    <string name="security_center_subtitle">Manage Android access and see exactly what Broomy AI uses it for.</string>
+    <string name="security_center_subtitle">Manage Android access and see exactly what Phone Cleaner AI Robot uses it for.</string>
     <string name="security_storage_access">Storage access</string>
     <string name="security_usage_access">Usage Access</string>
     <string name="security_storage_access_desc">Used for shared-storage scans, file cleanup, downloads, APKs and WhatsApp media.</string>
@@ -300,7 +300,7 @@
     <string name="cleanup_result_storage_snapshot">Free-space snapshot: %1$s → %2$s</string>
 
     <string name="disclosure_usage_title">Why Usage Access?</string>
-    <string name="disclosure_usage_body">Usage Access is optional. It lets Broomy AI read Android-reported app storage/cache totals and last-used times so you can review large or unused apps. It does not read the private content inside those apps and does not silently delete their protected data.</string>
+    <string name="disclosure_usage_body">Usage Access is optional. It lets Phone Cleaner AI Robot read Android-reported app storage/cache totals and last-used times so you can review large or unused apps. It does not read the private content inside those apps and does not silently delete their protected data.</string>
 
 
     <string name="cache_modern_total_label">Total app cache</string>
@@ -324,7 +324,7 @@
     <string name="cache_modern_individual_warning">Clear cache is different from Clear storage / Clear data. Do not clear app data unless you intend to reset that app.</string>
     <string name="cache_modern_open_android">Open Android app settings</string>
     <string name="cache_modern_clean_now">Clean now</string>
-    <string name="cache_modern_safety_note">Broomy AI measures cache reported by Android. It does not silently delete another app’s private files; individual cleanup is completed from Android’s official app screen.</string>
+    <string name="cache_modern_safety_note">Phone Cleaner AI Robot measures cache reported by Android. It does not silently delete another app’s private files; individual cleanup is completed from Android’s official app screen.</string>
 
     <string name="cleanup_result_system_cache_title">Android cache cleanup completed</string>
     <string name="cleanup_result_system_cache_unmeasured">Android completed the cache cleanup. A reliable byte reduction was not available on this device.</string>
@@ -338,7 +338,7 @@
     <string name="permissions_privacy_policy_subtitle">See how files, permissions and on-device processing are handled.</string>
     <string name="storage_change_title">Storage change</string>
     <string name="storage_change_hero_label">WHAT CHANGED?</string>
-    <string name="storage_change_hero_no_baseline">Create the first measurement here. Broomy AI saves a real storage snapshot; no history is invented.</string>
+    <string name="storage_change_hero_no_baseline">Create the first measurement here. Phone Cleaner AI Robot saves a real storage snapshot; no history is invented.</string>
     <string name="storage_change_hero_baseline">First baseline is ready. The next analysis will show the difference.</string>
     <string name="storage_change_hero_more_used">%1$s more device storage is being used</string>
     <string name="storage_change_hero_less_used">%1$s less device storage is being used</string>
@@ -350,7 +350,7 @@
     <string name="storage_change_difference">Difference</string>
     <string name="storage_change_types_title">Shared-file changes</string>
     <string name="storage_change_types_empty">No file-type change detected</string>
-    <string name="storage_change_types_empty_subtitle">The two analyses reported the same totals for the shared file types Broomy AI can scan.</string>
+    <string name="storage_change_types_empty_subtitle">The two analyses reported the same totals for the shared file types Phone Cleaner AI Robot can scan.</string>
     <string name="storage_change_apps_title">App-cache changes</string>
     <string name="storage_change_current_amount">Current total: %1$s</string>
     <string name="storage_change_app_cache_current">Current cache: %1$s</string>
@@ -491,8 +491,8 @@
     <string name="access_not_granted">Access wasn’t granted. You can allow it in Settings.</string>
     <string name="open_settings">Open settings</string>
     <plurals name="trash_folder_missing_body">
-        <item quantity="one">This device doesn’t let Broomy AI create its Trash folder, so %1$d file can’t be kept for undo. Delete it permanently instead? This can’t be undone.</item>
-        <item quantity="other">This device doesn’t let Broomy AI create its Trash folder, so %1$d files can’t be kept for undo. Delete them permanently instead? This can’t be undone.</item>
+        <item quantity="one">This device doesn’t let Phone Cleaner AI Robot create its Trash folder, so %1$d file can’t be kept for undo. Delete it permanently instead? This can’t be undone.</item>
+        <item quantity="other">This device doesn’t let Phone Cleaner AI Robot create its Trash folder, so %1$d files can’t be kept for undo. Delete them permanently instead? This can’t be undone.</item>
     </plurals>
     <string name="plan_group_whatsapp_old_video">Older WhatsApp videos</string>
     <string name="plan_group_whatsapp_old_image">Older WhatsApp photos</string>
@@ -531,12 +531,12 @@
     <string name="plan_kept_hidden">Kept files hidden from this plan: %1$d</string>
     <string name="home_first_label">Your phone is</string>
     <string name="home_first_sub">full · %1$s free</string>
-    <string name="home_cta_make_room">MAKE ROOM</string>
+    <string name="home_cta_make_room">Scan phone</string>
     <string name="home_cta_hint_find">let me find how much</string>
-    <string name="home_trust_line">No account. No subscription. Nothing leaves your phone.</string>
+    <string name="home_trust_line">Nothing is deleted until you approve. Your files stay on this phone.</string>
     <string name="home_plan_label">Up to</string>
     <string name="home_plan_sub">you can free</string>
-    <string name="home_cta_clean">CLEAN UP</string>
+    <string name="home_cta_clean">Clean up now</string>
     <string name="home_cta_hint_tap">one tap</string>
     <string name="home_plan_split">%1$s of junk gets cleaned right away. I’ll ask you about the other %2$s.</string>
     <string name="home_plan_all_now">%1$s of junk gets cleaned right away.</string>
@@ -1065,6 +1065,73 @@
     <string name="watch_extras_until">Extra alerts are on until %1$s</string>
     <string name="similar_today_note">%1$d groups a day, all of them with a short video. Nothing moves until you approve.</string>
     <string name="similar_sub_video">opens with a short video</string>
-    <string name="privacy_policy_body_v300">Broomy AI works on this phone. Your photos, videos, files and file names never leave it, and there is no account.\n\nScans, video shrinking and photo analysis happen on this phone. Similar photos, blurry or dark shots, closed eyes and photo types are found with on-device models. There is no face recognition and no face data is kept.\n\nThe app is supported by ads from Google AdMob. To show and measure ads and prevent fraud, Google may collect the advertising ID, IP address with approximate location, how you interact with ads, and diagnostic data. Google never gets your files or the results of a scan. Where the law requires it you are asked for consent first, and you can change your choice in Settings > Ad privacy choices. Google’s on-device components may also send Google usage and performance data about themselves, never your photos.\n\nAll files access is used for storage management: junk, duplicates, large files, downloads, APKs, WhatsApp media and video shrinking. Usage Access is optional and only reads app storage and cache statistics.\n\nStorage Watch checks storage sizes in the background about once a day and notifies you only if you turned it on. The personal plan counts your keep and delete choices on this phone only; you can reset them in What I learned.\n\nMost cleaned files wait 7 days in the app’s Trash; files deleted permanently cannot be restored. Settings and history stay in local app storage until you clear app data or uninstall the app.</string>
-    <string name="terms_of_service_body_v300">Broomy AI provides on-device storage analysis, file management, video shrinking, photo review and storage alerts. Results are recommendations, not backups; review selections before deleting.\n\nAndroid still protects other apps’ private data. Broomy AI does not claim to boost RAM, cool the CPU or create fictional performance gains.\n\nMost cleaned files wait 7 days in Trash; files deleted permanently cannot be restored. A shrunk video replaces the original only after you approve it.\n\nThe app is supported by ads and sells nothing. Some extras open for a while after you choose to watch a video ad; the screen says what you get before the video starts. Rewards stay on this phone, have no cash value and cannot be transferred. Cleaning works without watching any video.</string>
+    <string name="privacy_policy_body_v300">Phone Cleaner AI Robot works on this phone. Your photos, videos, files and file names never leave it, and there is no account.\n\nScans, video shrinking and photo analysis happen on this phone. Similar photos, blurry or dark shots, closed eyes and photo types are found with on-device models. There is no face recognition and no face data is kept.\n\nTo protect your documents, the app reads the text in screenshots, PDF files and other documents on this phone. It keeps only the kind of document it found, never the text.\n\nRemoving ads is an optional one-time purchase through Google Play. Google handles the payment; the app only learns whether you own it.\n\nThe app is supported by ads from Google AdMob. To show and measure ads and prevent fraud, Google may collect the advertising ID, IP address with approximate location, how you interact with ads, and diagnostic data. Google never gets your files or the results of a scan. Where the law requires it you are asked for consent first, and you can change your choice in Settings > Ad privacy choices. Google’s on-device components may also send Google usage and performance data about themselves, never your photos.\n\nAll files access is used for storage management: junk, duplicates, large files, downloads, APKs, WhatsApp media and video shrinking. Usage Access is optional and only reads app storage and cache statistics.\n\nStorage Watch checks storage sizes in the background about once a day and notifies you only if you turned it on. The personal plan counts your keep and delete choices on this phone only; you can reset them in What I learned.\n\nMost cleaned files wait 7 days in the app’s Trash; files deleted permanently cannot be restored. Settings and history stay in local app storage until you clear app data or uninstall the app.</string>
+    <string name="terms_of_service_body_v300">Phone Cleaner AI Robot provides on-device storage analysis, file management, video shrinking, photo review and storage alerts. Results are recommendations, not backups; review selections before deleting. Document protection can miss a file.\n\nAndroid still protects other apps’ private data. Phone Cleaner AI Robot does not claim to boost RAM, cool the CPU or create fictional performance gains.\n\nMost cleaned files wait 7 days in Trash; files deleted permanently cannot be restored. A shrunk video replaces the original only after you approve it.\n\nThe app is supported by ads. Removing them is an optional one-time purchase through Google Play; Google’s refund rules apply. Some extras open for a while after you choose to watch a video ad; the screen says what you get before the video starts. Rewards stay on this phone, have no cash value and cannot be transferred. Cleaning works without watching any video.</string>
+    <!-- Robot: plan reasons, document shield, removing ads -->
+    <string name="home_goal_all">Everything</string>
+    <string name="home_map_files">Other files</string>
+    <string name="home_map_rest">Apps and system</string>
+    <string name="home_map_used">Used</string>
+    <string name="home_map_free">Free</string>
+    <string name="plan_sec_clean">Clean</string>
+    <string name="plan_sec_review">Review</string>
+    <string name="plan_sec_keep">Keep</string>
+    <string name="plan_sec_clean_body">You very likely don’t need these. You still approve first.</string>
+    <string name="plan_sec_review_body">These may matter to you, so you decide.</string>
+    <string name="plan_sec_keep_body">I don’t suggest deleting these.</string>
+    <string name="plan_keep_learned">You usually keep these</string>
+    <string name="why_video">Old and big. Videos take the most space.</string>
+    <string name="why_recording">Screen recordings are usually watched once.</string>
+    <string name="why_screenshot">New ones, or ones whose text I couldn’t check.</string>
+    <string name="why_download">Saved in Downloads. I’m not sure you’re done with them.</string>
+    <string name="why_media">Your own photos, music or videos in Downloads.</string>
+    <string name="why_chat">Old chat files. Once deleted, they won’t open in the chat.</string>
+    <string name="why_app_media">Saved by another app, which may still show them.</string>
+    <string name="why_copy">They look like copies. Check them first.</string>
+    <string name="why_raw">You also have these photos as normal pictures.</string>
+    <string name="why_large">Big files. I can’t tell what you use them for.</string>
+    <string name="why_trash">You already deleted these in Gallery or Files.</string>
+    <string name="why_installer">Installers. The app itself stays.</string>
+    <string name="why_video_copy">Same scenes, same length. This is the smaller copy.</string>
+    <string name="why_pick_screenshot">Older than 30 days. I found no document text in them.</string>
+    <string name="why_pick_download">Not changed for 30 days or more.</string>
+    <string name="why_pick_document">Not changed for 6 months. I found no receipt, bank or ID text.</string>
+    <string name="why_pick_sent">Copies of what you sent on WhatsApp.</string>
+    <string name="why_pick_status">Status files WhatsApp saved for a short time.</string>
+    <string name="why_pick_duplicate">Exact copies. The original stays.</string>
+    <string name="plan_group_video_copy">Same video twice</string>
+    <string name="reason_video_copy">Same scenes and length as %1$s. The bigger one stays.</string>
+    <string name="shield_title">Protected documents</string>
+    <string name="shield_body">I read the text in your files on this phone. These look like documents, so I keep them out of every cleaning suggestion.</string>
+    <string name="shield_kind_receipt">Receipt or invoice</string>
+    <string name="shield_kind_bank">Bank document</string>
+    <string name="shield_kind_id">ID document</string>
+    <string name="shield_kind_travel">Ticket or booking</string>
+    <string name="shield_kind_codes">Recovery codes</string>
+    <string name="shield_kind_official">Official paper</string>
+    <string name="shield_kind_locked">Locked PDF</string>
+    <string name="shield_reading">Reading the text in your files: %1$d of %2$d</string>
+    <string name="shield_not_read">I can’t read every file. Anything I couldn’t read, I ask you about instead of suggesting.</string>
+    <string name="shield_note">I can miss a document, so look at each list before you approve. Files you clean wait 7 days in Trash.</string>
+    <string name="shield_latin">I read Latin letters only. On a phone that uses another alphabet, I ask you about these files.</string>
+    <string name="shield_release">It’s not a document</string>
+    <string name="shield_released">Not protected anymore. I’ll ask you about it.</string>
+    <string name="shield_none">No documents found so far.</string>
+    <string name="reward_daily_done">That was the last video for today. You can go on tomorrow.</string>
+    <string name="buy_title">Remove ads for good</string>
+    <string name="buy_body">One payment, no subscription. No ads, and every extra opens without a video.</string>
+    <string name="buy_action">Remove ads · %1$s</string>
+    <string name="buy_restore">Restore purchase</string>
+    <string name="buy_owned">Ads are removed. Thank you!</string>
+    <string name="buy_pending">Your payment is waiting. Ads go away when it completes.</string>
+    <string name="buy_unavailable">Google Play can’t open the purchase right now.</string>
+    <string name="buy_none">No purchase found on this Google account.</string>
+    <plurals name="shield_count">
+        <item quantity="one">%d document protected</item>
+        <item quantity="other">%d documents protected</item>
+    </plurals>
+    <plurals name="plan_keep_kept">
+        <item quantity="one">%d file you chose to keep</item>
+        <item quantity="other">%d files you chose to keep</item>
+    </plurals>
 </resources>

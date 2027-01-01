@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Device QA for Broomy AI on an emulator (Faz 6 checks).
+Device QA for Phone Cleaner AI Robot on an emulator (Faz 6 checks).
 
 Drives the installed QA APK with adb only (no Gradle dependency, no app code):
 seeds test files, grants the two special accesses, taps through Home,
@@ -428,12 +428,12 @@ def to_home():
     if tab and tab.y1 > H * 0.85:
         tap(tab)
     for step in range(4):
-        if find(r"^(?-i:MAKE ROOM|CLEAN UP)$") or find(r"^Up to$"):
+        if find(r"^(?-i:Scan phone|Clean up now)$") or find(r"^Up to$"):
             return True
         back()
         log(f"to_home back {step}: {resumed_activity()[-80:]} :: " + " | ".join(texts())[:160])
     launch()
-    return bool(wait_for(r"^(?-i:MAKE ROOM|CLEAN UP)$", 20))
+    return bool(wait_for(r"^(?-i:Scan phone|Clean up now)$", 20))
 
 
 # ---------------- scenario ----------------
@@ -460,11 +460,11 @@ def main():
     dismiss_ads()
 
     # 1. Home → scan.
-    first = wait_for(r"^(?-i:MAKE ROOM|CLEAN UP)$", 40)
+    first = wait_for(r"^(?-i:Scan phone|Clean up now)$", 40)
     check("Uygulama açıldı, Home göründü", first, screenshot=shot("home-start"))
-    if first and first.label.upper() == "MAKE ROOM":
+    if first and first.label.upper() == "SCAN PHONE":
         tap(first)
-    plan = wait_for(r"^(?-i:CLEAN UP)$", 180)
+    plan = wait_for(r"^(?-i:Clean up now)$", 180)
     check("Tarama bitti, plan Home'da 'CLEAN UP' var", plan, screenshot=shot("home-plan"))
 
     # 2. Findings without Usage access: one row offering access.
@@ -534,7 +534,7 @@ def main():
 
     # 4. Clean up → result button order.
     before_trash_files = sh("ls /sdcard/Download | grep -c qa-a-").strip()
-    tap_text(r"^(?-i:CLEAN UP)$", 20)
+    tap_text(r"^(?-i:Clean up now)$", 20)
     confirm = wait_for(r"^Yes, clean up$", 20)
     check("Temizlik onayı soruluyor ('Yes, clean up')", confirm, screenshot=shot("confirm"))
     if confirm:
@@ -581,18 +581,18 @@ def main():
     sh(f"am force-stop {PKG}")
     launch()
     dismiss_ads()
-    n = wait_for(r"^(?-i:MAKE ROOM|CLEAN UP)$", 20)
+    n = wait_for(r"^(?-i:Scan phone|Clean up now)$", 20)
     if not n:
         # The app may reopen on another tab; go to the Clean tab first.
         tap_text(r"^Clean$", 10)
-        n = wait_for(r"^(?-i:MAKE ROOM|CLEAN UP)$", 20)
-    if n and n.label.upper() == "MAKE ROOM":
+        n = wait_for(r"^(?-i:Scan phone|Clean up now)$", 20)
+    if n and n.label.upper() == "SCAN PHONE":
         tap(n)
     # On a saved summary "CLEAN UP" first starts a fresh scan (HomeLogic.SCAN);
     # the confirmation comes on the plan that scan shows, so tap again then.
     for _ in range(3):
-        wait_for(r"^(?-i:CLEAN UP)$", 180)
-        tap_text(r"^(?-i:CLEAN UP)$", 20)
+        wait_for(r"^(?-i:Clean up now)$", 180)
+        tap_text(r"^(?-i:Clean up now)$", 20)
         if tap_text(r"^Yes, clean up$", 15):
             break
         log("second cleanup: no confirmation yet: " + " | ".join(texts())[:300])
@@ -655,10 +655,10 @@ def main():
     sh(f"appops set {PKG} MANAGE_EXTERNAL_STORAGE allow")
     sh(f"appops set {PKG} GET_USAGE_STATS allow")
     launch()
-    n = wait_for(r"^(?-i:MAKE ROOM|CLEAN UP)$", 30) or (tap_text(r"^Clean$", 10) and wait_for(r"^(?-i:MAKE ROOM|CLEAN UP)$", 20))
-    if n and n.label.upper() == "MAKE ROOM":
+    n = wait_for(r"^(?-i:Scan phone|Clean up now)$", 30) or (tap_text(r"^Clean$", 10) and wait_for(r"^(?-i:Scan phone|Clean up now)$", 20))
+    if n and n.label.upper() == "SCAN PHONE":
         tap(n)
-    wait_for(r"^(?-i:CLEAN UP)$", 180)
+    wait_for(r"^(?-i:Clean up now)$", 180)
 
     # Y4: 20 decisions, then the daily-limit sheet.
     to_home()
@@ -828,14 +828,14 @@ def main():
     sh(f"appops set {PKG} MANAGE_EXTERNAL_STORAGE allow")
     sh(f"appops set {PKG} GET_USAGE_STATS allow")
     launch()
-    home_offline = wait_for(r"^(?-i:MAKE ROOM|CLEAN UP)$", 40, dismiss=False)
+    home_offline = wait_for(r"^(?-i:Scan phone|Clean up now)$", 40, dismiss=False)
     if not home_offline:
         tap_text(r"^Clean$", 10)
-        home_offline = wait_for(r"^(?-i:MAKE ROOM|CLEAN UP)$", 20, dismiss=False)
+        home_offline = wait_for(r"^(?-i:Scan phone|Clean up now)$", 20, dismiss=False)
     check("Uçak modunda uygulama açılıyor, Home çalışıyor", home_offline, screenshot=shot("home-airplane"))
-    if home_offline and home_offline.label.upper() == "MAKE ROOM":
+    if home_offline and home_offline.label.upper() == "SCAN PHONE":
         tap(home_offline)
-    check("Uçak modunda tarama bitiyor (plan 'CLEAN UP' geldi)", wait_for(r"^(?-i:CLEAN UP)$", 180, dismiss=False),
+    check("Uçak modunda tarama bitiyor (plan 'CLEAN UP' geldi)", wait_for(r"^(?-i:Clean up now)$", 180, dismiss=False),
           screenshot=shot("scan-airplane"))
     # Offline there is no video: the reward is given anyway, nobody is stuck.
     row = open_settings_row(r"^No ads for 60 minutes$")
@@ -851,7 +851,7 @@ def main():
     sh(f"am force-stop {PKG}")
     launch()
     dismiss_ads()
-    home_big = wait_for(r"^(?-i:MAKE ROOM|CLEAN UP)$", 40)
+    home_big = wait_for(r"^(?-i:Scan phone|Clean up now)$", 40)
     check("Büyük yazı (1.3): Home açılıyor, ana düğme ekranda", home_big and home_big.y2 <= H,
           screenshot=shot("home-font-1.3"))
     sh("settings put system font_scale 1.0")
@@ -872,7 +872,7 @@ def main():
     if gear:
         tap(gear)
     for label, expected in (("Privacy Policy", r"Google AdMob"), ("Terms of Service", r"supported by ads and sells nothing"),
-                            ("Open source licenses", r"Broomy AI uses the work of others")):
+                            ("Open source licenses", r"Phone Cleaner AI Robot uses the work of others")):
         # Settings > "Privacy & terms" opens a sheet with the pages.
         sheet = scroll_to(r"^Privacy & terms$", 10)
         if sheet:
@@ -895,7 +895,7 @@ def write_report():
     passed = sum(1 for r in results if r[1])
     failed = len(results) - passed
     lines = [
-        "## Cihaz testi (emülatör) — Broomy AI",
+        "## Cihaz testi (emülatör) — Phone Cleaner AI Robot",
         "",
         f"**{'✅ HEPSİ GEÇTİ' if failed == 0 else f'❌ {failed} KONTROL KALDI'}** — {passed}/{len(results)} geçti",
         "",
@@ -904,7 +904,7 @@ def write_report():
     ]
     for i, (name, ok, note, screenshot) in enumerate(results, 1):
         lines.append(f"| {i} | {name} | {'✅' if ok else '❌'} | {note.replace('|', '/')[:120]} | {screenshot or ''} |")
-    lines += ["", "Ekran görüntüleri: `BroomyAI-Device-QA` artifact'ında."]
+    lines += ["", "Ekran görüntüleri: `PhoneCleanerAIRobot-Device-QA` artifact'ında."]
     text = "\n".join(lines) + "\n"
     with open(os.path.join(OUT, "report.md"), "w") as f:
         f.write(text)

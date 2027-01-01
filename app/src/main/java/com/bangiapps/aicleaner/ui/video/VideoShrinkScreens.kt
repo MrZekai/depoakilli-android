@@ -66,27 +66,27 @@ import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.ui.PlayerView
 import com.bangiapps.aicleaner.R
 import com.bangiapps.aicleaner.model.ByteFormatter
-import com.bangiapps.aicleaner.ui.common.BlackCard
+import com.bangiapps.aicleaner.ui.common.AccentProgressBar
 import com.bangiapps.aicleaner.ui.common.CardDivider
 import com.bangiapps.aicleaner.ui.common.GiantNumber
-import com.bangiapps.aicleaner.ui.common.LimeProgressBar
 import com.bangiapps.aicleaner.ui.common.LinkButton
 import com.bangiapps.aicleaner.ui.common.PageFrame
 import com.bangiapps.aicleaner.ui.common.PermanentDeleteSheet
 import com.bangiapps.aicleaner.ui.common.PillButton
 import com.bangiapps.aicleaner.ui.common.PillStyle
+import com.bangiapps.aicleaner.ui.common.SurfaceCard
 import com.bangiapps.aicleaner.ui.common.rememberGiantScale
 import com.bangiapps.aicleaner.ui.media.rememberThumbnail
 import com.bangiapps.aicleaner.ui.rewards.RewardBadge
+import com.bangiapps.aicleaner.ui.theme.Accent
 import com.bangiapps.aicleaner.ui.theme.AppWeights
-import com.bangiapps.aicleaner.ui.theme.Black
-import com.bangiapps.aicleaner.ui.theme.BlackChip
+import com.bangiapps.aicleaner.ui.theme.CardBg
+import com.bangiapps.aicleaner.ui.theme.CardChip
 import com.bangiapps.aicleaner.ui.theme.CardLine
 import com.bangiapps.aicleaner.ui.theme.Ink
 import com.bangiapps.aicleaner.ui.theme.InkSoft
-import com.bangiapps.aicleaner.ui.theme.Lime
-import com.bangiapps.aicleaner.ui.theme.OnBlack
-import com.bangiapps.aicleaner.ui.theme.OnBlackSoft
+import com.bangiapps.aicleaner.ui.theme.OnCard
+import com.bangiapps.aicleaner.ui.theme.OnCardSoft
 import com.bangiapps.aicleaner.video.Candidate
 import com.bangiapps.aicleaner.video.DeviceBlock
 import com.bangiapps.aicleaner.video.InAppShrink
@@ -255,17 +255,17 @@ private fun CandidatesScreen(
     ) {
         if (pending.isNotEmpty()) {
             item(key = "pending") {
-                BlackCard(contentPadding = PaddingValues(18.dp)) {
+                SurfaceCard(contentPadding = PaddingValues(18.dp)) {
                     Text(
                         pluralStringResource(R.plurals.video_pending_title, pending.size, pending.size),
-                        color = OnBlack,
+                        color = OnCard,
                         fontSize = 17.sp,
                         lineHeight = 22.sp,
                         fontWeight = AppWeights.Title,
                     )
-                    Text(stringResource(R.string.video_pending_note), color = OnBlackSoft, fontSize = 13.sp, lineHeight = 18.sp)
+                    Text(stringResource(R.string.video_pending_note), color = OnCardSoft, fontSize = 13.sp, lineHeight = 18.sp)
                     Spacer(Modifier.height(10.dp))
-                    PillButton(text = stringResource(R.string.video_pending_review), onClick = onReviewPending, style = PillStyle.LIME)
+                    PillButton(text = stringResource(R.string.video_pending_review), onClick = onReviewPending, style = PillStyle.PRIMARY)
                 }
             }
         }
@@ -306,7 +306,7 @@ private fun CandidatesScreen(
                     }
                 }
                 item(key = "list") {
-                    BlackCard {
+                    SurfaceCard {
                         Row(
                             Modifier.fillMaxWidth().padding(start = 18.dp, end = 12.dp, top = 14.dp, bottom = 6.dp),
                             verticalAlignment = Alignment.CenterVertically,
@@ -318,7 +318,7 @@ private fun CandidatesScreen(
                                     candidates.size,
                                     ByteFormatter.format(candidates.sumOf { it.meta.sizeBytes }),
                                 ),
-                                color = Lime,
+                                color = Accent,
                                 fontSize = 13.sp,
                                 fontWeight = AppWeights.Giant,
                                 modifier = Modifier.weight(1f),
@@ -330,7 +330,7 @@ private fun CandidatesScreen(
                                     selected.clear()
                                     if (!all) selected.addAll(candidates.map { it.meta.path })
                                 },
-                                color = OnBlackSoft,
+                                color = OnCardSoft,
                             )
                         }
                         candidates.forEachIndexed { index, candidate ->
@@ -365,7 +365,7 @@ private fun CandidatesScreen(
                             PillButton(
                                 text = pluralStringResource(R.plurals.video_shrink_button, chosen.size, chosen.size),
                                 onClick = { start(chosen) },
-                                style = PillStyle.BLACK_LIME,
+                                style = PillStyle.PAGE_ACTION,
                                 enabled = chosen.isNotEmpty(),
                             )
                         } else {
@@ -376,7 +376,7 @@ private fun CandidatesScreen(
                                         val round = chosen
                                         actions.onEarnRound { start(round) }
                                     },
-                                    style = PillStyle.BLACK_LIME,
+                                    style = PillStyle.PAGE_ACTION,
                                     enabled = chosen.isNotEmpty(),
                                 )
                                 RewardBadge(modifier = Modifier.padding(start = 22.dp))
@@ -410,19 +410,19 @@ private fun CandidateRow(candidate: Candidate, checked: Boolean, onChecked: (Boo
         VideoThumb(meta.path, Modifier.size(width = 64.dp, height = 56.dp))
         Spacer(Modifier.width(12.dp))
         Column(Modifier.weight(1f)) {
-            Text(videoTitle(meta.modifiedMillis, meta.relativeFolder), color = OnBlack, fontSize = 15.sp, lineHeight = 19.sp, fontWeight = AppWeights.Title, maxLines = 1)
+            Text(videoTitle(meta.modifiedMillis, meta.relativeFolder), color = OnCard, fontSize = 15.sp, lineHeight = 19.sp, fontWeight = AppWeights.Title, maxLines = 1)
             Text(
                 resolutionLabel(meta.shortSide) + " · " + durationLabel(meta.durationMs),
-                color = OnBlackSoft,
+                color = OnCardSoft,
                 fontSize = 12.sp,
                 lineHeight = 16.sp,
                 maxLines = 1,
             )
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(ByteFormatter.format(meta.sizeBytes) + " → ", color = OnBlack, fontSize = 13.sp, fontWeight = AppWeights.Title, maxLines = 1)
+                Text(ByteFormatter.format(meta.sizeBytes) + " → ", color = OnCard, fontSize = 13.sp, fontWeight = AppWeights.Title, maxLines = 1)
                 Text(
                     stringResource(R.string.video_about, ByteFormatter.format(candidate.estimatedOutputBytes)),
-                    color = Lime,
+                    color = Accent,
                     fontSize = 13.sp,
                     fontWeight = AppWeights.Title,
                     maxLines = 1,
@@ -432,7 +432,7 @@ private fun CandidateRow(candidate: Candidate, checked: Boolean, onChecked: (Boo
         Checkbox(
             checked = checked,
             onCheckedChange = null,
-            colors = CheckboxDefaults.colors(checkedColor = Lime, checkmarkColor = Black, uncheckedColor = OnBlackSoft),
+            colors = CheckboxDefaults.colors(checkedColor = Accent, checkmarkColor = CardBg, uncheckedColor = OnCardSoft),
         )
     }
 }
@@ -441,11 +441,11 @@ private fun CandidateRow(candidate: Candidate, checked: Boolean, onChecked: (Boo
 private fun VideoThumb(path: String, modifier: Modifier) {
     val uri = remember(path) { Uri.fromFile(File(path)).toString() }
     val bitmap by rememberThumbnail(uri, "video/mp4")
-    Box(modifier.clip(RoundedCornerShape(10.dp)).background(BlackChip), contentAlignment = Alignment.Center) {
+    Box(modifier.clip(RoundedCornerShape(10.dp)).background(CardChip), contentAlignment = Alignment.Center) {
         bitmap?.let {
             androidx.compose.foundation.Image(it, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
         }
-        Icon(Icons.Outlined.PlayArrow, contentDescription = null, tint = OnBlack, modifier = Modifier.size(22.dp))
+        Icon(Icons.Outlined.PlayArrow, contentDescription = null, tint = OnCard, modifier = Modifier.size(22.dp))
     }
 }
 
@@ -474,36 +474,36 @@ private fun ShrinkProgressScreen() {
             }
         }
     }
-    BlackCard(modifier = Modifier.fillMaxSize(), contentPadding = PaddingValues(24.dp)) {
+    SurfaceCard(modifier = Modifier.fillMaxSize(), contentPadding = PaddingValues(24.dp)) {
         Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
-            Text(stringResource(R.string.video_progress_label), color = Lime, fontSize = 13.sp, fontWeight = AppWeights.Giant)
+            Text(stringResource(R.string.video_progress_label), color = Accent, fontSize = 13.sp, fontWeight = AppWeights.Giant)
             Spacer(Modifier.height(12.dp))
             Row(verticalAlignment = Alignment.Bottom) {
-                Text("${job.index + 1}", color = OnBlack, fontSize = 88.sp, lineHeight = 92.sp, fontWeight = AppWeights.Giant)
-                Text(" / ${job.total}", color = OnBlackSoft, fontSize = 88.sp, lineHeight = 92.sp, fontWeight = AppWeights.Giant)
+                Text("${job.index + 1}", color = OnCard, fontSize = 88.sp, lineHeight = 92.sp, fontWeight = AppWeights.Giant)
+                Text(" / ${job.total}", color = OnCardSoft, fontSize = 88.sp, lineHeight = 92.sp, fontWeight = AppWeights.Giant)
             }
-            LimeProgressBar(progress = job.overallProgress, trackColor = CardLine, modifier = Modifier.fillMaxWidth().padding(vertical = 14.dp))
+            AccentProgressBar(progress = job.overallProgress, trackColor = CardLine, modifier = Modifier.fillMaxWidth().padding(vertical = 14.dp))
             Text(
                 stringResource(R.string.video_progress_so_far, ByteFormatter.format(job.savedSoFar)),
-                color = OnBlack,
+                color = OnCard,
                 fontSize = 18.sp,
                 fontWeight = AppWeights.Title,
             )
             job.remainingMs?.let { remaining ->
                 Text(
                     stringResource(R.string.video_progress_remaining, durationLabel(remaining)),
-                    color = OnBlackSoft,
+                    color = OnCardSoft,
                     fontSize = 14.sp,
                 )
             }
             if (current != null) {
                 Spacer(Modifier.height(16.dp))
                 Column(
-                    Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(BlackChip).padding(16.dp),
+                    Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(CardChip).padding(16.dp),
                 ) {
                     Text(
                         videoTitle(current.meta.modifiedMillis, current.meta.relativeFolder),
-                        color = OnBlack,
+                        color = OnCard,
                         fontSize = 16.sp,
                         fontWeight = AppWeights.Title,
                         maxLines = 1,
@@ -511,18 +511,18 @@ private fun ShrinkProgressScreen() {
                     Text(
                         resolutionLabel(current.meta.shortSide) + " · " + durationLabel(current.meta.durationMs) + " · " +
                             java.text.NumberFormat.getPercentInstance(LocalConfiguration.current.locales[0]).format(job.progress / 100.0),
-                        color = OnBlackSoft,
+                        color = OnCardSoft,
                         fontSize = 13.sp,
                     )
                 }
             }
             Spacer(Modifier.height(16.dp))
-            Text(stringResource(if (inApp) R.string.video_progress_note_screen else R.string.video_progress_note), color = OnBlackSoft, fontSize = 14.sp, lineHeight = 20.sp)
+            Text(stringResource(if (inApp) R.string.video_progress_note_screen else R.string.video_progress_note), color = OnCardSoft, fontSize = 14.sp, lineHeight = 20.sp)
             Spacer(Modifier.weight(1f).height(24.dp))
-            PillButton(text = stringResource(R.string.video_stop), onClick = { VideoCompressionService.stop(context) }, style = PillStyle.LIME_OUTLINE)
+            PillButton(text = stringResource(R.string.video_stop), onClick = { VideoCompressionService.stop(context) }, style = PillStyle.OUTLINE)
             Text(
                 stringResource(R.string.video_stop_note),
-                color = OnBlackSoft,
+                color = OnCardSoft,
                 fontSize = 12.sp,
                 lineHeight = 16.sp,
                 textAlign = TextAlign.Center,
@@ -550,22 +550,22 @@ private fun CompareScreen(
     var failed by remember(item.outputPath) { mutableStateOf(false) }
     val original = File(item.originalPath)
 
-    BlackCard(modifier = Modifier.fillMaxSize(), contentPadding = PaddingValues(20.dp)) {
+    SurfaceCard(modifier = Modifier.fillMaxSize(), contentPadding = PaddingValues(20.dp)) {
         Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
                     stringResource(R.string.video_compare_label, pending.size, videoTitle(original.lastModified(), "")),
-                    color = Lime,
+                    color = Accent,
                     fontSize = 13.sp,
                     fontWeight = AppWeights.Giant,
                     modifier = Modifier.weight(1f),
                     maxLines = 1,
                 )
-                LinkButton(stringResource(R.string.video_compare_later), onClick = onClose, color = OnBlackSoft)
+                LinkButton(stringResource(R.string.video_compare_later), onClick = onClose, color = OnCardSoft)
             }
             Text(
                 stringResource(R.string.video_compare_title),
-                color = OnBlack,
+                color = OnCard,
                 fontSize = 28.sp,
                 lineHeight = 33.sp,
                 fontWeight = AppWeights.Giant,
@@ -576,7 +576,7 @@ private fun CompareScreen(
                     label = stringResource(R.string.video_original),
                     bytes = item.originalBytes,
                     path = item.originalPath,
-                    accent = OnBlack,
+                    accent = OnCard,
                     modifier = Modifier.weight(1f),
                     onPlayed = {},
                 )
@@ -584,7 +584,7 @@ private fun CompareScreen(
                     label = stringResource(R.string.video_smaller),
                     bytes = item.outputBytes,
                     path = item.outputPath,
-                    accent = Lime,
+                    accent = Accent,
                     modifier = Modifier.weight(1f),
                     onPlayed = { playedSmall = true },
                 )
@@ -595,14 +595,14 @@ private fun CompareScreen(
             if (!playedSmall) {
                 Text(
                     stringResource(R.string.video_compare_play_first),
-                    color = OnBlackSoft,
+                    color = OnCardSoft,
                     fontSize = 13.sp,
                     lineHeight = 18.sp,
                     modifier = Modifier.padding(top = 10.dp),
                 )
             }
             if (failed) {
-                Text(stringResource(R.string.video_compare_failed), color = OnBlack, fontSize = 14.sp, modifier = Modifier.padding(top = 8.dp))
+                Text(stringResource(R.string.video_compare_failed), color = OnCard, fontSize = 14.sp, modifier = Modifier.padding(top = 8.dp))
             }
             Spacer(Modifier.height(18.dp))
             PillButton(
@@ -620,7 +620,7 @@ private fun CompareScreen(
                         }
                     }
                 },
-                style = PillStyle.LIME,
+                style = PillStyle.PRIMARY,
                 enabled = PendingRules.canApprove(playedSmall) && !busy,
                 busy = busy,
             )
@@ -652,12 +652,12 @@ private fun CompareScreen(
                     }
                 },
                 enabled = !busy,
-                color = OnBlack,
+                color = OnCard,
                 modifier = Modifier.fillMaxWidth(),
             )
             Text(
                 stringResource(R.string.video_compare_note),
-                color = OnBlackSoft,
+                color = OnCardSoft,
                 fontSize = 12.sp,
                 lineHeight = 16.sp,
                 textAlign = TextAlign.Center,
@@ -672,7 +672,7 @@ private fun CompareSide(label: String, bytes: Long, path: String, accent: Color,
     var playing by remember(path) { mutableStateOf(false) }
     Column(modifier) {
         Box(
-            Modifier.fillMaxWidth().aspectRatio(0.8f).clip(RoundedCornerShape(16.dp)).background(BlackChip),
+            Modifier.fillMaxWidth().aspectRatio(0.8f).clip(RoundedCornerShape(16.dp)).background(CardChip),
             contentAlignment = Alignment.Center,
         ) {
             if (playing) {
@@ -683,15 +683,15 @@ private fun CompareSide(label: String, bytes: Long, path: String, accent: Color,
                     Modifier
                         .size(52.dp)
                         .clip(RoundedCornerShape(26.dp))
-                        .background(Black)
+                        .background(CardBg)
                         .clickable(role = Role.Button) { playing = true },
                     contentAlignment = Alignment.Center,
                 ) {
-                    Icon(Icons.Outlined.PlayArrow, contentDescription = stringResource(R.string.video_play, label), tint = OnBlack)
+                    Icon(Icons.Outlined.PlayArrow, contentDescription = stringResource(R.string.video_play, label), tint = OnCard)
                 }
             }
         }
-        Text(label, color = OnBlackSoft, fontSize = 12.sp, fontWeight = AppWeights.Title, modifier = Modifier.padding(top = 8.dp))
+        Text(label, color = OnCardSoft, fontSize = 12.sp, fontWeight = AppWeights.Title, modifier = Modifier.padding(top = 8.dp))
         Text(ByteFormatter.format(bytes), color = accent, fontSize = 24.sp, fontWeight = AppWeights.Giant)
     }
 }
@@ -727,8 +727,8 @@ private fun InlinePlayer(path: String, onPlayed: () -> Unit) {
 @Composable
 private fun FactRow(label: String, value: String) {
     Row(Modifier.fillMaxWidth().padding(vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-        Text(label, color = OnBlackSoft, fontSize = 14.sp, modifier = Modifier.weight(1f))
-        Text(value, color = OnBlack, fontSize = 14.sp, fontWeight = AppWeights.Title)
+        Text(label, color = OnCardSoft, fontSize = 14.sp, modifier = Modifier.weight(1f))
+        Text(value, color = OnCard, fontSize = 14.sp, fontWeight = AppWeights.Title)
     }
 }
 
@@ -769,8 +769,8 @@ private fun ShrinkResultScreen(
             fontWeight = AppWeights.Giant,
             modifier = Modifier.semantics { heading() },
         )
-        BlackCard(contentPadding = PaddingValues(18.dp)) {
-            Text(stringResource(R.string.video_result_what), color = Lime, fontSize = 13.sp, fontWeight = AppWeights.Giant)
+        SurfaceCard(contentPadding = PaddingValues(18.dp)) {
+            Text(stringResource(R.string.video_result_what), color = Accent, fontSize = 13.sp, fontWeight = AppWeights.Giant)
             FactRow(pluralStringResource(R.plurals.video_result_shrunk, approvedCount, approvedCount), ByteFormatter.format(approvedBytes))
             val low = skipped.count { it == ShrinkOutcome.TOO_LITTLE_GAIN }
             val failed = skipped.count { it == ShrinkOutcome.COULD_NOT }
@@ -779,16 +779,16 @@ private fun ShrinkResultScreen(
             if (estimate > 0L) FactRow(stringResource(R.string.video_result_estimate), stringResource(R.string.video_about, ByteFormatter.format(estimate)))
         }
         if (approvedCount > 0) {
-            BlackCard(contentPadding = PaddingValues(18.dp)) {
-                Text(stringResource(R.string.video_result_trash_note), color = OnBlack, fontSize = 15.sp, lineHeight = 21.sp)
+            SurfaceCard(contentPadding = PaddingValues(18.dp)) {
+                Text(stringResource(R.string.video_result_trash_note), color = OnCard, fontSize = 15.sp, lineHeight = 21.sp)
                 if (canDeleteNow) {
                     Spacer(Modifier.height(12.dp))
-                    PillButton(text = stringResource(R.string.video_delete_now), onClick = { confirm = true }, style = PillStyle.CORAL_OUTLINE)
+                    PillButton(text = stringResource(R.string.video_delete_now), onClick = { confirm = true }, style = PillStyle.DANGER_OUTLINE)
                 }
             }
         }
         Spacer(Modifier.height(8.dp))
-        PillButton(text = stringResource(R.string.video_done), onClick = onDone, style = PillStyle.BLACK_LIME)
+        PillButton(text = stringResource(R.string.video_done), onClick = onDone, style = PillStyle.PAGE_ACTION)
     }
 }
 

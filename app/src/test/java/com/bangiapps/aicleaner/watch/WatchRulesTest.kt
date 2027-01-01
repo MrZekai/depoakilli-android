@@ -125,7 +125,7 @@ class WatchRulesTest {
         assertEquals(WatchKind.WHATSAPP, WatchKinds.kindOf("Android/media/com.whatsapp/WhatsApp/Media/WhatsApp Images/", "a.jpg", WatchKinds.MEDIA_TYPE_IMAGE))
         assertEquals(WatchKind.VIDEOS, WatchKinds.kindOf("DCIM/Camera/", "a.mp4", WatchKinds.MEDIA_TYPE_VIDEO))
         assertEquals(WatchKind.PHOTOS, WatchKinds.kindOf("DCIM/Camera/", "a.jpg", WatchKinds.MEDIA_TYPE_IMAGE))
-        assertNull(WatchKinds.kindOf(".BroomyTrash/", "a.mp4", WatchKinds.MEDIA_TYPE_VIDEO))
+        assertNull(WatchKinds.kindOf(".CleanerRobotTrash/", "a.mp4", WatchKinds.MEDIA_TYPE_VIDEO))
         assertNull(WatchKinds.kindOf("DCIM/Camera/", ".a.sc.tmp", WatchKinds.MEDIA_TYPE_VIDEO))
         assertNull(WatchKinds.kindOf("Download/", "a.pdf", 0))
     }

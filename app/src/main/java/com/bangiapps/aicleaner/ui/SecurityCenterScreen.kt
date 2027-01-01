@@ -35,14 +35,15 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.bangiapps.aicleaner.R
-import com.bangiapps.aicleaner.ui.theme.AdLabel
-import com.bangiapps.aicleaner.ui.theme.Black
-import com.bangiapps.aicleaner.ui.theme.BlackChip
+import com.bangiapps.aicleaner.ui.theme.Accent
+import com.bangiapps.aicleaner.ui.theme.CardBg
+import com.bangiapps.aicleaner.ui.theme.CardChip
 import com.bangiapps.aicleaner.ui.theme.Ink
 import com.bangiapps.aicleaner.ui.theme.InkSoft
-import com.bangiapps.aicleaner.ui.theme.Lime
-import com.bangiapps.aicleaner.ui.theme.OnBlack
-import com.bangiapps.aicleaner.ui.theme.OnBlackSoft
+import com.bangiapps.aicleaner.ui.theme.Notice
+import com.bangiapps.aicleaner.ui.theme.OnCard
+import com.bangiapps.aicleaner.ui.theme.OnCardSoft
+import com.bangiapps.aicleaner.ui.theme.PageBg
 
 @Composable
 internal fun SecurityCenterScreen(
@@ -55,7 +56,7 @@ internal fun SecurityCenterScreen(
     LazyColumn(
         modifier = modifier
             .fillMaxSize()
-            .background(Lime),
+            .background(PageBg),
         contentPadding = PaddingValues(18.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
@@ -120,20 +121,20 @@ private fun PermissionManageCard(
         onClick = onClick,
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(22.dp),
-        colors = CardDefaults.cardColors(containerColor = Black),
+        colors = CardDefaults.cardColors(containerColor = CardBg),
     ) {
         Row(
             modifier = Modifier.padding(16.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Surface(
-                color = BlackChip,
+                color = CardChip,
                 shape = CircleShape,
             ) {
                 Icon(
                     imageVector = icon,
                     contentDescription = null,
-                    tint = Lime,
+                    tint = Accent,
                     modifier = Modifier.padding(11.dp).size(28.dp),
                 )
             }
@@ -146,12 +147,12 @@ private fun PermissionManageCard(
             ) {
                 Text(
                     text = title,
-                    color = OnBlack,
+                    color = OnCard,
                     fontWeight = FontWeight.Black,
                 )
                 Text(
                     text = subtitle,
-                    color = OnBlackSoft,
+                    color = OnCardSoft,
                     style = MaterialTheme.typography.bodySmall,
                 )
 
@@ -160,7 +161,7 @@ private fun PermissionManageCard(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     Surface(
-                        color = if (ready) Lime else AdLabel,
+                        color = if (ready) Accent else Notice,
                         shape = RoundedCornerShape(10.dp),
                     ) {
                         Text(
@@ -177,7 +178,7 @@ private fun PermissionManageCard(
 
                     Text(
                         text = stringResource(R.string.permissions_manage_android),
-                        color = Lime,
+                        color = Accent,
                         style = MaterialTheme.typography.labelSmall,
                         fontWeight = FontWeight.Bold,
                     )
@@ -187,7 +188,7 @@ private fun PermissionManageCard(
             Icon(
                 Icons.AutoMirrored.Outlined.ArrowForward,
                 contentDescription = null,
-                tint = Lime,
+                tint = Accent,
             )
         }
     }
@@ -202,20 +203,20 @@ private fun SecurityInfoCard(
     Card(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(22.dp),
-        colors = CardDefaults.cardColors(containerColor = Black),
+        colors = CardDefaults.cardColors(containerColor = CardBg),
     ) {
         Row(
             modifier = Modifier.padding(16.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Surface(
-                color = BlackChip,
+                color = CardChip,
                 shape = CircleShape,
             ) {
                 Icon(
                     imageVector = icon,
                     contentDescription = null,
-                    tint = Lime,
+                    tint = Accent,
                     modifier = Modifier.padding(11.dp).size(28.dp),
                 )
             }
@@ -228,22 +229,22 @@ private fun SecurityInfoCard(
             ) {
                 Text(
                     text = title,
-                    color = OnBlack,
+                    color = OnCard,
                     fontWeight = FontWeight.Black,
                 )
                 Text(
                     text = subtitle,
-                    color = OnBlackSoft,
+                    color = OnCardSoft,
                     style = MaterialTheme.typography.bodySmall,
                 )
                 Surface(
-                    color = BlackChip,
+                    color = CardChip,
                     shape = RoundedCornerShape(10.dp),
                 ) {
                     Text(
                         text = stringResource(R.string.permissions_on_device_badge),
                         modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
-                        color = Lime,
+                        color = Accent,
                         style = MaterialTheme.typography.labelSmall,
                         fontWeight = FontWeight.Bold,
                     )
@@ -261,21 +262,21 @@ private fun PrivacyPolicyCard(
         onClick = onClick,
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(22.dp),
-        colors = CardDefaults.cardColors(containerColor = Black),
+        colors = CardDefaults.cardColors(containerColor = CardBg),
     ) {
         Row(
             modifier = Modifier.padding(16.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Surface(
-                color = BlackChip,
+                color = CardChip,
                 shape = CircleShape,
             ) {
                 Box(contentAlignment = Alignment.Center) {
                     Icon(
                         Icons.Outlined.PrivacyTip,
                         contentDescription = null,
-                        tint = Lime,
+                        tint = Accent,
                         modifier = Modifier.padding(11.dp).size(28.dp),
                     )
                 }
@@ -286,12 +287,12 @@ private fun PrivacyPolicyCard(
             Column(Modifier.weight(1f)) {
                 Text(
                     text = stringResource(R.string.permissions_privacy_policy_title),
-                    color = OnBlack,
+                    color = OnCard,
                     fontWeight = FontWeight.Black,
                 )
                 Text(
                     text = stringResource(R.string.permissions_privacy_policy_subtitle),
-                    color = OnBlackSoft,
+                    color = OnCardSoft,
                     style = MaterialTheme.typography.bodySmall,
                 )
             }
@@ -299,7 +300,7 @@ private fun PrivacyPolicyCard(
             Icon(
                 Icons.AutoMirrored.Outlined.ArrowForward,
                 contentDescription = null,
-                tint = Lime,
+                tint = Accent,
             )
         }
     }

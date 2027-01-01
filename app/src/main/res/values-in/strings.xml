@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">Broomy AI</string>
+    <string name="app_name">Phone Cleaner AI Robot</string>
     <string name="tab_clean">Bersihkan</string>
     <string name="tab_tools">Alat</string>
     <string name="home_storage_percent">%1$d%%</string>
@@ -14,7 +14,7 @@
     <string name="cache_access_required">Akses cache tidak aktif</string>
     <string name="cache_grant_action">Izinkan pemindaian cache</string>
     <string name="cache_refresh">Segarkan</string>
-    <string name="cache_own_app">Tembolok Broomy AI</string>
+    <string name="cache_own_app">Tembolok Phone Cleaner AI Robot</string>
     <string name="cache_own_app_subtitle">%1$s dapat dilepas secara langsung dan aman</string>
     <string name="scan_focus_smart">Hasil pembersihan cerdas</string>
     <string name="scan_focus_junk">Pembersih File Sampah</string>
@@ -57,11 +57,11 @@
     <string name="back">Kembali</string>
     <string name="cancel">Batalkan</string>
     <string name="whatsapp_access_title">Aktifkan akses penyimpanan untuk WhatsApp</string>
-    <string name="whatsapp_access_description">WhatsApp Cleaner membaca WhatsApp dan WhatsApp Business berbagi Media langsung di dalam Broomy AI setelah Android memberikan akses Semua file. Tidak ada pemilih folder yang digunakan.</string>
+    <string name="whatsapp_access_description">WhatsApp Cleaner membaca WhatsApp dan WhatsApp Business berbagi Media langsung di dalam Phone Cleaner AI Robot setelah Android memberikan akses Semua file. Tidak ada pemilih folder yang digunakan.</string>
     <string name="whatsapp_choose_folder">Aktifkan akses penyimpanan penuh</string>
-    <string name="whatsapp_access_once">Android menunjukkan pengaturan akses Semua file khusus hanya ketika izin diperlukan. Setelah itu, pemindaian WhatsApp tetap berada di dalam Broomy AI.</string>
+    <string name="whatsapp_access_once">Android menunjukkan pengaturan akses Semua file khusus hanya ketika izin diperlukan. Setelah itu, pemindaian WhatsApp tetap berada di dalam Phone Cleaner AI Robot.</string>
     <string name="whatsapp_ready_title">WhatsApp Media sudah siap</string>
-    <string name="whatsapp_ready_description">Pindai WhatsApp dan WhatsApp Business Media bersama langsung di dalam Broomy AI dan tinjau setiap kategori sebelum dihapus.</string>
+    <string name="whatsapp_ready_description">Pindai WhatsApp dan WhatsApp Business Media bersama langsung di dalam Phone Cleaner AI Robot dan tinjau setiap kategori sebelum dihapus.</string>
     <string name="whatsapp_scan_action">Pindai file WhatsApp</string>
     <string name="whatsapp_scanning_title">Menganalisis Media WhatsApp</string>
     <string name="whatsapp_scanning_description">Membaca WhatsApp Media bersama secara langsung, mengklasifikasikan file dan menyiapkan pratinjau…</string>
@@ -90,27 +90,27 @@
     <string name="settings_title">Pengaturan</string>
     <string name="rate_us">Nilai kami</string>
     <string name="send_feedback">Kirim masukan</string>
-    <string name="share_app">Bagikan Broomy AI</string>
+    <string name="share_app">Bagikan Phone Cleaner AI Robot</string>
     <string name="privacy_policy">Kebijakan Privasi</string>
     <string name="terms_of_service">Ketentuan Layanan</string>
     <string name="about_app">Tentang</string>
     <string name="open_source_licenses">Lisensi sumber terbuka</string>
     <string name="legal_contact">Pengembang: Bangi Apps\nKontak privasi dan dukungan: %1$s</string>
-    <string name="feedback_subject">Umpan balik Broomy AI</string>
+    <string name="feedback_subject">Umpan balik Phone Cleaner AI Robot</string>
     <string name="feedback_template">Perangkat: %1$s %2$s\nAndroid: %3$s\n\nUmpan Balik: \n</string>
-    <string name="share_app_message">Broomy AI menganalisis penyimpanan dengan aman di perangkatmu: %1$s</string>
-    <string name="about_app_body_v050">Broomy AI %1$s\n\nBroomy AI adalah aplikasi manajemen penyimpanan dan pemeliharaan. Ini memindai penyimpanan bersama di perangkat untuk mencari sampah, duplikat persis, file besar, unduhan lama, penginstal APK, item ulasan media, dan media WhatsApp. App Cache Manager menggunakan aliran pembersihan cache sistem resmi Android; Android mungkin memerlukan konfirmasi sistem.\n\nPaket: com.bangiapps.aicleaner</string>
-    <string name="all_files_access_clean_screen">Broomy AI membutuhkan akses Semua file Android untuk memindai penyimpanan bersama secara menyeluruh tanpa membuatmu memilih folder satu per satu.</string>
+    <string name="share_app_message">Phone Cleaner AI Robot menganalisis penyimpanan dengan aman di perangkatmu: %1$s</string>
+    <string name="about_app_body_v050">Phone Cleaner AI Robot %1$s\n\nPhone Cleaner AI Robot adalah aplikasi manajemen penyimpanan dan pemeliharaan. Ini memindai penyimpanan bersama di perangkat untuk mencari sampah, duplikat persis, file besar, unduhan lama, penginstal APK, item ulasan media, dan media WhatsApp. App Cache Manager menggunakan aliran pembersihan cache sistem resmi Android; Android mungkin memerlukan konfirmasi sistem.\n\nPaket: com.bangiapps.aicleaner</string>
+    <string name="all_files_access_clean_screen">Phone Cleaner AI Robot membutuhkan akses Semua file Android untuk memindai penyimpanan bersama secara menyeluruh tanpa membuatmu memilih folder satu per satu.</string>
     <string name="all_files_access_description">Diperlukan untuk manajemen file inti dan mesin pemeliharaan: sampah, duplikat, file besar, unduhan, media bersama APK dan WhatsApp.</string>
     <string name="all_files_access_title">Akses manajemen penyimpanan penuh</string>
     <string name="app_manager_subtitle">Tinjau aplikasi yang dapat diluncurkan, ukuran penyimpanan, cache, dan opsi pencopotan pemasangan Android</string>
     <string name="app_manager_title">Manajer Aplikasi</string>
-    <string name="app_manager_usage_description">Akses Penggunaan memungkinkan Broomy AI menampilkan total penyimpanan aplikasi dan informasi yang terakhir digunakan. Konten aplikasi pribadi tidak dibaca.</string>
+    <string name="app_manager_usage_description">Akses Penggunaan memungkinkan Phone Cleaner AI Robot menampilkan total penyimpanan aplikasi dan informasi yang terakhir digunakan. Konten aplikasi pribadi tidak dibaca.</string>
     <string name="app_manager_usage_title">Aktifkan statistik penggunaan aplikasi</string>
     <plurals name="apps_found">
         <item quantity="other">Aplikasi %1$d ditemukan</item>
     </plurals>
-    <string name="cache_access_explanation_v050">Akses Penggunaan memungkinkan Broomy AI mengukur cache di seluruh aplikasi yang dapat diluncurkan dan melaporkan total cache perangkat tanpa membaca konten aplikasi pribadi.</string>
+    <string name="cache_access_explanation_v050">Akses Penggunaan memungkinkan Phone Cleaner AI Robot mengukur cache di seluruh aplikasi yang dapat diluncurkan dan melaporkan total cache perangkat tanpa membaca konten aplikasi pribadi.</string>
     <string name="category_junk">File sampah</string>
     <string name="category_junk_description">Artefak unduhan temporer, thumbnail, dan tidak lengkap yang lama</string>
     <string name="category_large_files">File besar</string>
@@ -118,7 +118,7 @@
     <string name="duplicates_tool_subtitle_v050">Temukan duplikat persis yang diverifikasi berdasarkan konten; satu yang asli selalu disimpan</string>
     <string name="large_files_tool_subtitle_v050">Temukan file lebih dari 100 MB — video, arsip, APK, audio, dokumen, dan lainnya</string>
     <string name="message_all_files_granted">Akses manajemen penyimpanan penuh sudah siap.</string>
-    <string name="message_all_files_required">Aktifkan akses Semua file sehingga Broomy AI dapat melakukan pemindaian penyimpanan perangkat secara penuh.</string>
+    <string name="message_all_files_required">Aktifkan akses Semua file sehingga Phone Cleaner AI Robot dapat melakukan pemindaian penyimpanan perangkat secara penuh.</string>
     <string name="message_all_files_required_for_cache">Pembersihan cache mendalam memerlukan Android Semua file diakses terlebih dahulu.</string>
     <string name="message_cache_system_unavailable">Pembersihan cache tidak dapat dikonfirmasi. Pilih aplikasi di bawah dan buka pengaturan Android untuk menghapus cache-nya.</string>
     <string name="message_whatsapp_not_found">Tidak ditemukan folder Media WhatsApp atau WhatsApp Business yang didukung di penyimpanan bersama.</string>
@@ -131,7 +131,7 @@
     <plurals name="reason_thumbnail_cache">
         <item quantity="other">Bukan foto asli: cache pratinjau • Usia dalam hari: %1$d</item>
     </plurals>
-    <string name="safe_ai_cleaning_description_v050">Broomy AI menganalisis penyimpanan bersama yang dapat diakses di perangkat, menerapkan aturan pembersihan konservatif, memverifikasi duplikat yang tepat berdasarkan konten, dan membiarkan file buatan pengguna tidak dipilih kecuali penghapusan jelas aman.</string>
+    <string name="safe_ai_cleaning_description_v050">Phone Cleaner AI Robot menganalisis penyimpanan bersama yang dapat diakses di perangkat, menerapkan aturan pembersihan konservatif, memverifikasi duplikat yang tepat berdasarkan konten, dan membiarkan file buatan pengguna tidak dipilih kecuali penghapusan jelas aman.</string>
     <string name="scan_focus_downloads">Unduhan</string>
     <string name="scan_focus_media">Pembersih Media</string>
     <string name="scan_limit_note_v050">Batas keamanan 200.000 file yang diindeks telah tercapai. Hasilnya nyata tetapi perangkat berisi lebih banyak file daripada yang diindeks oleh pass ini.</string>
@@ -147,9 +147,9 @@
     <string name="uninstall">Copot pemasangan</string>
     <string name="whatsapp_category_statuses">Status</string>
     <string name="whatsapp_category_statuses_description">Media status WhatsApp sementara disimpan di penyimpanan bersama</string>
-    <string name="whatsapp_cleaner_subtitle_v050">Pindai WhatsApp dan WhatsApp Business Media bersama langsung di dalam Broomy AI</string>
+    <string name="whatsapp_cleaner_subtitle_v050">Pindai WhatsApp dan WhatsApp Business Media bersama langsung di dalam Phone Cleaner AI Robot</string>
     <string name="security_center_title">Izin &amp; privasi</string>
-    <string name="security_center_subtitle">Kelola akses Android dan lihat kegunaan Broomy AI.</string>
+    <string name="security_center_subtitle">Kelola akses Android dan lihat kegunaan Phone Cleaner AI Robot.</string>
     <string name="security_storage_access">Akses penyimpanan</string>
     <string name="security_usage_access">Akses Penggunaan</string>
     <string name="security_storage_access_desc">Digunakan untuk pemindaian penyimpanan bersama, pembersihan file, pengunduhan, media APK dan WhatsApp.</string>
@@ -272,7 +272,7 @@
     <string name="cleanup_result_zero">Tidak ada ruang tambahan yang direklamasi.</string>
     <string name="cleanup_result_storage_snapshot">Cuplikan ruang bebas: %1$s → %2$s</string>
     <string name="disclosure_usage_title">Mengapa Akses Penggunaan?</string>
-    <string name="disclosure_usage_body">Akses Penggunaan bersifat opsional. Dengan izin ini Broomy AI dapat membaca total penyimpanan/cache aplikasi yang dilaporkan Android dan waktu terakhir digunakan, sehingga kamu bisa meninjau aplikasi besar atau yang tidak dipakai. Konten pribadi di dalam aplikasi tersebut tidak dibaca dan data yang dilindungi tidak dihapus diam-diam.</string>
+    <string name="disclosure_usage_body">Akses Penggunaan bersifat opsional. Dengan izin ini Phone Cleaner AI Robot dapat membaca total penyimpanan/cache aplikasi yang dilaporkan Android dan waktu terakhir digunakan, sehingga kamu bisa meninjau aplikasi besar atau yang tidak dipakai. Konten pribadi di dalam aplikasi tersebut tidak dibaca dan data yang dilindungi tidak dihapus diam-diam.</string>
     <string name="cache_modern_total_label">Total cache aplikasi</string>
     <plurals name="cache_modern_measured_apps">
         <item quantity="other">Aplikasi %1$d diukur</item>
@@ -293,7 +293,7 @@
     <string name="cache_modern_individual_warning">Hapus cache berbeda dengan Hapus penyimpanan / Hapus data. Jangan hapus data aplikasi kecuali kamu memang ingin menyetel ulang aplikasi tersebut.</string>
     <string name="cache_modern_open_android">Buka pengaturan aplikasi Android</string>
     <string name="cache_modern_clean_now">Bersihkan sekarang</string>
-    <string name="cache_modern_safety_note">Broomy AI mengukur cache yang dilaporkan oleh Android. Itu tidak secara diam-diam menghapus file pribadi aplikasi lain; pembersihan individu selesai dari layar aplikasi resmi Android.</string>
+    <string name="cache_modern_safety_note">Phone Cleaner AI Robot mengukur cache yang dilaporkan oleh Android. Itu tidak secara diam-diam menghapus file pribadi aplikasi lain; pembersihan individu selesai dari layar aplikasi resmi Android.</string>
     <string name="cleanup_result_system_cache_title">Pembersihan cache Android selesai</string>
     <string name="cleanup_result_system_cache_unmeasured">Android menyelesaikan pembersihan cache. Pengurangan byte yang andal tidak tersedia pada perangkat ini.</string>
     <string name="cleanup_result_app_cache_title">Cache %1$s dibersihkan</string>
@@ -305,7 +305,7 @@
     <string name="permissions_privacy_policy_subtitle">Lihat cara file, izin, dan pemrosesan di perangkat ditangani.</string>
     <string name="storage_change_title">Perubahan penyimpanan</string>
     <string name="storage_change_hero_label">APA YANG BERUBAH?</string>
-    <string name="storage_change_hero_no_baseline">Buat pengukuran pertama di sini. Broomy AI menyimpan snapshot penyimpanan nyata; tidak ada riwayat yang dikarang.</string>
+    <string name="storage_change_hero_no_baseline">Buat pengukuran pertama di sini. Phone Cleaner AI Robot menyimpan snapshot penyimpanan nyata; tidak ada riwayat yang dikarang.</string>
     <string name="storage_change_hero_baseline">Baseline pertama sudah siap. Analisis selanjutnya akan menunjukkan perbedaannya.</string>
     <string name="storage_change_hero_more_used">%1$s lebih banyak penyimpanan perangkat yang digunakan</string>
     <string name="storage_change_hero_less_used">%1$s lebih sedikit penyimpanan perangkat yang digunakan</string>
@@ -317,7 +317,7 @@
     <string name="storage_change_difference">Perbedaan</string>
     <string name="storage_change_types_title">Perubahan file bersama</string>
     <string name="storage_change_types_empty">Tidak ada perubahan jenis file yang terdeteksi</string>
-    <string name="storage_change_types_empty_subtitle">Kedua analisis tersebut melaporkan total yang sama untuk jenis file bersama yang dapat dipindai oleh Broomy AI.</string>
+    <string name="storage_change_types_empty_subtitle">Kedua analisis tersebut melaporkan total yang sama untuk jenis file bersama yang dapat dipindai oleh Phone Cleaner AI Robot.</string>
     <string name="storage_change_apps_title">Perubahan cache aplikasi</string>
     <string name="storage_change_current_amount">Jumlah saat ini: %1$s</string>
     <string name="storage_change_app_cache_current">Cache saat ini: %1$s</string>
@@ -445,7 +445,7 @@
     <string name="access_not_granted">Akses tidak diberikan. Kamu bisa mengizinkannya di Pengaturan.</string>
     <string name="open_settings">Buka setelan</string>
     <plurals name="trash_folder_missing_body">
-        <item quantity="other">Perangkat ini tidak mengizinkan Broomy AI membuat folder Sampah, jadi %1$d file tidak dapat disimpan untuk diurungkan. Hapus permanen? Tindakan ini tidak dapat diurungkan.</item>
+        <item quantity="other">Perangkat ini tidak mengizinkan Phone Cleaner AI Robot membuat folder Sampah, jadi %1$d file tidak dapat disimpan untuk diurungkan. Hapus permanen? Tindakan ini tidak dapat diurungkan.</item>
     </plurals>
     <string name="plan_group_whatsapp_old_video">Video WhatsApp lama</string>
     <string name="plan_group_whatsapp_old_image">Foto WhatsApp lama</string>
@@ -481,12 +481,12 @@
     <string name="plan_kept_hidden">File yang disimpan dan disembunyikan dari rencana ini: %1$d</string>
     <string name="home_first_label">Ponselmu</string>
     <string name="home_first_sub">penuh · sisa %1$s</string>
-    <string name="home_cta_make_room">KOSONGKAN</string>
+    <string name="home_cta_make_room">Pindai ponsel</string>
     <string name="home_cta_hint_find">biar kucari berapa</string>
-    <string name="home_trust_line">Tanpa akun. Tanpa langganan. Tak ada yang keluar dari ponselmu.</string>
+    <string name="home_trust_line">Tak ada yang dihapus sebelum kamu setuju. Filemu tetap di ponsel ini.</string>
     <string name="home_plan_label">Hingga</string>
     <string name="home_plan_sub">bisa dikosongkan</string>
-    <string name="home_cta_clean">BERSIHKAN</string>
+    <string name="home_cta_clean">Bersihkan sekarang</string>
     <string name="home_cta_hint_tap">sekali ketuk</string>
     <string name="home_plan_split">%1$s sampah langsung dibersihkan. Untuk %2$s sisanya aku tanya dulu.</string>
     <string name="home_plan_all_now">%1$s sampah langsung dibersihkan.</string>
@@ -975,6 +975,71 @@
     <string name="watch_extras_until">Peringatan tambahan aktif sampai %1$s</string>
     <string name="similar_today_note">%1$d grup per hari, semuanya dengan video pendek. Tidak ada yang dipindahkan sebelum kamu setuju.</string>
     <string name="similar_sub_video">terbuka dengan video pendek</string>
-    <string name="privacy_policy_body_v300">Broomy AI bekerja di ponsel ini. Foto, video, file, dan nama filemu tidak pernah keluar dari ponsel, dan tidak ada akun.\n\nPemindaian, pengecilan video, dan analisis foto berlangsung di ponsel ini. Foto mirip, jepretan buram atau gelap, mata terpejam, dan jenis foto ditemukan dengan model di perangkat. Tidak ada pengenalan wajah dan tidak ada data wajah yang disimpan.\n\nAplikasi ini didukung oleh iklan dari Google AdMob. Untuk menampilkan dan mengukur iklan serta mencegah penipuan, Google dapat mengumpulkan ID iklan, alamat IP dengan perkiraan lokasi, interaksimu dengan iklan, dan data diagnostik. Google tidak pernah menerima file atau hasil pemindaianmu. Jika diwajibkan hukum, persetujuanmu diminta lebih dulu, dan kamu bisa mengubah pilihanmu di Pengaturan > Pilihan privasi iklan. Komponen Google di perangkat juga dapat mengirim ke Google data penggunaan dan performa tentang dirinya sendiri, tidak pernah fotomu.\n\nAkses semua file dipakai untuk mengelola penyimpanan: file sampah, duplikat, file besar, unduhan, APK, media WhatsApp, dan pengecilan video. Akses penggunaan bersifat opsional dan hanya membaca statistik penyimpanan dan cache aplikasi.\n\nPenjaga memeriksa ukuran penyimpanan di latar belakang sekitar sekali sehari dan hanya memberi tahu jika kamu menyalakannya. Rencana pribadi menghitung pilihan simpan dan hapusmu hanya di ponsel ini; kamu bisa meresetnya di Yang kupelajari.\n\nSebagian besar file yang dibersihkan menunggu 7 hari di Sampah aplikasi; file yang dihapus permanen tidak bisa dipulihkan. Pengaturan dan riwayat tetap di penyimpanan lokal aplikasi sampai kamu menghapus data aplikasi atau mencopot pemasangannya.</string>
-    <string name="terms_of_service_body_v300">Broomy AI menyediakan analisis penyimpanan di perangkat, pengelolaan file, pengecilan video, peninjauan foto, dan peringatan penyimpanan. Hasilnya adalah saran, bukan cadangan; periksa pilihanmu sebelum menghapus.\n\nAndroid tetap melindungi data pribadi aplikasi lain. Broomy AI tidak mengklaim mempercepat RAM, mendinginkan CPU, atau menciptakan peningkatan performa palsu.\n\nSebagian besar file yang dibersihkan menunggu 7 hari di Sampah; file yang dihapus permanen tidak bisa dipulihkan. Video yang dikecilkan menggantikan aslinya hanya setelah kamu menyetujuinya.\n\nAplikasi ini didukung iklan dan tidak menjual apa pun. Beberapa fitur ekstra terbuka untuk sementara setelah kamu memilih menonton iklan video; layar menyebutkan apa yang kamu dapat sebelum video dimulai. Hadiah tetap di ponsel ini, tidak bernilai uang, dan tidak bisa dipindahtangankan. Pembersihan tetap berfungsi tanpa menonton video apa pun.</string>
+    <string name="privacy_policy_body_v300">Phone Cleaner AI Robot bekerja di ponsel ini. Foto, video, file, dan nama filemu tidak pernah keluar dari ponsel, dan tidak ada akun.\n\nPemindaian, pengecilan video, dan analisis foto berlangsung di ponsel ini. Foto mirip, jepretan buram atau gelap, mata terpejam, dan jenis foto ditemukan dengan model di perangkat. Tidak ada pengenalan wajah dan tidak ada data wajah yang disimpan.\n\nUntuk melindungi dokumenmu, aplikasi membaca teks dalam tangkapan layar, file PDF, dan dokumen lain di ponsel ini. Yang disimpan hanya jenis dokumen yang ditemukan, tidak pernah teksnya.\n\nMenghapus iklan adalah pembelian opsional sekali bayar melalui Google Play. Google yang menangani pembayaran; aplikasi hanya tahu apakah kamu memilikinya.\n\nAplikasi ini didukung oleh iklan dari Google AdMob. Untuk menampilkan dan mengukur iklan serta mencegah penipuan, Google dapat mengumpulkan ID iklan, alamat IP dengan perkiraan lokasi, interaksimu dengan iklan, dan data diagnostik. Google tidak pernah menerima file atau hasil pemindaianmu. Jika diwajibkan hukum, persetujuanmu diminta lebih dulu, dan kamu bisa mengubah pilihanmu di Pengaturan > Pilihan privasi iklan. Komponen Google di perangkat juga dapat mengirim ke Google data penggunaan dan performa tentang dirinya sendiri, tidak pernah fotomu.\n\nAkses semua file dipakai untuk mengelola penyimpanan: file sampah, duplikat, file besar, unduhan, APK, media WhatsApp, dan pengecilan video. Akses penggunaan bersifat opsional dan hanya membaca statistik penyimpanan dan cache aplikasi.\n\nPenjaga memeriksa ukuran penyimpanan di latar belakang sekitar sekali sehari dan hanya memberi tahu jika kamu menyalakannya. Rencana pribadi menghitung pilihan simpan dan hapusmu hanya di ponsel ini; kamu bisa meresetnya di Yang kupelajari.\n\nSebagian besar file yang dibersihkan menunggu 7 hari di Sampah aplikasi; file yang dihapus permanen tidak bisa dipulihkan. Pengaturan dan riwayat tetap di penyimpanan lokal aplikasi sampai kamu menghapus data aplikasi atau mencopot pemasangannya.</string>
+    <string name="terms_of_service_body_v300">Phone Cleaner AI Robot menyediakan analisis penyimpanan di perangkat, pengelolaan file, pengecilan video, peninjauan foto, dan peringatan penyimpanan. Hasilnya adalah saran, bukan cadangan; periksa pilihanmu sebelum menghapus. Perlindungan dokumen bisa melewatkan file.\n\nAndroid tetap melindungi data pribadi aplikasi lain. Phone Cleaner AI Robot tidak mengklaim mempercepat RAM, mendinginkan CPU, atau menciptakan peningkatan performa palsu.\n\nSebagian besar file yang dibersihkan menunggu 7 hari di Sampah; file yang dihapus permanen tidak bisa dipulihkan. Video yang dikecilkan menggantikan aslinya hanya setelah kamu menyetujuinya.\n\nAplikasi ini didukung iklan. Menghapusnya adalah pembelian opsional sekali bayar melalui Google Play; berlaku aturan pengembalian dana Google. Beberapa fitur ekstra terbuka untuk sementara setelah kamu memilih menonton iklan video; layar menyebutkan apa yang kamu dapat sebelum video dimulai. Hadiah tetap di ponsel ini, tidak bernilai uang, dan tidak bisa dipindahtangankan. Pembersihan tetap berfungsi tanpa menonton video apa pun.</string>
+    <!-- Robot: plan reasons, document shield, removing ads -->
+    <string name="home_goal_all">Semua</string>
+    <string name="home_map_files">File lain</string>
+    <string name="home_map_rest">Aplikasi dan sistem</string>
+    <string name="home_map_used">Terpakai</string>
+    <string name="home_map_free">Kosong</string>
+    <string name="plan_sec_clean">Bersihkan</string>
+    <string name="plan_sec_review">Periksa</string>
+    <string name="plan_sec_keep">Simpan</string>
+    <string name="plan_sec_clean_body">Kemungkinan besar kamu tidak membutuhkannya. Tetap kamu yang menyetujui dulu.</string>
+    <string name="plan_sec_review_body">Ini mungkin penting bagimu, jadi kamu yang memutuskan.</string>
+    <string name="plan_sec_keep_body">Aku tidak menyarankan menghapusnya.</string>
+    <string name="plan_keep_learned">Biasanya kamu simpan</string>
+    <string name="why_video">Lama dan besar. Video paling banyak makan ruang.</string>
+    <string name="why_recording">Rekaman layar biasanya hanya ditonton sekali.</string>
+    <string name="why_screenshot">Yang masih baru, atau yang teksnya tak bisa kuperiksa.</string>
+    <string name="why_download">Ada di Unduhan. Aku tidak yakin kamu sudah selesai dengannya.</string>
+    <string name="why_media">Foto, musik, atau videomu sendiri di Unduhan.</string>
+    <string name="why_chat">File obrolan lama. Jika dihapus, tak bisa dibuka lagi di obrolan.</string>
+    <string name="why_app_media">Disimpan aplikasi lain, yang mungkin masih menampilkannya.</string>
+    <string name="why_copy">Tampaknya salinan. Periksa dulu.</string>
+    <string name="why_raw">Foto-foto ini juga kamu punya sebagai gambar biasa.</string>
+    <string name="why_large">File besar. Aku tak tahu kamu memakainya untuk apa.</string>
+    <string name="why_trash">Sudah pernah kamu hapus di Galeri atau File.</string>
+    <string name="why_installer">File pemasang. Aplikasinya sendiri tetap ada.</string>
+    <string name="why_video_copy">Adegan sama, durasi sama. Ini salinan yang lebih kecil.</string>
+    <string name="why_pick_screenshot">Lebih dari 30 hari. Tak kutemukan teks dokumen di dalamnya.</string>
+    <string name="why_pick_download">Tidak berubah selama 30 hari atau lebih.</string>
+    <string name="why_pick_document">Tidak berubah 6 bulan. Tak kutemukan teks struk, bank, atau identitas.</string>
+    <string name="why_pick_sent">Salinan yang kamu kirim di WhatsApp.</string>
+    <string name="why_pick_status">File status yang disimpan WhatsApp untuk sementara.</string>
+    <string name="why_pick_duplicate">Salinan persis. Aslinya tetap ada.</string>
+    <string name="plan_group_video_copy">Video sama dua kali</string>
+    <string name="reason_video_copy">Adegan dan durasi sama dengan %1$s. Yang lebih besar tetap ada.</string>
+    <string name="shield_title">Dokumen terlindungi</string>
+    <string name="shield_body">Aku membaca teks dalam filemu di ponsel ini. Ini tampak seperti dokumen, jadi tidak kumasukkan ke saran pembersihan mana pun.</string>
+    <string name="shield_kind_receipt">Struk atau faktur</string>
+    <string name="shield_kind_bank">Dokumen bank</string>
+    <string name="shield_kind_id">Dokumen identitas</string>
+    <string name="shield_kind_travel">Tiket atau pemesanan</string>
+    <string name="shield_kind_codes">Kode pemulihan</string>
+    <string name="shield_kind_official">Surat resmi</string>
+    <string name="shield_kind_locked">PDF terkunci</string>
+    <string name="shield_reading">Membaca teks dalam filemu: %1$d dari %2$d</string>
+    <string name="shield_not_read">Aku tidak bisa membaca semua file. Yang tak terbaca kutanyakan padamu, bukan kusarankan.</string>
+    <string name="shield_note">Bisa saja ada dokumen yang terlewat, jadi lihat tiap daftar sebelum menyetujui. File yang dibersihkan menunggu 7 hari di Sampah.</string>
+    <string name="shield_latin">Aku hanya membaca huruf Latin. Di ponsel beraksara lain, file ini kutanyakan padamu.</string>
+    <string name="shield_release">Ini bukan dokumen</string>
+    <string name="shield_released">Tidak dilindungi lagi. Akan kutanyakan padamu.</string>
+    <string name="shield_none">Sejauh ini belum ada dokumen.</string>
+    <string name="reward_daily_done">Itu video terakhir hari ini. Kamu bisa lanjut besok.</string>
+    <string name="buy_title">Hapus iklan selamanya</string>
+    <string name="buy_body">Sekali bayar, tanpa langganan. Tanpa iklan, dan semua ekstra terbuka tanpa video.</string>
+    <string name="buy_action">Hapus iklan · %1$s</string>
+    <string name="buy_restore">Pulihkan pembelian</string>
+    <string name="buy_owned">Iklan sudah dihapus. Terima kasih!</string>
+    <string name="buy_pending">Pembayaranmu masih menunggu. Iklan hilang setelah selesai.</string>
+    <string name="buy_unavailable">Google Play belum bisa membuka pembelian saat ini.</string>
+    <string name="buy_none">Tidak ada pembelian di akun Google ini.</string>
+    <plurals name="shield_count">
+        <item quantity="other">%d dokumen dilindungi</item>
+    </plurals>
+    <plurals name="plan_keep_kept">
+        <item quantity="other">%d file yang kamu pilih untuk disimpan</item>
+    </plurals>
 </resources>

@@ -1,8 +1,8 @@
-# Broomy AI Privacy Policy
+# Phone Cleaner AI Robot Privacy Policy
 
 Last updated: December 23, 2026 (version 1.0)
 
-Broomy AI (`com.bangiapps.aicleaner`) is provided by Bangi Apps. Privacy and support contact: {{SUPPORT_EMAIL}}.
+Phone Cleaner AI Robot (`com.bangiapps.aicleaner`) is provided by Bangi Apps. Privacy and support contact: {{SUPPORT_EMAIL}}.
 
 ## Summary
 
@@ -14,7 +14,7 @@ Broomy AI (`com.bangiapps.aicleaner`) is provided by Bangi Apps. Privacy and sup
 
 ## Data accessed and processed on the device
 
-Broomy AI analyzes accessible shared-storage file metadata (names, sizes, dates, folders). For exact duplicate detection it may calculate content fingerprints on the device. All files access is requested because storage management is the app's core feature: junk maintenance, duplicate detection, large-file review, Downloads and APK management, storage analysis, WhatsApp shared-media management and video shrinking. Android continues to protect other apps' private data.
+Phone Cleaner AI Robot analyzes accessible shared-storage file metadata (names, sizes, dates, folders). For exact duplicate detection it may calculate content fingerprints on the device. All files access is requested because storage management is the app's core feature: junk maintenance, duplicate detection, large-file review, Downloads and APK management, storage analysis, WhatsApp shared-media management and video shrinking. Android continues to protect other apps' private data.
 
 Usage Access is optional. When granted, it is used for Android-reported app storage and cache statistics and last-used information.
 
@@ -30,7 +30,7 @@ None of the data in this section is uploaded. We do not sell it, share it or hav
 
 ## Ads (Google AdMob)
 
-Broomy AI shows banner, native, full-screen and rewarded video ads through the Google Mobile Ads SDK. Google may collect and share:
+Phone Cleaner AI Robot shows banner, native, full-screen and rewarded video ads through the Google Mobile Ads SDK. Google may collect and share:
 
 - device or other identifiers, such as the advertising ID;
 - the IP address, which can be used to estimate an approximate location;
@@ -49,9 +49,9 @@ Google ML Kit and Google Play services (on-device face detection and image label
 
 ## File deletion and local retention
 
-Files are removed only after you select them or confirm an Android system prompt. Most files you clean first move to Broomy AI's Trash on this device (the hidden `.BroomyTrash` folder) and can be restored for 7 days. Files deleted permanently, and Trash once it is emptied, cannot be restored. If you uninstall Broomy AI, delete the `.BroomyTrash` folder with a file manager to free that space.
+Files are removed only after you select them or confirm an Android system prompt. Most files you clean first move to Phone Cleaner AI Robot's Trash on this device (the hidden `.CleanerRobotTrash` folder) and can be restored for 7 days. Files deleted permanently, and Trash once it is emptied, cannot be restored. If you uninstall Phone Cleaner AI Robot, delete the `.CleanerRobotTrash` folder with a file manager to free that space.
 
-Preferences, scan and cleanup history, Storage Watch samples and personal-plan counts are stored only in local app storage until you clear Broomy AI's app data or uninstall it.
+Preferences, scan and cleanup history, Storage Watch samples and personal-plan counts are stored only in local app storage until you clear Phone Cleaner AI Robot's app data or uninstall it.
 
 ## Choices
 
@@ -59,7 +59,7 @@ You can deny or revoke All files access, Usage Access and notifications in Andro
 
 ## Children
 
-Broomy AI is not directed to children under 13.
+Phone Cleaner AI Robot is not directed to children under 13.
 
 ## Changes and contact
 

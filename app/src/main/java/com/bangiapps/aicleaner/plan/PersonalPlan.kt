@@ -106,7 +106,7 @@ sealed interface PlanTarget {
 /** Builds the least painful order to reach a goal. Never deletes anything itself. */
 object PlanBuilder {
     const val GB = 1_000_000_000L
-    val PRESET_GB = listOf(5L, 10L, 20L)
+    val PRESET_GB = listOf(2L, 5L, 10L)
     const val PRESET_PERCENT = 80
 
     fun build(candidates: List<PlanCandidate>, targetBytes: Long, learner: PreferenceSnapshot): Plan {

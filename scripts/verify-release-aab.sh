@@ -159,7 +159,7 @@ audit_binary "AAB universal APK" "$UNIVERSAL" "universal"
 python3 "$(dirname "${BASH_SOURCE[0]}")/check_16kb.py" "$UNIVERSAL" || fail "native libraries are not ready for 16 KB pages"
 
 {
-  echo "Broomy AI production release verification: PASS"
+  echo "Phone Cleaner AI Robot production release verification: PASS"
   echo "Package: com.bangiapps.aicleaner"
   echo "Version: $EXPECTED_VERSION_NAME ($EXPECTED_VERSION_CODE)"
   echo "Target API: 36"

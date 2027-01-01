@@ -51,21 +51,21 @@ import com.bangiapps.aicleaner.model.CleanableItem
 import com.bangiapps.aicleaner.ui.common.LinkButton
 import com.bangiapps.aicleaner.ui.common.PillButton
 import com.bangiapps.aicleaner.ui.common.PillStyle
-import com.bangiapps.aicleaner.ui.common.SystemBarIcons
 import com.bangiapps.aicleaner.ui.common.RelativeAge
+import com.bangiapps.aicleaner.ui.common.SystemBarIcons
 import com.bangiapps.aicleaner.ui.common.bidiWrap
 import com.bangiapps.aicleaner.ui.media.MediaPreviewContent
 import com.bangiapps.aicleaner.ui.smart.SelectedItemsPreviewSheet
+import com.bangiapps.aicleaner.ui.theme.Accent
 import com.bangiapps.aicleaner.ui.theme.AppWeights
-import com.bangiapps.aicleaner.ui.theme.Black
-import com.bangiapps.aicleaner.ui.theme.BlackChip
-import com.bangiapps.aicleaner.ui.theme.Coral
-import com.bangiapps.aicleaner.ui.theme.CoralInk
+import com.bangiapps.aicleaner.ui.theme.CardBg
+import com.bangiapps.aicleaner.ui.theme.CardChip
+import com.bangiapps.aicleaner.ui.theme.Danger
 import com.bangiapps.aicleaner.ui.theme.GiantScale
-import com.bangiapps.aicleaner.ui.theme.Ink
-import com.bangiapps.aicleaner.ui.theme.Lime
-import com.bangiapps.aicleaner.ui.theme.OnBlack
-import com.bangiapps.aicleaner.ui.theme.OnBlackSoft
+import com.bangiapps.aicleaner.ui.theme.OnAccent
+import com.bangiapps.aicleaner.ui.theme.OnCard
+import com.bangiapps.aicleaner.ui.theme.OnCardSoft
+import com.bangiapps.aicleaner.ui.theme.OnDanger
 import com.bangiapps.aicleaner.ui.toMediaPreview
 import com.bangiapps.aicleaner.ui.toSmartPreview
 import kotlin.math.roundToInt
@@ -102,12 +102,12 @@ internal fun SwipeReviewScreen(
         removedFromPreview = emptySet()
         showPreview = true
     }
-    SystemBarIcons(darkStatusIcons = false, darkNavigationIcons = false)
+    SystemBarIcons(darkStatusIcons = true, darkNavigationIcons = true)
 
     Box(
         modifier
             .fillMaxSize()
-            .background(Black),
+            .background(CardBg),
         contentAlignment = Alignment.TopCenter,
     ) {
         Column(
@@ -120,21 +120,21 @@ internal fun SwipeReviewScreen(
         ) {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                 IconButton(onClick = onClose) {
-                    Icon(Icons.Outlined.Close, contentDescription = stringResource(R.string.back), tint = OnBlack)
+                    Icon(Icons.Outlined.Close, contentDescription = stringResource(R.string.back), tint = OnCard)
                 }
                 val shown = (review.reviewedCount + if (review.currentId != null) 1 else 0).coerceAtMost(review.total)
                 Text(
                     listOf(groupTitle, stringResource(R.string.swipe_counter, shown, review.total))
                         .filter(String::isNotBlank)
                         .joinToString(" · "),
-                    color = OnBlack,
+                    color = OnCard,
                     fontWeight = AppWeights.Title,
                     fontSize = 16.sp,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f),
                 )
-                LinkButton(stringResource(R.string.swipe_list), onClick = onShowGrid, color = Lime)
+                LinkButton(stringResource(R.string.swipe_list), onClick = onShowGrid, color = Accent)
             }
 
             run {
@@ -155,7 +155,7 @@ internal fun SwipeReviewScreen(
                 } else if (currentItem != null) {
                     Text(
                         stringResource(R.string.swipe_title),
-                        color = OnBlack,
+                        color = OnCard,
                         fontSize = 26.sp,
                         lineHeight = 32.sp,
                         fontWeight = AppWeights.Giant,
@@ -167,16 +167,16 @@ internal fun SwipeReviewScreen(
                         SwipeChoiceButton(
                             text = stringResource(R.string.swipe_delete),
                             icon = Icons.Outlined.Delete,
-                            container = Coral,
-                            content = CoralInk,
+                            container = Danger,
+                            content = OnDanger,
                             onClick = { onMark(true) },
                             modifier = Modifier.weight(1f),
                         )
                         SwipeChoiceButton(
                             text = stringResource(R.string.swipe_keep),
                             icon = Icons.Outlined.Check,
-                            container = Lime,
-                            content = Ink,
+                            container = Accent,
+                            content = OnAccent,
                             onClick = { onMark(false) },
                             modifier = Modifier.weight(1f),
                         )
@@ -195,7 +195,7 @@ internal fun SwipeReviewScreen(
                                 marked.size,
                                 ByteFormatter.format(review.markedBytes),
                             ),
-                            color = OnBlack,
+                            color = OnCard,
                             fontSize = 22.sp,
                             lineHeight = 28.sp,
                             fontWeight = AppWeights.Title,
@@ -206,13 +206,13 @@ internal fun SwipeReviewScreen(
                             PillButton(
                                 text = stringResource(R.string.swipe_finish),
                                 onClick = openConfirmation,
-                                style = PillStyle.LIME,
+                                style = PillStyle.PRIMARY,
                             )
                         } else {
                             PillButton(
                                 text = stringResource(R.string.result_done),
                                 onClick = onClose,
-                                style = PillStyle.LIME,
+                                style = PillStyle.PRIMARY,
                             )
                         }
                     }
@@ -221,7 +221,7 @@ internal fun SwipeReviewScreen(
                     LinkButton(
                         stringResource(R.string.swipe_undo_last),
                         onClick = onUndo,
-                        color = OnBlack,
+                        color = OnCard,
                         enabled = review.reviewedCount > 0,
                     )
                     Spacer(Modifier.weight(1f))
@@ -230,12 +230,12 @@ internal fun SwipeReviewScreen(
                         LinkButton(
                             stringResource(R.string.swipe_selected_note, ByteFormatter.format(review.markedBytes)),
                             onClick = openConfirmation,
-                            color = Lime,
+                            color = Accent,
                         )
                     } else {
                         Text(
                             stringResource(R.string.swipe_selected_note, ByteFormatter.format(review.markedBytes)),
-                            color = OnBlackSoft,
+                            color = OnCardSoft,
                             fontSize = 13.sp,
                             textAlign = TextAlign.End,
                             modifier = Modifier.padding(end = 8.dp),
@@ -259,7 +259,7 @@ internal fun SwipeReviewScreen(
     }
 }
 
-/** One of the two 76 dp choice buttons (Coral DELETE, Lime KEEP). */
+/** One of the two 76 dp choice buttons (Danger DELETE, Accent KEEP). */
 @Composable
 private fun SwipeChoiceButton(
     text: String,
@@ -315,7 +315,7 @@ private fun SwipeCard(item: CleanableItem, onMark: (Boolean) -> Unit) {
     ) {
         Surface(
             modifier = Modifier.weight(1f).fillMaxWidth(),
-            color = BlackChip,
+            color = CardChip,
             shape = RoundedCornerShape(26.dp),
         ) {
             Box(contentAlignment = Alignment.Center) {
@@ -333,14 +333,14 @@ private fun SwipeCard(item: CleanableItem, onMark: (Boolean) -> Unit) {
                         bidiWrap(item.relativePath.ifBlank { "/" }),
                         age,
                     ),
-                    color = OnBlackSoft,
+                    color = OnCardSoft,
                     fontSize = 13.sp,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
                 Text(
                     item.name,
-                    color = OnBlack,
+                    color = OnCard,
                     fontWeight = AppWeights.Strong,
                     fontSize = 15.sp,
                     maxLines = 1,
@@ -349,7 +349,7 @@ private fun SwipeCard(item: CleanableItem, onMark: (Boolean) -> Unit) {
             }
             Text(
                 ByteFormatter.format(item.sizeBytes),
-                color = Lime,
+                color = Accent,
                 fontWeight = AppWeights.Giant,
                 fontSize = 18.sp,
                 modifier = Modifier.padding(start = 12.dp),

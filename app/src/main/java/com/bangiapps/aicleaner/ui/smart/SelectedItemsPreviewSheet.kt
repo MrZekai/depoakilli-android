@@ -29,20 +29,20 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.bangiapps.aicleaner.R
-import com.bangiapps.aicleaner.ui.common.DeleteSplit
-import com.bangiapps.aicleaner.ui.common.DeleteSplitLines
 import com.bangiapps.aicleaner.data.StoragePathRules
 import com.bangiapps.aicleaner.model.ByteFormatter
 import com.bangiapps.aicleaner.model.CleanableItem
 import com.bangiapps.aicleaner.model.DeleteMode
+import com.bangiapps.aicleaner.ui.common.DeleteSplit
+import com.bangiapps.aicleaner.ui.common.DeleteSplitLines
 import com.bangiapps.aicleaner.ui.common.PillButton
 import com.bangiapps.aicleaner.ui.common.PillStyle
 import com.bangiapps.aicleaner.ui.common.bidiWrap
-import com.bangiapps.aicleaner.ui.theme.AdLabel
-import com.bangiapps.aicleaner.ui.theme.Black
-import com.bangiapps.aicleaner.ui.theme.BlackLine
-import com.bangiapps.aicleaner.ui.theme.OnBlack
-import com.bangiapps.aicleaner.ui.theme.OnBlackSoft
+import com.bangiapps.aicleaner.ui.theme.CardBg
+import com.bangiapps.aicleaner.ui.theme.CardRule
+import com.bangiapps.aicleaner.ui.theme.Notice
+import com.bangiapps.aicleaner.ui.theme.OnCard
+import com.bangiapps.aicleaner.ui.theme.OnCardSoft
 
 /**
  * The single confirmation before cleaning (T1.7): every selected file is
@@ -71,8 +71,8 @@ internal fun SelectedItemsPreviewSheet(
         onDismissRequest = onDismiss,
         sheetState = sheetState,
         shape = com.bangiapps.aicleaner.ui.common.MakeRoomShapes.Sheet,
-        containerColor = Black,
-        contentColor = OnBlack,
+        containerColor = CardBg,
+        contentColor = OnCard,
     ) {
         Column(
             modifier = Modifier
@@ -83,7 +83,7 @@ internal fun SelectedItemsPreviewSheet(
         ) {
             Text(
                 stringResource(R.string.plan_preview_title),
-                color = OnBlack,
+                color = OnCard,
                 fontSize = 20.sp,
                 fontWeight = FontWeight.Black,
             )
@@ -91,7 +91,7 @@ internal fun SelectedItemsPreviewSheet(
                 Row(Modifier.fillMaxWidth()) {
                     Text(
                         stringResource(group.titleRes),
-                        color = OnBlack,
+                        color = OnCard,
                         modifier = Modifier.weight(1f),
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
@@ -103,12 +103,12 @@ internal fun SelectedItemsPreviewSheet(
                             groupItems.size,
                             ByteFormatter.format(groupItems.sumOf(CleanableItem::sizeBytes)),
                         ),
-                        color = OnBlackSoft,
+                        color = OnCardSoft,
                         fontSize = 13.sp,
                     )
                 }
             }
-            HorizontalDivider(color = BlackLine)
+            HorizontalDivider(color = CardRule)
             LazyColumn(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -122,7 +122,7 @@ internal fun SelectedItemsPreviewSheet(
                         Column(Modifier.weight(1f)) {
                             Text(
                                 item.name,
-                                color = OnBlack,
+                                color = OnCard,
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis,
                             )
@@ -132,7 +132,7 @@ internal fun SelectedItemsPreviewSheet(
                                     bidiWrap(item.relativePath.ifBlank { "/" }),
                                     ByteFormatter.format(item.sizeBytes),
                                 ),
-                                color = OnBlackSoft,
+                                color = OnCardSoft,
                                 fontSize = 12.sp,
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis,
@@ -142,28 +142,28 @@ internal fun SelectedItemsPreviewSheet(
                             Icon(
                                 Icons.Outlined.Close,
                                 contentDescription = stringResource(R.string.plan_preview_remove),
-                                tint = OnBlackSoft,
+                                tint = OnCardSoft,
                             )
                         }
                     }
                 }
             }
-            HorizontalDivider(color = BlackLine)
+            HorizontalDivider(color = CardRule)
             // B1: only the parts that exist, each with its own promise.
             DeleteSplitLines(DeleteSplit(trashBytes = trashBytes, permanentBytes = permanentBytes))
             if (hasWhatsApp) {
-                Text(stringResource(R.string.plan_preview_whatsapp), color = AdLabel, fontSize = 13.sp)
+                Text(stringResource(R.string.plan_preview_whatsapp), color = Notice, fontSize = 13.sp)
             }
             val cameraCount = items.count { StoragePathRules.isCameraPath(it.relativePath) }
             if (cameraCount > 0) {
                 Text(
                     pluralStringResource(R.plurals.plan_preview_camera, cameraCount, cameraCount),
-                    color = AdLabel,
+                    color = Notice,
                     fontSize = 14.sp,
                     fontWeight = FontWeight.Bold,
                 )
             }
-            Text(stringResource(R.string.plan_preview_cloud), color = OnBlackSoft, fontSize = 13.sp)
+            Text(stringResource(R.string.plan_preview_cloud), color = OnCardSoft, fontSize = 13.sp)
             Row(
                 modifier = Modifier.fillMaxWidth().padding(vertical = 10.dp),
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
@@ -171,13 +171,13 @@ internal fun SelectedItemsPreviewSheet(
                 PillButton(
                     text = stringResource(R.string.cancel),
                     onClick = onDismiss,
-                    style = PillStyle.LIME_OUTLINE,
+                    style = PillStyle.OUTLINE,
                     modifier = Modifier.weight(1f),
                 )
                 PillButton(
                     text = stringResource(R.string.plan_preview_clean),
                     onClick = { onConfirm(items.mapTo(linkedSetOf(), CleanableItem::id)) },
-                    style = PillStyle.LIME,
+                    style = PillStyle.PRIMARY,
                     enabled = items.isNotEmpty(),
                     modifier = Modifier.weight(1f),
                 )

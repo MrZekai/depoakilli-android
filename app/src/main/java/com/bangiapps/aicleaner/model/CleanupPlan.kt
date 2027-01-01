@@ -47,6 +47,9 @@ fun CleanableItem.isSuggestedPick(nowMillis: Long = System.currentTimeMillis()):
         !StoragePathRules.isCameraPath(relativePath) &&
         !isDownloadMedia() &&
         !verifiedDifferent &&
+        // Documents first: a file the shield has not cleared is asked about.
+        shield.allowsSuggestion &&
+        !usuallyKept &&
         isOldEnoughToSuggest(nowMillis)
 
 /** Tier 3 ("I'll ask you"): a review file the user decides on one by one. */

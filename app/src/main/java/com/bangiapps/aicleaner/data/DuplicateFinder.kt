@@ -10,8 +10,8 @@ import java.net.URI
 import java.nio.ByteBuffer
 import java.nio.channels.FileChannel
 import java.security.MessageDigest
-import kotlinx.coroutines.ensureActive
 import kotlin.coroutines.coroutineContext
+import kotlinx.coroutines.ensureActive
 
 /** Progress of full-content hashing, in bytes. */
 typealias HashProgress = (bytesDone: Long, bytesTotal: Long) -> Unit

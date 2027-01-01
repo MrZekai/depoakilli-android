@@ -1,4 +1,4 @@
-# Broomy AI 1.0: Play release checklist
+# Phone Cleaner AI Robot 1.0: Play release checklist
 
 Package `com.bangiapps.aicleaner`. It has its own
 upload key, AdMob ids and site.
@@ -11,7 +11,7 @@ upload key, AdMob ids and site.
 - `scripts/verify-release-aab.sh` must print `RELEASE_BINARY_GATE_PASS` (package, permissions, live ad ids, no billing, 16 KB pages, no backup, R8).
 
 ## Play Console
-1. Create the app: "Broomy AI: Phone Cleaner", app, no charge, category Tools.
+1. Create the app: "Phone Cleaner AI Robot: Phone Cleaner", app, no charge, category Tools.
 2. **Privacy policy:** the public address of `docs/site/privacy.html`. Put `app-ads.txt` at the root of the developer website given on the listing.
 3. **Ads, Advertising ID, Data safety, Target audience:** `docs/release-1.0/DATA_SAFETY.md`.
 4. **All files access:** core purpose "File management". Give: duplicate discovery across shared storage, large-file and APK review, storage analysis and user-controlled deletion with a Trash. Do not mention WhatsApp, speed, RAM or battery there. A short video shows the disclosure, the grant and a duplicate scan.

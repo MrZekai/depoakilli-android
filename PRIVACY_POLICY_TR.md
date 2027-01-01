@@ -1,8 +1,8 @@
-# Broomy AI Gizlilik Politikası
+# Phone Cleaner AI Robot Gizlilik Politikası
 
 Son güncelleme: 23 Aralık 2026 (sürüm 1.0)
 
-Broomy AI (`com.bangiapps.aicleaner`) Bangi Apps tarafından sunulur. Gizlilik ve destek iletişimi: {{SUPPORT_EMAIL}}.
+Phone Cleaner AI Robot (`com.bangiapps.aicleaner`) Bangi Apps tarafından sunulur. Gizlilik ve destek iletişimi: {{SUPPORT_EMAIL}}.
 
 ## Özet
 
@@ -14,7 +14,7 @@ Broomy AI (`com.bangiapps.aicleaner`) Bangi Apps tarafından sunulur. Gizlilik v
 
 ## Cihazda erişilen ve işlenen veriler
 
-Broomy AI erişilebilir paylaşılan depolamadaki dosya bilgilerini (ad, boyut, tarih, klasör) inceler. Birebir kopya tespiti için dosya içeriğinden cihazda parmak izi hesaplayabilir. Tüm dosyalara erişim izni, depolama yönetimi uygulamanın temel işlevi olduğu için istenir: gereksiz dosya bakımı, kopya tespiti, büyük dosya incelemesi, İndirilenler ve APK yönetimi, depolama analizi, WhatsApp paylaşılan medya yönetimi ve video küçültme. Android, diğer uygulamaların özel verilerini korumaya devam eder.
+Phone Cleaner AI Robot erişilebilir paylaşılan depolamadaki dosya bilgilerini (ad, boyut, tarih, klasör) inceler. Birebir kopya tespiti için dosya içeriğinden cihazda parmak izi hesaplayabilir. Tüm dosyalara erişim izni, depolama yönetimi uygulamanın temel işlevi olduğu için istenir: gereksiz dosya bakımı, kopya tespiti, büyük dosya incelemesi, İndirilenler ve APK yönetimi, depolama analizi, WhatsApp paylaşılan medya yönetimi ve video küçültme. Android, diğer uygulamaların özel verilerini korumaya devam eder.
 
 Kullanım erişimi isteğe bağlıdır. Verilirse Android'in bildirdiği uygulama depolama/önbellek istatistikleri ve son kullanım bilgisi için kullanılır.
 
@@ -30,7 +30,7 @@ Bu bölümdeki verilerin hiçbiri yüklenmez. Bu verileri satmayız, paylaşmay�
 
 ## Reklamlar (Google AdMob)
 
-Broomy AI, Google Mobile Ads SDK ile banner, yerel, tam ekran ve ödüllü video reklamlar gösterir. Google şunları toplayabilir ve paylaşabilir:
+Phone Cleaner AI Robot, Google Mobile Ads SDK ile banner, yerel, tam ekran ve ödüllü video reklamlar gösterir. Google şunları toplayabilir ve paylaşabilir:
 
 - reklam kimliği gibi cihaz kimlikleri ve diğer kimlikler;
 - yaklaşık konumu tahmin etmekte kullanılabilen IP adresi;
@@ -49,7 +49,7 @@ Google ML Kit ve Google Play hizmetleri (cihazda yüz bulma ve görsel etiketlem
 
 ## Dosya silme ve cihazda saklama
 
-Dosyalar yalnız siz seçtikten ya da bir Android sistem onayını verdikten sonra kaldırılır. Temizlediğiniz dosyaların çoğu önce bu cihazdaki Broomy AI Çöp kutusuna (gizli `.BroomyTrash` klasörü) taşınır ve 7 gün içinde geri alınabilir. Kalıcı silinen dosyalar ve boşaltılan Çöp geri alınamaz. Broomy AI'ı kaldırırsanız yer açmak için `.BroomyTrash` klasörünü bir dosya yöneticisiyle silin.
+Dosyalar yalnız siz seçtikten ya da bir Android sistem onayını verdikten sonra kaldırılır. Temizlediğiniz dosyaların çoğu önce bu cihazdaki Phone Cleaner AI Robot Çöp kutusuna (gizli `.CleanerRobotTrash` klasörü) taşınır ve 7 gün içinde geri alınabilir. Kalıcı silinen dosyalar ve boşaltılan Çöp geri alınamaz. Phone Cleaner AI Robot'u kaldırırsanız yer açmak için `.CleanerRobotTrash` klasörünü bir dosya yöneticisiyle silin.
 
 Tercihler, tarama ve temizlik geçmişi, Nöbetçi ölçümleri ve kişisel plan sayıları yalnız uygulamanın cihazdaki deposunda, uygulama verilerini temizleyene ya da uygulamayı kaldırana kadar tutulur.
 
@@ -59,7 +59,7 @@ Tüm dosyalara erişimi, Kullanım erişimini ve bildirimleri Android Ayarları'
 
 ## Çocuklar
 
-Broomy AI 13 yaşından küçük çocuklara yönelik değildir.
+Phone Cleaner AI Robot 13 yaşından küçük çocuklara yönelik değildir.
 
 ## Değişiklikler ve iletişim
 

@@ -58,13 +58,14 @@ import com.bangiapps.aicleaner.ui.*
 import com.bangiapps.aicleaner.ui.common.LinkButton
 import com.bangiapps.aicleaner.ui.common.bidiWrap
 import com.bangiapps.aicleaner.ui.media.MediaPreviewContent
-import com.bangiapps.aicleaner.ui.theme.Black
-import com.bangiapps.aicleaner.ui.theme.BlackChip
-import com.bangiapps.aicleaner.ui.theme.BlackLine
+import com.bangiapps.aicleaner.ui.theme.Accent
+import com.bangiapps.aicleaner.ui.theme.CardBg
+import com.bangiapps.aicleaner.ui.theme.CardChip
+import com.bangiapps.aicleaner.ui.theme.CardRule
 import com.bangiapps.aicleaner.ui.theme.Ink
-import com.bangiapps.aicleaner.ui.theme.Lime
-import com.bangiapps.aicleaner.ui.theme.OnBlack
-import com.bangiapps.aicleaner.ui.theme.OnBlackSoft
+import com.bangiapps.aicleaner.ui.theme.OnAccent
+import com.bangiapps.aicleaner.ui.theme.OnCard
+import com.bangiapps.aicleaner.ui.theme.OnCardSoft
 
 @Composable
 internal fun DialogHeader(title: String, onBack: () -> Unit) {
@@ -110,7 +111,7 @@ internal fun FilePreviewDialog(
                         .weight(1f)
                         .padding(horizontal = 14.dp)
                         .clip(RoundedCornerShape(22.dp))
-                        .background(Black),
+                        .background(CardBg),
                     contentAlignment = Alignment.Center,
                 ) {
                     MediaPreviewContent(file.toMediaPreview())
@@ -127,7 +128,7 @@ internal fun FilePreviewDialog(
                     ) {
                         Text(
                             file.name,
-                            color = OnBlack,
+                            color = OnCard,
                             fontWeight = FontWeight.Black,
                             maxLines = 2,
                             overflow = TextOverflow.Ellipsis,
@@ -144,13 +145,13 @@ internal fun FilePreviewDialog(
                             )
                             PreviewInfoPill(
                                 text = previewKindLabel(file),
-                                accent = Lime,
+                                accent = Accent,
                                 modifier = Modifier.weight(1f),
                             )
                         }
                         Text(
                             file.relativePath.ifBlank { stringResource(R.string.smart_path_unknown) }.let(::bidiWrap),
-                            color = OnBlackSoft,
+                            color = OnCardSoft,
                             style = MaterialTheme.typography.bodySmall,
                             maxLines = 2,
                             overflow = TextOverflow.Ellipsis,
@@ -158,7 +159,7 @@ internal fun FilePreviewDialog(
 
                         if (!reason.isNullOrBlank()) {
                             Surface(
-                                color = BlackChip,
+                                color = CardChip,
                                 shape = RoundedCornerShape(14.dp),
                                 border = androidx.compose.foundation.BorderStroke(1.dp, SmartCyan.copy(alpha = .26f)),
                             ) {
@@ -174,7 +175,7 @@ internal fun FilePreviewDialog(
                                     )
                                     Text(
                                         reason,
-                                        color = OnBlack,
+                                        color = OnCard,
                                         style = MaterialTheme.typography.bodySmall,
                                     )
                                 }
@@ -182,7 +183,7 @@ internal fun FilePreviewDialog(
                         }
 
                         if (selected != null && onToggleSelection != null) {
-                            val selectionColor = BlackChip
+                            val selectionColor = CardChip
                             Row(
                                 modifier = Modifier
                                     .fillMaxWidth()
@@ -190,7 +191,7 @@ internal fun FilePreviewDialog(
                                     .background(selectionColor)
                                     .border(
                                         width = 1.dp,
-                                        color = if (selected) Lime else BlackLine,
+                                        color = if (selected) Accent else CardRule,
                                         shape = RoundedCornerShape(18.dp),
                                     )
                                     .clickable(onClick = onToggleSelection)
@@ -202,20 +203,20 @@ internal fun FilePreviewDialog(
                                     onCheckedChange = { onToggleSelection() },
                                     colors = CheckboxDefaults.colors(
                                         checkedColor = SmartGreen,
-                                        uncheckedColor = OnBlackSoft,
-                                        checkmarkColor = Ink,
+                                        uncheckedColor = OnCardSoft,
+                                        checkmarkColor = OnAccent,
                                     ),
                                 )
                                 Spacer(Modifier.width(8.dp))
                                 Column(Modifier.weight(1f)) {
                                     Text(
                                         stringResource(if (selected) R.string.smart_included_in_cleanup else R.string.smart_not_included_in_cleanup),
-                                        color = OnBlack,
+                                        color = OnCard,
                                         fontWeight = FontWeight.Black,
                                     )
                                     Text(
                                         stringResource(if (selected) R.string.smart_selection_remove_hint else R.string.smart_selection_add_hint),
-                                        color = OnBlackSoft,
+                                        color = OnCardSoft,
                                         style = MaterialTheme.typography.bodySmall,
                                     )
                                 }
@@ -227,7 +228,7 @@ internal fun FilePreviewDialog(
                             LinkButton(
                                 stringResource(R.string.exclude_folder_action),
                                 onClick = onExcludeFolder,
-                                color = Lime,
+                                color = Accent,
                                 modifier = Modifier.fillMaxWidth(),
                             )
                         }
@@ -252,7 +253,7 @@ internal fun PreviewInfoPill(
     ) {
         Text(
             text,
-            color = OnBlack,
+            color = OnCard,
             fontSize = 12.sp,
             fontWeight = FontWeight.Bold,
             modifier = Modifier.padding(horizontal = 9.dp, vertical = 7.dp),
@@ -284,9 +285,9 @@ internal fun previewKindLabel(file: SmartPreviewFile): String {
     }
 }
 
-/** One accent in the Faz 5 design: every category uses Lime on black. */
+/** One accent in the Faz 5 design: every category uses Accent on black. */
 @Suppress("UNUSED_PARAMETER")
-internal fun categoryAccent(category: CleanCategory): Color = Lime
+internal fun categoryAccent(category: CleanCategory): Color = Accent
 
 internal fun categoryVisual(category: CleanCategory): ImageVector = when (category) {
     CleanCategory.JUNK -> Icons.Outlined.DeleteSweep
@@ -299,9 +300,9 @@ internal fun categoryVisual(category: CleanCategory): ImageVector = when (catego
     CleanCategory.WHATSAPP_MEDIA -> Icons.Outlined.Chat
 }
 
-/** Lime on black for the storage review lists; chart colours live in StorageAnalyzerScreen. */
+/** Accent on black for the storage review lists; chart colours live in StorageAnalyzerScreen. */
 @Suppress("UNUSED_PARAMETER")
-internal fun storageAccent(type: StorageFileType): Color = Lime
+internal fun storageAccent(type: StorageFileType): Color = Accent
 
 internal fun storageTypeVisual(type: StorageFileType): ImageVector = when (type) {
     StorageFileType.IMAGES -> Icons.Outlined.PhotoLibrary

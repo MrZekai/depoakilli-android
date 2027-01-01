@@ -1,6 +1,5 @@
 package com.bangiapps.aicleaner.ui.tools
 
-import com.bangiapps.aicleaner.ui.PlanSelection
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
@@ -29,6 +28,7 @@ import com.bangiapps.aicleaner.model.CleanableItem
 import com.bangiapps.aicleaner.model.ScanFocus
 import com.bangiapps.aicleaner.model.ScanSummary
 import com.bangiapps.aicleaner.ui.*
+import com.bangiapps.aicleaner.ui.PlanSelection
 import java.text.DateFormat
 import java.util.Date
 import java.util.concurrent.TimeUnit

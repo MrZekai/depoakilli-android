@@ -1,6 +1,6 @@
 # Permissions
 
-Broomy AI requests only the permissions below.
+Phone Cleaner AI Robot requests only the permissions below.
 
 ## INTERNET, ACCESS_NETWORK_STATE, AD_ID and the ad-services permissions
 Google Mobile Ads and its consent form, nothing else. The app has no server; files, photos, names and scan results never leave the phone. The datatransport CCT backend stays unregistered, and the build gate checks the full permission list.
@@ -12,7 +12,7 @@ Storage Watch notices and the video-shrinking progress notice. Asked only when t
 Video shrinking that the user starts runs in a foreground service with a Stop button (`VIDEO_COMPRESSION_FGS`). If the Play declaration is refused, the switch turns it off and these permissions are removed.
 
 ## MANAGE_EXTERNAL_STORAGE (All files access)
-File management and maintenance are the app's core purpose: the cleanup plan, junk and unfinished downloads, exact duplicates across file types, large files, Downloads/APKs, storage analysis, WhatsApp shared media, and the in-app Trash (`.BroomyTrash`) all work across shared-storage folders. Google Play lists file management, including maintenance, as an eligible use; the permission still needs the Play Console declaration and review.
+File management and maintenance are the app's core purpose: the cleanup plan, junk and unfinished downloads, exact duplicates across file types, large files, Downloads/APKs, storage analysis, WhatsApp shared media, and the in-app Trash (`.CleanerRobotTrash`) all work across shared-storage folders. Google Play lists file management, including maintenance, as an eligible use; the permission still needs the Play Console declaration and review.
 
 - Policy: https://support.google.com/googleplay/android-developer/answer/10467955
 - Android: https://developer.android.com/training/data-storage/manage-all-files

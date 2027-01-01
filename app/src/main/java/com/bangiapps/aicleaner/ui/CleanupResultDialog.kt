@@ -1,7 +1,5 @@
 package com.bangiapps.aicleaner.ui
 
-import com.bangiapps.aicleaner.rewards.RewardRules
-import com.bangiapps.aicleaner.ads.CleanupResultAdSurface
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -15,12 +13,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Check
-import androidx.compose.material.icons.outlined.ErrorOutline
-import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -37,9 +30,10 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.bangiapps.aicleaner.R
+import com.bangiapps.aicleaner.ads.CleanupResultAdSurface
 import com.bangiapps.aicleaner.model.ByteFormatter
 import com.bangiapps.aicleaner.model.PlanGroup
-import com.bangiapps.aicleaner.ui.common.BlackCard
+import com.bangiapps.aicleaner.rewards.RewardRules
 import com.bangiapps.aicleaner.ui.common.GiantNumber
 import com.bangiapps.aicleaner.ui.common.LinkButton
 import com.bangiapps.aicleaner.ui.common.PageFrame
@@ -47,14 +41,15 @@ import com.bangiapps.aicleaner.ui.common.PageLabel
 import com.bangiapps.aicleaner.ui.common.PermanentDeleteSheet
 import com.bangiapps.aicleaner.ui.common.PillButton
 import com.bangiapps.aicleaner.ui.common.PillStyle
+import com.bangiapps.aicleaner.ui.common.SurfaceCard
 import com.bangiapps.aicleaner.ui.common.rememberGiantScale
+import com.bangiapps.aicleaner.ui.theme.Accent
 import com.bangiapps.aicleaner.ui.theme.AppWeights
-import com.bangiapps.aicleaner.ui.theme.Black
-import com.bangiapps.aicleaner.ui.theme.Lime
-import com.bangiapps.aicleaner.ui.theme.OnBlack
+import com.bangiapps.aicleaner.ui.theme.CardBg
+import com.bangiapps.aicleaner.ui.theme.OnCard
 
 /**
- * Result (T5.6): full-screen Lime. A black circle with a check, the giant
+ * Result (T5.6): full-screen Accent. A black circle with a check, the giant
  * amount moved to Trash and when that space is really freed; "X freed" only
  * for bytes actually deleted. No percentage claims. Buttons: black "Done",
  * outlined "Free the space now" (the permanent-delete sheet comes first) and
@@ -112,20 +107,10 @@ internal fun CleanupResultDialog(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
-                Box(
-                    modifier = Modifier
-                        .size(72.dp)
-                        .clip(CircleShape)
-                        .background(Black),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Icon(
-                        if (partial) Icons.Outlined.ErrorOutline else Icons.Outlined.Check,
-                        contentDescription = null,
-                        tint = Lime,
-                        modifier = Modifier.size(40.dp),
-                    )
-                }
+                com.bangiapps.aicleaner.ui.robot.Robot(
+                    if (partial) com.bangiapps.aicleaner.ui.robot.RobotPose.ASKING else com.bangiapps.aicleaner.ui.robot.RobotPose.DONE,
+                    width = 132.dp,
+                )
 
                 when (figures.headline) {
                     ResultFigures.Headline.TRASHED -> {
@@ -157,7 +142,7 @@ internal fun CleanupResultDialog(
                             Box(
                                 modifier = Modifier
                                     .clip(com.bangiapps.aicleaner.ui.common.MakeRoomShapes.Pill)
-                                    .background(Black)
+                                    .background(CardBg)
                                     .padding(horizontal = 16.dp, vertical = 10.dp),
                             ) {
                                 Text(
@@ -166,7 +151,7 @@ internal fun CleanupResultDialog(
                                         ByteFormatter.format(before),
                                         ByteFormatter.format(after),
                                     ),
-                                    color = Lime,
+                                    color = Accent,
                                     fontSize = 15.sp,
                                     fontWeight = AppWeights.Title,
                                 )
@@ -194,10 +179,10 @@ internal fun CleanupResultDialog(
 
                 // C2: after tier 1, the next step is the "My pick" card.
                 if (nextSuggestedBytes > 0L) {
-                    BlackCard(contentPadding = PaddingValues(18.dp)) {
+                    SurfaceCard(contentPadding = PaddingValues(18.dp)) {
                         Text(
                             stringResource(R.string.plan_suggest_title),
-                            color = OnBlack,
+                            color = OnCard,
                             fontSize = 16.sp,
                             lineHeight = 21.sp,
                             fontWeight = AppWeights.Title,
@@ -205,7 +190,7 @@ internal fun CleanupResultDialog(
                         PillButton(
                             text = stringResource(R.string.plan_suggest_action, ByteFormatter.format(nextSuggestedBytes)),
                             onClick = onOpenSuggested,
-                            style = PillStyle.LIME,
+                            style = PillStyle.PRIMARY,
                             modifier = Modifier.padding(top = 12.dp),
                         )
                     }
@@ -231,13 +216,13 @@ internal fun CleanupResultDialog(
                     PillButton(
                         text = stringResource(R.string.result_free_now_bytes, ByteFormatter.format(result.trashedBytes)),
                         onClick = { confirmEmptyTrash = true },
-                        style = PillStyle.BLACK_LIME,
+                        style = PillStyle.PAGE_ACTION,
                     )
                 }
                 PillButton(
                     text = stringResource(R.string.result_done),
                     onClick = onDone,
-                    style = if (figures.canEmptyTrash) PillStyle.INK_OUTLINE else PillStyle.BLACK_LIME,
+                    style = if (figures.canEmptyTrash) PillStyle.INK_OUTLINE else PillStyle.PAGE_ACTION,
                 )
                 if (figures.canEmptyTrash) {
                     LinkButton(
@@ -345,11 +330,11 @@ private fun ResultDetails(result: CleanupResult) {
         }
     }
     if (lines.isEmpty()) return
-    BlackCard(contentPadding = PaddingValues(16.dp)) {
+    SurfaceCard(contentPadding = PaddingValues(16.dp)) {
         lines.forEach { line ->
             Text(
                 line,
-                color = OnBlack,
+                color = OnCard,
                 fontSize = 14.sp,
                 lineHeight = 20.sp,
                 fontWeight = AppWeights.Strong,

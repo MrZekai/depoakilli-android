@@ -117,7 +117,7 @@ jobs:
         run: |
           rm -rf qa-apk-artifact qa-diagnostics-artifact
           mkdir -p qa-apk-artifact qa-diagnostics-artifact/audit
-          cp app/build/outputs/apk/qa/app-qa.apk qa-apk-artifact/BroomyAI-test-${GITHUB_RUN_NUMBER}.apk
+          cp app/build/outputs/apk/qa/app-qa.apk qa-apk-artifact/PhoneCleanerAIRobot-test-${GITHUB_RUN_NUMBER}.apk
           cp app/build/outputs/mapping/qa/mapping.txt qa-diagnostics-artifact/mapping.txt
           cp -R app/build/reports/qa-apk-audit/. qa-diagnostics-artifact/audit/
 
@@ -127,7 +127,7 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           archive: false
-          path: qa-apk-artifact/BroomyAI-test-${{ github.run_number }}.apk
+          path: qa-apk-artifact/PhoneCleanerAIRobot-test-${{ github.run_number }}.apk
           if-no-files-found: warn
           retention-days: 14
 
@@ -135,7 +135,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v6
         with:
-          name: BroomyAI-QA-Diagnostics-${{ github.run_number }}
+          name: PhoneCleanerAIRobot-QA-Diagnostics-${{ github.run_number }}
           path: qa-diagnostics-artifact/
           if-no-files-found: warn
           retention-days: 14

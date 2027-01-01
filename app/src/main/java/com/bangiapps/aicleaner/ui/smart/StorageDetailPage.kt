@@ -60,12 +60,13 @@ import com.bangiapps.aicleaner.ui.common.DeleteConfirmEntry
 import com.bangiapps.aicleaner.ui.common.FileVisuals
 import com.bangiapps.aicleaner.ui.common.SelectionBar
 import com.bangiapps.aicleaner.ui.media.rememberThumbnail
-import com.bangiapps.aicleaner.ui.theme.Black
+import com.bangiapps.aicleaner.ui.theme.Accent
+import com.bangiapps.aicleaner.ui.theme.CardBg
 import com.bangiapps.aicleaner.ui.theme.Ink
 import com.bangiapps.aicleaner.ui.theme.InkSoft
-import com.bangiapps.aicleaner.ui.theme.Lime
-import com.bangiapps.aicleaner.ui.theme.OnBlack
-import com.bangiapps.aicleaner.ui.theme.OnBlackSoft
+import com.bangiapps.aicleaner.ui.theme.OnAccent
+import com.bangiapps.aicleaner.ui.theme.OnCard
+import com.bangiapps.aicleaner.ui.theme.OnCardSoft
 
 @Composable
 internal fun StorageDetailPage(
@@ -130,7 +131,7 @@ internal fun StorageDetailPage(
                                     ByteFormatter.format(review.totalBytes),
                                 )
                             },
-                            color = OnBlack,
+                            color = OnCard,
                             fontWeight = FontWeight.Black,
                         )
                         Text(
@@ -162,7 +163,7 @@ internal fun StorageDetailPage(
                                 progressFiles,
                                 progressDirectories,
                             ),
-                            color = OnBlack,
+                            color = OnCard,
                             style = MaterialTheme.typography.bodySmall,
                         )
                     }
@@ -181,16 +182,16 @@ internal fun StorageDetailPage(
                             state = selectionState,
                             onClick = onToggleAll,
                             colors = CheckboxDefaults.colors(
-                                checkedColor = Lime,
-                                uncheckedColor = OnBlackSoft,
-                                checkmarkColor = Ink,
+                                checkedColor = Accent,
+                                uncheckedColor = OnCardSoft,
+                                checkmarkColor = OnAccent,
                             ),
                         )
                         Spacer(Modifier.width(5.dp))
                         Column(Modifier.weight(1f)) {
                             Text(
                                 stringResource(if (allSelected) R.string.smart_detail_unselect_all else R.string.smart_detail_select_all),
-                                color = OnBlack,
+                                color = OnCard,
                                 fontWeight = FontWeight.Bold,
                             )
                             Text(
@@ -343,8 +344,8 @@ internal fun StorageReviewGridItem(
                     )
                 }
                 if (file.mimeType.startsWith("video/")) {
-                    Surface(color = Black.copy(alpha = .8f), shape = CircleShape) {
-                        Text("▶", color = OnBlack, fontSize = 20.sp, modifier = Modifier.padding(8.dp))
+                    Surface(color = CardBg.copy(alpha = .8f), shape = CircleShape) {
+                        Text("▶", color = OnCard, fontSize = 20.sp, modifier = Modifier.padding(8.dp))
                     }
                 }
                 Checkbox(
@@ -352,19 +353,19 @@ internal fun StorageReviewGridItem(
                     onCheckedChange = { onToggle() },
                     modifier = Modifier.align(Alignment.TopEnd).padding(4.dp),
                     colors = CheckboxDefaults.colors(
-                        checkedColor = Lime,
-                        uncheckedColor = OnBlack,
-                        checkmarkColor = Ink,
+                        checkedColor = Accent,
+                        uncheckedColor = OnCard,
+                        checkmarkColor = OnAccent,
                     ),
                 )
                 Surface(
                     modifier = Modifier.align(Alignment.BottomStart).padding(7.dp),
-                    color = Black.copy(alpha = .85f),
+                    color = CardBg.copy(alpha = .85f),
                     shape = RoundedCornerShape(10.dp),
                 ) {
                     Text(
                         ByteFormatter.format(file.sizeBytes),
-                        color = OnBlack,
+                        color = OnCard,
                         fontWeight = FontWeight.Black,
                         fontSize = 12.sp,
                         modifier = Modifier.padding(horizontal = 7.dp, vertical = 4.dp),
@@ -377,7 +378,7 @@ internal fun StorageReviewGridItem(
             ) {
                 Text(
                     file.name,
-                    color = OnBlack,
+                    color = OnCard,
                     fontWeight = FontWeight.Bold,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
@@ -385,14 +386,14 @@ internal fun StorageReviewGridItem(
                 )
                 Text(
                     compactRelativePath(file.relativePath),
-                    color = OnBlackSoft,
+                    color = OnCardSoft,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                     fontSize = 12.sp,
                 )
                 Text(
                     stringResource(if (item.selected) R.string.smart_included_in_cleanup else R.string.smart_not_included_in_cleanup),
-                    color = if (item.selected) Lime else OnBlackSoft,
+                    color = if (item.selected) Accent else OnCardSoft,
                     fontSize = 12.sp,
                     fontWeight = FontWeight.Bold,
                 )
@@ -433,7 +434,7 @@ internal fun StorageReviewListItem(
             Column(Modifier.weight(1f)) {
                 Text(
                     file.name,
-                    color = OnBlack,
+                    color = OnCard,
                     fontWeight = FontWeight.Bold,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
@@ -456,9 +457,9 @@ internal fun StorageReviewListItem(
                 checked = item.selected,
                 onCheckedChange = { onToggle() },
                 colors = CheckboxDefaults.colors(
-                    checkedColor = Lime,
-                    uncheckedColor = OnBlackSoft,
-                    checkmarkColor = Ink,
+                    checkedColor = Accent,
+                    uncheckedColor = OnCardSoft,
+                    checkmarkColor = OnAccent,
                 ),
             )
         }

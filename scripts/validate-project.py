@@ -430,7 +430,7 @@ for strings_file in sorted((ROOT / "app/src/main/res").glob("values*/strings.xml
                 errors.append(f"{strings_file.parent.name}/{name}: no fear words in watch texts")
 
 # Faz 3A-2 video shrinking: an original is never deleted. In video/ only
-# OutputFiles may delete, and only Broomy AI's own copies; an approved
+# OutputFiles may delete, and only Phone Cleaner AI Robot's own copies; an approved
 # original goes to the Trash (moveShrunkOriginalToTrash -> TrashStore). The
 # foreground service starts only from the user's tap, stops on timeout, and the
 # texts never promise "no quality loss".
@@ -445,7 +445,7 @@ for video_file in video_dir.rglob("*.kt"):
         errors.append(f"video/{video_file.name}: only VideoCompressionService starts the foreground service")
 output_files_src = read("app/src/main/java/com/bangiapps/aicleaner/video/VideoCompressor.kt")
 if "if (!isOwnOutput(file)) return false" not in output_files_src:
-    errors.append("OutputFiles.deleteOutput must refuse anything but Broomy AI's own _sc.mp4 / .sc.tmp copies")
+    errors.append("OutputFiles.deleteOutput must refuse anything but Phone Cleaner AI Robot's own _sc.mp4 / .sc.tmp copies")
 video_repo_src = read("app/src/main/java/com/bangiapps/aicleaner/video/VideoShrinkRepository.kt")
 if "moveShrunkOriginalToTrash" not in video_repo_src:
     errors.append("an approved original must go to the Trash (moveShrunkOriginalToTrash)")
@@ -539,8 +539,8 @@ for expected in ("const val SIMILAR_COSINE_MIN", "const val DHASH_MAX_DISTANCE",
         errors.append(f"missing similar-photo threshold: {expected}")
 # Faz 3B-2: face and label models come with Google Play services (small app);
 # a failed model call leaves the photo unmeasured instead of "no face".
-if 'android:name="com.google.mlkit.vision.DEPENDENCIES"' not in read("app/src/main/AndroidManifest.xml") or 'android:value="face,ica"' not in read("app/src/main/AndroidManifest.xml"):
-    errors.append("ML Kit models must be declared for Play services (com.google.mlkit.vision.DEPENDENCIES = face,ica)")
+if 'android:name="com.google.mlkit.vision.DEPENDENCIES"' not in read("app/src/main/AndroidManifest.xml") or 'android:value="face,ica,ocr"' not in read("app/src/main/AndroidManifest.xml"):
+    errors.append("ML Kit models must be declared for Play services (com.google.mlkit.vision.DEPENDENCIES = face,ica,ocr)")
 if "play-services-mlkit-face-detection" not in read("gradle/libs.versions.toml") or "play-services-mlkit-image-labeling" not in read("gradle/libs.versions.toml"):
     errors.append("use the Play services ML Kit models, not the bundled ones (~14 MB larger download)")
 if "!eyes.isNaN()" not in read("app/src/main/java/com/bangiapps/aicleaner/photo/SimilarFinder.kt"):
@@ -603,7 +603,7 @@ for res_dir in (ROOT / "app/src/main/res").glob("values*"):
     strings_file = res_dir / "strings.xml"
     if not strings_file.exists():
         continue
-    for match in re.finditer(r'<(string|plurals) name="((?:plan|filters?|learned)_[a-z_0-9]+)"[^>]*>(.*?)</\1>', strings_file.read_text(encoding="utf-8").replace("Broomy AI", ""), re.S):
+    for match in re.finditer(r'<(string|plurals) name="((?:plan|filters?|learned)_[a-z_0-9]+)"[^>]*>(.*?)</\1>', strings_file.read_text(encoding="utf-8").replace("Phone Cleaner AI Robot", ""), re.S):
         if plan_words.search(match.group(3)):
             errors.append(f"{res_dir.name}/{match.group(2)}: the Personal Plan is rules and statistics, not 'AI' or an assistant")
 
@@ -614,7 +614,7 @@ for kt in (ROOT / "app/src/main/java").rglob("*.kt"):
         if forbidden in kt_src:
             errors.append(f"{kt.name}: no network library or call in the app ({forbidden})")
 ai_words = re.compile(r"[Yy]apay zek|\bAI\b|\bIA\b|\bKI\b|\bИИ\b|الذكاء الاصطناعي|kecerdasan buatan")
-BRAND = "Broomy AI"  # the name itself is not a claim about a feature
+BRAND = "Phone Cleaner AI Robot"  # the name itself is not a claim about a feature
 AI_ALLOWED = {"similar_note_ai", "types_note_ai"}
 for res_dir in (ROOT / "app/src/main/res").glob("values*"):
     strings_file = res_dir / "strings.xml"
@@ -638,8 +638,8 @@ if "WatchRules.committedThreshold(snapshot.threshold, nextThreshold, crossed, de
     errors.append("the watch must save a crossed level only once its notice was sent or deferred")
 if "WatchRules.visibleKindRows(growth)" not in read("app/src/main/java/com/bangiapps/aicleaner/ui/watch/WatchScreens.kt") or "R.string.watch_kind_decreased" not in read("app/src/main/java/com/bangiapps/aicleaner/ui/watch/WatchScreens.kt"):
     errors.append("watch kind rows: hide rows under 50 MB and say a decrease in words")
-if ".setColor(BRAND_COLOR)" not in read("app/src/main/java/com/bangiapps/aicleaner/watch/WatchNotifier.kt") or "0xFF0B4A25" not in read("app/src/main/java/com/bangiapps/aicleaner/watch/WatchNotifier.kt"):
-    errors.append("watch notices use the brand colour #0B4A25")
+if ".setColor(BRAND_COLOR)" not in read("app/src/main/java/com/bangiapps/aicleaner/watch/WatchNotifier.kt") or "0xFF2855E7" not in read("app/src/main/java/com/bangiapps/aicleaner/watch/WatchNotifier.kt"):
+    errors.append("watch notices use the brand colour #2855E7")
 # ------------------------------------------------------------------
 # User-facing RAM Optimizer must be gone, while read-only MemorySnapshot
 # support may remain for Android/device information.
@@ -947,8 +947,8 @@ for expected in (
     if expected not in cleaner_app and expected not in device_center:
         errors.append(f"missing Phase-2 navigation invariant: {expected}")
 
-# Faz 5: no gradients and no navy pages; Home tokens map to the Lime/black palette.
-for expected in ("val Page = Lime", "val Surface = Black"):
+# No gradients; Home tokens map to the ice page and white cards (2 Jan 2027, owner's palette).
+for expected in ("val Page = PageBg", "val Surface = CardBg"):
     if expected not in home_tokens:
         errors.append(f"missing Home visual token: {expected}")
 for kotlin_file in (ROOT / "app/src/main/java").rglob("*.kt"):
@@ -1266,7 +1266,7 @@ for expected in (
 
 # T2.3: one delete confirmation and one media preview/thumbnail path.
 delete_confirm_ui = read("app/src/main/java/com/bangiapps/aicleaner/ui/common/DeleteConfirmDialog.kt")
-for expected in ("confirm_trash_title", "confirm_see_files", "confirm_yes_clean", "R.string.cancel", "confirm_trash_body", "confirm_split_permanent", "confirm_split_trash", "confirm_permanent_action", "PillStyle.WHITE"):
+for expected in ("confirm_trash_title", "confirm_see_files", "confirm_yes_clean", "R.string.cancel", "confirm_trash_body", "confirm_split_permanent", "confirm_split_trash", "confirm_permanent_action", "PillStyle.STRONG"):
     if expected not in delete_confirm_ui:
         errors.append(f"missing shared delete confirmation invariant: {expected}")
 media_preview_ui = read("app/src/main/java/com/bangiapps/aicleaner/ui/media/FilePreviewDialog.kt")
@@ -1275,9 +1275,10 @@ if "ExoPlayer.Builder" not in media_preview_ui or "MediaPlayer" in media_preview
     errors.append("audio and video previews must share the ExoPlayer path")
 if "override fun sizeOf" not in media_thumbnails:
     errors.append("thumbnail cache must be sized in bytes")
+# DocumentReader decodes one picture at a time to read its text; it shows and caches nothing.
 for kotlin_file in (ROOT / "app/src/main/java").rglob("*.kt"):
     source = kotlin_file.read_text(encoding="utf-8")
-    if kotlin_file.name not in {"MediaThumbnails.kt"} and ("LruCache<" in source or "BitmapFactory.decodeFile" in source):
+    if kotlin_file.name not in {"MediaThumbnails.kt", "DocumentReader.kt"} and ("LruCache<" in source or "BitmapFactory.decodeFile" in source):
         errors.append(f"thumbnail decoding/caching must go through MediaThumbnails: {kotlin_file.relative_to(ROOT)}")
 
 whatsapp_ui = read("app/src/main/java/com/bangiapps/aicleaner/ui/WhatsAppCleanerScreen.kt")
@@ -1567,10 +1568,10 @@ for expected in (
     "assembleClosedTest",
     "lintClosedTest",
     "scripts/verify-closed-test-binaries.sh",
-    "BroomyAI-PLAY-CLOSED-TEST-AAB-v${{ env.VERSION_CODE }}",
-    "BroomyAI-CLOSED-TEST-APK-v${{ env.VERSION_CODE }}",
-    "BroomyAI-ClosedTest-Diagnostics-v${{ env.VERSION_CODE }}",
-    "BroomyAI-ClosedTest-v${{ env.VERSION_CODE }}.aab",
+    "PhoneCleanerAIRobot-PLAY-CLOSED-TEST-AAB-v${{ env.VERSION_CODE }}",
+    "PhoneCleanerAIRobot-CLOSED-TEST-APK-v${{ env.VERSION_CODE }}",
+    "PhoneCleanerAIRobot-ClosedTest-Diagnostics-v${{ env.VERSION_CODE }}",
+    "PhoneCleanerAIRobot-ClosedTest-v${{ env.VERSION_CODE }}.aab",
     "SUPPORT_EMAIL",
 ):
     if expected not in closed_test_workflow:
@@ -1603,8 +1604,8 @@ for expected in (
     "lintRelease",
     "bundleRelease assembleRelease",
     "scripts/verify-release-aab.sh",
-    "BroomyAI-PLAY-PRODUCTION-AAB-v${{ env.VERSION_CODE }}",
-    "BroomyAI-PRODUCTION-APK-v${{ env.VERSION_CODE }}",
+    "PhoneCleanerAIRobot-PLAY-PRODUCTION-AAB-v${{ env.VERSION_CODE }}",
+    "PhoneCleanerAIRobot-PRODUCTION-APK-v${{ env.VERSION_CODE }}",
 ):
     if expected not in release_workflow:
         errors.append(f"missing production workflow invariant: {expected}")
@@ -1966,4 +1967,4 @@ if errors:
         print(f" - {error}", file=sys.stderr)
     sys.exit(1)
 
-print(f"Broomy AI v{VERSION_NAME} ({VERSION_CODE}) production + QA invariants are valid.")
+print(f"Phone Cleaner AI Robot v{VERSION_NAME} ({VERSION_CODE}) production + QA invariants are valid.")

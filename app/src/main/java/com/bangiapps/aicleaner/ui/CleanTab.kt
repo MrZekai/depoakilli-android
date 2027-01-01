@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -28,6 +29,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -40,17 +43,18 @@ import com.bangiapps.aicleaner.model.ScanFocus
 import com.bangiapps.aicleaner.model.StorageFileType
 import com.bangiapps.aicleaner.ui.common.BigRow
 import com.bangiapps.aicleaner.ui.common.DeleteConfirmDialog
-import com.bangiapps.aicleaner.ui.common.GiantButton
 import com.bangiapps.aicleaner.ui.common.GiantNumber
 import com.bangiapps.aicleaner.ui.common.LinkButton
+import com.bangiapps.aicleaner.ui.common.MainButton
 import com.bangiapps.aicleaner.ui.common.PageFrame
 import com.bangiapps.aicleaner.ui.common.PageLabel
 import com.bangiapps.aicleaner.ui.common.rememberGiantScale
+import com.bangiapps.aicleaner.ui.robot.Robot
+import com.bangiapps.aicleaner.ui.robot.RobotPose
 import com.bangiapps.aicleaner.ui.smart.ScanProgressBody
 import com.bangiapps.aicleaner.ui.theme.AppWeights
 import com.bangiapps.aicleaner.ui.theme.Ink
 import com.bangiapps.aicleaner.ui.theme.InkSoft
-import com.bangiapps.aicleaner.ui.theme.Lime
 import java.text.NumberFormat
 
 /** What Home's "easy part is done" rows open (T5.1). */
@@ -62,7 +66,7 @@ internal data class HomeHardActions(
 )
 
 /**
- * Home (T5.1): one giant figure and one giant button on Lime. Without access
+ * Home (T5.1): one giant figure and one giant button on Accent. Without access
  * it shows how full the phone is and MAKE ROOM (the disclosure opens first,
  * no system screen opens by itself). While a scan runs it shows the bytes
  * found so far (measured, never animated up). With a plan it shows "Up to X"
@@ -84,6 +88,8 @@ internal fun CleanTab(
     accessDeniedOnce: Boolean = false,
     onOpenSettings: () -> Unit = onAllowAccess,
     onOpenAppsSection: () -> Unit = onOpenFindings,
+    /** A goal chip: bytes to free. */
+    onGoal: (Long) -> Unit = {},
     /** Faz 3A-1 Z1: "Watch on · last check …" under the giant button. */
     watchLine: (@Composable () -> Unit)? = null,
     /** Faz 3A-1 Z1: this week's card or the one-time offer. */
@@ -155,8 +161,8 @@ internal fun CleanTab(
                 when (mode) {
                     HomeMode.FIRST_RUN, HomeMode.READY -> FirstRunHome(
                         usedPercent = usedPercent,
-                        freeBytes = state.storage.availableBytes,
-                        scaleNumberSp = scale,
+                        state = state,
+                        scale = scale,
                         onMakeRoom = when {
                             mode == HomeMode.READY -> onStartScan
                             accessDeniedOnce -> onOpenSettings
@@ -170,8 +176,9 @@ internal fun CleanTab(
                         safeBytes = safeBytes,
                         scale = scale,
                         busy = state.cleanupInProgress,
-                        trashEntries = state.trashEntries,
+                        state = state,
                         onOpenTrash = onOpenTrash,
+                        onGoal = onGoal,
                         onCleanUp = {
                             when (HomeLogic.cleanAction(showingPlan, plan.selectedBytes)) {
                                 HomeLogic.CleanAction.CONFIRM_SAFE -> confirmSafe = true
@@ -231,25 +238,25 @@ private fun percentText(percent: Int?): String {
 @Composable
 private fun FirstRunHome(
     usedPercent: Int?,
-    freeBytes: Long,
-    scaleNumberSp: com.bangiapps.aicleaner.ui.theme.GiantScale,
+    state: CleanerUiState,
+    scale: com.bangiapps.aicleaner.ui.theme.GiantScale,
     onMakeRoom: () -> Unit,
     deniedOnce: Boolean,
 ) {
-    Column(horizontalAlignment = Alignment.CenterHorizontally) {
-        Spacer(Modifier.height(8.dp))
-        PageLabel(stringResource(R.string.home_first_label), strong = true)
-        GiantNumber(percentText(usedPercent), scaleNumberSp, modifier = Modifier.fillMaxWidth())
-        PageLabel(stringResource(R.string.home_first_sub, ByteFormatter.format(freeBytes)))
+    Column {
+        HomeHeader()
+        Spacer(Modifier.height(18.dp))
+        HomeFigure(
+            label = stringResource(R.string.home_first_label),
+            figure = percentText(usedPercent),
+            under = stringResource(R.string.home_first_sub, ByteFormatter.format(state.storage.availableBytes)),
+            scale = scale,
+            pose = RobotPose.HELLO,
+        )
+        Spacer(Modifier.height(18.dp))
+        StorageMap(state.storage, emptyList(), height = scale.mapDp.dp)
     }
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
-        Spacer(Modifier.height(20.dp))
-        GiantButton(
-            label = stringResource(if (deniedOnce) R.string.open_settings else R.string.home_cta_make_room),
-            hint = if (deniedOnce) null else stringResource(R.string.home_cta_hint_find),
-            onClick = onMakeRoom,
-            diameter = scaleNumberSp.buttonDp.dp,
-        )
         Spacer(Modifier.height(20.dp))
         if (deniedOnce) {
             // T2.1: back from Android's screen without access: one sentence and "Open settings".
@@ -263,15 +270,87 @@ private fun FirstRunHome(
             )
             Spacer(Modifier.height(12.dp))
         }
+        MainButton(
+            label = stringResource(if (deniedOnce) R.string.open_settings else R.string.home_cta_make_room),
+            onClick = onMakeRoom,
+        )
+        Spacer(Modifier.height(14.dp))
+        Text(
+            stringResource(R.string.home_trust_line),
+            color = InkSoft,
+            fontSize = 14.sp,
+            lineHeight = 19.sp,
+            fontWeight = AppWeights.Strong,
+            textAlign = TextAlign.Center,
+        )
     }
+}
+
+/** The robot's face of the app: its icon-sized figure and the app's name. */
+@Composable
+private fun HomeHeader() {
     Text(
-        stringResource(R.string.home_trust_line),
-        color = InkSoft,
-        fontSize = 14.sp,
-        lineHeight = 19.sp,
-        fontWeight = AppWeights.Strong,
-        textAlign = TextAlign.Center,
+        stringResource(R.string.app_name),
+        color = Ink,
+        fontSize = 16.sp,
+        lineHeight = 20.sp,
+        fontWeight = AppWeights.Title,
+        modifier = Modifier.fillMaxWidth().semantics { heading() },
     )
+}
+
+/** The page's one figure with the robot beside it. */
+@Composable
+private fun HomeFigure(
+    label: String,
+    figure: String,
+    under: String,
+    scale: com.bangiapps.aicleaner.ui.theme.GiantScale,
+    pose: RobotPose,
+) {
+    Row(verticalAlignment = Alignment.Bottom, modifier = Modifier.fillMaxWidth()) {
+        Column(Modifier.weight(1f)) {
+            Text(label, color = Ink, fontSize = 20.sp, lineHeight = 25.sp, fontWeight = AppWeights.Title)
+            GiantNumber(figure, scale.copy(numberSp = scale.numberSp * 3 / 4), modifier = Modifier.fillMaxWidth(), align = TextAlign.Start, minSp = 34)
+            Text(under, color = InkSoft, fontSize = 16.sp, lineHeight = 21.sp, fontWeight = AppWeights.Strong)
+        }
+        Robot(pose, width = (scale.numberSp * 1.15f).dp)
+    }
+}
+
+/** "How much space do you need?": a goal opens the plan that reaches it with the least risk. */
+@Composable
+private fun GoalChips(onGoal: (Long) -> Unit, onAll: () -> Unit) {
+    Column(Modifier.fillMaxWidth()) {
+        Text(
+            stringResource(R.string.plan_question),
+            color = Ink,
+            fontSize = 15.sp,
+            lineHeight = 20.sp,
+            fontWeight = AppWeights.Title,
+        )
+        Row(Modifier.padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            val goals = com.bangiapps.aicleaner.plan.PlanBuilder.PRESET_GB.take(2).map { it * com.bangiapps.aicleaner.plan.PlanBuilder.GB }
+            goals.forEach { bytes -> GoalChip(ByteFormatter.format(bytes), Modifier.weight(1f)) { onGoal(bytes) } }
+            GoalChip(stringResource(R.string.home_goal_all), Modifier.weight(1f), onAll)
+        }
+    }
+}
+
+@Composable
+private fun GoalChip(text: String, modifier: Modifier, onClick: () -> Unit) {
+    Surface(
+        onClick = onClick,
+        color = com.bangiapps.aicleaner.ui.theme.CardBg,
+        contentColor = com.bangiapps.aicleaner.ui.theme.Accent,
+        shape = com.bangiapps.aicleaner.ui.common.MakeRoomShapes.Pill,
+        border = androidx.compose.foundation.BorderStroke(1.5.dp, com.bangiapps.aicleaner.ui.theme.CardLine),
+        modifier = modifier.heightIn(min = 48.dp),
+    ) {
+        Box(contentAlignment = Alignment.Center, modifier = Modifier.heightIn(min = 48.dp).padding(horizontal = 8.dp)) {
+            Text(text, fontSize = 15.sp, fontWeight = AppWeights.Title, textAlign = TextAlign.Center, maxLines = 1)
+        }
+    }
 }
 
 @Composable
@@ -280,46 +359,42 @@ private fun PlanHome(
     safeBytes: Long,
     scale: com.bangiapps.aicleaner.ui.theme.GiantScale,
     busy: Boolean,
-    trashEntries: List<TrashEntry>,
+    state: CleanerUiState,
     onOpenTrash: () -> Unit,
     onCleanUp: () -> Unit,
     onSeeRest: (() -> Unit)?,
+    onGoal: (Long) -> Unit,
     appsMoreBytes: Long = 0L,
     onOpenApps: () -> Unit = {},
     watchLine: (@Composable () -> Unit)? = null,
     watchCard: (@Composable () -> Unit)? = null,
 ) {
-    Column(horizontalAlignment = Alignment.CenterHorizontally) {
-        Spacer(Modifier.height(8.dp))
-        PageLabel(stringResource(R.string.home_plan_label), strong = true)
-        GiantNumber(ByteFormatter.format(potentialBytes), scale, modifier = Modifier.fillMaxWidth())
-        // Y1: "I can clear. The first X is ready:" above the free button that cleans X.
-        PageLabel(
-            if (safeBytes > 0L) {
+    Column {
+        HomeHeader()
+        Spacer(Modifier.height(14.dp))
+        HomeFigure(
+            label = stringResource(R.string.home_plan_label),
+            figure = ByteFormatter.format(potentialBytes),
+            // Y1: "I can clear. The first X is ready:" above the button that cleans X.
+            under = if (safeBytes > 0L) {
                 stringResource(R.string.home_plan_sub_ready, ByteFormatter.format(safeBytes))
             } else {
                 stringResource(R.string.home_plan_sub)
             },
+            scale = scale,
+            pose = RobotPose.ASKING,
         )
+        Spacer(Modifier.height(14.dp))
+        StorageMap(state.storage, state.summary.storageTypes, height = scale.mapDp.dp)
     }
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
-        Spacer(Modifier.height(20.dp))
-        GiantButton(
+        Spacer(Modifier.height(14.dp))
+        MainButton(
             label = stringResource(R.string.home_cta_clean),
-            hint = if (safeBytes > 0L) ByteFormatter.format(safeBytes) else stringResource(R.string.home_cta_hint_tap),
+            hint = if (safeBytes > 0L) ByteFormatter.format(safeBytes) else null,
             onClick = onCleanUp,
-            diameter = scale.buttonDp.dp,
             busy = busy,
         )
-        if (watchLine != null) {
-            Spacer(Modifier.height(8.dp))
-            watchLine()
-            Spacer(Modifier.height(8.dp))
-        } else {
-            Spacer(Modifier.height(16.dp))
-        }
-    }
-    Column(horizontalAlignment = Alignment.CenterHorizontally) {
         if (safeBytes > 0L) {
             val askBytes = (potentialBytes - safeBytes).coerceAtLeast(0L)
             Text(
@@ -330,15 +405,19 @@ private fun PlanHome(
                     stringResource(R.string.home_plan_all_now, ByteFormatter.format(safeBytes))
                 },
                 color = Ink,
-                fontSize = 15.sp,
-                lineHeight = 21.sp,
+                fontSize = 14.sp,
+                lineHeight = 19.sp,
                 fontWeight = AppWeights.Strong,
                 textAlign = TextAlign.Center,
+                modifier = Modifier.padding(top = 10.dp),
             )
         }
         if (onSeeRest != null) {
             LinkButton(stringResource(R.string.home_review_rest), onClick = onSeeRest)
+            GoalChips(onGoal = onGoal, onAll = onSeeRest)
+            Spacer(Modifier.height(8.dp))
         }
+        watchLine?.invoke()
         // E1: big apps the user still uses; never part of "up to X".
         if (appsMoreBytes > 0L) {
             LinkButton(
@@ -347,7 +426,7 @@ private fun PlanHome(
                 color = InkSoft,
             )
         }
-        HomeTrashLine(trashEntries, onOpenTrash)
+        HomeTrashLine(state.trashEntries, onOpenTrash)
         watchCard?.invoke()
         // D7: at least 12 dp between the last line and the bottom bar.
         Spacer(Modifier.height(12.dp))
@@ -443,11 +522,9 @@ private fun TidyHome(
         textAlign = TextAlign.Center,
     )
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
-        GiantButton(
-            label = stringResource(R.string.home_check_again),
-            onClick = onCheckAgain,
-            diameter = scale.buttonDp.dp,
-        )
+        Robot(RobotPose.DONE, width = scale.buttonDp.dp)
+        Spacer(Modifier.height(20.dp))
+        MainButton(label = stringResource(R.string.home_check_again), onClick = onCheckAgain)
         Spacer(Modifier.height(12.dp))
         watchLine?.invoke()
         HomeTrashLine(trashEntries, onOpenTrash)
@@ -462,15 +539,15 @@ private fun HomeTrashLine(entries: List<TrashEntry>, onOpen: () -> Unit) {
     // Faz 6 (E2): a black chip "Trash: X · Empty now" that opens the Trash tab.
     Surface(
         onClick = onOpen,
-        color = com.bangiapps.aicleaner.ui.theme.Black,
-        contentColor = com.bangiapps.aicleaner.ui.theme.OnBlack,
+        color = com.bangiapps.aicleaner.ui.theme.CardBg,
+        contentColor = com.bangiapps.aicleaner.ui.theme.OnCard,
         shape = com.bangiapps.aicleaner.ui.common.MakeRoomShapes.Pill,
         modifier = Modifier.padding(top = 4.dp).heightIn(min = 48.dp),
     ) {
         Box(contentAlignment = Alignment.Center, modifier = Modifier.heightIn(min = 48.dp).padding(horizontal = 18.dp)) {
             Text(
                 stringResource(R.string.home_trash_chip, ByteFormatter.format(entries.sumOf(TrashEntry::sizeBytes))),
-                color = com.bangiapps.aicleaner.ui.theme.Lime,
+                color = com.bangiapps.aicleaner.ui.theme.Accent,
                 fontSize = 14.sp,
                 fontWeight = AppWeights.Title,
                 maxLines = 1,

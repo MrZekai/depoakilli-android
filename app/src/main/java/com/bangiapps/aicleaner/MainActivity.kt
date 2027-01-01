@@ -1,21 +1,5 @@
 package com.bangiapps.aicleaner
 
-import kotlinx.coroutines.delay
-import androidx.compose.runtime.setValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.LaunchedEffect
-import com.bangiapps.aicleaner.video.ShrinkJobs
-import com.bangiapps.aicleaner.ui.rewards.RewardSheet
-import com.bangiapps.aicleaner.ui.rewards.RewardHost
-import com.bangiapps.aicleaner.rewards.RewardStore
-import com.bangiapps.aicleaner.rewards.RewardGate
-import com.bangiapps.aicleaner.ads.RewardedAdController
-import com.bangiapps.aicleaner.ads.InterstitialAdController
-import com.bangiapps.aicleaner.ads.ConsentManager
-import com.bangiapps.aicleaner.ads.AppOpenCover
-import com.bangiapps.aicleaner.ads.AppOpenAdController
-import com.bangiapps.aicleaner.ads.AdPolicy
-import com.bangiapps.aicleaner.ads.AdFrequencyStore
 import android.app.Activity
 import android.content.Intent
 import android.content.pm.ActivityInfo
@@ -30,25 +14,41 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
-import com.google.android.play.core.review.ReviewManagerFactory
+import com.bangiapps.aicleaner.ads.AdFrequencyStore
+import com.bangiapps.aicleaner.ads.AdPolicy
+import com.bangiapps.aicleaner.ads.AppOpenAdController
+import com.bangiapps.aicleaner.ads.AppOpenCover
+import com.bangiapps.aicleaner.ads.ConsentManager
+import com.bangiapps.aicleaner.ads.InterstitialAdController
+import com.bangiapps.aicleaner.ads.RewardedAdController
 import com.bangiapps.aicleaner.data.DeviceRepository
 import com.bangiapps.aicleaner.diagnostics.AppDiagnostics
 import com.bangiapps.aicleaner.rewards.ReviewRules
+import com.bangiapps.aicleaner.rewards.RewardGate
+import com.bangiapps.aicleaner.rewards.RewardStore
 import com.bangiapps.aicleaner.ui.CleanerApp
 import com.bangiapps.aicleaner.ui.CleanerViewModel
+import com.bangiapps.aicleaner.ui.rewards.RewardHost
+import com.bangiapps.aicleaner.ui.rewards.RewardSheet
 import com.bangiapps.aicleaner.ui.theme.CleanerTheme
 import com.bangiapps.aicleaner.ui.watch.WatchHost
+import com.bangiapps.aicleaner.video.ShrinkJobs
 import com.bangiapps.aicleaner.watch.WatchDemo
 import com.bangiapps.aicleaner.watch.WatchHibernation
 import com.bangiapps.aicleaner.watch.WatchMeasurer
 import com.bangiapps.aicleaner.watch.WatchNotifier
 import com.bangiapps.aicleaner.watch.WatchRules
 import com.bangiapps.aicleaner.watch.WatchScheduler
+import com.google.android.play.core.review.ReviewManagerFactory
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
@@ -120,11 +120,11 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         // Faz 5: one theme regardless of the device's light/dark setting.
-        // Lime screens use dark status-bar icons; the black bottom menu uses
+        // Accent screens use dark status-bar icons; the black bottom menu uses
         // light navigation icons. Screens adjust them with SystemBarIcons.
         enableEdgeToEdge(
             statusBarStyle = SystemBarStyle.light(android.graphics.Color.TRANSPARENT, android.graphics.Color.TRANSPARENT),
-            navigationBarStyle = SystemBarStyle.dark(android.graphics.Color.TRANSPARENT),
+            navigationBarStyle = SystemBarStyle.light(android.graphics.Color.TRANSPARENT, android.graphics.Color.TRANSPARENT),
         )
         // Phones stay portrait; tablets, foldables and desktop windows are
         // free to rotate and resize (Play large-screen quality guideline).

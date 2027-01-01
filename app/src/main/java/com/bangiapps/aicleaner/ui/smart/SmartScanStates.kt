@@ -34,23 +34,25 @@ import com.bangiapps.aicleaner.model.ByteFormatter
 import com.bangiapps.aicleaner.model.CleanCategory
 import com.bangiapps.aicleaner.model.ScanFocus
 import com.bangiapps.aicleaner.ui.CleanerUiState
-import com.bangiapps.aicleaner.ui.common.BlackCard
+import com.bangiapps.aicleaner.ui.common.AccentProgressBar
 import com.bangiapps.aicleaner.ui.common.GiantNumber
 import com.bangiapps.aicleaner.ui.common.IconChip
-import com.bangiapps.aicleaner.ui.common.LimeProgressBar
-import com.bangiapps.aicleaner.ui.common.indexingProgress
 import com.bangiapps.aicleaner.ui.common.PageFrame
 import com.bangiapps.aicleaner.ui.common.PageLabel
 import com.bangiapps.aicleaner.ui.common.PillButton
 import com.bangiapps.aicleaner.ui.common.PillStyle
+import com.bangiapps.aicleaner.ui.common.SurfaceCard
+import com.bangiapps.aicleaner.ui.common.indexingProgress
 import com.bangiapps.aicleaner.ui.common.rememberGiantScale
+import com.bangiapps.aicleaner.ui.robot.Robot
+import com.bangiapps.aicleaner.ui.robot.RobotPose
+import com.bangiapps.aicleaner.ui.theme.Accent
 import com.bangiapps.aicleaner.ui.theme.AppWeights
 import com.bangiapps.aicleaner.ui.theme.GiantScale
 import com.bangiapps.aicleaner.ui.theme.Ink
 import com.bangiapps.aicleaner.ui.theme.InkSoft
-import com.bangiapps.aicleaner.ui.theme.Lime
-import com.bangiapps.aicleaner.ui.theme.OnBlack
-import com.bangiapps.aicleaner.ui.theme.OnBlackSoft
+import com.bangiapps.aicleaner.ui.theme.OnCard
+import com.bangiapps.aicleaner.ui.theme.OnCardSoft
 import java.text.NumberFormat
 
 /** Asks for all-files access before a tool scan can run. */
@@ -58,20 +60,20 @@ import java.text.NumberFormat
 internal fun SmartAccessRequired(onRequest: () -> Unit, modifier: Modifier) {
     PageFrame(modifier = modifier) {
         Box(Modifier.fillMaxSize().padding(20.dp), contentAlignment = Alignment.Center) {
-            BlackCard(contentPadding = PaddingValues(22.dp)) {
+            SurfaceCard(contentPadding = PaddingValues(22.dp)) {
                 IconChip(Icons.Outlined.Security, size = 52.dp)
                 Spacer(Modifier.height(14.dp))
                 Text(
                     stringResource(R.string.all_files_access_title),
-                    color = OnBlack,
+                    color = OnCard,
                     fontSize = 22.sp,
                     lineHeight = 28.sp,
                     fontWeight = AppWeights.Title,
                 )
                 Spacer(Modifier.height(8.dp))
-                Text(stringResource(R.string.all_files_access_clean_screen), color = OnBlackSoft, fontSize = 15.sp, lineHeight = 21.sp)
+                Text(stringResource(R.string.all_files_access_clean_screen), color = OnCardSoft, fontSize = 15.sp, lineHeight = 21.sp)
                 Spacer(Modifier.height(16.dp))
-                PillButton(text = stringResource(R.string.grant_access), onClick = onRequest, style = PillStyle.LIME)
+                PillButton(text = stringResource(R.string.grant_access), onClick = onRequest, style = PillStyle.PRIMARY)
             }
         }
     }
@@ -107,19 +109,19 @@ internal fun SmartScanningState(state: CleanerUiState, onCancel: () -> Unit, mod
 internal fun SmartEmptyState(onScan: () -> Unit, modifier: Modifier) {
     PageFrame(modifier = modifier) {
         Box(Modifier.fillMaxSize().padding(20.dp), contentAlignment = Alignment.Center) {
-            BlackCard(contentPadding = PaddingValues(22.dp)) {
+            SurfaceCard(contentPadding = PaddingValues(22.dp)) {
                 IconChip(Icons.Outlined.AutoAwesome, size = 52.dp)
                 Spacer(Modifier.height(14.dp))
                 Text(
                     stringResource(R.string.smart_clean_results_title),
-                    color = OnBlack,
+                    color = OnCard,
                     fontSize = 22.sp,
                     fontWeight = AppWeights.Title,
                 )
                 Spacer(Modifier.height(8.dp))
-                Text(stringResource(R.string.smart_clean_results_empty_intro), color = OnBlackSoft, fontSize = 15.sp, lineHeight = 21.sp)
+                Text(stringResource(R.string.smart_clean_results_empty_intro), color = OnCardSoft, fontSize = 15.sp, lineHeight = 21.sp)
                 Spacer(Modifier.height(16.dp))
-                PillButton(text = stringResource(R.string.start_scan), onClick = onScan, style = PillStyle.LIME)
+                PillButton(text = stringResource(R.string.start_scan), onClick = onScan, style = PillStyle.PRIMARY)
             }
         }
     }
@@ -146,7 +148,8 @@ internal fun ScanProgressBody(
     // scan shows how many files are being checked and a progress bar.
     val smartScan = state.scanFocus == ScanFocus.SMART || state.scanFocus == ScanFocus.DEEP
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
-        Spacer(Modifier.height(8.dp))
+        Robot(RobotPose.SEARCHING, width = (scale.buttonDp * 0.75f).dp)
+        Spacer(Modifier.height(12.dp))
         if (smartScan && foundBytes > 0L) {
             PageLabel(stringResource(R.string.home_scan_label), strong = true)
             GiantNumber(ByteFormatter.format(foundBytes), scale, modifier = Modifier.fillMaxWidth())
@@ -176,10 +179,9 @@ internal fun ScanProgressBody(
                 modifier = Modifier.fillMaxWidth(),
             )
             Spacer(Modifier.height(16.dp))
-            LimeProgressBar(
+            AccentProgressBar(
                 progress = indexingProgress(state.scanProgressFiles, ceiling = 0.9f),
-                color = Ink,
-                trackColor = InkSoft.copy(alpha = .25f),
+                trackColor = com.bangiapps.aicleaner.ui.theme.CardLine,
             )
         }
     }
@@ -193,7 +195,7 @@ internal fun ScanProgressBody(
         return
     }
     Spacer(Modifier.height(18.dp))
-    BlackCard(contentPadding = androidx.compose.foundation.layout.PaddingValues(16.dp)) {
+    SurfaceCard(contentPadding = androidx.compose.foundation.layout.PaddingValues(16.dp)) {
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
             ScanStageLine(
                 title = stringResource(R.string.smart_scan_files_label),
@@ -224,11 +226,11 @@ internal fun ScanProgressBody(
             )
             val hashTotal = state.scanHashTotalBytes
             when {
-                indexing -> LimeProgressBar(progress = indexingProgress(state.scanProgressFiles))
-                state.scanHashing && hashTotal > 0L -> LimeProgressBar(
+                indexing -> AccentProgressBar(progress = indexingProgress(state.scanProgressFiles))
+                state.scanHashing && hashTotal > 0L -> AccentProgressBar(
                     progress = 0.5f + 0.5f * (state.scanHashDoneBytes.toFloat() / hashTotal.toFloat()),
                 )
-                else -> LimeProgressBar(progress = 0.5f)
+                else -> AccentProgressBar(progress = 0.5f)
             }
         }
     }
@@ -244,18 +246,18 @@ internal fun ScanProgressBody(
 private fun ScanStageLine(title: String, value: String?, status: StageStatus) {
     Row(verticalAlignment = Alignment.CenterVertically) {
         when (status) {
-            StageStatus.DONE -> Icon(Icons.Outlined.Check, contentDescription = null, tint = Lime, modifier = Modifier.size(20.dp))
-            StageStatus.RUNNING -> CircularProgressIndicator(color = Lime, strokeWidth = 2.dp, modifier = Modifier.size(18.dp))
-            StageStatus.WAITING -> Text("•", color = OnBlackSoft, fontSize = 20.sp, modifier = Modifier.size(20.dp), textAlign = TextAlign.Center)
+            StageStatus.DONE -> Icon(Icons.Outlined.Check, contentDescription = null, tint = Accent, modifier = Modifier.size(20.dp))
+            StageStatus.RUNNING -> CircularProgressIndicator(color = Accent, strokeWidth = 2.dp, modifier = Modifier.size(18.dp))
+            StageStatus.WAITING -> Text("•", color = OnCardSoft, fontSize = 20.sp, modifier = Modifier.size(20.dp), textAlign = TextAlign.Center)
         }
         Text(
             title,
-            color = if (status == StageStatus.WAITING) OnBlackSoft else OnBlack,
+            color = if (status == StageStatus.WAITING) OnCardSoft else OnCard,
             fontWeight = AppWeights.Strong,
             fontSize = 15.sp,
             modifier = Modifier.weight(1f).padding(start = 12.dp),
         )
-        if (value != null) Text(value, color = Lime, fontWeight = AppWeights.Giant, fontSize = 15.sp)
+        if (value != null) Text(value, color = Accent, fontWeight = AppWeights.Giant, fontSize = 15.sp)
     }
 }
 

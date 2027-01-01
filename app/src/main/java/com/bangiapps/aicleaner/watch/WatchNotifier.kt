@@ -131,8 +131,8 @@ object WatchNotifier {
         }
     }
 
-    /** Deep brand green behind the small icon (Fable review). */
-    const val BRAND_COLOR = 0xFF0B4A25.toInt()
+    /** Brand cobalt behind the small icon. */
+    const val BRAND_COLOR = 0xFF2855E7.toInt()
 
     fun kindName(kind: WatchKind): Int = when (kind) {
         WatchKind.VIDEOS -> R.string.watch_kind_videos

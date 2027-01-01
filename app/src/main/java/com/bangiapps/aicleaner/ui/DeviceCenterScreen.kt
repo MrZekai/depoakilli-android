@@ -57,19 +57,19 @@ import com.bangiapps.aicleaner.model.ByteFormatter
 import com.bangiapps.aicleaner.model.ScanFocus
 import com.bangiapps.aicleaner.model.SuggestionTool
 import com.bangiapps.aicleaner.model.ToolSuggestion
-import com.bangiapps.aicleaner.ui.common.BlackCard
 import com.bangiapps.aicleaner.ui.common.IconChip
 import com.bangiapps.aicleaner.ui.common.MakeRoomShapes
 import com.bangiapps.aicleaner.ui.common.PageFrame
 import com.bangiapps.aicleaner.ui.common.PageTitle
 import com.bangiapps.aicleaner.ui.common.PillButton
 import com.bangiapps.aicleaner.ui.common.PillStyle
+import com.bangiapps.aicleaner.ui.common.SurfaceCard
+import com.bangiapps.aicleaner.ui.theme.Accent
 import com.bangiapps.aicleaner.ui.theme.AppWeights
-import com.bangiapps.aicleaner.ui.theme.Black
-import com.bangiapps.aicleaner.ui.theme.BlackChip
-import com.bangiapps.aicleaner.ui.theme.Lime
-import com.bangiapps.aicleaner.ui.theme.OnBlack
-import com.bangiapps.aicleaner.ui.theme.OnBlackSoft
+import com.bangiapps.aicleaner.ui.theme.CardBg
+import com.bangiapps.aicleaner.ui.theme.CardChip
+import com.bangiapps.aicleaner.ui.theme.OnCard
+import com.bangiapps.aicleaner.ui.theme.OnCardSoft
 
 internal enum class LegalPage(@StringRes val titleRes: Int) {
     PRIVACY(R.string.privacy_policy),
@@ -80,10 +80,10 @@ internal enum class LegalPage(@StringRes val titleRes: Int) {
 
 /** What a Tools row shows on its right (D4). */
 private sealed interface ToolValue {
-    /** The suggested amount: the only Lime number (C1). */
+    /** The suggested amount: the only Accent number (C1). */
     data class Suggested(val bytes: Long) : ToolValue
 
-    /** A plain fact in OnBlack ("16 unused", "85% full"). */
+    /** A plain fact in OnCard ("16 unused", "85% full"). */
     data class Fact(val text: String) : ToolValue
 
     /** No Smart scan (or data) yet: a thin line, never "0". */
@@ -105,9 +105,9 @@ private data class ToolRow(
 )
 
 /**
- * Tools (T5.7, Faz 5C C4, Faz 5D D4) on Lime: the 44 sp title and six
+ * Tools (T5.7, Faz 5C C4, Faz 5D D4) on Accent: the 44 sp title and six
  * full-width black rows that share the height of the page (at least 96 dp
- * each). A row's Lime number is the suggested amount from [ToolSuggestion] —
+ * each). A row's Accent number is the suggested amount from [ToolSuggestion] —
  * the same call the tool screen makes (C1); Apps and Storage show a plain
  * fact instead. Before the first Smart scan a thin line stands in.
  */
@@ -293,8 +293,8 @@ private fun ToolRowCard(row: ToolRow, modifier: Modifier = Modifier) {
         modifier = modifier.semantics(mergeDescendants = true) {
             contentDescription = listOfNotNull(row.title, valueText, row.description).joinToString(". ")
         },
-        color = Black,
-        contentColor = OnBlack,
+        color = CardBg,
+        contentColor = OnCard,
         shape = MakeRoomShapes.Card,
     ) {
         Row(
@@ -302,10 +302,10 @@ private fun ToolRowCard(row: ToolRow, modifier: Modifier = Modifier) {
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Box(
-                modifier = Modifier.size(48.dp).clip(CircleShape).background(BlackChip),
+                modifier = Modifier.size(48.dp).clip(CircleShape).background(CardChip),
                 contentAlignment = Alignment.Center,
             ) {
-                Icon(row.icon, contentDescription = null, tint = Lime, modifier = Modifier.size(24.dp))
+                Icon(row.icon, contentDescription = null, tint = Accent, modifier = Modifier.size(24.dp))
             }
             Spacer(Modifier.width(14.dp))
             Column(Modifier.weight(1f)) {
@@ -314,7 +314,7 @@ private fun ToolRowCard(row: ToolRow, modifier: Modifier = Modifier) {
                 BasicText(
                     row.title,
                     style = LocalTextStyle.current.merge(
-                        TextStyle(color = OnBlack, fontSize = 20.sp, lineHeight = 24.sp, fontWeight = AppWeights.Title),
+                        TextStyle(color = OnCard, fontSize = 20.sp, lineHeight = 24.sp, fontWeight = AppWeights.Title),
                     ),
                     maxLines = 1,
                     softWrap = false,
@@ -322,7 +322,7 @@ private fun ToolRowCard(row: ToolRow, modifier: Modifier = Modifier) {
                 )
                 Text(
                     row.subtitle,
-                    color = OnBlackSoft,
+                    color = OnCardSoft,
                     fontSize = 13.sp,
                     lineHeight = 17.sp,
                     maxLines = 1,
@@ -333,26 +333,26 @@ private fun ToolRowCard(row: ToolRow, modifier: Modifier = Modifier) {
             when (val value = row.value) {
                 is ToolValue.Suggested -> Text(
                     ByteFormatter.format(value.bytes),
-                    color = Lime,
+                    color = Accent,
                     fontSize = 18.sp,
                     fontWeight = AppWeights.Giant,
                     maxLines = 1,
                 )
                 is ToolValue.Fact -> Text(
                     value.text,
-                    color = OnBlack,
+                    color = OnCard,
                     fontSize = 15.sp,
                     fontWeight = AppWeights.Strong,
                     maxLines = 1,
                 )
                 // Before the first Smart scan: a thin line, never "0" (D4).
-                ToolValue.Unknown -> Box(Modifier.width(18.dp).height(2.dp).background(OnBlackSoft))
+                ToolValue.Unknown -> Box(Modifier.width(18.dp).height(2.dp).background(OnCardSoft))
                 ToolValue.Empty -> Unit
             }
             Icon(
                 Icons.AutoMirrored.Outlined.KeyboardArrowRight,
                 contentDescription = null,
-                tint = OnBlackSoft,
+                tint = OnCardSoft,
                 modifier = Modifier.padding(start = 4.dp),
             )
         }
@@ -361,15 +361,15 @@ private fun ToolRowCard(row: ToolRow, modifier: Modifier = Modifier) {
 
 @Composable
 internal fun PermissionToolCard(title: String, subtitle: String, action: String, onClick: () -> Unit) {
-    BlackCard(contentPadding = PaddingValues(16.dp)) {
+    SurfaceCard(contentPadding = PaddingValues(16.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             IconChip(Icons.Outlined.Security)
             Spacer(Modifier.width(12.dp))
             Column(Modifier.weight(1f)) {
-                Text(title, color = OnBlack, fontWeight = AppWeights.Title)
-                Text(subtitle, color = OnBlackSoft, fontSize = 13.sp, lineHeight = 17.sp)
+                Text(title, color = OnCard, fontWeight = AppWeights.Title)
+                Text(subtitle, color = OnCardSoft, fontSize = 13.sp, lineHeight = 17.sp)
             }
         }
-        PillButton(text = action, onClick = onClick, style = PillStyle.LIME, modifier = Modifier.padding(top = 12.dp))
+        PillButton(text = action, onClick = onClick, style = PillStyle.PRIMARY, modifier = Modifier.padding(top = 12.dp))
     }
 }

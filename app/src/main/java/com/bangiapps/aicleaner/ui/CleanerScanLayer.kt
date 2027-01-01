@@ -1,5 +1,6 @@
 package com.bangiapps.aicleaner.ui
 
+import com.bangiapps.aicleaner.model.rowGroup
 import android.app.Application
 import android.os.SystemClock
 import androidx.lifecycle.viewModelScope
@@ -61,6 +62,58 @@ abstract class CleanerScanLayer(
         if (!repository.hasAllFilesAccess()) return
         _state.update { it.copy(pendingScanFocus = null) }
         scan(focus)
+    }
+
+    internal val shieldApp get() = getApplication<Application>() as? com.bangiapps.aicleaner.CleanerApplication
+
+    /** [summary] with documents taken out and every other file marked (also after new answers). */
+    internal fun shielded(summary: com.bangiapps.aicleaner.model.ScanSummary): com.bangiapps.aicleaner.model.ScanSummary {
+        val app = shieldApp ?: return summary
+        val split = app.shield.split(summary.items + summary.protectedItems)
+        val learner = app.preferences.state.value
+        return summary.copy(
+            items = split.items
+                .map { item ->
+                    val kept = learner.preselect(item.rowGroup.name) == false
+                    if (item.usuallyKept == kept) item else item.copy(usuallyKept = kept)
+                }
+                .sortedByDescending(CleanableItem::sizeBytes),
+            protectedItems = split.protectedItems.sortedByDescending(CleanableItem::sizeBytes),
+        )
+    }
+
+    private var videoCopyJob: Job? = null
+
+    /** After the plan is on screen: the same video saved twice. Joins the plan as files to ask about. */
+    private fun findVideoCopies() {
+        videoCopyJob?.cancel()
+        videoCopyJob = viewModelScope.launch {
+            runSuspendCatching {
+                val twins = withContext(Dispatchers.IO) {
+                    val job = kotlin.coroutines.coroutineContext[Job]
+                    com.bangiapps.aicleaner.video.VideoTwinFinder(getApplication()).find(shouldStop = { job?.isActive == false })
+                }
+                if (twins.isEmpty()) return@runSuspendCatching
+                val copies = repository.videoCopies(twins)
+                val uris = copies.mapTo(HashSet(), CleanableItem::uri)
+                fun joined(summary: com.bangiapps.aicleaner.model.ScanSummary): com.bangiapps.aicleaner.model.ScanSummary {
+                    // An exact copy or an installer keeps its own, stronger reason.
+                    val auto = summary.items.filter { it.assessment.group.auto || it.protectedDuplicateUri != null }.mapTo(HashSet(), CleanableItem::uri)
+                    return summary.copy(
+                        items = (summary.items.filter { it.uri !in uris || it.uri in auto } + copies.filter { it.uri !in auto })
+                            .sortedByDescending(CleanableItem::sizeBytes),
+                    )
+                }
+                _state.update { state ->
+                    when {
+                        state.cleanupInProgress || state.scanning -> state
+                        state.scanFocus == ScanFocus.SMART -> state.copy(summary = joined(state.summary))
+                        state.planSummary != null -> state.copy(planSummary = joined(state.planSummary))
+                        else -> state
+                    }
+                }
+            }
+        }
     }
 
     internal var scanJob: Job? = null
@@ -197,7 +250,9 @@ abstract class CleanerScanLayer(
                         _state.update { current -> current.copy(scanFoundByCategory = found) }
                     },
                 )
-            }.onSuccess { summary ->
+            }.onSuccess { scanned ->
+                // Documents leave the list before anything is shown.
+                val summary = withContext(Dispatchers.Default) { shielded(scanned) }
                 AppDiagnostics.breadcrumb(
                     "scan_completed",
                     mapOf(
@@ -295,6 +350,8 @@ abstract class CleanerScanLayer(
                 if (comprehensive) {
                     persistDashboardSnapshot()
                 }
+                shieldApp?.shield?.read(summary.items)
+                if (focus == ScanFocus.SMART) findVideoCopies()
 
                 if (
                     recordsStorageChange &&

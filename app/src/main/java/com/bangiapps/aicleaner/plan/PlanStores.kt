@@ -1,11 +1,11 @@
 package com.bangiapps.aicleaner.plan
 
 import android.content.Context
-import org.json.JSONArray
-import org.json.JSONObject
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import org.json.JSONArray
+import org.json.JSONObject
 
 /**
  * Faz 3C: keep / delete counts per kind of file, on this phone only (numbers,

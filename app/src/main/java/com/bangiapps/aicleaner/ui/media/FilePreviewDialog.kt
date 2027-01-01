@@ -54,7 +54,7 @@ import androidx.media3.ui.PlayerView
 import com.bangiapps.aicleaner.R
 import com.bangiapps.aicleaner.model.ByteFormatter
 import com.bangiapps.aicleaner.ui.common.FileVisuals
-import com.bangiapps.aicleaner.ui.theme.OnBlack
+import com.bangiapps.aicleaner.ui.theme.OnCard
 
 /** What a preview needs to know about a file, whatever screen it comes from. */
 internal data class MediaPreviewFile(
@@ -65,7 +65,7 @@ internal data class MediaPreviewFile(
     val voiceNote: Boolean = false,
 )
 
-private val DefaultAccent = com.bangiapps.aicleaner.ui.theme.Lime
+private val DefaultAccent = com.bangiapps.aicleaner.ui.theme.Accent
 
 /** Picks image, video, audio or a generic card for [file]. Every screen uses this one body. */
 @Composable
@@ -173,19 +173,19 @@ internal fun MediaVideoPreview(file: MediaPreviewFile, accent: Color = DefaultAc
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
-                Icon(Icons.Outlined.VideoFile, contentDescription = null, tint = com.bangiapps.aicleaner.ui.theme.AdLabel, modifier = Modifier.size(56.dp))
+                Icon(Icons.Outlined.VideoFile, contentDescription = null, tint = com.bangiapps.aicleaner.ui.theme.Notice, modifier = Modifier.size(56.dp))
                 Text(
                     stringResource(if (noVideoTrack) R.string.smart_video_no_picture else R.string.smart_video_preview_error),
-                    color = OnBlack,
+                    color = OnCard,
                     fontWeight = FontWeight.Bold,
                 )
             }
         } else {
             Surface(
                 modifier = Modifier.align(Alignment.BottomCenter).padding(18.dp),
-                color = com.bangiapps.aicleaner.ui.theme.Black.copy(alpha = .9f),
+                color = com.bangiapps.aicleaner.ui.theme.CardBg.copy(alpha = .9f),
                 shape = RoundedCornerShape(18.dp),
-                border = BorderStroke(1.dp, OnBlack.copy(alpha = .24f)),
+                border = BorderStroke(1.dp, OnCard.copy(alpha = .24f)),
             ) {
                 Row(
                     modifier = Modifier
@@ -199,11 +199,11 @@ internal fun MediaVideoPreview(file: MediaPreviewFile, accent: Color = DefaultAc
                     Icon(
                         if (playing) Icons.Outlined.Pause else Icons.Outlined.PlayArrow,
                         contentDescription = null,
-                        tint = OnBlack,
+                        tint = OnCard,
                     )
                     Text(
                         stringResource(if (playing) R.string.smart_video_pause else R.string.smart_video_play),
-                        color = OnBlack,
+                        color = OnCard,
                         fontWeight = FontWeight.Black,
                     )
                 }
@@ -244,9 +244,9 @@ internal fun MediaAudioPreview(file: MediaPreviewFile, accent: Color = DefaultAc
         Surface(color = accent.copy(alpha = .15f), shape = CircleShape) {
             Icon(Icons.Outlined.MusicNote, contentDescription = null, tint = accent, modifier = Modifier.padding(24.dp).size(56.dp))
         }
-        Text(file.name, color = OnBlack, fontWeight = FontWeight.Black, maxLines = 2, overflow = TextOverflow.Ellipsis)
+        Text(file.name, color = OnCard, fontWeight = FontWeight.Black, maxLines = 2, overflow = TextOverflow.Ellipsis)
         if (failed) {
-            Text(stringResource(R.string.whatsapp_audio_preview_error), color = com.bangiapps.aicleaner.ui.theme.AdLabel)
+            Text(stringResource(R.string.whatsapp_audio_preview_error), color = com.bangiapps.aicleaner.ui.theme.Notice)
         } else {
             Button(onClick = { if (player.isPlaying) player.pause() else player.play() }) {
                 Icon(if (playing) Icons.Outlined.Pause else Icons.Outlined.PlayArrow, contentDescription = null)
@@ -268,8 +268,8 @@ internal fun MediaGenericPreview(file: MediaPreviewFile, accent: Color = Default
                 modifier = Modifier.padding(26.dp).size(64.dp),
             )
         }
-        Text(stringResource(R.string.smart_generic_preview_title), color = OnBlack, fontWeight = FontWeight.Black)
-        Text(file.name, color = OnBlack.copy(alpha = .82f), maxLines = 3, overflow = TextOverflow.Ellipsis)
+        Text(stringResource(R.string.smart_generic_preview_title), color = OnCard, fontWeight = FontWeight.Black)
+        Text(file.name, color = OnCard.copy(alpha = .82f), maxLines = 3, overflow = TextOverflow.Ellipsis)
         Text(ByteFormatter.format(file.sizeBytes), color = accent, fontWeight = FontWeight.Black)
     }
 }

@@ -60,21 +60,22 @@ import com.bangiapps.aicleaner.plan.PreferenceRules
 import com.bangiapps.aicleaner.plan.PreferenceSnapshot
 import com.bangiapps.aicleaner.plan.SavedPlan
 import com.bangiapps.aicleaner.plan.StepReason
-import com.bangiapps.aicleaner.ui.common.BlackCard
+import com.bangiapps.aicleaner.ui.common.AccentProgressBar
 import com.bangiapps.aicleaner.ui.common.CardDivider
-import com.bangiapps.aicleaner.ui.common.LimeProgressBar
 import com.bangiapps.aicleaner.ui.common.LinkButton
 import com.bangiapps.aicleaner.ui.common.PageFrame
 import com.bangiapps.aicleaner.ui.common.PillButton
 import com.bangiapps.aicleaner.ui.common.PillStyle
+import com.bangiapps.aicleaner.ui.common.SurfaceCard
+import com.bangiapps.aicleaner.ui.theme.Accent
 import com.bangiapps.aicleaner.ui.theme.AppWeights
-import com.bangiapps.aicleaner.ui.theme.Black
-import com.bangiapps.aicleaner.ui.theme.BlackChip
+import com.bangiapps.aicleaner.ui.theme.CardBg
+import com.bangiapps.aicleaner.ui.theme.CardChip
 import com.bangiapps.aicleaner.ui.theme.CardLine
 import com.bangiapps.aicleaner.ui.theme.Ink
-import com.bangiapps.aicleaner.ui.theme.Lime
-import com.bangiapps.aicleaner.ui.theme.OnBlack
-import com.bangiapps.aicleaner.ui.theme.OnBlackSoft
+import com.bangiapps.aicleaner.ui.theme.OnAccent
+import com.bangiapps.aicleaner.ui.theme.OnCard
+import com.bangiapps.aicleaner.ui.theme.OnCardSoft
 
 /** What the Personal Plan screens need from the app (all measured, all on this phone). */
 internal data class PlanInputs(
@@ -158,15 +159,15 @@ private fun TargetScreen(inputs: PlanInputs, onBuild: (PlanTarget) -> Unit) {
             Text(stringResource(R.string.plan_nothing_yet), color = Ink, fontSize = 16.sp, lineHeight = 21.sp, fontWeight = AppWeights.Strong)
             Spacer(Modifier.height(16.dp))
         } else if (preview != null) {
-            BlackCard(contentPadding = PaddingValues(18.dp)) {
-                Text(stringResource(R.string.plan_found_label), color = Lime, fontSize = 13.sp, fontWeight = AppWeights.Giant)
+            SurfaceCard(contentPadding = PaddingValues(18.dp)) {
+                Text(stringResource(R.string.plan_found_label), color = Accent, fontSize = 13.sp, fontWeight = AppWeights.Giant)
                 Text(
                     if (preview.reachesTarget) {
                         stringResource(R.string.plan_enough, ByteFormatter.format(preview.targetBytes))
                     } else {
                         stringResource(R.string.plan_not_enough, ByteFormatter.format(preview.reachableBytes))
                     },
-                    color = OnBlack,
+                    color = OnCard,
                     fontSize = 26.sp,
                     lineHeight = 30.sp,
                     fontWeight = AppWeights.Giant,
@@ -174,7 +175,7 @@ private fun TargetScreen(inputs: PlanInputs, onBuild: (PlanTarget) -> Unit) {
                 )
                 Text(
                     stringResource(R.string.plan_total, ByteFormatter.format(preview.reachableBytes), ByteFormatter.format(preview.withoutDeletingBytes)),
-                    color = OnBlackSoft,
+                    color = OnCardSoft,
                     fontSize = 14.sp,
                     lineHeight = 19.sp,
                     modifier = Modifier.padding(top = 6.dp),
@@ -182,7 +183,7 @@ private fun TargetScreen(inputs: PlanInputs, onBuild: (PlanTarget) -> Unit) {
             }
         }
         Spacer(Modifier.height(24.dp))
-        PillButton(text = stringResource(R.string.plan_build), onClick = { choice?.let(onBuild) }, style = PillStyle.BLACK_LIME, enabled = choice != null)
+        PillButton(text = stringResource(R.string.plan_build), onClick = { choice?.let(onBuild) }, style = PillStyle.PAGE_ACTION, enabled = choice != null)
         Text(stringResource(R.string.plan_footer), color = Ink, fontSize = 12.sp, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(vertical = 10.dp))
     }
 }
@@ -190,21 +191,21 @@ private fun TargetScreen(inputs: PlanInputs, onBuild: (PlanTarget) -> Unit) {
 @Composable
 private fun Chip(text: String, selected: Boolean, modifier: Modifier = Modifier, dark: Boolean = false, onClick: () -> Unit) {
     val fg = when {
-        selected && dark -> Black
-        selected -> Lime
-        dark -> OnBlack
+        selected && dark -> OnAccent
+        selected -> OnAccent
+        dark -> OnCard
         else -> Ink
     }
     val bg = when {
-        selected && dark -> Lime
-        selected -> Black
+        selected && dark -> Accent
+        selected -> Accent
         else -> Color.Transparent
     }
     Box(
         modifier
             .heightIn(min = 48.dp)
             .background(bg, RoundedCornerShape(28.dp))
-            .border(2.dp, if (dark) (if (selected) Lime else CardLine) else Ink, RoundedCornerShape(28.dp))
+            .border(2.dp, if (dark) (if (selected) Accent else CardLine) else if (selected) Accent else Ink, RoundedCornerShape(28.dp))
             .clickable(role = Role.Checkbox, onClick = onClick)
             .padding(horizontal = 16.dp, vertical = 10.dp),
         contentAlignment = Alignment.Center,
@@ -230,9 +231,9 @@ private fun PlanScreen(inputs: PlanInputs, saved: SavedPlan, actions: PlanAction
             lineHeight = 52.sp,
             fontWeight = AppWeights.Giant,
         )
-        LimeProgressBar(
+        AccentProgressBar(
             progress = if (saved.targetBytes > 0) (gained.toFloat() / saved.targetBytes).coerceIn(0f, 1f) else 1f,
-            trackColor = Black,
+            trackColor = CardBg,
             modifier = Modifier.fillMaxWidth().padding(vertical = 10.dp),
         )
         if (!inputs.learner.learned) {
@@ -246,7 +247,7 @@ private fun PlanScreen(inputs: PlanInputs, saved: SavedPlan, actions: PlanAction
         }
         if (keys.isEmpty()) {
             Text(stringResource(R.string.plan_nothing_yet), color = Ink, fontSize = 16.sp, lineHeight = 21.sp, fontWeight = AppWeights.Strong, modifier = Modifier.padding(vertical = 8.dp))
-        } else BlackCard(contentPadding = PaddingValues(vertical = 6.dp)) {
+        } else SurfaceCard(contentPadding = PaddingValues(vertical = 6.dp)) {
             keys.forEachIndexed { i, key ->
                 val c = byKey[key]
                 if (i > 0) CardDivider()
@@ -257,7 +258,7 @@ private fun PlanScreen(inputs: PlanInputs, saved: SavedPlan, actions: PlanAction
         if (gained >= saved.targetBytes) {
             Text(stringResource(R.string.plan_reached), color = Ink, fontSize = 22.sp, fontWeight = AppWeights.Giant)
         } else if (next != null) {
-            PillButton(text = stringResource(R.string.plan_next, inputs.titleOf(next)), onClick = { actions.onOpenStep(next) }, style = PillStyle.BLACK_LIME)
+            PillButton(text = stringResource(R.string.plan_next, inputs.titleOf(next)), onClick = { actions.onOpenStep(next) }, style = PillStyle.PAGE_ACTION)
         }
         Spacer(Modifier.height(10.dp))
         // One per line: three side by side squeezed the last one into a letter column.
@@ -279,16 +280,16 @@ private fun StepRow(number: Int, c: PlanCandidate?, key: String, inputs: PlanInp
             .padding(horizontal = 16.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Box(Modifier.size(30.dp).background(if (done) Lime else BlackChip, CircleShape), contentAlignment = Alignment.Center) {
-            if (done) Icon(Icons.Outlined.Check, contentDescription = null, tint = Black, modifier = Modifier.size(18.dp))
-            else Text("$number", color = OnBlack, fontSize = 13.sp, fontWeight = AppWeights.Title)
+        Box(Modifier.size(30.dp).background(if (done) Accent else CardChip, CircleShape), contentAlignment = Alignment.Center) {
+            if (done) Icon(Icons.Outlined.Check, contentDescription = null, tint = CardBg, modifier = Modifier.size(18.dp))
+            else Text("$number", color = OnCard, fontSize = 13.sp, fontWeight = AppWeights.Title)
         }
         Spacer(Modifier.width(12.dp))
         Column(Modifier.weight(1f)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
                     if (c != null) inputs.titleOf(c) else stringResource(R.string.plan_step_done_title),
-                    color = OnBlack,
+                    color = OnCard,
                     fontSize = 15.sp,
                     fontWeight = AppWeights.Title,
                     modifier = Modifier.weight(1f, fill = false),
@@ -296,7 +297,7 @@ private fun StepRow(number: Int, c: PlanCandidate?, key: String, inputs: PlanInp
             }
             Text(
                 if (done) stringResource(R.string.plan_step_done) else stringResource(reasonRes(PlanBuilder.reasonFor(c!!, inputs.learner))),
-                color = OnBlackSoft,
+                color = OnCardSoft,
                 fontSize = 12.sp,
                 lineHeight = 16.sp,
             )
@@ -304,7 +305,7 @@ private fun StepRow(number: Int, c: PlanCandidate?, key: String, inputs: PlanInp
         if (c != null && !done) {
             Text(
                 if (c.estimate) stringResource(R.string.video_about, ByteFormatter.format(c.bytes)) else ByteFormatter.format(c.bytes),
-                color = Lime,
+                color = Accent,
                 fontSize = 14.sp,
                 fontWeight = AppWeights.Giant,
             )
@@ -341,15 +342,15 @@ internal fun FiltersScreen(
         result = if (filter.isEmpty) null else count(filter)
     }
     val label = stringResource(R.string.filters_tools)
-    PageFrame(modifier = modifier, background = Black) {
+    PageFrame(modifier = modifier, background = CardBg) {
         Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp, vertical = 12.dp)) {
-            Text(stringResource(R.string.filters_label), color = Lime, fontSize = 13.sp, fontWeight = AppWeights.Giant)
+            Text(stringResource(R.string.filters_label), color = Accent, fontSize = 13.sp, fontWeight = AppWeights.Giant)
             val r = result
             // No big number before a filter is picked (a lone "—" looked like a stray bar).
             if (!filter.isEmpty) {
                 Text(
                     if (r != null) ByteFormatter.format(r.bytes) else "—",
-                    color = OnBlack,
+                    color = OnCard,
                     fontSize = 52.sp,
                     lineHeight = 56.sp,
                     fontWeight = AppWeights.Giant,
@@ -361,7 +362,7 @@ internal fun FiltersScreen(
                     r == null -> stringResource(R.string.filters_counting)
                     else -> pluralStringResource(R.plurals.filters_match, r.count, r.count)
                 },
-                color = OnBlackSoft,
+                color = OnCardSoft,
                 fontSize = 15.sp,
             )
             Section(stringResource(R.string.filters_shortcuts)) {
@@ -398,10 +399,10 @@ internal fun FiltersScreen(
             PillButton(
                 text = pluralStringResource(R.plurals.filters_show, n, n),
                 onClick = { onShow(filter, label) },
-                style = PillStyle.LIME,
+                style = PillStyle.PRIMARY,
                 enabled = n > 0,
             )
-            Text(stringResource(R.string.filters_footer), color = OnBlackSoft, fontSize = 12.sp, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(vertical = 10.dp))
+            Text(stringResource(R.string.filters_footer), color = OnCardSoft, fontSize = 12.sp, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth().padding(vertical = 10.dp))
         }
     }
 }
@@ -409,7 +410,7 @@ internal fun FiltersScreen(
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun Section(title: String, content: @Composable () -> Unit) {
-    Text(title, color = OnBlackSoft, fontSize = 13.sp, fontWeight = AppWeights.Giant, modifier = Modifier.padding(top = 16.dp, bottom = 8.dp))
+    Text(title, color = OnCardSoft, fontSize = 13.sp, fontWeight = AppWeights.Giant, modifier = Modifier.padding(top = 16.dp, bottom = 8.dp))
     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) { content() }
 }
 
@@ -460,14 +461,14 @@ internal fun LearnedScreen(
                 )
             }
             if (rows.isNotEmpty()) {
-                BlackCard(contentPadding = PaddingValues(18.dp)) {
+                SurfaceCard(contentPadding = PaddingValues(18.dp)) {
                     rows.forEachIndexed { i, (key, c) ->
                         if (i > 0) Spacer(Modifier.height(16.dp))
                         Row(verticalAlignment = Alignment.CenterVertically) {
-                            Text(titleOf(key), color = OnBlack, fontSize = 15.sp, fontWeight = AppWeights.Title, modifier = Modifier.weight(1f))
-                            Text(stringResource(R.string.learned_row, c.delete, c.total), color = OnBlackSoft, fontSize = 12.sp)
+                            Text(titleOf(key), color = OnCard, fontSize = 15.sp, fontWeight = AppWeights.Title, modifier = Modifier.weight(1f))
+                            Text(stringResource(R.string.learned_row, c.delete, c.total), color = OnCardSoft, fontSize = 12.sp)
                         }
-                        LimeProgressBar(progress = c.deleteRate.toFloat(), trackColor = CardLine, modifier = Modifier.fillMaxWidth().padding(top = 8.dp))
+                        AccentProgressBar(progress = c.deleteRate.toFloat(), trackColor = CardLine, modifier = Modifier.fillMaxWidth().padding(top = 8.dp))
                     }
                 }
             }

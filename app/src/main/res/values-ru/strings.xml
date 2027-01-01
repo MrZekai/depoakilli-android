@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">Broomy AI</string>
+    <string name="app_name">Phone Cleaner AI Robot</string>
     <string name="tab_clean">Очистка</string>
     <string name="tab_tools">Инструменты</string>
     <string name="home_storage_percent">%1$d%%</string>
@@ -14,7 +14,7 @@
     <string name="cache_access_required">Доступ к кэшу отключен</string>
     <string name="cache_grant_action">Разрешить сканирование кэша</string>
     <string name="cache_refresh">Обновить</string>
-    <string name="cache_own_app">Кэш Broomy AI</string>
+    <string name="cache_own_app">Кэш Phone Cleaner AI Robot</string>
     <string name="cache_own_app_subtitle">%1$s можно удалить напрямую и безопасно.</string>
     <string name="scan_focus_smart">Результат умной очистки</string>
     <string name="scan_focus_junk">Очистка мусора</string>
@@ -66,11 +66,11 @@
     <string name="back">Назад</string>
     <string name="cancel">Отмена</string>
     <string name="whatsapp_access_title">Включить доступ к хранилищу для WhatsApp</string>
-    <string name="whatsapp_access_description">WhatsApp Cleaner читает общие медиафайлы WhatsApp и WhatsApp Business прямо в Broomy AI после того, как Android предоставит доступ ко всем файлам. Выбор папки не нужен.</string>
+    <string name="whatsapp_access_description">WhatsApp Cleaner читает общие медиафайлы WhatsApp и WhatsApp Business прямо в Phone Cleaner AI Robot после того, как Android предоставит доступ ко всем файлам. Выбор папки не нужен.</string>
     <string name="whatsapp_choose_folder">Включить полный доступ к хранилищу</string>
-    <string name="whatsapp_access_once">Android показывает специальную настройку доступа ко всем файлам только тогда, когда требуется разрешение. После этого сканирование WhatsApp остается внутри Broomy AI.</string>
+    <string name="whatsapp_access_once">Android показывает специальную настройку доступа ко всем файлам только тогда, когда требуется разрешение. После этого сканирование WhatsApp остается внутри Phone Cleaner AI Robot.</string>
     <string name="whatsapp_ready_title">Медиафайлы WhatsApp готовы</string>
-    <string name="whatsapp_ready_description">Сканируйте общие медиафайлы WhatsApp и WhatsApp Business непосредственно внутри Broomy AI и просматривайте каждую категорию перед удалением.</string>
+    <string name="whatsapp_ready_description">Сканируйте общие медиафайлы WhatsApp и WhatsApp Business непосредственно внутри Phone Cleaner AI Robot и просматривайте каждую категорию перед удалением.</string>
     <string name="whatsapp_scan_action">Сканировать файлы WhatsApp</string>
     <string name="whatsapp_scanning_title">Анализ медиафайлов WhatsApp</string>
     <string name="whatsapp_scanning_description">Чтение общих медиафайлов WhatsApp напрямую, классификация файлов и подготовка предварительного просмотра…</string>
@@ -105,22 +105,22 @@
     <string name="settings_title">Настройки</string>
     <string name="rate_us">Оцените нас</string>
     <string name="send_feedback">Отправить отзыв</string>
-    <string name="share_app">Поделиться Broomy AI</string>
+    <string name="share_app">Поделиться Phone Cleaner AI Robot</string>
     <string name="privacy_policy">Политика конфиденциальности</string>
     <string name="terms_of_service">Условия использования</string>
     <string name="about_app">О приложении</string>
     <string name="open_source_licenses">Лицензии открытого ПО</string>
     <string name="legal_contact">Разработчик: Bangi Apps\nКонтактное лицо по вопросам конфиденциальности и поддержки: %1$s.</string>
-    <string name="feedback_subject">Отзыв о Broomy AI</string>
+    <string name="feedback_subject">Отзыв о Phone Cleaner AI Robot</string>
     <string name="feedback_template">Устройство: %1$s %2$s\nAndroid: %3$s\n\nОбратная связь:\n</string>
-    <string name="share_app_message">Broomy AI безопасно анализирует хранилище на вашем устройстве: %1$s</string>
-    <string name="about_app_body_v050">Broomy AI %1$s\n\nBroomy AI — это приложение для управления и обслуживания хранилища. Он сканирует общее хранилище на устройстве на наличие мусора, точных дубликатов, больших файлов, старых загрузок, установщиков APK, элементов обзора мультимедиа и медиафайлов WhatsApp. App Cache Manager использует официальный процесс очистки системного кэша Android; Android может потребовать подтверждения системы.\n\nПакет: com.bangiapps.aicleaner</string>
-    <string name="all_files_access_clean_screen">Broomy AI требуется Android Доступ ко всем файлам для комплексного сканирования общего хранилища, не заставляя вас выбирать папки одну за другой.</string>
+    <string name="share_app_message">Phone Cleaner AI Robot безопасно анализирует хранилище на вашем устройстве: %1$s</string>
+    <string name="about_app_body_v050">Phone Cleaner AI Robot %1$s\n\nPhone Cleaner AI Robot — это приложение для управления и обслуживания хранилища. Он сканирует общее хранилище на устройстве на наличие мусора, точных дубликатов, больших файлов, старых загрузок, установщиков APK, элементов обзора мультимедиа и медиафайлов WhatsApp. App Cache Manager использует официальный процесс очистки системного кэша Android; Android может потребовать подтверждения системы.\n\nПакет: com.bangiapps.aicleaner</string>
+    <string name="all_files_access_clean_screen">Phone Cleaner AI Robot требуется Android Доступ ко всем файлам для комплексного сканирования общего хранилища, не заставляя вас выбирать папки одну за другой.</string>
     <string name="all_files_access_description">Нужен для основных функций управления файлами: ненужные файлы, дубликаты, большие файлы, загрузки, APK и медиафайлы WhatsApp.</string>
     <string name="all_files_access_title">Полный доступ к управлению хранилищем</string>
     <string name="app_manager_subtitle">Просмотрите запускаемые приложения, размер хранилища, кэш и параметры удаления Android.</string>
     <string name="app_manager_title">Менеджер приложений</string>
-    <string name="app_manager_usage_description">Доступ к использованию позволяет Broomy AI отображать общий объем хранилища приложений и информацию о последнем использовании. Персональный контент приложения не читается.</string>
+    <string name="app_manager_usage_description">Доступ к использованию позволяет Phone Cleaner AI Robot отображать общий объем хранилища приложений и информацию о последнем использовании. Персональный контент приложения не читается.</string>
     <string name="app_manager_usage_title">Включить статистику использования приложения</string>
     <plurals name="apps_found">
         <item quantity="one">Найдено приложений: %1$d</item>
@@ -128,7 +128,7 @@
         <item quantity="many">Найдено приложений: %1$d</item>
         <item quantity="other">Найдено приложений: %1$d</item>
     </plurals>
-    <string name="cache_access_explanation_v050">Доступ к использованию позволяет Broomy AI измерять кэш всех запускаемых приложений и сообщать об общем объеме кэша устройства без чтения личного содержимого приложений.</string>
+    <string name="cache_access_explanation_v050">Доступ к использованию позволяет Phone Cleaner AI Robot измерять кэш всех запускаемых приложений и сообщать об общем объеме кэша устройства без чтения личного содержимого приложений.</string>
     <string name="category_junk">Ненужные файлы</string>
     <string name="category_junk_description">Старые временные артефакты, миниатюры и незавершенные загрузки</string>
     <string name="category_large_files">Большие файлы</string>
@@ -136,7 +136,7 @@
     <string name="duplicates_tool_subtitle_v050">Находить точные дубликаты, проверенные по контенту; всегда сохраняется один оригинал</string>
     <string name="large_files_tool_subtitle_v050">Найдите файлы более 100 МБ — видео, архив, APK, аудио, документы и многое другое.</string>
     <string name="message_all_files_granted">Полный доступ к управлению хранилищем готов.</string>
-    <string name="message_all_files_required">Включите доступ ко всем файлам, чтобы Broomy AI мог выполнить полное сканирование хранилища устройства.</string>
+    <string name="message_all_files_required">Включите доступ ко всем файлам, чтобы Phone Cleaner AI Robot мог выполнить полное сканирование хранилища устройства.</string>
     <string name="message_all_files_required_for_cache">Для глубокой очистки кэша сначала нужен доступ ко всем файлам Android.</string>
     <string name="message_cache_system_unavailable">Очистка кэша не может быть подтверждена. Выберите приложение ниже и откройте его настройки Android, чтобы очистить его кеш.</string>
     <string name="message_whatsapp_not_found">В общем хранилище не найдена поддерживаемая папка WhatsApp или WhatsApp Business Media.</string>
@@ -158,7 +158,7 @@
         <item quantity="many">Не исходное фото: кэш предпросмотра • Возраст (дней): %1$d</item>
         <item quantity="other">Не исходное фото: кэш предпросмотра • Возраст (дней): %1$d</item>
     </plurals>
-    <string name="safe_ai_cleaning_description_v050">Broomy AI анализирует доступное общее хранилище на устройстве, применяет консервативные правила очистки, проверяет точные дубликаты по содержимому и оставляет созданные пользователем файлы невыбранными, если удаление не является явно безопасным.</string>
+    <string name="safe_ai_cleaning_description_v050">Phone Cleaner AI Robot анализирует доступное общее хранилище на устройстве, применяет консервативные правила очистки, проверяет точные дубликаты по содержимому и оставляет созданные пользователем файлы невыбранными, если удаление не является явно безопасным.</string>
     <string name="scan_focus_downloads">Загрузки</string>
     <string name="scan_focus_media">Очистка медиафайлов</string>
     <string name="scan_limit_note_v050">Достигнут потолок безопасности в 200 000 проиндексированных файлов. Результаты реальны, но устройство содержит больше файлов, чем проиндексировано на этом проходе.</string>
@@ -174,9 +174,9 @@
     <string name="uninstall">Удалить</string>
     <string name="whatsapp_category_statuses">Статусы</string>
     <string name="whatsapp_category_statuses_description">Временные медиафайлы статусов WhatsApp в общем хранилище</string>
-    <string name="whatsapp_cleaner_subtitle_v050">Сканируйте общие медиафайлы WhatsApp и WhatsApp Business прямо в Broomy AI</string>
+    <string name="whatsapp_cleaner_subtitle_v050">Сканируйте общие медиафайлы WhatsApp и WhatsApp Business прямо в Phone Cleaner AI Robot</string>
     <string name="security_center_title">Разрешения и конфиденциальность</string>
-    <string name="security_center_subtitle">Управляйте доступом к Android и узнайте, для чего именно Broomy AI его использует.</string>
+    <string name="security_center_subtitle">Управляйте доступом к Android и узнайте, для чего именно Phone Cleaner AI Robot его использует.</string>
     <string name="security_storage_access">Доступ к хранилищу</string>
     <string name="security_usage_access">Доступ к использованию</string>
     <string name="security_storage_access_desc">Используется для сканирования общего хранилища, очистки файлов, загрузок, APK и медиафайлов WhatsApp.</string>
@@ -314,7 +314,7 @@
     <string name="cleanup_result_zero">Никакое дополнительное пространство не было возвращено.</string>
     <string name="cleanup_result_storage_snapshot">Свободное место: %1$s → %2$s</string>
     <string name="disclosure_usage_title">Почему доступ к использованию?</string>
-    <string name="disclosure_usage_body">Доступ к использованию не является обязательным. Он позволяет Broomy AI считывать сообщаемые Android общие данные о хранилище/кэше приложений и времени последнего использования, чтобы вы могли просматривать большие или неиспользуемые приложения. Он не считывает личный контент внутри этих приложений и не удаляет их защищенные данные автоматически.</string>
+    <string name="disclosure_usage_body">Доступ к использованию не является обязательным. Он позволяет Phone Cleaner AI Robot считывать сообщаемые Android общие данные о хранилище/кэше приложений и времени последнего использования, чтобы вы могли просматривать большие или неиспользуемые приложения. Он не считывает личный контент внутри этих приложений и не удаляет их защищенные данные автоматически.</string>
     <string name="cache_modern_total_label">Общий кеш приложения</string>
     <plurals name="cache_modern_measured_apps">
         <item quantity="one">Приложений с измеренным объёмом: %1$d</item>
@@ -338,7 +338,7 @@
     <string name="cache_modern_individual_warning">Очистка кэша отличается от очистки хранилища/очистки данных. Не удаляйте данные приложения, если вы не собираетесь сбросить настройки этого приложения.</string>
     <string name="cache_modern_open_android">Открыть настройки приложения Android</string>
     <string name="cache_modern_clean_now">Очистить сейчас</string>
-    <string name="cache_modern_safety_note">Broomy AI измеряет кэш, о котором сообщает Android. Он не удаляет автоматически личные файлы другого приложения; Индивидуальная очистка выполняется с официального экрана приложения Android.</string>
+    <string name="cache_modern_safety_note">Phone Cleaner AI Robot измеряет кэш, о котором сообщает Android. Он не удаляет автоматически личные файлы другого приложения; Индивидуальная очистка выполняется с официального экрана приложения Android.</string>
     <string name="cleanup_result_system_cache_title">Очистка кэша Android завершена</string>
     <string name="cleanup_result_system_cache_unmeasured">Android завершил очистку кэша. На этом устройстве не было надежного сокращения байтов.</string>
     <string name="cleanup_result_app_cache_title">Кэш %1$s очищен.</string>
@@ -350,7 +350,7 @@
     <string name="permissions_privacy_policy_subtitle">Посмотрите, как обрабатываются файлы, разрешения и данные на устройстве.</string>
     <string name="storage_change_title">Изменение хранилища</string>
     <string name="storage_change_hero_label">ЧТО ИЗМЕНИЛОСЬ?</string>
-    <string name="storage_change_hero_no_baseline">Создайте здесь первое измерение. Broomy AI сохраняет реальный снимок хранилища; никакая история не придумана.</string>
+    <string name="storage_change_hero_no_baseline">Создайте здесь первое измерение. Phone Cleaner AI Robot сохраняет реальный снимок хранилища; никакая история не придумана.</string>
     <string name="storage_change_hero_baseline">Первая база готова. Следующий анализ покажет разницу.</string>
     <string name="storage_change_hero_more_used">%1$s используется больше памяти устройства</string>
     <string name="storage_change_hero_less_used">%1$s используется меньше памяти устройства</string>
@@ -362,7 +362,7 @@
     <string name="storage_change_difference">Разница</string>
     <string name="storage_change_types_title">Изменения в общих файлах</string>
     <string name="storage_change_types_empty">Изменение типа файла не обнаружено</string>
-    <string name="storage_change_types_empty_subtitle">Оба анализа показали одинаковые итоговые значения для общих типов файлов, которые может сканировать Broomy AI.</string>
+    <string name="storage_change_types_empty_subtitle">Оба анализа показали одинаковые итоговые значения для общих типов файлов, которые может сканировать Phone Cleaner AI Robot.</string>
     <string name="storage_change_apps_title">Изменения в кэше приложений</string>
     <string name="storage_change_current_amount">Текущий итог: %1$s</string>
     <string name="storage_change_app_cache_current">Текущий кэш: %1$s</string>
@@ -529,10 +529,10 @@
     <string name="access_not_granted">Доступ не предоставлен. Его можно разрешить в настройках.</string>
     <string name="open_settings">Открыть настройки</string>
     <plurals name="trash_folder_missing_body">
-        <item quantity="one">Это устройство не позволяет Broomy AI создать папку Корзины, поэтому файлов: %1$d — нельзя сохранить для отмены. Удалить их навсегда? Это действие нельзя отменить.</item>
-        <item quantity="few">Это устройство не позволяет Broomy AI создать папку Корзины, поэтому файлов: %1$d — нельзя сохранить для отмены. Удалить их навсегда? Это действие нельзя отменить.</item>
-        <item quantity="many">Это устройство не позволяет Broomy AI создать папку Корзины, поэтому файлов: %1$d — нельзя сохранить для отмены. Удалить их навсегда? Это действие нельзя отменить.</item>
-        <item quantity="other">Это устройство не позволяет Broomy AI создать папку Корзины, поэтому файлов: %1$d — нельзя сохранить для отмены. Удалить их навсегда? Это действие нельзя отменить.</item>
+        <item quantity="one">Это устройство не позволяет Phone Cleaner AI Robot создать папку Корзины, поэтому файлов: %1$d — нельзя сохранить для отмены. Удалить их навсегда? Это действие нельзя отменить.</item>
+        <item quantity="few">Это устройство не позволяет Phone Cleaner AI Robot создать папку Корзины, поэтому файлов: %1$d — нельзя сохранить для отмены. Удалить их навсегда? Это действие нельзя отменить.</item>
+        <item quantity="many">Это устройство не позволяет Phone Cleaner AI Robot создать папку Корзины, поэтому файлов: %1$d — нельзя сохранить для отмены. Удалить их навсегда? Это действие нельзя отменить.</item>
+        <item quantity="other">Это устройство не позволяет Phone Cleaner AI Robot создать папку Корзины, поэтому файлов: %1$d — нельзя сохранить для отмены. Удалить их навсегда? Это действие нельзя отменить.</item>
     </plurals>
     <string name="plan_group_whatsapp_old_video">Старые видео WhatsApp</string>
     <string name="plan_group_whatsapp_old_image">Старые фото WhatsApp</string>
@@ -577,12 +577,12 @@
     <string name="plan_kept_hidden">Оставленные файлы, скрытые из плана: %1$d</string>
     <string name="home_first_label">Память телефона</string>
     <string name="home_first_sub">занято · свободно %1$s</string>
-    <string name="home_cta_make_room">ОСВОБОДИТЬ</string>
+    <string name="home_cta_make_room">Проверить телефон</string>
     <string name="home_cta_hint_find">посмотрю, сколько</string>
-    <string name="home_trust_line">Без аккаунта. Без подписки. Файлы не покидают телефон.</string>
+    <string name="home_trust_line">Ничего не удаляется без вашего подтверждения. Файлы остаются на этом телефоне.</string>
     <string name="home_plan_label">До</string>
     <string name="home_plan_sub">можно освободить</string>
-    <string name="home_cta_clean">ОЧИСТИТЬ</string>
+    <string name="home_cta_clean">Очистить сейчас</string>
     <string name="home_cta_hint_tap">одно касание</string>
     <string name="home_plan_split">%1$s мусора очистится сразу. Про остальные %2$s я спрошу.</string>
     <string name="home_plan_all_now">%1$s мусора очистится сразу.</string>
@@ -1191,6 +1191,77 @@
     <string name="watch_extras_until">Дополнительные уведомления включены до %1$s</string>
     <string name="similar_today_note">Групп в день: %1$d, а с коротким видео — все. Без вашего подтверждения ничего не перемещается.</string>
     <string name="similar_sub_video">открывается коротким видео</string>
-    <string name="privacy_policy_body_v300">Broomy AI работает на этом телефоне. Ваши фото, видео, файлы и их имена никогда его не покидают, а аккаунт не нужен.\n\nПроверка, сжатие видео и анализ фото выполняются на этом телефоне. Похожие фото, размытые или тёмные снимки, закрытые глаза и типы фото находятся моделями на устройстве. Распознавания лиц нет, данные о лицах не сохраняются.\n\nПриложение существует за счёт рекламы Google AdMob. Чтобы показывать и измерять рекламу и предотвращать мошенничество, Google может собирать рекламный идентификатор, IP-адрес с примерным местоположением, сведения о вашем взаимодействии с рекламой и диагностические данные. Google никогда не получает ваши файлы и результаты проверки. Где этого требует закон, сначала спрашивается ваше согласие, а изменить выбор можно в разделе Настройки > Конфиденциальность рекламы. Компоненты Google на устройстве также могут отправлять в Google данные о собственной работе и производительности, но не ваши фото.\n\nДоступ ко всем файлам нужен для управления памятью: мусор, дубликаты, большие файлы, загрузки, APK, медиа WhatsApp и сжатие видео. Доступ к истории использования необязателен и читает только статистику памяти и кеша приложений.\n\nДозорный проверяет размер памяти в фоне примерно раз в день и присылает уведомления, только если вы его включили. Личный план считает, что вы оставляете и удаляете, только на этом телефоне; сбросить можно в разделе «Что я узнал».\n\nБольшинство очищенных файлов 7 дней хранятся в Корзине приложения; окончательно удалённые файлы восстановить нельзя. Настройки и история хранятся в локальной памяти приложения, пока вы не очистите его данные или не удалите его.</string>
-    <string name="terms_of_service_body_v300">Broomy AI предоставляет анализ памяти на устройстве, управление файлами, сжатие видео, просмотр фото и уведомления о памяти. Результаты — это рекомендации, а не резервные копии; проверяйте выбор перед удалением.\n\nAndroid по-прежнему защищает личные данные других приложений. Broomy AI не обещает ускорить оперативную память, охладить процессор или дать вымышленный прирост производительности.\n\nБольшинство очищенных файлов 7 дней хранятся в Корзине; окончательно удалённые файлы восстановить нельзя. Сжатое видео заменяет оригинал только после вашего подтверждения.\n\nПриложение существует за счёт рекламы и ничего не продаёт. Некоторые дополнительные возможности открываются на время после того, как вы решите посмотреть рекламное видео; до начала видео на экране написано, что вы получите. Награды остаются на этом телефоне, не имеют денежной стоимости и не передаются. Очистка работает и без просмотра видео.</string>
+    <string name="privacy_policy_body_v300">Phone Cleaner AI Robot работает на этом телефоне. Ваши фото, видео, файлы и их имена никогда его не покидают, а аккаунт не нужен.\n\nПроверка, сжатие видео и анализ фото выполняются на этом телефоне. Похожие фото, размытые или тёмные снимки, закрытые глаза и типы фото находятся моделями на устройстве. Распознавания лиц нет, данные о лицах не сохраняются.\n\nЧтобы защитить ваши документы, приложение читает на этом телефоне текст на скриншотах, в PDF-файлах и других документах. Оно сохраняет только вид найденного документа, но не сам текст.\n\nОтключение рекламы — необязательная разовая покупка через Google Play. Платёж обрабатывает Google; приложение узнаёт только, есть ли у вас эта покупка.\n\nПриложение существует за счёт рекламы Google AdMob. Чтобы показывать и измерять рекламу и предотвращать мошенничество, Google может собирать рекламный идентификатор, IP-адрес с примерным местоположением, сведения о вашем взаимодействии с рекламой и диагностические данные. Google никогда не получает ваши файлы и результаты проверки. Где этого требует закон, сначала спрашивается ваше согласие, а изменить выбор можно в разделе Настройки > Конфиденциальность рекламы. Компоненты Google на устройстве также могут отправлять в Google данные о собственной работе и производительности, но не ваши фото.\n\nДоступ ко всем файлам нужен для управления памятью: мусор, дубликаты, большие файлы, загрузки, APK, медиа WhatsApp и сжатие видео. Доступ к истории использования необязателен и читает только статистику памяти и кеша приложений.\n\nДозорный проверяет размер памяти в фоне примерно раз в день и присылает уведомления, только если вы его включили. Личный план считает, что вы оставляете и удаляете, только на этом телефоне; сбросить можно в разделе «Что я узнал».\n\nБольшинство очищенных файлов 7 дней хранятся в Корзине приложения; окончательно удалённые файлы восстановить нельзя. Настройки и история хранятся в локальной памяти приложения, пока вы не очистите его данные или не удалите его.</string>
+    <string name="terms_of_service_body_v300">Phone Cleaner AI Robot предоставляет анализ памяти на устройстве, управление файлами, сжатие видео, просмотр фото и уведомления о памяти. Результаты — это рекомендации, а не резервные копии; проверяйте выбор перед удалением. Защита документов может пропустить файл.\n\nAndroid по-прежнему защищает личные данные других приложений. Phone Cleaner AI Robot не обещает ускорить оперативную память, охладить процессор или дать вымышленный прирост производительности.\n\nБольшинство очищенных файлов 7 дней хранятся в Корзине; окончательно удалённые файлы восстановить нельзя. Сжатое видео заменяет оригинал только после вашего подтверждения.\n\nПриложение существует за счёт рекламы. Её отключение — необязательная разовая покупка через Google Play; действуют правила возврата средств Google. Некоторые дополнительные возможности открываются на время после того, как вы решите посмотреть рекламное видео; до начала видео на экране написано, что вы получите. Награды остаются на этом телефоне, не имеют денежной стоимости и не передаются. Очистка работает и без просмотра видео.</string>
+    <!-- Robot: plan reasons, document shield, removing ads -->
+    <string name="home_goal_all">Всё</string>
+    <string name="home_map_files">Другие файлы</string>
+    <string name="home_map_rest">Приложения и система</string>
+    <string name="home_map_used">Занято</string>
+    <string name="home_map_free">Свободно</string>
+    <string name="plan_sec_clean">Очистить</string>
+    <string name="plan_sec_review">Проверить</string>
+    <string name="plan_sec_keep">Оставить</string>
+    <string name="plan_sec_clean_body">Скорее всего, они вам не нужны. Но сначала вы всё равно подтверждаете.</string>
+    <string name="plan_sec_review_body">Они могут быть важны для вас, поэтому решать вам.</string>
+    <string name="plan_sec_keep_body">Я не советую их удалять.</string>
+    <string name="plan_keep_learned">Обычно вы их оставляете</string>
+    <string name="why_video">Старые и большие. Больше всего места занимают видео.</string>
+    <string name="why_recording">Записи экрана обычно смотрят один раз.</string>
+    <string name="why_screenshot">Новые или те, где я не смог проверить текст.</string>
+    <string name="why_download">Лежат в «Загрузках». Не знаю, нужны ли они вам ещё.</string>
+    <string name="why_media">Ваши фото, музыка или видео в «Загрузках».</string>
+    <string name="why_chat">Старые файлы из чатов. После удаления они не откроются в чате.</string>
+    <string name="why_app_media">Их сохранило другое приложение, и оно может их ещё показывать.</string>
+    <string name="why_copy">Похоже на копии. Сначала проверьте.</string>
+    <string name="why_raw">Эти фото есть у вас и как обычные снимки.</string>
+    <string name="why_large">Большие файлы. Не знаю, для чего они вам.</string>
+    <string name="why_trash">Вы уже удалили их в Галерее или Файлах.</string>
+    <string name="why_installer">Установочные файлы. Само приложение останется.</string>
+    <string name="why_video_copy">Те же сцены, та же длина. Это копия поменьше.</string>
+    <string name="why_pick_screenshot">Старше 30 дней. Текста документов в них я не нашёл.</string>
+    <string name="why_pick_download">Не менялись 30 дней или дольше.</string>
+    <string name="why_pick_document">Не менялись 6 месяцев. Текста чеков, банка или удостоверений нет.</string>
+    <string name="why_pick_sent">Копии того, что вы отправили в WhatsApp.</string>
+    <string name="why_pick_status">Файлы статусов, ненадолго сохранённые WhatsApp.</string>
+    <string name="why_pick_duplicate">Точные копии. Оригинал останется.</string>
+    <string name="plan_group_video_copy">Одно видео дважды</string>
+    <string name="reason_video_copy">Те же сцены и длина, что у %1$s. Большее останется.</string>
+    <string name="shield_title">Защищённые документы</string>
+    <string name="shield_body">Я прочитал текст в ваших файлах на этом телефоне. Они похожи на документы, поэтому я не предлагаю их для очистки.</string>
+    <string name="shield_kind_receipt">Чек или счёт</string>
+    <string name="shield_kind_bank">Банковский документ</string>
+    <string name="shield_kind_id">Удостоверение личности</string>
+    <string name="shield_kind_travel">Билет или бронь</string>
+    <string name="shield_kind_codes">Коды восстановления</string>
+    <string name="shield_kind_official">Официальный документ</string>
+    <string name="shield_kind_locked">PDF с паролем</string>
+    <string name="shield_reading">Читаю текст в ваших файлах: %1$d из %2$d</string>
+    <string name="shield_not_read">Я не могу прочитать все файлы. О непрочитанных я спрашиваю вас, а не предлагаю их.</string>
+    <string name="shield_note">Я могу пропустить документ, поэтому смотрите каждый список перед подтверждением. Очищенные файлы 7 дней лежат в Корзине.</string>
+    <string name="shield_latin">Я читаю только латиницу. Если на телефоне другой алфавит, об этих файлах я спрошу вас.</string>
+    <string name="shield_release">Это не документ</string>
+    <string name="shield_released">Защита снята. Я спрошу вас о нём.</string>
+    <string name="shield_none">Пока документов не найдено.</string>
+    <string name="reward_daily_done">Это было последнее видео на сегодня. Продолжить можно завтра.</string>
+    <string name="buy_title">Убрать рекламу навсегда</string>
+    <string name="buy_body">Один платёж, без подписки. Никакой рекламы, а все бонусы открываются без видео.</string>
+    <string name="buy_action">Убрать рекламу · %1$s</string>
+    <string name="buy_restore">Восстановить покупку</string>
+    <string name="buy_owned">Реклама убрана. Спасибо!</string>
+    <string name="buy_pending">Платёж ожидает обработки. Реклама исчезнет, когда он пройдёт.</string>
+    <string name="buy_unavailable">Google Play сейчас не может открыть покупку.</string>
+    <string name="buy_none">В этом аккаунте Google покупка не найдена.</string>
+    <plurals name="shield_count">
+        <item quantity="one">Защищён %d документ</item>
+        <item quantity="few">Защищено %d документа</item>
+        <item quantity="many">Защищено %d документов</item>
+        <item quantity="other">Защищено %d документа</item>
+    </plurals>
+    <plurals name="plan_keep_kept">
+        <item quantity="one">%d файл, который вы решили оставить</item>
+        <item quantity="few">%d файла, которые вы решили оставить</item>
+        <item quantity="many">%d файлов, которые вы решили оставить</item>
+        <item quantity="other">%d файла, которые вы решили оставить</item>
+    </plurals>
 </resources>

@@ -53,10 +53,9 @@ import androidx.compose.ui.unit.sp
 import com.bangiapps.aicleaner.R
 import com.bangiapps.aicleaner.model.ByteFormatter
 import com.bangiapps.aicleaner.model.CleanableItem
-import com.bangiapps.aicleaner.model.isAppSelectable
 import com.bangiapps.aicleaner.model.ScanFocus
 import com.bangiapps.aicleaner.model.ScanSummary
-import com.bangiapps.aicleaner.ui.common.BlackCard
+import com.bangiapps.aicleaner.model.isAppSelectable
 import com.bangiapps.aicleaner.ui.common.CardDivider
 import com.bangiapps.aicleaner.ui.common.DeleteConfirmDialog
 import com.bangiapps.aicleaner.ui.common.FileVisuals
@@ -68,25 +67,28 @@ import com.bangiapps.aicleaner.ui.common.PageLabel
 import com.bangiapps.aicleaner.ui.common.PillButton
 import com.bangiapps.aicleaner.ui.common.PillStyle
 import com.bangiapps.aicleaner.ui.common.SelectionBar
+import com.bangiapps.aicleaner.ui.common.SurfaceCard
 import com.bangiapps.aicleaner.ui.common.bidiWrap
 import com.bangiapps.aicleaner.ui.common.rememberGiantScale
 import com.bangiapps.aicleaner.ui.media.rememberThumbnail
 import com.bangiapps.aicleaner.ui.sectionSelectionState
+import com.bangiapps.aicleaner.ui.theme.Accent
 import com.bangiapps.aicleaner.ui.theme.AppWeights
-import com.bangiapps.aicleaner.ui.theme.Black
-import com.bangiapps.aicleaner.ui.theme.BlackChip
+import com.bangiapps.aicleaner.ui.theme.CardBg
+import com.bangiapps.aicleaner.ui.theme.CardChip
 import com.bangiapps.aicleaner.ui.theme.Ink
 import com.bangiapps.aicleaner.ui.theme.InkSoft
-import com.bangiapps.aicleaner.ui.theme.Lime
-import com.bangiapps.aicleaner.ui.theme.OnBlack
-import com.bangiapps.aicleaner.ui.theme.OnBlackSoft
+import com.bangiapps.aicleaner.ui.theme.OnAccent
+import com.bangiapps.aicleaner.ui.theme.OnCard
+import com.bangiapps.aicleaner.ui.theme.OnCardSoft
+import com.bangiapps.aicleaner.ui.theme.PageBg
 
 /** Rows shown per group before "View all" opens the full group. */
 internal const val TOOL_ROWS_PER_SECTION = 20
 
 /**
- * Tool results (T5.8) on Lime: the giant total found, sort chips, each group
- * as rows of one black card (60 dp: preview, name, folder and age, Lime
+ * Tool results (T5.8) on Accent: the giant total found, sort chips, each group
+ * as rows of one black card (60 dp: preview, name, folder and age, Accent
  * size, checkbox), the in-list native after the 4th row (lists of 6 rows or
  * more), and a sticky black bar with the selection and "Move to Trash". No
  * banner here. Bulk selection keeps the isBulkSelectable rules.
@@ -237,19 +239,19 @@ internal fun CleanerToolResults(
 
                 if (summary.items.isEmpty()) {
                     item(key = "tool-empty") {
-                        BlackCard(
+                        SurfaceCard(
                             modifier = Modifier.padding(top = 12.dp),
                             contentPadding = PaddingValues(22.dp),
                         ) {
                             Text(
                                 stringResource(R.string.tool_tool_nothing_found),
-                                color = OnBlack,
+                                color = OnCard,
                                 fontWeight = AppWeights.Title,
                                 fontSize = 18.sp,
                             )
                             Text(
                                 stringResource(R.string.tool_tool_nothing_found_detail),
-                                color = OnBlackSoft,
+                                color = OnCardSoft,
                                 fontSize = 14.sp,
                             )
                         }
@@ -273,7 +275,7 @@ internal fun CleanerToolResults(
                                         // that built the pick, so the count in the header is what gets selected.
                                         onSetItemsSelected(pickSection.items.mapTo(linkedSetOf(), CleanableItem::id), true, true)
                                     },
-                                    style = PillStyle.BLACK,
+                                    style = PillStyle.PAGE_PRIMARY,
                                     modifier = Modifier.padding(bottom = 10.dp),
                                 )
                             },
@@ -283,7 +285,7 @@ internal fun CleanerToolResults(
                                 Surface(
                                     onClick = { othersOpen = !othersOpen },
                                     modifier = Modifier.fillMaxWidth().padding(top = 18.dp),
-                                    color = Lime,
+                                    color = Accent,
                                     contentColor = Ink,
                                     shape = MakeRoomShapes.Pill,
                                     border = androidx.compose.foundation.BorderStroke(2.dp, Ink),
@@ -364,7 +366,7 @@ internal fun stackedShape(index: Int, count: Int): Shape = when {
     else -> RoundedCornerShape(0.dp)
 }
 
-/** One group: a header on Lime, then its rows stacked into one black card. */
+/** One group: a header on Accent, then its rows stacked into one black card. */
 internal fun LazyListScope.toolSection(
     section: ToolSection,
     rows: List<CleanableItem>,
@@ -397,13 +399,13 @@ internal fun LazyListScope.toolSection(
         item(key = "section-more-" + section.key) {
             Surface(
                 onClick = onViewAll,
-                color = Black,
-                contentColor = OnBlack,
+                color = CardBg,
+                contentColor = OnCard,
                 shape = stackedShape(cardRows - 1, cardRows),
             ) {
                 Text(
                     stringResource(R.string.whatsapp_view_all) + " (" + section.items.size + ")",
-                    color = Lime,
+                    color = Accent,
                     fontWeight = AppWeights.Title,
                     textAlign = TextAlign.Center,
                     modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp).padding(16.dp),
@@ -439,12 +441,12 @@ internal fun ToolSectionHeader(section: ToolSection, onToggleAll: () -> Unit) {
         TriStateCheckbox(
             state = selectionState,
             onClick = onToggleAll,
-            colors = CheckboxDefaults.colors(checkedColor = Ink, uncheckedColor = Ink, checkmarkColor = Lime),
+            colors = CheckboxDefaults.colors(checkedColor = Accent, uncheckedColor = Ink, checkmarkColor = OnAccent),
         )
     }
 }
 
-/** One 60 dp file row on black: preview, name, folder · age, Lime size, checkbox. */
+/** One 60 dp file row on black: preview, name, folder · age, Accent size, checkbox. */
 @Composable
 internal fun ToolFileRow(
     item: CleanableItem,
@@ -454,7 +456,7 @@ internal fun ToolFileRow(
     onToggle: () -> Unit,
 ) {
     val thumbnail by rememberThumbnail(item.uri, item.mimeType)
-    Surface(color = Black, contentColor = OnBlack, shape = shape) {
+    Surface(color = CardBg, contentColor = OnCard, shape = shape) {
         Column {
             Row(
                 modifier = Modifier
@@ -468,24 +470,24 @@ internal fun ToolFileRow(
                     Modifier
                         .size(44.dp)
                         .clip(RoundedCornerShape(12.dp))
-                        .background(BlackChip),
+                        .background(CardChip),
                     contentAlignment = Alignment.Center,
                 ) {
                     val bitmap = thumbnail
                     if (bitmap != null) {
                         Image(bitmap, contentDescription = null, modifier = Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
                     } else {
-                        Icon(FileVisuals.icon(item.mimeType, item.name), contentDescription = null, tint = Lime, modifier = Modifier.size(24.dp))
+                        Icon(FileVisuals.icon(item.mimeType, item.name), contentDescription = null, tint = Accent, modifier = Modifier.size(24.dp))
                     }
                     if (item.mimeType.startsWith("video/")) {
-                        Icon(Icons.Outlined.PlayArrow, contentDescription = null, tint = OnBlack, modifier = Modifier.size(20.dp))
+                        Icon(Icons.Outlined.PlayArrow, contentDescription = null, tint = OnCard, modifier = Modifier.size(20.dp))
                     }
                 }
                 Spacer(Modifier.width(12.dp))
                 Column(Modifier.weight(1f)) {
                     Text(
                         item.name,
-                        color = OnBlack,
+                        color = OnCard,
                         fontWeight = AppWeights.Strong,
                         fontSize = 14.sp,
                         maxLines = 1,
@@ -493,7 +495,7 @@ internal fun ToolFileRow(
                     )
                     Text(
                         bidiWrap(compactPath(item.relativePath)) + " · " + localDate(item.modifiedAtMillis),
-                        color = OnBlackSoft,
+                        color = OnCardSoft,
                         fontSize = 12.sp,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
@@ -504,7 +506,7 @@ internal fun ToolFileRow(
                     item.protectedDuplicateName?.let { original ->
                         Text(
                             stringResource(R.string.tool_duplicate_copy_of, original),
-                            color = Lime,
+                            color = Accent,
                             fontSize = 12.sp,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
@@ -513,7 +515,7 @@ internal fun ToolFileRow(
                 }
                 Text(
                     ByteFormatter.format(item.sizeBytes),
-                    color = Lime,
+                    color = Accent,
                     fontWeight = AppWeights.Giant,
                     fontSize = 14.sp,
                     modifier = Modifier.padding(horizontal = 6.dp),
@@ -521,7 +523,7 @@ internal fun ToolFileRow(
                 Checkbox(
                     checked = item.selected,
                     onCheckedChange = { onToggle() },
-                    colors = CheckboxDefaults.colors(checkedColor = Lime, uncheckedColor = OnBlackSoft, checkmarkColor = Ink),
+                    colors = CheckboxDefaults.colors(checkedColor = Accent, uncheckedColor = OnCardSoft, checkmarkColor = OnAccent),
                 )
             }
             if (showDivider) CardDivider()
@@ -537,8 +539,8 @@ internal fun ToolSortRow(sortMode: ToolSortMode, onChange: (ToolSortMode) -> Uni
             Surface(
                 onClick = { onChange(mode) },
                 modifier = Modifier.heightIn(min = 40.dp),
-                color = if (selected) Black else Lime,
-                contentColor = if (selected) Lime else Ink,
+                color = if (selected) Accent else PageBg,
+                contentColor = if (selected) OnAccent else Ink,
                 shape = MakeRoomShapes.Pill,
                 border = if (selected) null else androidx.compose.foundation.BorderStroke(2.dp, Ink),
             ) {
@@ -550,7 +552,7 @@ internal fun ToolSortRow(sortMode: ToolSortMode, onChange: (ToolSortMode) -> Uni
                             ToolSortMode.SELECTED -> R.string.tool_sort_selected
                         },
                     ),
-                    color = if (selected) Lime else Ink,
+                    color = if (selected) OnAccent else Ink,
                     modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp),
                     fontWeight = AppWeights.Title,
                     fontSize = 14.sp,

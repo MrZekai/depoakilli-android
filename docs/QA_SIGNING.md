@@ -6,7 +6,7 @@ release AAB aynı uygulama değildir ve aynı anahtarı kullanmaz.
 ## QA APK
 
 - Paket kimliği: `com.bangiapps.aicleaner.qa`
-- Görünen ad: `Broomy AI`
+- Görünen ad: `Phone Cleaner AI Robot`
 - Anahtar: `keystore/ci-test.jks`
 - Sertifika SHA-256:
   `34:F3:7E:50:70:CB:F2:55:59:B5:98:B9:8E:A8:FE:6E:0F:3E:61:E6:F0:D7:6B:03:32:97:DE:65:41:66:32:EE`

@@ -53,24 +53,25 @@ import com.bangiapps.aicleaner.model.ByteFormatter
 import com.bangiapps.aicleaner.model.IndexedFile
 import com.bangiapps.aicleaner.model.StorageFileType
 import com.bangiapps.aicleaner.model.StorageTypeStat
-import com.bangiapps.aicleaner.ui.theme.AdLabel
-import com.bangiapps.aicleaner.ui.theme.Black
-import com.bangiapps.aicleaner.ui.theme.BlackChip
+import com.bangiapps.aicleaner.ui.theme.Accent
+import com.bangiapps.aicleaner.ui.theme.CardBg
+import com.bangiapps.aicleaner.ui.theme.CardChip
 import com.bangiapps.aicleaner.ui.theme.Ink
 import com.bangiapps.aicleaner.ui.theme.InkSoft
-import com.bangiapps.aicleaner.ui.theme.Lime
-import com.bangiapps.aicleaner.ui.theme.OnBlack
-import com.bangiapps.aicleaner.ui.theme.OnBlackSoft
+import com.bangiapps.aicleaner.ui.theme.Notice
+import com.bangiapps.aicleaner.ui.theme.OnCard
+import com.bangiapps.aicleaner.ui.theme.OnCardSoft
+import com.bangiapps.aicleaner.ui.theme.PageBg
 import kotlin.math.roundToInt
 
-// Faz 5: Lime page and black cards; the per-type chart colours below stay.
-private val AnalyzerBackground = Lime
-private val AnalyzerCard = Black
-private val AnalyzerCardAlt = BlackChip
-private val AnalyzerTextSecondary = OnBlackSoft
-private val AnalyzerCyan = Lime
-private val AnalyzerGreen = Lime
-private val AnalyzerAmber = AdLabel
+// Faz 5: Accent page and black cards; the per-type chart colours below stay.
+private val AnalyzerBackground = PageBg
+private val AnalyzerCard = CardBg
+private val AnalyzerCardAlt = CardChip
+private val AnalyzerTextSecondary = OnCardSoft
+private val AnalyzerCyan = Accent
+private val AnalyzerGreen = Accent
+private val AnalyzerAmber = Notice
 
 @Composable
 internal fun StorageAnalyzerScreen(
@@ -143,7 +144,7 @@ private fun AnalyzerAccessRequired(
 
                 Text(
                     text = stringResource(R.string.all_files_access_title),
-                    color = OnBlack,
+                    color = OnCard,
                     style = MaterialTheme.typography.headlineSmall,
                     fontWeight = FontWeight.Black,
                 )
@@ -188,8 +189,8 @@ private fun AnalyzerScanning(
                 Box(contentAlignment = Alignment.Center) {
                     CircularProgressIndicator(
                         modifier = Modifier.size(84.dp),
-                        color = Lime,
-                        trackColor = BlackChip,
+                        color = Accent,
+                        trackColor = CardChip,
                         strokeWidth = 7.dp,
                     )
                     Icon(
@@ -208,13 +209,13 @@ private fun AnalyzerScanning(
                 ) {
                     Text(
                         text = stringResource(R.string.storage_analyzer_title),
-                        color = OnBlack,
+                        color = OnCard,
                         fontSize = 22.sp,
                         fontWeight = FontWeight.Black,
                     )
                     Text(
                         text = stringResource(R.string.storage_analyzer_scanning_subtitle),
-                        color = OnBlack.copy(alpha = .84f),
+                        color = OnCard.copy(alpha = .84f),
                     )
                 }
             }
@@ -283,7 +284,7 @@ private fun AnalyzerEmpty(
 
                 Text(
                     text = stringResource(R.string.storage_analyzer_title),
-                    color = OnBlack,
+                    color = OnCard,
                     style = MaterialTheme.typography.headlineSmall,
                     fontWeight = FontWeight.Black,
                 )
@@ -380,7 +381,7 @@ private fun AnalyzerResults(
 
         item {
             Surface(
-                color = Black,
+                color = CardBg,
                 shape = RoundedCornerShape(18.dp),
             ) {
                 Row(
@@ -398,7 +399,7 @@ private fun AnalyzerResults(
                     Spacer(Modifier.width(9.dp))
                     Text(
                         text = stringResource(R.string.storage_analyzer_truth_note),
-                        color = OnBlackSoft,
+                        color = OnCardSoft,
                         fontSize = 12.sp,
                         lineHeight = 16.sp,
                     )
@@ -441,13 +442,13 @@ private fun AnalyzerHero(
         ) {
             Text(
                 text = stringResource(R.string.storage_analyzer_indexed_label),
-                color = OnBlack.copy(alpha = .78f),
+                color = OnCard.copy(alpha = .78f),
                 fontWeight = FontWeight.Bold,
             )
 
             Text(
                 text = ByteFormatter.format(scannedBytes),
-                color = Lime,
+                color = Accent,
                 fontSize = 36.sp,
                 lineHeight = 39.sp,
                 fontWeight = FontWeight.Black,
@@ -461,7 +462,7 @@ private fun AnalyzerHero(
                     scannedFileCount,
                     ByteFormatter.format(freeBytes),
                 ),
-                color = OnBlack.copy(alpha = .86f),
+                color = OnCard.copy(alpha = .86f),
             )
         }
     }
@@ -504,7 +505,7 @@ private fun AnalyzerMetric(
             Column {
                 Text(
                     text = value,
-                    color = OnBlack,
+                    color = OnCard,
                     fontSize = 20.sp,
                     fontWeight = FontWeight.Black,
                 )
@@ -568,7 +569,7 @@ private fun AnalyzerTypeCard(
                 ) {
                     Text(
                         text = stringResource(stat.type.titleRes),
-                        color = OnBlack,
+                        color = OnCard,
                         fontWeight = FontWeight.Black,
                     )
                     Text(
@@ -618,7 +619,7 @@ private fun AnalyzerTypeCard(
                                 Text(
                                     text = file.name,
                                     modifier = Modifier.weight(1f),
-                                    color = OnBlack,
+                                    color = OnCard,
                                     fontSize = 12.sp,
                                     maxLines = 1,
                                     overflow = TextOverflow.Ellipsis,

@@ -1,13 +1,13 @@
 ## fr
 
-Title (24):
-Broomy AI: Phone Cleaner
+Title (22):
+Phone Cleaner AI Robot
 
 Short description (73):
 Nettoyeur de téléphone IA : photos similaires, doublons, vidéos, fichiers
 
-Full description (3269):
-Stockage du téléphone saturé ? Broomy AI est un nettoyeur de téléphone qui trouve ce qui prend vraiment de la place et t’aide à la récupérer. Son nettoyeur de photos IA regroupe les clichés similaires et suggère le meilleur à garder. Une seule analyse trouve aussi les grosses vidéos, les fichiers inutiles, les doublons et les anciens téléchargements.
+Full description (3321):
+Stockage du téléphone saturé ? Phone Cleaner AI Robot est un nettoyeur de téléphone qui trouve ce qui prend vraiment de la place et t’aide à la récupérer. Son nettoyeur de photos IA regroupe les clichés similaires et suggère le meilleur à garder. Une seule analyse trouve aussi les grosses vidéos, les fichiers inutiles, les doublons et les anciens téléchargements.
 
 <b>Tes photos ne quittent jamais ton téléphone.</b> Les modèles d’IA tournent sur l’appareil. Pas de compte, pas d’inscription, aucun envoi.
 
@@ -18,7 +18,7 @@ Stockage du téléphone saturé ? Broomy AI est un nettoyeur de téléphone qui 
 • Types de photos : captures d’écran, documents et mèmes qui s’entassent dans ta galerie
 
 <b>Compresser les vidéos sans les supprimer</b>
-Les grosses vidéos remplissent un téléphone plus vite que tout le reste. Broomy AI crée une copie plus légère, lit les deux côte à côte et ne remplace l’original qu’après ton accord.
+Les grosses vidéos remplissent un téléphone plus vite que tout le reste. Phone Cleaner AI Robot crée une copie plus légère, lit les deux côte à côte et ne remplace l’original qu’après ton accord.
 
 <b>Nettoie en un geste</b>
 • Nettoyeur de fichiers inutiles : résidus, fichiers temporaires et téléchargements inachevés
@@ -39,7 +39,7 @@ La plupart des fichiers nettoyés passent d’abord par la Corbeille de l’appl
 Pas de faux accélérateur, pas de promesse sur la batterie, pas d’alerte anxiogène. Chaque chiffre est mesuré sur ton téléphone.
 
 <b>Financé par la publicité</b>
-Broomy AI affiche des publicités et n’a rien à vendre. Le nettoyage ne dépend jamais du visionnage d’une vidéo. Quelques bonus, comme plus de décisions une par une, la compression de plusieurs vidéos à la fois ou 60 minutes sans autres publicités, s’ouvrent avec une courte vidéo si tu choisis de la regarder.
+Phone Cleaner AI Robot affiche des publicités et n’a rien à vendre. Le nettoyage ne dépend jamais du visionnage d’une vidéo. Quelques bonus, comme plus de décisions une par une, la compression de plusieurs vidéos à la fois ou 60 minutes sans autres publicités, s’ouvrent avec une courte vidéo si tu choisis de la regarder.
 
 <b>Pourquoi l’accès à tous les fichiers</b>
 Trouver les doublons, les gros fichiers, les APK et les résidus dans tous les dossiers est le cœur d’un gestionnaire de stockage, et Android exige cette autorisation pour cela. L’appli l’explique d’abord, et tu peux la désactiver à tout moment. Les données privées des autres applis ne sont jamais touchées. L’accès aux données d’utilisation est facultatif et affiche la taille des applis et celles que tu n’utilises pas.
@@ -48,4 +48,4 @@ Compatible Android 11 et plus, en français, anglais, turc, espagnol, portugais,
 
 Analyse ton téléphone et vois combien de place tu peux récupérer.
 
-Broomy AI n’est affiliée ni à WhatsApp ni à Meta.
+Phone Cleaner AI Robot n’est affiliée ni à WhatsApp ni à Meta.

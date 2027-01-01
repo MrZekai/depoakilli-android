@@ -5,9 +5,9 @@ import com.bangiapps.aicleaner.model.AppCacheSnapshot
 import com.bangiapps.aicleaner.model.StorageFileType
 import com.bangiapps.aicleaner.model.StorageSnapshot
 import com.bangiapps.aicleaner.model.StorageTypeStat
+import kotlin.math.abs
 import org.json.JSONArray
 import org.json.JSONObject
-import kotlin.math.abs
 
 data class StorageChangeAppCache(
     val packageName: String,

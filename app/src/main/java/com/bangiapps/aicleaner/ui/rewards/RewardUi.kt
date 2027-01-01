@@ -38,13 +38,13 @@ import com.bangiapps.aicleaner.ui.common.PillButton
 import com.bangiapps.aicleaner.ui.common.PillStyle
 import com.bangiapps.aicleaner.ui.common.SheetBody
 import com.bangiapps.aicleaner.ui.common.SheetTitle
+import com.bangiapps.aicleaner.ui.theme.Accent
 import com.bangiapps.aicleaner.ui.theme.AppWeights
 import com.bangiapps.aicleaner.ui.theme.CardLine
-import com.bangiapps.aicleaner.ui.theme.Ink
-import com.bangiapps.aicleaner.ui.theme.Lime
-import com.bangiapps.aicleaner.ui.theme.OnBlack
-import com.bangiapps.aicleaner.ui.theme.OnBlackSoft
-import com.bangiapps.aicleaner.ui.theme.PlanSelected
+import com.bangiapps.aicleaner.ui.theme.CardRaised
+import com.bangiapps.aicleaner.ui.theme.OnAccent
+import com.bangiapps.aicleaner.ui.theme.OnCard
+import com.bangiapps.aicleaner.ui.theme.OnCardSoft
 import kotlinx.coroutines.delay
 
 /** What the app shell needs from the ads and rewards; every request starts with a user tap. */
@@ -60,15 +60,15 @@ data class RewardHost(
     val showPrivacyOptions: () -> Unit = {},
 )
 
-/** Marks what a short video opens: a Lime chip with a play sign. */
+/** Marks what a short video opens: a Accent chip with a play sign. */
 @Composable
 internal fun RewardBadge(modifier: Modifier = Modifier) {
     Box(
         modifier
-            .background(Lime, RoundedCornerShape(6.dp))
+            .background(Accent, RoundedCornerShape(6.dp))
             .padding(horizontal = 5.dp, vertical = 2.dp),
     ) {
-        Icon(Icons.Outlined.PlayArrow, contentDescription = stringResource(R.string.reward_badge), tint = Ink, modifier = Modifier.size(16.dp))
+        Icon(Icons.Outlined.PlayArrow, contentDescription = stringResource(R.string.reward_badge), tint = OnAccent, modifier = Modifier.size(16.dp))
     }
 }
 
@@ -111,21 +111,21 @@ internal fun RewardSheet(
                     PillButton(
                         text = stringResource(R.string.reward_watch),
                         onClick = onWatch,
-                        style = PillStyle.LIME,
+                        style = PillStyle.PRIMARY,
                         icon = Icons.Outlined.PlayArrow,
                     )
                 }
                 !waited -> {
                     SheetBody(stringResource(R.string.reward_note), soft = true)
-                    PillButton(text = stringResource(R.string.reward_loading), onClick = {}, style = PillStyle.LIME, enabled = false, busy = true)
+                    PillButton(text = stringResource(R.string.reward_loading), onClick = {}, style = PillStyle.PRIMARY, enabled = false, busy = true)
                 }
                 graceLeft -> {
                     SheetBody(stringResource(R.string.reward_no_video_grace), soft = true)
-                    PillButton(text = stringResource(R.string.reward_continue), onClick = onWithoutVideo, style = PillStyle.LIME)
+                    PillButton(text = stringResource(R.string.reward_continue), onClick = onWithoutVideo, style = PillStyle.PRIMARY)
                 }
                 else -> SheetBody(stringResource(R.string.reward_no_video), soft = true)
             }
-            LinkButton(stringResource(R.string.action_not_now), onClick = onDismiss, color = OnBlack, modifier = Modifier.fillMaxWidth())
+            LinkButton(stringResource(R.string.action_not_now), onClick = onDismiss, color = OnCard, modifier = Modifier.fillMaxWidth())
         }
     }
 }
@@ -144,7 +144,7 @@ internal fun DailyLimitSheet(
     onMore: () -> Unit,
     onClose: () -> Unit,
 ) {
-    Surface(color = PlanSelected, shape = RoundedCornerShape(28.dp), modifier = Modifier.fillMaxWidth()) {
+    Surface(color = CardRaised, shape = RoundedCornerShape(28.dp), modifier = Modifier.fillMaxWidth()) {
         Column(
             Modifier.verticalScroll(rememberScrollState()).padding(horizontal = 22.dp, vertical = 14.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
@@ -152,7 +152,7 @@ internal fun DailyLimitSheet(
             Box(Modifier.size(width = 44.dp, height = 4.dp).background(CardLine, RoundedCornerShape(2.dp)))
             Text(
                 stringResource(R.string.limit_header, used.coerceAtMost(limit), limit),
-                color = Lime,
+                color = Accent,
                 fontSize = 13.sp,
                 fontWeight = AppWeights.Giant,
                 modifier = Modifier.fillMaxWidth().padding(top = 16.dp),
@@ -163,7 +163,7 @@ internal fun DailyLimitSheet(
                 } else {
                     stringResource(R.string.limit_title_none)
                 },
-                color = OnBlack,
+                color = OnCard,
                 fontSize = 26.sp,
                 lineHeight = 31.sp,
                 fontWeight = AppWeights.Giant,
@@ -171,7 +171,7 @@ internal fun DailyLimitSheet(
             )
             Text(
                 stringResource(R.string.limit_note),
-                color = OnBlackSoft,
+                color = OnCardSoft,
                 fontSize = 15.sp,
                 lineHeight = 21.sp,
                 modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
@@ -180,18 +180,18 @@ internal fun DailyLimitSheet(
                 PillButton(
                     text = stringResource(R.string.limit_clear, ByteFormatter.format(markedBytes)),
                     onClick = onClean,
-                    style = PillStyle.LIME,
+                    style = PillStyle.PRIMARY,
                     modifier = Modifier.padding(top = 18.dp),
                 )
             }
             PillButton(
                 text = stringResource(R.string.limit_more, RewardRules.EXTRA_DECISIONS),
                 onClick = onMore,
-                style = if (markedBytes > 0L) PillStyle.LIME_OUTLINE else PillStyle.LIME,
+                style = if (markedBytes > 0L) PillStyle.OUTLINE else PillStyle.PRIMARY,
                 icon = Icons.Outlined.PlayArrow,
                 modifier = Modifier.padding(top = if (markedBytes > 0L) 10.dp else 18.dp),
             )
-            LinkButton(stringResource(R.string.limit_tomorrow), onClick = onClose, color = OnBlackSoft)
+            LinkButton(stringResource(R.string.limit_tomorrow), onClick = onClose, color = OnCardSoft)
         }
     }
 }

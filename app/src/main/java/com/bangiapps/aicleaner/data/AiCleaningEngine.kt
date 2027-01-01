@@ -388,6 +388,7 @@ class AiCleaningEngine(
             CleanupGroup.PHOTO_TYPE -> CleanCategory.LARGE_FILE
             CleanupGroup.LARGE_VIDEO,
             CleanupGroup.OLD_VIDEO,
+            CleanupGroup.VIDEO_COPY,
             CleanupGroup.RAW_COPY,
             CleanupGroup.OTHER_APP_MEDIA,
             CleanupGroup.SCREEN_RECORDING,

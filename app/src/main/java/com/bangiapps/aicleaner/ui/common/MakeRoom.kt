@@ -7,6 +7,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
@@ -16,12 +17,12 @@ import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.asPaddingValues
-import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -64,19 +65,21 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.view.WindowCompat
 import com.bangiapps.aicleaner.R
+import com.bangiapps.aicleaner.ui.theme.Accent
 import com.bangiapps.aicleaner.ui.theme.AppWeights
-import com.bangiapps.aicleaner.ui.theme.Black
-import com.bangiapps.aicleaner.ui.theme.BlackChip
-import com.bangiapps.aicleaner.ui.theme.Coral
+import com.bangiapps.aicleaner.ui.theme.CardBg
+import com.bangiapps.aicleaner.ui.theme.CardChip
+import com.bangiapps.aicleaner.ui.theme.Danger
 import com.bangiapps.aicleaner.ui.theme.GiantScale
 import com.bangiapps.aicleaner.ui.theme.Ink
 import com.bangiapps.aicleaner.ui.theme.InkSoft
-import com.bangiapps.aicleaner.ui.theme.Lime
-import com.bangiapps.aicleaner.ui.theme.OnBlack
-import com.bangiapps.aicleaner.ui.theme.OnBlackSoft
+import com.bangiapps.aicleaner.ui.theme.OnAccent
+import com.bangiapps.aicleaner.ui.theme.OnCard
+import com.bangiapps.aicleaner.ui.theme.OnCardSoft
+import com.bangiapps.aicleaner.ui.theme.PageBg
 
 /*
- * Building blocks of the "Make Room" design (Faz 5): Lime pages, black cards,
+ * Building blocks of the "Make Room" design (Faz 5): Accent pages, black cards,
  * one giant figure and one giant button per screen.
  */
 
@@ -101,7 +104,7 @@ fun rememberGiantScale(): GiantScale {
 @Composable
 fun PageFrame(
     modifier: Modifier = Modifier,
-    background: Color = Lime,
+    background: Color = PageBg,
     content: @Composable BoxScope.() -> Unit,
 ) {
     Box(
@@ -120,7 +123,7 @@ fun PageFrame(
     }
 }
 
-/** Large page title on Lime ("Tools", "Settings"…). */
+/** Large page title on Accent ("Tools", "Settings"…). */
 @Composable
 fun PageTitle(text: String, modifier: Modifier = Modifier, size: Int = 44) {
     Text(
@@ -133,7 +136,7 @@ fun PageTitle(text: String, modifier: Modifier = Modifier, size: Int = 44) {
     )
 }
 
-/** Small label line on Lime above or below the giant figure. */
+/** Small label line on Accent above or below the giant figure. */
 @Composable
 fun PageLabel(text: String, modifier: Modifier = Modifier, strong: Boolean = false, center: Boolean = true) {
     Text(
@@ -154,6 +157,9 @@ fun GiantNumber(
     scale: GiantScale,
     modifier: Modifier = Modifier,
     color: Color = Ink,
+    align: TextAlign = TextAlign.Center,
+    /** Lower only where something stands beside the figure. */
+    minSp: Int = GiantScale.MIN_NUMBER_SP,
 ) {
     BasicText(
         text = text,
@@ -161,93 +167,74 @@ fun GiantNumber(
         style = MaterialTheme.typography.displayLarge.copy(
             color = color,
             fontWeight = AppWeights.Giant,
-            textAlign = TextAlign.Center,
+            textAlign = align,
             letterSpacing = (-1).sp,
         ),
         maxLines = 1,
         softWrap = false,
         autoSize = TextAutoSize.StepBased(
-            minFontSize = GiantScale.MIN_NUMBER_SP.sp,
+            minFontSize = minSp.sp,
             maxFontSize = scale.numberSp.sp,
             stepSize = 2f.sp,
         ),
     )
 }
 
-/**
- * The giant round button: black circle with a flat shadow 14 dp below it
- * (Ink at 28 %, no blur). [hint] is the small line under the label.
- */
+/** The one main action of a page: a wide cobalt pill with an optional line under its label. */
 @Composable
-fun GiantButton(
+fun MainButton(
     label: String,
     onClick: () -> Unit,
-    diameter: Dp,
     modifier: Modifier = Modifier,
     hint: String? = null,
     enabled: Boolean = true,
     busy: Boolean = false,
 ) {
-    Box(modifier = modifier.size(width = diameter, height = diameter + 14.dp)) {
-        Box(
-            Modifier
-                .offset(y = 14.dp)
-                .size(diameter)
-                .clip(CircleShape)
-                .background(Ink.copy(alpha = .28f)),
-        )
-        Box(
-            Modifier
-                .size(diameter)
-                .clip(CircleShape)
-                .background(Black)
-                .clickable(enabled = enabled && !busy, role = Role.Button, onClick = onClick),
-            contentAlignment = Alignment.Center,
-        ) {
-            if (busy) {
-                CircularProgressIndicator(color = Lime, strokeWidth = 3.dp, modifier = Modifier.size(diameter / 4))
-            } else {
-                Column(
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    modifier = Modifier.padding(horizontal = diameter / 8),
-                ) {
-                    // Long single words ("AUFRÄUMEN", "NETTOYER", "BERSIHKAN") must never
-                    // break mid-word: shrink until the longest word fits on one line.
-                    val baseSp = (diameter.value / 7.4f).coerceIn(18f, 28f)
-                    val measurer = rememberTextMeasurer()
-                    val density = LocalDensity.current
-                    val maxWidthPx = with(density) { (diameter * 0.75f).roundToPx() }
-                    // Measure with the same font the label draws with (the app font, not the default).
-                    val labelStyle = LocalTextStyle.current
-                    val labelSp = remember(label, diameter, density, labelStyle) {
-                        giantLabelSize(label, baseSp) { word, sp ->
-                            measurer.measure(
-                                word,
-                                style = labelStyle.merge(TextStyle(fontSize = sp.sp, fontWeight = AppWeights.Giant)),
-                                softWrap = false,
-                                maxLines = 1,
-                            ).size.width <= maxWidthPx
-                        }
-                    }
+    BoxWithConstraints(
+        modifier
+            .fillMaxWidth()
+            .heightIn(min = 64.dp)
+            .clip(MakeRoomShapes.Pill)
+            .background(if (enabled) Accent else CardChip)
+            .clickable(enabled = enabled && !busy, role = Role.Button, onClick = onClick)
+            .padding(horizontal = 24.dp, vertical = 10.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        if (busy) {
+            CircularProgressIndicator(color = OnAccent, strokeWidth = 3.dp, modifier = Modifier.size(28.dp))
+        } else {
+            // Long words must never break in the middle: shrink until the longest one fits on a line.
+            val measurer = rememberTextMeasurer()
+            val maxWidthPx = constraints.maxWidth
+            val labelStyle = LocalTextStyle.current
+            val labelSp = remember(label, maxWidthPx, labelStyle) {
+                giantLabelSize(label, 21f) { word, sp ->
+                    measurer.measure(
+                        word,
+                        style = labelStyle.merge(TextStyle(fontSize = sp.sp, fontWeight = AppWeights.Giant)),
+                        softWrap = false,
+                        maxLines = 1,
+                    ).size.width <= maxWidthPx
+                }
+            }
+            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                Text(
+                    label,
+                    color = if (enabled) OnAccent else OnCardSoft,
+                    fontSize = labelSp.sp,
+                    lineHeight = (labelSp * 1.2f).sp,
+                    fontWeight = AppWeights.Giant,
+                    textAlign = TextAlign.Center,
+                )
+                if (hint != null) {
                     Text(
-                        label,
-                        color = if (enabled) Lime else OnBlackSoft,
-                        fontSize = labelSp.sp,
-                        lineHeight = (labelSp * 1.16f).sp,
-                        fontWeight = AppWeights.Giant,
+                        hint,
+                        color = if (enabled) OnAccent else OnCardSoft,
+                        fontSize = 14.sp,
+                        lineHeight = 18.sp,
+                        fontWeight = AppWeights.Strong,
                         textAlign = TextAlign.Center,
                     )
-                    if (hint != null) {
-                        Text(
-                            hint,
-                            color = OnBlackSoft,
-                            fontSize = 13.sp,
-                            lineHeight = 16.sp,
-                            fontWeight = AppWeights.Strong,
-                            textAlign = TextAlign.Center,
-                            modifier = Modifier.padding(top = 4.dp),
-                        )
-                    }
                 }
             }
         }
@@ -265,39 +252,39 @@ internal fun giantLabelSize(label: String, baseSp: Float, fits: (String, Float) 
     return sp
 }
 
-/** Black card with 24 dp corners; children default to light text. */
+/** CardBg card with 24 dp corners; children default to light text. */
 @Composable
-fun BlackCard(
+fun SurfaceCard(
     modifier: Modifier = Modifier,
     contentPadding: PaddingValues = PaddingValues(0.dp),
     content: @Composable ColumnScope.() -> Unit,
 ) {
     Surface(
         modifier = modifier.fillMaxWidth(),
-        color = Black,
-        contentColor = OnBlack,
+        color = CardBg,
+        contentColor = OnCard,
         shape = MakeRoomShapes.Card,
     ) {
         Column(Modifier.padding(contentPadding), content = content)
     }
 }
 
-/** Lime icon on a dark chip, used at the start of rows and tiles. */
+/** Accent icon on a dark chip, used at the start of rows and tiles. */
 @Composable
 fun IconChip(icon: ImageVector, modifier: Modifier = Modifier, size: Dp = 44.dp) {
     Box(
         modifier = modifier
             .size(size)
             .clip(RoundedCornerShape(14.dp))
-            .background(BlackChip),
+            .background(CardChip),
         contentAlignment = Alignment.Center,
     ) {
-        Icon(icon, contentDescription = null, tint = Lime, modifier = Modifier.size(size * 0.55f))
+        Icon(icon, contentDescription = null, tint = Accent, modifier = Modifier.size(size * 0.55f))
     }
 }
 
 /**
- * One black row (80 dp): Lime icon, title and one-line detail, Lime size on
+ * One black row (80 dp): Accent icon, title and one-line detail, Accent size on
  * the right and an arrow. Used by the findings list and Home.
  */
 @Composable
@@ -307,6 +294,7 @@ fun BigRow(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     detail: String? = null,
+    reason: String? = null,
     value: String? = null,
     /** Replaces the icon chip (E1: a real app icon). */
     leading: (@Composable () -> Unit)? = null,
@@ -315,8 +303,8 @@ fun BigRow(
         modifier = modifier
             .fillMaxWidth()
             .heightIn(min = 80.dp),
-        color = Black,
-        contentColor = OnBlack,
+        color = CardBg,
+        contentColor = OnCard,
         shape = MakeRoomShapes.Card,
         onClick = onClick,
     ) {
@@ -327,11 +315,11 @@ fun BigRow(
         ) {
             if (leading != null) leading() else IconChip(icon)
             Column(Modifier.weight(1f)) {
-                Text(title, color = OnBlack, fontWeight = AppWeights.Title, fontSize = 16.sp, lineHeight = 20.sp)
+                Text(title, color = OnCard, fontWeight = AppWeights.Title, fontSize = 16.sp, lineHeight = 20.sp)
                 if (detail != null) {
                     Text(
                         detail,
-                        color = OnBlackSoft,
+                        color = OnCardSoft,
                         fontSize = 13.sp,
                         lineHeight = 17.sp,
                         // C5: room for two short lines instead of a cut first one.
@@ -339,11 +327,15 @@ fun BigRow(
                         overflow = TextOverflow.Ellipsis,
                     )
                 }
+                // Why this row is here, in the robot's words; never cut.
+                if (reason != null) {
+                    Text(reason, color = OnCardSoft, fontSize = 13.sp, lineHeight = 17.sp, modifier = Modifier.padding(top = 2.dp))
+                }
             }
             if (value != null) {
-                Text(value, color = Lime, fontWeight = AppWeights.Giant, fontSize = 16.sp)
+                Text(value, color = Accent, fontWeight = AppWeights.Giant, fontSize = 16.sp)
             }
-            Icon(Icons.AutoMirrored.Outlined.KeyboardArrowRight, contentDescription = null, tint = OnBlackSoft)
+            Icon(Icons.AutoMirrored.Outlined.KeyboardArrowRight, contentDescription = null, tint = OnCardSoft)
         }
     }
 }
@@ -369,15 +361,15 @@ fun CardRow(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        if (icon != null) Icon(icon, contentDescription = null, tint = Lime, modifier = Modifier.size(22.dp))
+        if (icon != null) Icon(icon, contentDescription = null, tint = Accent, modifier = Modifier.size(22.dp))
         Column(Modifier.weight(1f)) {
-            Text(title, color = OnBlack, fontWeight = AppWeights.Strong, fontSize = 15.sp, lineHeight = 20.sp)
-            if (detail != null) Text(detail, color = OnBlackSoft, fontSize = 13.sp, lineHeight = 17.sp)
+            Text(title, color = OnCard, fontWeight = AppWeights.Strong, fontSize = 15.sp, lineHeight = 20.sp)
+            if (detail != null) Text(detail, color = OnCardSoft, fontSize = 13.sp, lineHeight = 17.sp)
         }
-        if (status != null) Text(status, color = Lime, fontWeight = AppWeights.Strong, fontSize = 14.sp)
+        if (status != null) Text(status, color = Accent, fontWeight = AppWeights.Strong, fontSize = 14.sp)
         trailing?.invoke(this)
         if (showArrow) {
-            Icon(Icons.AutoMirrored.Outlined.KeyboardArrowRight, contentDescription = null, tint = OnBlackSoft)
+            Icon(Icons.AutoMirrored.Outlined.KeyboardArrowRight, contentDescription = null, tint = OnCardSoft)
         }
     }
 }
@@ -390,12 +382,12 @@ fun CardDivider() {
             .fillMaxWidth()
             .padding(horizontal = 16.dp)
             .heightIn(min = 1.dp, max = 1.dp)
-            .background(com.bangiapps.aicleaner.ui.theme.BlackLine),
+            .background(com.bangiapps.aicleaner.ui.theme.CardRule),
     )
 }
 
 /** Look of a full-width pill button. */
-enum class PillStyle { LIME, BLACK, BLACK_LIME, WHITE, CORAL_OUTLINE, INK_OUTLINE, LIME_OUTLINE }
+enum class PillStyle { PRIMARY, PAGE_PRIMARY, PAGE_ACTION, STRONG, DANGER_OUTLINE, INK_OUTLINE, OUTLINE }
 
 /** Fully rounded 56 dp button in one of the design's styles. */
 @Composable
@@ -409,16 +401,16 @@ fun PillButton(
     icon: ImageVector? = null,
 ) {
     // B3: a disabled button is a dark chip with soft text on every page, so it
-    // never turns into faded green-on-Lime or faded white-on-Lime.
+    // never turns into faded green-on-Accent or faded white-on-Accent.
     val disabledLook = !enabled && !busy
-    val (container, content, border) = if (disabledLook) Triple(BlackChip, OnBlackSoft, null) else when (style) {
-        PillStyle.LIME -> Triple(Lime, Ink, null)
-        PillStyle.BLACK -> Triple(Black, OnBlack, null)
-        PillStyle.BLACK_LIME -> Triple(Black, Lime, null)
-        PillStyle.WHITE -> Triple(OnBlack, Black, null)
-        PillStyle.CORAL_OUTLINE -> Triple(Color.Transparent, Coral, BorderStroke(2.dp, Coral))
+    val (container, content, border) = if (disabledLook) Triple(CardChip, OnCardSoft, null) else when (style) {
+        PillStyle.PRIMARY -> Triple(Accent, OnAccent, null)
+        PillStyle.PAGE_PRIMARY -> Triple(Accent, OnAccent, null)
+        PillStyle.PAGE_ACTION -> Triple(Accent, OnAccent, null)
+        PillStyle.STRONG -> Triple(OnCard, CardBg, null)
+        PillStyle.DANGER_OUTLINE -> Triple(Color.Transparent, Danger, BorderStroke(2.dp, Danger))
         PillStyle.INK_OUTLINE -> Triple(Color.Transparent, Ink, BorderStroke(2.dp, Ink))
-        PillStyle.LIME_OUTLINE -> Triple(Color.Transparent, Lime, BorderStroke(2.dp, Lime))
+        PillStyle.OUTLINE -> Triple(Color.Transparent, Accent, BorderStroke(2.dp, Accent))
     }
     Surface(
         onClick = onClick,
@@ -458,14 +450,14 @@ fun PillButton(
 
 /**
  * Two (or more) tabs on top of a tool that holds two lists (C4): the selected
- * tab is a black pill with Lime text, the others are Ink-outlined.
+ * tab is a black pill with Accent text, the others are Ink-outlined.
  */
 @Composable
 fun HubTabs(titles: List<String>, selected: Int, onSelect: (Int) -> Unit, modifier: Modifier = Modifier) {
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .background(Lime)
+            .background(PageBg)
             .padding(horizontal = 16.dp, vertical = 8.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
@@ -475,14 +467,14 @@ fun HubTabs(titles: List<String>, selected: Int, onSelect: (Int) -> Unit, modifi
                 onClick = { if (!isSelected) onSelect(index) },
                 modifier = Modifier.weight(1f).heightIn(min = 44.dp),
                 shape = MakeRoomShapes.Pill,
-                color = if (isSelected) Black else Lime,
-                contentColor = if (isSelected) Lime else Ink,
+                color = if (isSelected) Accent else PageBg,
+                contentColor = if (isSelected) OnAccent else Ink,
                 border = if (isSelected) null else BorderStroke(2.dp, Ink),
             ) {
                 Box(contentAlignment = Alignment.Center, modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp)) {
                     Text(
                         title,
-                        color = if (isSelected) Lime else Ink,
+                        color = if (isSelected) OnAccent else Ink,
                         fontWeight = AppWeights.Title,
                         fontSize = 14.sp,
                         maxLines = 1,
@@ -513,16 +505,16 @@ fun ActionCard(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
-    style: PillStyle = PillStyle.LIME,
-    iconTint: Color = Lime,
+    style: PillStyle = PillStyle.PRIMARY,
+    iconTint: Color = Accent,
 ) {
-    BlackCard(modifier = modifier, contentPadding = PaddingValues(16.dp)) {
+    SurfaceCard(modifier = modifier, contentPadding = PaddingValues(16.dp)) {
         Row(verticalAlignment = Alignment.Top) {
             Icon(icon, contentDescription = null, tint = iconTint, modifier = Modifier.size(24.dp))
             Spacer(Modifier.width(12.dp))
             Column(Modifier.weight(1f)) {
-                Text(title, color = OnBlack, fontWeight = AppWeights.Title, fontSize = 17.sp, lineHeight = 22.sp)
-                Text(body, color = OnBlackSoft, fontSize = 14.sp, lineHeight = 19.sp, modifier = Modifier.padding(top = 2.dp))
+                Text(title, color = OnCard, fontWeight = AppWeights.Title, fontSize = 17.sp, lineHeight = 22.sp)
+                Text(body, color = OnCardSoft, fontSize = 14.sp, lineHeight = 19.sp, modifier = Modifier.padding(top = 2.dp))
             }
         }
         PillButton(text = action, onClick = onClick, style = style, enabled = enabled, modifier = Modifier.padding(top = 12.dp))
@@ -556,13 +548,13 @@ fun LinkButton(
     }
 }
 
-/** Thin progress bar on black (Lime fill). [progress] is 0..1. */
+/** Thin progress bar on black (Accent fill). [progress] is 0..1. */
 @Composable
-fun LimeProgressBar(
+fun AccentProgressBar(
     progress: Float,
     modifier: Modifier = Modifier,
-    color: Color = Lime,
-    trackColor: Color = BlackChip,
+    color: Color = Accent,
+    trackColor: Color = CardChip,
 ) {
     // One continuous bar (C6), animated between steps; never a segmented indicator.
     val animated by androidx.compose.animation.core.animateFloatAsState(
@@ -593,11 +585,11 @@ fun LimeProgressBar(
 fun indexingProgress(files: Int, ceiling: Float = 0.5f): Float =
     0.05f + (ceiling - 0.05f) * (files / (files + 20_000f))
 
-/** Outline around a Lime-page section when it must stand out (rarely needed). */
+/** Outline around a Accent-page section when it must stand out (rarely needed). */
 fun Modifier.inkOutline(): Modifier = this.border(2.dp, Ink, MakeRoomShapes.Card)
 
 /**
- * System bar icon colours: dark icons on Lime screens, light icons on black
+ * System bar icon colours: dark icons on Accent screens, light icons on black
  * screens. Applied while the calling screen is shown.
  */
 @Composable
@@ -617,7 +609,7 @@ fun SystemBarIcons(darkStatusIcons: Boolean, darkNavigationIcons: Boolean) {
 
 /**
  * Sticky black bar at the bottom of review and tool lists (T5.8): the
- * selected count and total on the left, a Lime "Move to Trash" on the right.
+ * selected count and total on the left, a Accent "Move to Trash" on the right.
  */
 @Composable
 fun SelectionBar(
@@ -629,7 +621,7 @@ fun SelectionBar(
     modifier: Modifier = Modifier,
     actionText: String = stringResource(R.string.tool_move_to_trash),
 ) {
-    Surface(modifier = modifier.fillMaxWidth(), color = Black, contentColor = OnBlack) {
+    Surface(modifier = modifier.fillMaxWidth(), color = CardBg, contentColor = OnCard) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -640,7 +632,7 @@ fun SelectionBar(
             Column(Modifier.weight(1f)) {
                 Text(
                     com.bangiapps.aicleaner.model.ByteFormatter.format(selectedBytes),
-                    color = if (selectedCount > 0) Lime else OnBlackSoft,
+                    color = if (selectedCount > 0) Accent else OnCardSoft,
                     fontWeight = AppWeights.Giant,
                     fontSize = 18.sp,
                 )
@@ -650,14 +642,14 @@ fun SelectionBar(
                     } else {
                         stringResource(R.string.nothing_selected_hint)
                     },
-                    color = OnBlackSoft,
+                    color = OnCardSoft,
                     fontSize = 13.sp,
                 )
             }
             PillButton(
                 text = actionText,
                 onClick = onMoveToTrash,
-                style = PillStyle.LIME,
+                style = PillStyle.PRIMARY,
                 enabled = enabled,
                 busy = busy,
                 modifier = Modifier.weight(1.3f),

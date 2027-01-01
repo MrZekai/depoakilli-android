@@ -7,7 +7,7 @@ import com.bangiapps.aicleaner.model.IndexedFile
  * Biggest folders (V7) from the scan index: every file counts toward its
  * folder cut to at most [maxDepth] levels below the volume root (so
  * DCIM/Camera/2024 counts as DCIM/Camera/2024, and A/B/C/D as A/B/C).
- * App-private folders, Broomy AI's Trash and files at the volume root
+ * App-private folders, Phone Cleaner AI Robot's Trash and files at the volume root
  * are left out.
  */
 object FolderSizes {
@@ -39,7 +39,7 @@ object FolderSizes {
     private fun isExcluded(folder: String): Boolean {
         val normalized = StoragePathRules.normalizePath(folder)
         return StoragePathRules.isProtectedAppPrivatePath(folder) ||
-            normalized.startsWith("/.broomytrash/") ||
+            normalized.startsWith("/.cleanerrobottrash/") ||
             normalized.split('/').any { it.startsWith(".") }
     }
 

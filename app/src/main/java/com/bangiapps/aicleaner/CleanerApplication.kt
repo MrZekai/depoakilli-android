@@ -38,6 +38,9 @@ class CleanerApplication : Application() {
     /** Faz 3B-1 similar photos (looks only while the app is in front). */
     val similarPhotos: com.bangiapps.aicleaner.photo.SimilarRepository by lazy { com.bangiapps.aicleaner.photo.SimilarRepository(this) }
 
+    /** Keeps receipts, bank and ID papers out of every cleaning list. */
+    val shield: com.bangiapps.aicleaner.shield.ShieldRepository by lazy { com.bangiapps.aicleaner.shield.ShieldRepository(this) }
+
     val videoShrink: VideoShrinkRepository by lazy { VideoShrinkRepository(this, pendingVideos) }
 
     override fun onCreate() {

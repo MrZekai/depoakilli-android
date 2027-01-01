@@ -63,10 +63,11 @@ import com.bangiapps.aicleaner.ui.common.SelectionBar
 import com.bangiapps.aicleaner.ui.common.bidiWrap
 import com.bangiapps.aicleaner.ui.media.MediaPreviewContent
 import com.bangiapps.aicleaner.ui.media.MediaPreviewFile
+import com.bangiapps.aicleaner.ui.theme.Accent
 import com.bangiapps.aicleaner.ui.theme.Ink
 import com.bangiapps.aicleaner.ui.theme.InkSoft
-import com.bangiapps.aicleaner.ui.theme.Lime
-import com.bangiapps.aicleaner.ui.theme.OnBlack
+import com.bangiapps.aicleaner.ui.theme.OnAccent
+import com.bangiapps.aicleaner.ui.theme.OnCard
 
 @Composable
 internal fun WhatsAppGroupDetailPage(
@@ -105,7 +106,7 @@ internal fun WhatsAppGroupDetailPage(
                     }
                     Spacer(Modifier.width(10.dp))
                     Column(Modifier.weight(1f)) {
-                        Text(stringResource(groupTitleRes(group)), color = OnBlack, fontWeight = FontWeight.Black, fontSize = 20.sp)
+                        Text(stringResource(groupTitleRes(group)), color = OnCard, fontWeight = FontWeight.Black, fontSize = 20.sp)
                         Text(
                             pluralStringResource(
                                 R.plurals.whatsapp_category_summary,
@@ -122,7 +123,7 @@ internal fun WhatsAppGroupDetailPage(
                         colors = CheckboxDefaults.colors(
                             checkedColor = groupAccent(group),
                             uncheckedColor = WaTextSecondary,
-                            checkmarkColor = Ink,
+                            checkmarkColor = OnAccent,
                         ),
                     )
                 }
@@ -203,11 +204,11 @@ internal fun SortTab(
 ) {
     Surface(
         modifier = modifier.clickable(onClick = onClick),
-        color = if (selected) WaCard else WaBackground,
+        color = if (selected) Accent else WaBackground,
         shape = RoundedCornerShape(14.dp),
         border = androidx.compose.foundation.BorderStroke(
             if (selected) 0.dp else 2.dp,
-            if (selected) WaCard else Ink,
+            if (selected) Accent else Ink,
         ),
     ) {
         Row(
@@ -215,9 +216,9 @@ internal fun SortTab(
             horizontalArrangement = Arrangement.Center,
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Icon(icon, contentDescription = null, tint = if (selected) Lime else Ink, modifier = Modifier.size(17.dp))
+            Icon(icon, contentDescription = null, tint = if (selected) OnAccent else Ink, modifier = Modifier.size(17.dp))
             Spacer(Modifier.width(6.dp))
-            Text(title, color = if (selected) Lime else Ink, fontWeight = FontWeight.Bold, fontSize = 12.sp)
+            Text(title, color = if (selected) OnAccent else Ink, fontWeight = FontWeight.Bold, fontSize = 12.sp)
         }
     }
 }
@@ -280,7 +281,7 @@ internal fun WhatsAppPreviewDialog(
                             sizeBytes = item.sizeBytes,
                             voiceNote = item.category == WhatsAppMediaCategory.VOICE_NOTES,
                         ),
-                        accent = Lime,
+                        accent = Accent,
                     )
                 }
 
@@ -296,7 +297,7 @@ internal fun WhatsAppPreviewDialog(
                             }
                             Spacer(Modifier.width(10.dp))
                             Column(Modifier.weight(1f)) {
-                                Text(item.name, color = OnBlack, fontWeight = FontWeight.Black, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                                Text(item.name, color = OnCard, fontWeight = FontWeight.Black, maxLines = 2, overflow = TextOverflow.Ellipsis)
                                 Text(bidiWrap(compactPath(item.relativePath)), color = WaTextSecondary, style = MaterialTheme.typography.bodySmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
                             }
                             Column(horizontalAlignment = Alignment.End) {
@@ -312,7 +313,7 @@ internal fun WhatsAppPreviewDialog(
                                 .background(WaCardSecondary)
                                 .border(
                                     1.dp,
-                                    if (selected) Lime else com.bangiapps.aicleaner.ui.theme.BlackLine,
+                                    if (selected) Accent else com.bangiapps.aicleaner.ui.theme.CardRule,
                                     RoundedCornerShape(16.dp),
                                 )
                                 .clickable(onClick = onToggleSelection)
@@ -323,16 +324,16 @@ internal fun WhatsAppPreviewDialog(
                                 checked = selected,
                                 onCheckedChange = { onToggleSelection() },
                                 colors = CheckboxDefaults.colors(
-                                    checkedColor = Lime,
+                                    checkedColor = Accent,
                                     uncheckedColor = WaTextSecondary,
-                                    checkmarkColor = Ink,
+                                    checkmarkColor = OnAccent,
                                 ),
                             )
                             Spacer(Modifier.width(8.dp))
                             Column(Modifier.weight(1f)) {
                                 Text(
                                     stringResource(if (selected) R.string.whatsapp_included else R.string.whatsapp_not_included),
-                                    color = OnBlack,
+                                    color = OnCard,
                                     fontWeight = FontWeight.Black,
                                 )
                                 Text(

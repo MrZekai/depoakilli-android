@@ -98,7 +98,7 @@ python3 "$(dirname "${BASH_SOURCE[0]}")/check_16kb.py" "$APK" | tee "$OUT/16kb.t
 
 APK_BYTES="$(wc -c < "$APK" | tr -d ' ')"
 {
-  echo "Broomy AI slim QA APK audit: PASS"
+  echo "Phone Cleaner AI Robot slim QA APK audit: PASS"
   echo "APK: $APK"
   echo "APK bytes: $APK_BYTES"
   echo

@@ -53,10 +53,10 @@
                 tools:node="remove" />
         </service>
 
-        <!-- Faz 3B-2: Google Play services keeps the face and label models on the phone (not in the app). -->
+        <!-- Faz 3B-2: Google Play services keeps the face, label and text-reading models on the phone (not in the app). -->
         <meta-data
             android:name="com.google.mlkit.vision.DEPENDENCIES"
-            android:value="face,ica" />
+            android:value="face,ica,ocr" />
 
         <meta-data
             android:name="com.google.android.gms.ads.APPLICATION_ID"

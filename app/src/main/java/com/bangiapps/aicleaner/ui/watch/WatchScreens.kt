@@ -42,10 +42,9 @@ import androidx.compose.ui.unit.sp
 import com.bangiapps.aicleaner.R
 import com.bangiapps.aicleaner.data.CleaningThresholds
 import com.bangiapps.aicleaner.model.ByteFormatter
+import com.bangiapps.aicleaner.ui.common.AccentProgressBar
 import com.bangiapps.aicleaner.ui.common.AppSheet
-import com.bangiapps.aicleaner.ui.common.BlackCard
 import com.bangiapps.aicleaner.ui.common.CardDivider
-import com.bangiapps.aicleaner.ui.common.LimeProgressBar
 import com.bangiapps.aicleaner.ui.common.LinkButton
 import com.bangiapps.aicleaner.ui.common.PageFrame
 import com.bangiapps.aicleaner.ui.common.PageTitle
@@ -53,15 +52,17 @@ import com.bangiapps.aicleaner.ui.common.PillButton
 import com.bangiapps.aicleaner.ui.common.PillStyle
 import com.bangiapps.aicleaner.ui.common.SheetBody
 import com.bangiapps.aicleaner.ui.common.SheetTitle
+import com.bangiapps.aicleaner.ui.common.SurfaceCard
 import com.bangiapps.aicleaner.ui.rewards.RewardBadge
+import com.bangiapps.aicleaner.ui.theme.Accent
 import com.bangiapps.aicleaner.ui.theme.AppWeights
-import com.bangiapps.aicleaner.ui.theme.Black
+import com.bangiapps.aicleaner.ui.theme.CardBg
 import com.bangiapps.aicleaner.ui.theme.CardLine
 import com.bangiapps.aicleaner.ui.theme.Ink
 import com.bangiapps.aicleaner.ui.theme.InkSoft
-import com.bangiapps.aicleaner.ui.theme.Lime
-import com.bangiapps.aicleaner.ui.theme.OnBlack
-import com.bangiapps.aicleaner.ui.theme.OnBlackSoft
+import com.bangiapps.aicleaner.ui.theme.OnCard
+import com.bangiapps.aicleaner.ui.theme.OnCardSoft
+import com.bangiapps.aicleaner.ui.theme.PageBg
 import com.bangiapps.aicleaner.watch.WatchGrowth
 import com.bangiapps.aicleaner.watch.WatchKind
 import com.bangiapps.aicleaner.watch.WatchNotifier
@@ -127,7 +128,7 @@ internal fun WatchIntroOverlay(onTurnOn: () -> Unit, onNotNow: () -> Unit) {
     Box(
         Modifier
             .fillMaxSize()
-            .background(Lime)
+            .background(PageBg)
             .clickable(enabled = false, onClick = {})
             .testTag("watch-intro"),
     ) {
@@ -143,7 +144,7 @@ internal fun WatchIntroOverlay(onTurnOn: () -> Unit, onNotNow: () -> Unit) {
             Column(
                 Modifier
                     .fillMaxWidth()
-                    .background(Black, RoundedCornerShape(topStart = 32.dp, topEnd = 32.dp))
+                    .background(CardBg, RoundedCornerShape(topStart = 32.dp, topEnd = 32.dp))
                     .navigationBarsPadding()
                     .verticalScroll(rememberScrollState())
                     .padding(start = 24.dp, top = 14.dp, end = 24.dp, bottom = 16.dp),
@@ -156,14 +157,14 @@ internal fun WatchIntroOverlay(onTurnOn: () -> Unit, onNotNow: () -> Unit) {
                 )
                 Text(
                     stringResource(R.string.watch_intro_label),
-                    color = Lime,
+                    color = Accent,
                     fontSize = 13.sp,
                     fontWeight = AppWeights.Giant,
                     modifier = Modifier.padding(top = 18.dp),
                 )
                 Text(
                     stringResource(R.string.watch_intro_title),
-                    color = OnBlack,
+                    color = OnCard,
                     fontSize = 32.sp,
                     lineHeight = 37.sp,
                     fontWeight = AppWeights.Giant,
@@ -177,18 +178,18 @@ internal fun WatchIntroOverlay(onTurnOn: () -> Unit, onNotNow: () -> Unit) {
                 PillButton(
                     text = stringResource(R.string.watch_turn_on),
                     onClick = onTurnOn,
-                    style = PillStyle.LIME,
+                    style = PillStyle.PRIMARY,
                     modifier = Modifier.fillMaxWidth().padding(top = 22.dp).testTag("watch-turn-on"),
                 )
                 LinkButton(
                     stringResource(R.string.action_not_now),
                     onClick = onNotNow,
-                    color = OnBlackSoft,
+                    color = OnCardSoft,
                     modifier = Modifier.fillMaxWidth().padding(top = 6.dp),
                 )
                 Text(
                     stringResource(R.string.watch_intro_note),
-                    color = OnBlackSoft,
+                    color = OnCardSoft,
                     fontSize = 12.sp,
                     lineHeight = 16.sp,
                     textAlign = TextAlign.Center,
@@ -202,8 +203,8 @@ internal fun WatchIntroOverlay(onTurnOn: () -> Unit, onNotNow: () -> Unit) {
 @Composable
 private fun IntroPoint(text: String) {
     Row(verticalAlignment = Alignment.CenterVertically) {
-        Icon(Icons.Outlined.Check, contentDescription = null, tint = Lime, modifier = Modifier.size(20.dp))
-        Text(text, color = OnBlack, fontSize = 16.sp, lineHeight = 21.sp, fontWeight = AppWeights.Strong, modifier = Modifier.padding(start = 12.dp))
+        Icon(Icons.Outlined.Check, contentDescription = null, tint = Accent, modifier = Modifier.size(20.dp))
+        Text(text, color = OnCard, fontSize = 16.sp, lineHeight = 21.sp, fontWeight = AppWeights.Strong, modifier = Modifier.padding(start = 12.dp))
     }
 }
 
@@ -213,8 +214,8 @@ internal fun WatchHibernationSheet(onOpenSetting: () -> Unit, onDismiss: () -> U
     AppSheet(onDismiss = onDismiss) {
         SheetTitle(stringResource(R.string.watch_hibernation_title))
         SheetBody(stringResource(R.string.watch_hibernation_body))
-        PillButton(text = stringResource(R.string.watch_open_setting), onClick = onOpenSetting, style = PillStyle.LIME)
-        LinkButton(stringResource(R.string.action_not_now), onClick = onDismiss, color = OnBlack, modifier = Modifier.fillMaxWidth())
+        PillButton(text = stringResource(R.string.watch_open_setting), onClick = onOpenSetting, style = PillStyle.PRIMARY)
+        LinkButton(stringResource(R.string.action_not_now), onClick = onDismiss, color = OnCard, modifier = Modifier.fillMaxWidth())
     }
 }
 
@@ -259,7 +260,7 @@ internal fun WatchScreen(ui: WatchUi, actions: WatchActions, modifier: Modifier 
             }
             if (s.settings.enabled && !ui.notificationsOn) {
                 item(key = "watch-notifications") {
-                    BlackCard(contentPadding = PaddingValues(vertical = 4.dp)) {
+                    SurfaceCard(contentPadding = PaddingValues(vertical = 4.dp)) {
                         com.bangiapps.aicleaner.ui.common.CardRow(
                             title = stringResource(R.string.watch_notifications_off),
                             detail = stringResource(R.string.watch_notifications_off_sub),
@@ -270,7 +271,7 @@ internal fun WatchScreen(ui: WatchUi, actions: WatchActions, modifier: Modifier 
             }
             if (s.settings.enabled && ui.hibernationRestricted) {
                 item(key = "watch-hibernation") {
-                    BlackCard(contentPadding = PaddingValues(vertical = 4.dp)) {
+                    SurfaceCard(contentPadding = PaddingValues(vertical = 4.dp)) {
                         com.bangiapps.aicleaner.ui.common.CardRow(
                             title = stringResource(R.string.watch_hibernation_row),
                             detail = stringResource(R.string.watch_hibernation_body),
@@ -281,7 +282,7 @@ internal fun WatchScreen(ui: WatchUi, actions: WatchActions, modifier: Modifier 
             }
             if (s.settings.enabled) {
                 item(key = "watch-switches") {
-                    BlackCard(contentPadding = PaddingValues(vertical = 4.dp)) {
+                    SurfaceCard(contentPadding = PaddingValues(vertical = 4.dp)) {
                         SwitchRow(
                             title = stringResource(R.string.watch_toggle_threshold),
                             detail = stringResource(
@@ -296,7 +297,7 @@ internal fun WatchScreen(ui: WatchUi, actions: WatchActions, modifier: Modifier 
                         if (ui.extrasOpen) {
                             Text(
                                 stringResource(R.string.watch_extras_until, java.text.DateFormat.getDateInstance(java.text.DateFormat.MEDIUM).format(java.util.Date(ui.extrasUntilMillis))),
-                                color = Lime,
+                                color = Accent,
                                 fontSize = 13.sp,
                                 lineHeight = 17.sp,
                                 fontWeight = AppWeights.Strong,
@@ -356,7 +357,7 @@ internal fun WatchScreen(ui: WatchUi, actions: WatchActions, modifier: Modifier 
                     PillButton(
                         text = stringResource(if (s.settings.enabled) R.string.watch_turn_off else R.string.watch_turn_on),
                         onClick = if (s.settings.enabled) actions.turnOff else actions.turnOn,
-                        style = if (s.settings.enabled) PillStyle.INK_OUTLINE else PillStyle.BLACK_LIME,
+                        style = if (s.settings.enabled) PillStyle.INK_OUTLINE else PillStyle.PAGE_ACTION,
                         modifier = Modifier.fillMaxWidth().padding(top = 16.dp).testTag("watch-main-switch"),
                     )
                 }
@@ -384,19 +385,19 @@ private fun SwitchRow(
     ) {
         Column(Modifier.weight(1f)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(title, color = OnBlack, fontSize = 16.sp, lineHeight = 21.sp, fontWeight = AppWeights.Title, modifier = Modifier.weight(1f, fill = false))
+                Text(title, color = OnCard, fontSize = 16.sp, lineHeight = 21.sp, fontWeight = AppWeights.Title, modifier = Modifier.weight(1f, fill = false))
                 if (video) RewardBadge(Modifier.padding(start = 8.dp))
             }
-            Text(detail, color = OnBlackSoft, fontSize = 13.sp, lineHeight = 17.sp)
+            Text(detail, color = OnCardSoft, fontSize = 13.sp, lineHeight = 17.sp)
         }
         Switch(
             checked = checked,
             onCheckedChange = if (enabled) onChange else null,
             enabled = enabled,
             colors = SwitchDefaults.colors(
-                checkedThumbColor = Black,
-                checkedTrackColor = Lime,
-                uncheckedThumbColor = OnBlackSoft,
+                checkedThumbColor = CardBg,
+                checkedTrackColor = Accent,
+                uncheckedThumbColor = OnCardSoft,
                 uncheckedTrackColor = CardLine,
                 uncheckedBorderColor = CardLine,
             ),
@@ -418,12 +419,12 @@ internal fun WeekCard(
     modifier: Modifier = Modifier,
     footer: (@Composable () -> Unit)? = null,
 ) {
-    BlackCard(modifier = modifier.testTag("watch-week-card"), contentPadding = PaddingValues(start = 20.dp, top = 18.dp, end = 20.dp, bottom = 18.dp)) {
-        Text(label, color = Lime, fontSize = 13.sp, fontWeight = AppWeights.Giant)
+    SurfaceCard(modifier = modifier.testTag("watch-week-card"), contentPadding = PaddingValues(start = 20.dp, top = 18.dp, end = 20.dp, bottom = 18.dp)) {
+        Text(label, color = Accent, fontSize = 13.sp, fontWeight = AppWeights.Giant)
         when {
             growth == null -> Text(
                 stringResource(R.string.watch_week_pending),
-                color = OnBlack,
+                color = OnCard,
                 fontSize = 18.sp,
                 lineHeight = 24.sp,
                 fontWeight = AppWeights.Title,
@@ -431,7 +432,7 @@ internal fun WeekCard(
             )
             growth.decreased -> Text(
                 stringResource(R.string.watch_week_freed, ByteFormatter.format(-growth.totalBytes)),
-                color = OnBlack,
+                color = OnCard,
                 fontSize = 22.sp,
                 lineHeight = 28.sp,
                 fontWeight = AppWeights.Giant,
@@ -440,7 +441,7 @@ internal fun WeekCard(
             else -> {
                 Text(
                     stringResource(R.string.watch_week_added, ByteFormatter.format(growth.totalBytes)),
-                    color = OnBlack,
+                    color = OnCard,
                     fontSize = 30.sp,
                     lineHeight = 36.sp,
                     fontWeight = AppWeights.Giant,
@@ -448,7 +449,7 @@ internal fun WeekCard(
                 )
                 Text(
                     pluralStringResource(R.plurals.watch_week_days, growth.days, growth.days),
-                    color = OnBlackSoft,
+                    color = OnCardSoft,
                     fontSize = 13.sp,
                 )
                 if (extrasOpen) {
@@ -464,7 +465,7 @@ internal fun WeekCard(
                         RewardBadge()
                         Text(
                             stringResource(R.string.watch_breakdown_more),
-                            color = OnBlack,
+                            color = OnCard,
                             fontSize = 15.sp,
                             fontWeight = AppWeights.Strong,
                             modifier = Modifier.padding(start = 10.dp),
@@ -488,21 +489,21 @@ private fun KindBars(growth: WatchGrowth, modifier: Modifier = Modifier) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
                     stringResource(WatchNotifier.kindName(kind)),
-                    color = OnBlack,
+                    color = OnCard,
                     fontSize = 14.sp,
                     fontWeight = AppWeights.Strong,
                     maxLines = 1,
                     modifier = Modifier.width(104.dp),
                 )
-                LimeProgressBar(
+                AccentProgressBar(
                     progress = (bytes.coerceAtLeast(0L).toFloat() / max).coerceIn(0f, 1f),
-                    color = Lime,
+                    color = Accent,
                     trackColor = CardLine,
                     modifier = Modifier.weight(1f).padding(horizontal = 10.dp),
                 )
                 Text(
                     if (bytes >= 0L) "+" + ByteFormatter.format(bytes) else stringResource(R.string.watch_kind_decreased, ByteFormatter.format(-bytes)),
-                    color = if (bytes >= 0L) Lime else OnBlackSoft,
+                    color = if (bytes >= 0L) Accent else OnCardSoft,
                     fontSize = 14.sp,
                     fontWeight = AppWeights.Title,
                     maxLines = 1,
@@ -550,10 +551,10 @@ internal fun WatchHomeCard(ui: WatchUi, actions: WatchActions, modifier: Modifie
             PillButton(
                 text = stringResource(R.string.watch_home_see_new),
                 onClick = actions.lookAtNew,
-                style = PillStyle.LIME,
+                style = PillStyle.PRIMARY,
                 modifier = Modifier.weight(1f),
             )
-            LinkButton(stringResource(R.string.watch_home_details), onClick = actions.openDetails, color = OnBlackSoft)
+            LinkButton(stringResource(R.string.watch_home_details), onClick = actions.openDetails, color = OnCardSoft)
         }
     }
 }
@@ -561,11 +562,11 @@ internal fun WatchHomeCard(ui: WatchUi, actions: WatchActions, modifier: Modifie
 /** After the first successful cleanup, once: "Want a heads-up before it fills?" */
 @Composable
 internal fun WatchPromoCard(onOpen: () -> Unit, onNotNow: () -> Unit, modifier: Modifier = Modifier) {
-    BlackCard(modifier = modifier.testTag("watch-promo"), contentPadding = PaddingValues(start = 18.dp, top = 16.dp, end = 18.dp, bottom = 8.dp)) {
-        Text(stringResource(R.string.watch_promo_title), color = OnBlack, fontSize = 18.sp, lineHeight = 23.sp, fontWeight = AppWeights.Title)
+    SurfaceCard(modifier = modifier.testTag("watch-promo"), contentPadding = PaddingValues(start = 18.dp, top = 16.dp, end = 18.dp, bottom = 8.dp)) {
+        Text(stringResource(R.string.watch_promo_title), color = OnCard, fontSize = 18.sp, lineHeight = 23.sp, fontWeight = AppWeights.Title)
         Row(Modifier.padding(top = 10.dp), verticalAlignment = Alignment.CenterVertically) {
-            PillButton(text = stringResource(R.string.watch_promo_open), onClick = onOpen, style = PillStyle.LIME, modifier = Modifier.weight(1f))
-            LinkButton(stringResource(R.string.action_not_now), onClick = onNotNow, color = OnBlackSoft)
+            PillButton(text = stringResource(R.string.watch_promo_open), onClick = onOpen, style = PillStyle.PRIMARY, modifier = Modifier.weight(1f))
+            LinkButton(stringResource(R.string.action_not_now), onClick = onNotNow, color = OnCardSoft)
         }
     }
 }

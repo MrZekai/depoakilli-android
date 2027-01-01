@@ -1,7 +1,5 @@
 package com.bangiapps.aicleaner.ui
 
-import com.bangiapps.aicleaner.ads.ListNativeAdCard
-import com.bangiapps.aicleaner.ads.AdPolicy
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -16,8 +14,8 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Info
-import androidx.compose.material3.Card
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -35,17 +33,19 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.bangiapps.aicleaner.R
+import com.bangiapps.aicleaner.ads.AdPolicy
+import com.bangiapps.aicleaner.ads.ListNativeAdCard
 import com.bangiapps.aicleaner.model.ByteFormatter
 import com.bangiapps.aicleaner.model.InstalledAppEntry
 import com.bangiapps.aicleaner.ui.common.LinkButton
-import com.bangiapps.aicleaner.ui.common.listBottomPadding
 import com.bangiapps.aicleaner.ui.common.PageFrame
+import com.bangiapps.aicleaner.ui.common.listBottomPadding
+import com.bangiapps.aicleaner.ui.theme.Accent
 import com.bangiapps.aicleaner.ui.theme.AppWeights
-import com.bangiapps.aicleaner.ui.theme.Black
+import com.bangiapps.aicleaner.ui.theme.CardBg
 import com.bangiapps.aicleaner.ui.theme.Ink
-import com.bangiapps.aicleaner.ui.theme.Lime
-import com.bangiapps.aicleaner.ui.theme.OnBlack
-import com.bangiapps.aicleaner.ui.theme.OnBlackSoft
+import com.bangiapps.aicleaner.ui.theme.OnCard
+import com.bangiapps.aicleaner.ui.theme.OnCardSoft
 
 @Composable
 internal fun AppManagerScreen(
@@ -101,19 +101,19 @@ internal fun AppManagerRow(
     onUninstallApp: (String) -> Unit,
     onOpenAppInfo: (String) -> Unit,
 ) {
-    // B6: the real app icon, no package name, the total big in Lime and the
+    // B6: the real app icon, no package name, the total big in Accent and the
     // cache as a second line. Inline actions stay one word ("Uninstall"); the
     // App info page of system apps is an icon button, so the name keeps its width.
-    Card(shape = RoundedCornerShape(24.dp), colors = CardDefaults.cardColors(containerColor = Black, contentColor = OnBlack)) {
+    Card(shape = RoundedCornerShape(24.dp), colors = CardDefaults.cardColors(containerColor = CardBg, contentColor = OnCard)) {
         Row(Modifier.fillMaxWidth().padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
             AsyncAppIcon(packageName = app.packageName, modifier = Modifier.size(44.dp))
             Spacer(Modifier.width(11.dp))
             Column(Modifier.weight(1f)) {
-                Text(app.label, color = OnBlack, fontWeight = AppWeights.Title, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(app.label, color = OnCard, fontWeight = AppWeights.Title, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 if (app.totalBytes > 0L) {
                     Text(
                         ByteFormatter.format(app.totalBytes),
-                        color = Lime,
+                        color = Accent,
                         fontSize = 20.sp,
                         lineHeight = 24.sp,
                         fontWeight = AppWeights.Giant,
@@ -121,7 +121,7 @@ internal fun AppManagerRow(
                     )
                     Text(
                         stringResource(R.string.app_manager_cache_line, ByteFormatter.format(app.cacheBytes)),
-                        color = OnBlackSoft,
+                        color = OnCardSoft,
                         fontSize = 13.sp,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
@@ -133,12 +133,12 @@ internal fun AppManagerRow(
             // is actually allowed (disable, clear storage) (QA v43 #08).
             if (app.systemApp) {
                 IconButton(onClick = { onOpenAppInfo(app.packageName) }) {
-                    Icon(Icons.Outlined.Info, contentDescription = stringResource(R.string.app_info), tint = Lime)
+                    Icon(Icons.Outlined.Info, contentDescription = stringResource(R.string.app_info), tint = Accent)
                 }
             } else {
                 TextButton(
                     onClick = { onUninstallApp(app.packageName) },
-                    colors = ButtonDefaults.textButtonColors(contentColor = Lime),
+                    colors = ButtonDefaults.textButtonColors(contentColor = Accent),
                 ) {
                     Text(stringResource(R.string.uninstall), fontWeight = AppWeights.Strong, maxLines = 1)
                 }

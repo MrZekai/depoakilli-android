@@ -54,14 +54,14 @@ import com.bangiapps.aicleaner.model.CleanupGroup
 import com.bangiapps.aicleaner.ui.assessmentReason
 import com.bangiapps.aicleaner.ui.media.rememberThumbnail
 import com.bangiapps.aicleaner.ui.smart.FilePreviewDialog
-import com.bangiapps.aicleaner.ui.theme.AdLabel
+import com.bangiapps.aicleaner.ui.theme.Accent
 import com.bangiapps.aicleaner.ui.theme.AppWeights
-import com.bangiapps.aicleaner.ui.theme.Black
-import com.bangiapps.aicleaner.ui.theme.BlackChip
-import com.bangiapps.aicleaner.ui.theme.Ink
-import com.bangiapps.aicleaner.ui.theme.Lime
-import com.bangiapps.aicleaner.ui.theme.OnBlack
-import com.bangiapps.aicleaner.ui.theme.OnBlackSoft
+import com.bangiapps.aicleaner.ui.theme.CardBg
+import com.bangiapps.aicleaner.ui.theme.CardChip
+import com.bangiapps.aicleaner.ui.theme.Notice
+import com.bangiapps.aicleaner.ui.theme.OnAccent
+import com.bangiapps.aicleaner.ui.theme.OnCard
+import com.bangiapps.aicleaner.ui.theme.OnCardSoft
 import com.bangiapps.aicleaner.ui.toSmartPreview
 
 /**
@@ -143,14 +143,14 @@ internal fun GroupedDeleteConfirm(
             PillButton(
                 text = stringResource(R.string.confirm_yes_clean),
                 onClick = confirm,
-                style = PillStyle.LIME,
+                style = PillStyle.PRIMARY,
                 enabled = selected.isNotEmpty(),
                 busy = inProgress,
             )
             LinkButton(
                 text = stringResource(R.string.cancel),
                 onClick = onDismiss,
-                color = OnBlack,
+                color = OnCard,
                 enabled = !inProgress,
                 modifier = Modifier.fillMaxWidth(),
             )
@@ -188,8 +188,8 @@ private fun ConfirmGroupRow(
 ) {
     Surface(
         onClick = onOpen,
-        color = BlackChip,
-        contentColor = OnBlack,
+        color = CardChip,
+        contentColor = OnCard,
         shape = RoundedCornerShape(18.dp),
         modifier = Modifier.fillMaxWidth(),
     ) {
@@ -198,12 +198,12 @@ private fun ConfirmGroupRow(
                 Checkbox(
                     checked = checked,
                     onCheckedChange = onCheckedChange,
-                    colors = CheckboxDefaults.colors(checkedColor = Lime, uncheckedColor = OnBlackSoft, checkmarkColor = Ink),
+                    colors = CheckboxDefaults.colors(checkedColor = Accent, uncheckedColor = OnCardSoft, checkmarkColor = OnAccent),
                 )
                 Column(Modifier.weight(1f)) {
                     Text(
                         stringResource(group.titleRes),
-                        color = OnBlack,
+                        color = OnCard,
                         fontWeight = AppWeights.Title,
                         fontSize = 16.sp,
                         maxLines = 1,
@@ -211,18 +211,18 @@ private fun ConfirmGroupRow(
                     )
                     Text(
                         pluralStringResource(R.plurals.home_scan_files_count, count, count) + " · " + ByteFormatter.format(bytes),
-                        color = OnBlackSoft,
+                        color = OnCardSoft,
                         fontSize = 13.sp,
                         maxLines = 1,
                     )
                 }
-                Icon(Icons.AutoMirrored.Outlined.KeyboardArrowRight, contentDescription = stringResource(R.string.plan_suggest_see), tint = Lime)
+                Icon(Icons.AutoMirrored.Outlined.KeyboardArrowRight, contentDescription = stringResource(R.string.plan_suggest_see), tint = Accent)
             }
             if (checked && cameraCount > 0) {
                 // D1 rule 3: camera files may be in a user's "Select all"; say so here.
                 Text(
                     pluralStringResource(R.plurals.confirm_camera_files, cameraCount, cameraCount),
-                    color = AdLabel,
+                    color = Notice,
                     fontSize = 13.sp,
                     fontWeight = AppWeights.Strong,
                     modifier = Modifier.padding(start = 14.dp, top = 2.dp),
@@ -248,15 +248,15 @@ private fun ConfirmGroupFiles(
     var previewId by remember { mutableStateOf<String?>(null) }
     val locale = LocalConfiguration.current.locales[0]
     Dialog(onDismissRequest = onBack, properties = DialogProperties(usePlatformDefaultWidth = false)) {
-        Surface(modifier = Modifier.fillMaxSize(), color = Black, contentColor = OnBlack) {
+        Surface(modifier = Modifier.fillMaxSize(), color = CardBg, contentColor = OnCard) {
             Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding()) {
                 Row(Modifier.fillMaxWidth().padding(horizontal = 4.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back), tint = OnBlack)
+                        Icon(Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back), tint = OnCard)
                     }
                     Text(
                         stringResource(group.titleRes),
-                        color = OnBlack,
+                        color = OnCard,
                         fontWeight = AppWeights.Title,
                         fontSize = 20.sp,
                         maxLines = 1,
@@ -307,28 +307,28 @@ private fun ConfirmFileRow(
             .fillMaxWidth()
             .heightIn(min = 64.dp)
             .clip(RoundedCornerShape(16.dp))
-            .background(BlackChip)
+            .background(CardChip)
             .clickable(onClick = onOpen)
             .padding(8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Box(
-            Modifier.size(48.dp).clip(RoundedCornerShape(10.dp)).background(Black),
+            Modifier.size(48.dp).clip(RoundedCornerShape(10.dp)).background(CardBg),
             contentAlignment = Alignment.Center,
         ) {
             val bitmap = thumbnail
             if (bitmap != null) {
                 Image(bitmap = bitmap, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
             } else {
-                Icon(FileVisuals.icon(item.mimeType, item.name), contentDescription = null, tint = Lime, modifier = Modifier.size(24.dp))
+                Icon(FileVisuals.icon(item.mimeType, item.name), contentDescription = null, tint = Accent, modifier = Modifier.size(24.dp))
             }
         }
         Spacer(Modifier.width(10.dp))
         Column(Modifier.weight(1f)) {
-            Text(item.name, color = OnBlack, fontWeight = AppWeights.Strong, fontSize = 14.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(item.name, color = OnCard, fontWeight = AppWeights.Strong, fontSize = 14.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
             Text(
                 ByteFormatter.format(item.sizeBytes) + " · " + age,
-                color = OnBlackSoft,
+                color = OnCardSoft,
                 fontSize = 12.sp,
                 maxLines = 1,
             )
@@ -336,7 +336,7 @@ private fun ConfirmFileRow(
         Checkbox(
             checked = included,
             onCheckedChange = { onToggle() },
-            colors = CheckboxDefaults.colors(checkedColor = Lime, uncheckedColor = OnBlackSoft, checkmarkColor = Ink),
+            colors = CheckboxDefaults.colors(checkedColor = Accent, uncheckedColor = OnCardSoft, checkmarkColor = OnAccent),
         )
     }
 }

@@ -20,7 +20,7 @@ run {
     val javaHome = System.getProperty("java.home").orEmpty()
     check(feature in 17..24) {
         """
-        Broomy AI must be built with JDK 17.
+        Phone Cleaner AI Robot must be built with JDK 17.
 
         Gradle is currently running on Java ${current.majorVersion} ($javaHome).
         Java 25 and newer cannot compile this build's Kotlin DSL scripts with
@@ -33,7 +33,7 @@ run {
     }
     if (feature != 17) {
         println(
-            "Broomy AI: Gradle is running on Java ${current.majorVersion}; " +
+            "Phone Cleaner AI Robot: Gradle is running on Java ${current.majorVersion}; " +
                 "the supported and CI-verified build JDK is 17.",
         )
     }

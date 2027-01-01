@@ -39,18 +39,18 @@ import androidx.compose.ui.unit.sp
 import com.bangiapps.aicleaner.R
 import com.bangiapps.aicleaner.model.WhatsAppMediaCategory
 import com.bangiapps.aicleaner.ui.*
+import com.bangiapps.aicleaner.ui.theme.Accent
 import com.bangiapps.aicleaner.ui.theme.Ink
 import com.bangiapps.aicleaner.ui.theme.InkSoft
-import com.bangiapps.aicleaner.ui.theme.Lime
-import com.bangiapps.aicleaner.ui.theme.OnBlack
+import com.bangiapps.aicleaner.ui.theme.OnCard
 
 // Faz 5 palette for the WhatsApp screens (same as every other screen).
-internal val WaBackground = com.bangiapps.aicleaner.ui.theme.Lime
-internal val WaCard = com.bangiapps.aicleaner.ui.theme.Black
-internal val WaCardSecondary = com.bangiapps.aicleaner.ui.theme.BlackChip
-internal val WaTextSecondary = com.bangiapps.aicleaner.ui.theme.OnBlackSoft
-internal val WaCyan = com.bangiapps.aicleaner.ui.theme.Lime
-internal val WaAmber = com.bangiapps.aicleaner.ui.theme.AdLabel
+internal val WaBackground = com.bangiapps.aicleaner.ui.theme.PageBg
+internal val WaCard = com.bangiapps.aicleaner.ui.theme.CardBg
+internal val WaCardSecondary = com.bangiapps.aicleaner.ui.theme.CardChip
+internal val WaTextSecondary = com.bangiapps.aicleaner.ui.theme.OnCardSoft
+internal val WaCyan = com.bangiapps.aicleaner.ui.theme.Accent
+internal val WaAmber = com.bangiapps.aicleaner.ui.theme.Notice
 
 internal enum class WhatsAppDirectionFilter {
     ALL,
@@ -164,24 +164,24 @@ internal fun WhatsAppAccessScreen(
             Card(
                 colors = CardDefaults.cardColors(containerColor = WaCard),
                 shape = RoundedCornerShape(28.dp),
-                border = androidx.compose.foundation.BorderStroke(1.dp, Lime.copy(alpha = .25f)),
+                border = androidx.compose.foundation.BorderStroke(1.dp, Accent.copy(alpha = .25f)),
             ) {
                 Column(
                     modifier = Modifier.fillMaxWidth().padding(24.dp),
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.spacedBy(14.dp),
                 ) {
-                    Surface(color = Lime.copy(alpha = .14f), shape = CircleShape) {
+                    Surface(color = Accent.copy(alpha = .14f), shape = CircleShape) {
                         Icon(
                             Icons.Outlined.Folder,
                             contentDescription = null,
-                            tint = Lime,
+                            tint = Accent,
                             modifier = Modifier.padding(20.dp).size(46.dp),
                         )
                     }
                     Text(
                         stringResource(R.string.whatsapp_access_title),
-                        color = OnBlack,
+                        color = OnCard,
                         style = MaterialTheme.typography.headlineSmall,
                         fontWeight = FontWeight.Black,
                     )
@@ -220,17 +220,17 @@ internal fun WhatsAppReadyScreen(
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.spacedBy(14.dp),
                 ) {
-                    Surface(color = Lime.copy(alpha = .14f), shape = CircleShape) {
+                    Surface(color = Accent.copy(alpha = .14f), shape = CircleShape) {
                         Icon(
                             Icons.Outlined.AutoAwesome,
                             contentDescription = null,
-                            tint = Lime,
+                            tint = Accent,
                             modifier = Modifier.padding(24.dp).size(50.dp),
                         )
                     }
                     Text(
                         stringResource(R.string.whatsapp_ready_title),
-                        color = OnBlack,
+                        color = OnCard,
                         style = MaterialTheme.typography.headlineSmall,
                         fontWeight = FontWeight.Black,
                     )

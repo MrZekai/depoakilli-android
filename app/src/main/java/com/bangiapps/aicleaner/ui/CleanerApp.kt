@@ -1,9 +1,5 @@
 package com.bangiapps.aicleaner.ui
 
-import com.bangiapps.aicleaner.ui.rewards.RewardHost
-import com.bangiapps.aicleaner.rewards.RewardStore
-import com.bangiapps.aicleaner.rewards.RewardGate
-import com.bangiapps.aicleaner.ads.LocalAdsVisible
 import androidx.activity.compose.BackHandler
 import androidx.annotation.StringRes
 import androidx.compose.foundation.background
@@ -48,16 +44,20 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.bangiapps.aicleaner.R
+import com.bangiapps.aicleaner.ads.LocalAdsVisible
 import com.bangiapps.aicleaner.data.CleaningThresholds
 import com.bangiapps.aicleaner.model.ScanFocus
+import com.bangiapps.aicleaner.model.SuggestionTool
+import com.bangiapps.aicleaner.model.ToolSuggestion
 import com.bangiapps.aicleaner.model.ageDays
 import com.bangiapps.aicleaner.model.rowGroup
-import com.bangiapps.aicleaner.model.ToolSuggestion
-import com.bangiapps.aicleaner.model.SuggestionTool
+import com.bangiapps.aicleaner.rewards.RewardGate
+import com.bangiapps.aicleaner.rewards.RewardStore
 import com.bangiapps.aicleaner.ui.common.HubTabs
 import com.bangiapps.aicleaner.ui.common.SystemBarIcons
+import com.bangiapps.aicleaner.ui.rewards.RewardHost
 import com.bangiapps.aicleaner.ui.theme.Ink
-import com.bangiapps.aicleaner.ui.theme.Lime
+import com.bangiapps.aicleaner.ui.theme.PageBg
 import com.bangiapps.aicleaner.ui.whatsapp.WhatsAppCleanerDetailScreen
 
 /** Three tabs (T1.10): Clean (the plan), Tools and Trash. Settings live behind the gear icon. */
@@ -87,6 +87,7 @@ internal enum class DetailScreen(@StringRes val titleRes: Int) {
     PLAN(R.string.plan_title),
     FILTERS(R.string.filters_tools),
     LEARNED(R.string.learned_link),
+    PROTECTED(R.string.shield_title),
 }
 
 internal enum class AccessDisclosure {
@@ -136,6 +137,7 @@ fun CleanerApp(
     LaunchedEffect(state.summary, state.hasAllFilesAccess) {
         if (state.hasAllFilesAccess && com.bangiapps.aicleaner.rewards.FeatureSwitches.VIDEO_COMPRESSION_AVAILABLE) shrinkApp?.videoShrink?.refresh()
     }
+    val shieldState = shrinkApp?.shield?.state?.collectAsStateWithLifecycle()?.value ?: com.bangiapps.aicleaner.shield.ShieldState()
     // Faz 3B-1: similar photos, looked at only while the app is in front (no service).
     val similarState = shrinkApp?.similarPhotos?.state?.collectAsStateWithLifecycle()?.value
     val similarResult = (similarState as? com.bangiapps.aicleaner.photo.SimilarState.Ready)?.result
@@ -150,8 +152,14 @@ fun CleanerApp(
     androidx.compose.runtime.DisposableEffect(lifecycleOwner, shrinkApp) {
         val observer = androidx.lifecycle.LifecycleEventObserver { _, event ->
             when (event) {
-                androidx.lifecycle.Lifecycle.Event.ON_STOP -> shrinkApp?.similarPhotos?.pause()
-                androidx.lifecycle.Lifecycle.Event.ON_START -> shrinkApp?.similarPhotos?.resume()
+                androidx.lifecycle.Lifecycle.Event.ON_STOP -> {
+                    shrinkApp?.similarPhotos?.pause()
+                    shrinkApp?.shield?.pause()
+                }
+                androidx.lifecycle.Lifecycle.Event.ON_START -> {
+                    shrinkApp?.similarPhotos?.resume()
+                    viewModel.resumeShield()
+                }
                 else -> Unit
             }
         }
@@ -358,13 +366,10 @@ fun CleanerApp(
         navigateBackInApp()
     }
 
-    // Lime screens: dark status icons. The black bottom menu and the black
-    // swipe review: light icons (Faz 5).
-    val swipeVisible = detailScreen == DetailScreen.CLEAN_RESULTS &&
-        state.swipeReviewGroup?.let(state.swipeStates::get) != null
+    // Ice pages and white surfaces everywhere: dark system icons.
     SystemBarIcons(
-        darkStatusIcons = !swipeVisible,
-        darkNavigationIcons = detailScreen != null && !swipeVisible,
+        darkStatusIcons = true,
+        darkNavigationIcons = true,
     )
 
     // Faz 3A-2 Y7: the plan offers shrinking only while there are candidates and the switch is on.
@@ -385,6 +390,11 @@ fun CleanerApp(
     androidx.compose.runtime.CompositionLocalProvider(
         com.bangiapps.aicleaner.ui.smart.LocalVideoShrinkEntry provides videoEntry,
         com.bangiapps.aicleaner.ui.smart.LocalSimilarEntry provides similarEntry,
+        com.bangiapps.aicleaner.ui.shield.LocalShieldEntry provides com.bangiapps.aicleaner.ui.shield.ShieldEntry(
+            state = shieldState,
+            items = state.summary.protectedItems,
+            onOpen = { detailScreen = DetailScreen.PROTECTED },
+        ),
         LocalAdsVisible provides rewards.adsVisible,
     ) {
     Box(modifier = Modifier.fillMaxSize()) {
@@ -479,8 +489,8 @@ fun CleanerApp(
                         }
                     },
                     colors = TopAppBarDefaults.topAppBarColors(
-                        containerColor = Lime,
-                        scrolledContainerColor = Lime,
+                        containerColor = PageBg,
+                        scrolledContainerColor = PageBg,
                         titleContentColor = Ink,
                         navigationIconContentColor = Ink,
                         actionIconContentColor = Ink,
@@ -770,6 +780,13 @@ fun CleanerApp(
                         )
                     }
 
+                    DetailScreen.PROTECTED -> com.bangiapps.aicleaner.ui.shield.ProtectedScreen(
+                        items = state.summary.protectedItems,
+                        state = shieldState,
+                        latinOnlyPhone = shrinkApp?.shield?.nothingFoundCounts() ?: true,
+                        onRelease = viewModel::releaseDocument,
+                    )
+
                     DetailScreen.PRIVACY,
                     DetailScreen.TERMS,
                     DetailScreen.LICENSES,
@@ -808,6 +825,24 @@ fun CleanerApp(
                                 onOpenAppsSection = {
                                     scrollToAppsRequested = true
                                     openFindings()
+                                },
+                                onGoal = { bytes ->
+                                    shrinkApp?.let { app ->
+                                        val plan = com.bangiapps.aicleaner.plan.PlanBuilder.build(
+                                            planCandidates(state, videoResult, similarResult),
+                                            bytes,
+                                            app.preferences.state.value,
+                                        )
+                                        app.personalPlan.save(
+                                            com.bangiapps.aicleaner.plan.SavedPlan(
+                                                bytes,
+                                                state.storage.availableBytes,
+                                                plan.steps.map { it.candidate.key },
+                                                System.currentTimeMillis(),
+                                            ),
+                                        )
+                                        detailScreen = DetailScreen.PLAN
+                                    }
                                 },
                                 onOpenTrash = { selectedTabIndex = AppTab.TRASH.ordinal },
                                 hardActions = HomeHardActions(

@@ -1,7 +1,7 @@
 package com.bangiapps.aicleaner.data
 
-import com.bangiapps.aicleaner.model.IndexedFile
 import com.bangiapps.aicleaner.model.CleanableItem
+import com.bangiapps.aicleaner.model.IndexedFile
 
 internal object DuplicatePolicy {
     data class ScanResult(

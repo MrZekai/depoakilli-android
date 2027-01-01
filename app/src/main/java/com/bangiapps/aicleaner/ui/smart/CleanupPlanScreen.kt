@@ -1,7 +1,10 @@
 package com.bangiapps.aicleaner.ui.smart
 
-import com.bangiapps.aicleaner.ads.ListNativeAdCard
-import com.bangiapps.aicleaner.ads.AdPolicy
+import com.bangiapps.aicleaner.ui.shield.ShieldReadingLine
+import com.bangiapps.aicleaner.ui.shield.ShieldCard
+import com.bangiapps.aicleaner.ui.shield.LocalShieldEntry
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.heading
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -38,29 +41,30 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.bangiapps.aicleaner.R
+import com.bangiapps.aicleaner.ads.AdPolicy
+import com.bangiapps.aicleaner.ads.ListNativeAdCard
+import com.bangiapps.aicleaner.model.AppPlan
 import com.bangiapps.aicleaner.model.ByteFormatter
 import com.bangiapps.aicleaner.model.CleanupGroup
 import com.bangiapps.aicleaner.model.CleanupPlan
-import com.bangiapps.aicleaner.model.AppPlan
-import com.bangiapps.aicleaner.model.PlanFigures
 import com.bangiapps.aicleaner.model.FolderSize
 import com.bangiapps.aicleaner.model.InstalledAppEntry
+import com.bangiapps.aicleaner.model.PlanFigures
 import com.bangiapps.aicleaner.model.PlanGroup
 import com.bangiapps.aicleaner.ui.common.BigRow
-import com.bangiapps.aicleaner.ui.common.BlackCard
 import com.bangiapps.aicleaner.ui.common.GiantNumber
+import com.bangiapps.aicleaner.ui.common.LinkButton
 import com.bangiapps.aicleaner.ui.common.PillButton
 import com.bangiapps.aicleaner.ui.common.PillStyle
+import com.bangiapps.aicleaner.ui.common.SurfaceCard
 import com.bangiapps.aicleaner.ui.common.bidiWrap
 import com.bangiapps.aicleaner.ui.common.rememberGiantScale
+import com.bangiapps.aicleaner.ui.theme.Accent
 import com.bangiapps.aicleaner.ui.theme.AppWeights
 import com.bangiapps.aicleaner.ui.theme.Ink
 import com.bangiapps.aicleaner.ui.theme.InkSoft
-import com.bangiapps.aicleaner.ui.theme.Lime
-import com.bangiapps.aicleaner.ui.theme.OnBlack
-import com.bangiapps.aicleaner.ui.theme.OnBlackSoft
-import com.bangiapps.aicleaner.ui.common.LinkButton
-import androidx.compose.ui.text.style.TextOverflow
+import com.bangiapps.aicleaner.ui.theme.OnCard
+import com.bangiapps.aicleaner.ui.theme.OnCardSoft
 
 /** Stable key of a plan row; the merged small row has no group. */
 internal fun PlanGroup.rowKey(): String = group?.name ?: if (smallReview) "SMALL_REVIEW" else "SMALL_ITEMS"
@@ -82,6 +86,7 @@ internal fun planGroupIcon(group: CleanupGroup?): ImageVector = when (group) {
     CleanupGroup.OLD_VIDEO,
     CleanupGroup.WHATSAPP_VIDEO,
     CleanupGroup.WHATSAPP_OLD_VIDEO,
+    CleanupGroup.VIDEO_COPY,
     CleanupGroup.DOWNLOAD_MEDIA -> Icons.Outlined.Movie
     CleanupGroup.SCREEN_RECORDING -> Icons.Outlined.Videocam
     CleanupGroup.SCREENSHOT -> Icons.Outlined.Screenshot
@@ -131,6 +136,53 @@ internal fun unusedAppsRow(unusedApps: List<InstalledAppEntry>?): FindingsRow.Un
         FindingsRow.UnusedApps(list.size, list.sumOf(InstalledAppEntry::totalBytes))
     }
 
+/** Why the files of a row are asked about; one plain sentence per group. */
+internal fun askReasonRes(group: CleanupGroup?): Int? = when (group) {
+    CleanupGroup.LARGE_VIDEO, CleanupGroup.OLD_VIDEO -> R.string.why_video
+    CleanupGroup.SCREEN_RECORDING -> R.string.why_recording
+    CleanupGroup.SCREENSHOT -> R.string.why_screenshot
+    CleanupGroup.DOWNLOAD_FILE, CleanupGroup.DOWNLOAD_DOCUMENT -> R.string.why_download
+    CleanupGroup.DOWNLOAD_MEDIA -> R.string.why_media
+    CleanupGroup.WHATSAPP_SENT, CleanupGroup.WHATSAPP_VIDEO, CleanupGroup.WHATSAPP_VOICE, CleanupGroup.WHATSAPP_STATUS,
+    CleanupGroup.WHATSAPP_OLD_VIDEO, CleanupGroup.WHATSAPP_OLD_IMAGE, CleanupGroup.WHATSAPP_OLD_AUDIO, CleanupGroup.WHATSAPP_DOCUMENT -> R.string.why_chat
+    CleanupGroup.OTHER_APP_MEDIA -> R.string.why_app_media
+    CleanupGroup.DUPLICATE_UNVERIFIED, CleanupGroup.DUPLICATE_PERSONAL -> R.string.why_copy
+    CleanupGroup.RAW_COPY -> R.string.why_raw
+    CleanupGroup.LARGE_OTHER -> R.string.why_large
+    CleanupGroup.SYSTEM_TRASH -> R.string.why_trash
+    CleanupGroup.APK_OTHER, CleanupGroup.APK_OLD_VERSION -> R.string.why_installer
+    CleanupGroup.VIDEO_COPY -> R.string.why_video_copy
+    else -> null
+}
+
+/** Why the robot suggests cleaning a group ("My pick"). */
+internal fun pickReasonRes(group: CleanupGroup): Int? = when (group) {
+    CleanupGroup.SCREENSHOT -> R.string.why_pick_screenshot
+    CleanupGroup.DOWNLOAD_FILE -> R.string.why_pick_download
+    CleanupGroup.DOWNLOAD_DOCUMENT -> R.string.why_pick_document
+    CleanupGroup.APK_OTHER, CleanupGroup.APK_OLD_VERSION -> R.string.why_installer
+    CleanupGroup.WHATSAPP_SENT -> R.string.why_pick_sent
+    CleanupGroup.WHATSAPP_STATUS -> R.string.why_pick_status
+    CleanupGroup.DUPLICATE_PERSONAL -> R.string.why_pick_duplicate
+    else -> null
+}
+
+/** "Clean", "Review" or "Keep": the robot's three answers, each with one line on what it means. */
+@Composable
+private fun PlanSection(titleRes: Int, bodyRes: Int) {
+    Column(Modifier.fillMaxWidth().padding(top = 18.dp, start = 4.dp, end = 4.dp)) {
+        Text(
+            stringResource(titleRes),
+            color = Ink,
+            fontSize = 24.sp,
+            lineHeight = 29.sp,
+            fontWeight = AppWeights.Giant,
+            modifier = Modifier.semantics { heading() },
+        )
+        Text(stringResource(bodyRes), color = InkSoft, fontSize = 14.sp, lineHeight = 19.sp, fontWeight = AppWeights.Strong)
+    }
+}
+
 @Composable
 private fun SectionTitle(text: String) {
     Text(
@@ -143,7 +195,7 @@ private fun SectionTitle(text: String) {
 }
 
 /**
- * The findings list (T5.4) on Lime: the giant review total, one black row per
+ * The findings list (T5.4) on Accent: the giant review total, one black row per
  * group (biggest first, unused apps included), the in-list native after the
  * 2nd row, "Start with the biggest", then the other places space can come
  * from (app caches, largest apps, biggest folders, look-alike check).
@@ -201,6 +253,10 @@ internal fun LazyListScope.cleanupPlanItems(
             )
         }
     }
+    item(key = "plan-shield-reading") { LocalShieldEntry.current?.let { entry -> ShieldReadingLine(entry) } }
+    if (showSafeCard || figures.showsSuggestion) {
+        item(key = "plan-section-clean") { PlanSection(R.string.plan_sec_clean, R.string.plan_sec_clean_body) }
+    }
     // Y7 tier 1: always open, no limit.
     if (showSafeCard) {
         item(key = "plan-tier-now") {
@@ -216,6 +272,11 @@ internal fun LazyListScope.cleanupPlanItems(
                 onConfirm = onConfirmSuggested,
                 onSee = onSeeSuggested,
             )
+        }
+    }
+    item(key = "plan-section-review") {
+        if (rows.isNotEmpty() || LocalVideoShrinkEntry.current != null || LocalSimilarEntry.current != null) {
+            PlanSection(R.string.plan_sec_review, R.string.plan_sec_review_body)
         }
     }
     // Faz 3A-2 Y7: "About X without deleting" when big videos can be shrunk.
@@ -258,6 +319,7 @@ internal fun LazyListScope.cleanupPlanItems(
                         } else {
                             pluralStringResource(R.plurals.home_scan_files_count, count, count)
                         },
+                        reason = askReasonRes(row.row.group)?.let { stringResource(it) },
                         value = ByteFormatter.format(row.row.bytes),
                         onClick = { onOpenRow(row.row) },
                     )
@@ -275,6 +337,33 @@ internal fun LazyListScope.cleanupPlanItems(
             item(key = "plan-list-native") { ListNativeAdCard() }
         }
     }
+    item(key = "plan-section-keep") { PlanSection(R.string.plan_sec_keep, R.string.plan_sec_keep_body) }
+    item(key = "plan-shield") { LocalShieldEntry.current?.let { entry -> ShieldCard(entry) } }
+    val usuallyKept = plan.askRows.filter { row -> row.items.any(com.bangiapps.aicleaner.model.CleanableItem::usuallyKept) }
+    if (usuallyKept.isNotEmpty()) {
+        item(key = "plan-usually-kept") {
+            Text(
+                stringResource(R.string.plan_keep_learned) + ": " + usuallyKept.map { it.title() }.joinToString(", "),
+                color = InkSoft,
+                fontSize = 14.sp,
+                lineHeight = 19.sp,
+                fontWeight = AppWeights.Strong,
+                modifier = Modifier.padding(horizontal = 4.dp),
+            )
+        }
+    }
+    // V10/V11: files the user kept and folders not suggested stay hidden; say so.
+    if (hiddenKeptCount > 0) {
+        item(key = "plan-kept-note") {
+            Text(
+                pluralStringResource(R.plurals.plan_keep_kept, hiddenKeptCount, hiddenKeptCount),
+                color = InkSoft,
+                fontSize = 14.sp,
+                fontWeight = AppWeights.Strong,
+                modifier = Modifier.padding(horizontal = 4.dp),
+            )
+        }
+    }
     appsSection(
         appRows = appRows,
         unusedRow = unusedAppsRow(unusedApps),
@@ -285,18 +374,6 @@ internal fun LazyListScope.cleanupPlanItems(
         onUninstallApp = onUninstallApp,
         onRequestUsageAccess = onRequestUsageAccess,
     )
-    // V10/V11: files the user kept and folders not suggested stay hidden; say so.
-    if (hiddenKeptCount > 0) {
-        item(key = "plan-kept-note") {
-            Text(
-                stringResource(R.string.plan_kept_hidden, hiddenKeptCount),
-                color = InkSoft,
-                fontSize = 14.sp,
-                fontWeight = AppWeights.Strong,
-                modifier = Modifier.padding(horizontal = 4.dp),
-            )
-        }
-    }
     if (plan.truncated) {
         item(key = "plan-truncated") {
             val limit = com.bangiapps.aicleaner.data.CleaningThresholds.MAX_RESULT_ITEMS
@@ -435,51 +512,52 @@ private fun LazyListScope.appsSection(
 }
 
 /**
- * "My pick" (C2): the suggested total, the group names on one line, a Lime
+ * "My pick" (C2): the suggested total, the group names on one line, a Accent
  * "Move X to Trash" and "See files". Nothing is preselected; the button opens
  * the shared confirmation with the file list.
  */
 @Composable
 private fun SuggestionCard(plan: CleanupPlan, bytes: Long, onConfirm: () -> Unit, onSee: () -> Unit) {
-    val groupNames = plan.suggestedItems
+    val groups = plan.suggestedItems
         .groupBy { it.assessment.group }
+        .mapValues { (_, items) -> items.sumOf(com.bangiapps.aicleaner.model.CleanableItem::sizeBytes) }
         .entries
-        .sortedByDescending { (_, items) -> items.sumOf(com.bangiapps.aicleaner.model.CleanableItem::sizeBytes) }
-        .map { (group, _) -> stringResource(group.titleRes) }
-    BlackCard(modifier = Modifier.padding(top = 6.dp), contentPadding = PaddingValues(18.dp)) {
+        .sortedByDescending { it.value }
+    SurfaceCard(modifier = Modifier.padding(top = 6.dp), contentPadding = PaddingValues(18.dp)) {
         Text(
             stringResource(R.string.plan_suggest_title),
-            color = OnBlack,
+            color = OnCard,
             fontSize = 17.sp,
             lineHeight = 22.sp,
             fontWeight = AppWeights.Title,
         )
         Text(
             ByteFormatter.format(bytes),
-            color = Lime,
+            color = Accent,
             fontSize = 40.sp,
             lineHeight = 46.sp,
             fontWeight = AppWeights.Giant,
             maxLines = 1,
             modifier = Modifier.padding(top = 4.dp),
         )
-        Text(
-            groupNames.joinToString(" · "),
-            color = OnBlackSoft,
-            fontSize = 14.sp,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-        )
+        // Every suggestion says why it is one.
+        groups.forEach { (group, groupBytes) ->
+            Row(Modifier.fillMaxWidth().padding(top = 10.dp)) {
+                Text(stringResource(group.titleRes), color = OnCard, fontSize = 15.sp, lineHeight = 20.sp, fontWeight = AppWeights.Title, modifier = Modifier.weight(1f))
+                Text(ByteFormatter.format(groupBytes), color = OnCard, fontSize = 15.sp, lineHeight = 20.sp, fontWeight = AppWeights.Title)
+            }
+            pickReasonRes(group)?.let { Text(stringResource(it), color = OnCardSoft, fontSize = 14.sp, lineHeight = 19.sp) }
+        }
         PillButton(
             text = stringResource(R.string.plan_suggest_action, ByteFormatter.format(bytes)),
             onClick = onConfirm,
-            style = PillStyle.LIME,
+            style = PillStyle.PRIMARY,
             modifier = Modifier.padding(top = 14.dp),
         )
         LinkButton(
             text = stringResource(R.string.plan_suggest_see),
             onClick = onSee,
-            color = OnBlack,
+            color = OnCard,
             modifier = Modifier.fillMaxWidth(),
         )
     }
@@ -497,16 +575,16 @@ internal data class PlanTiers(
 /** Y7 tier 1: app leftovers, old APKs and exact copies; always free. */
 @Composable
 private fun ReadyNowCard(bytes: Long, onClean: () -> Unit) {
-    BlackCard(modifier = Modifier.padding(top = 6.dp), contentPadding = PaddingValues(18.dp)) {
+    SurfaceCard(modifier = Modifier.padding(top = 6.dp), contentPadding = PaddingValues(18.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(stringResource(R.string.plan_tier_now_title), color = OnBlack, fontSize = 18.sp, fontWeight = AppWeights.Title, modifier = Modifier.weight(1f))
-            Text(ByteFormatter.format(bytes), color = Lime, fontSize = 18.sp, fontWeight = AppWeights.Giant)
+            Text(stringResource(R.string.plan_tier_now_title), color = OnCard, fontSize = 18.sp, fontWeight = AppWeights.Title, modifier = Modifier.weight(1f))
+            Text(ByteFormatter.format(bytes), color = Accent, fontSize = 18.sp, fontWeight = AppWeights.Giant)
         }
-        Text(stringResource(R.string.plan_tier_now_body), color = OnBlackSoft, fontSize = 14.sp, lineHeight = 19.sp, modifier = Modifier.padding(top = 6.dp))
+        Text(stringResource(R.string.plan_tier_now_body), color = OnCardSoft, fontSize = 14.sp, lineHeight = 19.sp, modifier = Modifier.padding(top = 6.dp))
         PillButton(
             text = stringResource(R.string.plan_tier_now_action),
             onClick = onClean,
-            style = PillStyle.LIME,
+            style = PillStyle.PRIMARY,
             modifier = Modifier.padding(top = 12.dp),
         )
     }
@@ -519,12 +597,12 @@ private fun AskCard(plan: CleanupPlan, fileCount: Int, decisionsToday: Int, onSh
         .sortedByDescending(PlanGroup::bytes)
         .take(2)
         .map { it.title() }
-    BlackCard(modifier = Modifier.padding(top = 6.dp), contentPadding = PaddingValues(18.dp)) {
+    SurfaceCard(modifier = Modifier.padding(top = 6.dp), contentPadding = PaddingValues(18.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(stringResource(R.string.plan_ask_title), color = OnBlack, fontSize = 18.sp, fontWeight = AppWeights.Title, modifier = Modifier.weight(1f))
+            Text(stringResource(R.string.plan_ask_title), color = OnCard, fontSize = 18.sp, fontWeight = AppWeights.Title, modifier = Modifier.weight(1f))
             Text(
                 pluralStringResource(R.plurals.home_scan_files_count, fileCount, fileCount),
-                color = Lime,
+                color = Accent,
                 fontSize = 18.sp,
                 fontWeight = AppWeights.Giant,
             )
@@ -534,12 +612,12 @@ private fun AskCard(plan: CleanupPlan, fileCount: Int, decisionsToday: Int, onSh
             pluralStringResource(R.plurals.plan_ask_today, decisionsToday, decisionsToday),
         )
         if (lines.isNotEmpty()) {
-            Text(lines.joinToString(". "), color = OnBlackSoft, fontSize = 14.sp, lineHeight = 19.sp, modifier = Modifier.padding(top = 6.dp))
+            Text(lines.joinToString(". "), color = OnCardSoft, fontSize = 14.sp, lineHeight = 19.sp, modifier = Modifier.padding(top = 6.dp))
         }
         PillButton(
             text = stringResource(R.string.plan_ask_one_by_one),
             onClick = onShowOneByOne,
-            style = PillStyle.LIME_OUTLINE,
+            style = PillStyle.OUTLINE,
             modifier = Modifier.padding(top = 12.dp),
         )
     }
@@ -552,17 +630,17 @@ internal val LocalVideoShrinkEntry = androidx.compose.runtime.staticCompositionL
 
 @Composable
 private fun VideoShrinkCard(entry: VideoShrinkEntry) {
-    BlackCard(modifier = Modifier.padding(top = 6.dp), contentPadding = PaddingValues(18.dp)) {
+    SurfaceCard(modifier = Modifier.padding(top = 6.dp), contentPadding = PaddingValues(18.dp)) {
         Text(
             stringResource(R.string.video_y7_card, ByteFormatter.format(entry.savingBytes)),
-            color = Lime,
+            color = Accent,
             fontSize = 20.sp,
             lineHeight = 25.sp,
             fontWeight = AppWeights.Giant,
         )
         Text(
             pluralStringResource(R.plurals.video_head_body, entry.count, entry.count),
-            color = OnBlackSoft,
+            color = OnCardSoft,
             fontSize = 14.sp,
             lineHeight = 19.sp,
             modifier = Modifier.padding(top = 6.dp),
@@ -570,7 +648,7 @@ private fun VideoShrinkCard(entry: VideoShrinkEntry) {
         PillButton(
             text = stringResource(R.string.video_title),
             onClick = entry.onOpen,
-            style = PillStyle.LIME_OUTLINE,
+            style = PillStyle.OUTLINE,
             modifier = Modifier.padding(top = 12.dp),
         )
     }
@@ -583,17 +661,17 @@ internal val LocalSimilarEntry = androidx.compose.runtime.staticCompositionLocal
 
 @Composable
 private fun SimilarCard(entry: SimilarEntry) {
-    BlackCard(modifier = Modifier.padding(top = 6.dp), contentPadding = PaddingValues(18.dp)) {
+    SurfaceCard(modifier = Modifier.padding(top = 6.dp), contentPadding = PaddingValues(18.dp)) {
         Text(
             stringResource(R.string.similar_y7_card, ByteFormatter.format(entry.bytes)),
-            color = Lime,
+            color = Accent,
             fontSize = 20.sp,
             lineHeight = 25.sp,
             fontWeight = AppWeights.Giant,
         )
         Text(
             pluralStringResource(R.plurals.similar_head_body, entry.frames, entry.frames, entry.groups),
-            color = OnBlackSoft,
+            color = OnCardSoft,
             fontSize = 14.sp,
             lineHeight = 19.sp,
             modifier = Modifier.padding(top = 6.dp),
@@ -601,7 +679,7 @@ private fun SimilarCard(entry: SimilarEntry) {
         PillButton(
             text = stringResource(R.string.similar_title),
             onClick = entry.onOpen,
-            style = PillStyle.LIME_OUTLINE,
+            style = PillStyle.OUTLINE,
             modifier = Modifier.padding(top = 12.dp),
         )
     }
@@ -610,22 +688,22 @@ private fun SimilarCard(entry: SimilarEntry) {
 /** Optional feature: verify large look-alike files (T1B.6). */
 @Composable
 internal fun DeepCheckRow(groups: Int, bytes: Long, running: Boolean, onClick: () -> Unit) {
-    BlackCard(contentPadding = PaddingValues(16.dp)) {
+    SurfaceCard(contentPadding = PaddingValues(16.dp)) {
         if (running) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp, color = Lime)
-                Text(stringResource(R.string.deep_check_running), color = OnBlack)
+                CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp, color = Accent)
+                Text(stringResource(R.string.deep_check_running), color = OnCard)
             }
         } else {
             Text(
                 pluralStringResource(R.plurals.deep_check_row, groups, groups, ByteFormatter.format(bytes)),
-                color = OnBlack,
+                color = OnCard,
                 fontWeight = AppWeights.Strong,
             )
             PillButton(
                 text = stringResource(R.string.deep_check_action),
                 onClick = onClick,
-                style = PillStyle.LIME_OUTLINE,
+                style = PillStyle.OUTLINE,
                 modifier = Modifier.padding(top = 10.dp),
             )
         }

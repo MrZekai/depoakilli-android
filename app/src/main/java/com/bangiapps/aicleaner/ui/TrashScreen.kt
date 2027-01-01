@@ -45,13 +45,14 @@ import com.bangiapps.aicleaner.ui.common.PillButton
 import com.bangiapps.aicleaner.ui.common.PillStyle
 import com.bangiapps.aicleaner.ui.common.bidiWrap
 import com.bangiapps.aicleaner.ui.common.rememberGiantScale
+import com.bangiapps.aicleaner.ui.theme.Accent
 import com.bangiapps.aicleaner.ui.theme.AppWeights
-import com.bangiapps.aicleaner.ui.theme.Black
+import com.bangiapps.aicleaner.ui.theme.CardBg
 import com.bangiapps.aicleaner.ui.theme.Ink
 import com.bangiapps.aicleaner.ui.theme.InkSoft
-import com.bangiapps.aicleaner.ui.theme.Lime
-import com.bangiapps.aicleaner.ui.theme.OnBlack
-import com.bangiapps.aicleaner.ui.theme.OnBlackSoft
+import com.bangiapps.aicleaner.ui.theme.OnAccent
+import com.bangiapps.aicleaner.ui.theme.OnCard
+import com.bangiapps.aicleaner.ui.theme.OnCardSoft
 import java.io.File
 import java.util.concurrent.TimeUnit
 
@@ -63,9 +64,9 @@ internal fun trashDaysLeft(entry: TrashEntry, nowMillis: Long): Int {
 }
 
 /**
- * Trash tab (T1.8, Faz 5 T5.9) on Lime: the giant amount waiting in Trash and
+ * Trash tab (T1.8, Faz 5 T5.9) on Accent: the giant amount waiting in Trash and
  * that it is freed only when Trash is emptied; the files in one black card
- * (days left in Lime); a big black "Restore all" (or the selected files) and
+ * (days left in Accent); a big black "Restore all" (or the selected files) and
  * "Empty Trash and free X" behind the permanent-delete sheet. An empty Trash
  * is one sentence without buttons.
  */
@@ -137,7 +138,7 @@ internal fun TrashScreen(
                     index == sorted.lastIndex -> androidx.compose.foundation.shape.RoundedCornerShape(bottomStart = 24.dp, bottomEnd = 24.dp)
                     else -> androidx.compose.foundation.shape.RoundedCornerShape(0.dp)
                 }
-                androidx.compose.material3.Surface(color = Black, contentColor = OnBlack, shape = shape) {
+                androidx.compose.material3.Surface(color = CardBg, contentColor = OnCard, shape = shape) {
                     Column {
                         TrashRow(
                             entry = entry,
@@ -161,8 +162,8 @@ internal fun TrashScreen(
                         PillButton(
                             text = stringResource(R.string.trash_restore_all),
                             onClick = { onRestore(visibleIds) },
-                            // D6: restore reads in Lime on the black pill.
-                            style = PillStyle.BLACK_LIME,
+                            // D6: restore reads in Accent on the black pill.
+                            style = PillStyle.PAGE_ACTION,
                         )
                         LinkButton(
                             text = stringResource(R.string.trash_empty_v2, ByteFormatter.format(totalBytes)),
@@ -175,7 +176,7 @@ internal fun TrashScreen(
                                 onRestore(activeSelection)
                                 selected = emptySet()
                             },
-                            style = PillStyle.BLACK_LIME,
+                            style = PillStyle.PAGE_ACTION,
                         )
                         LinkButton(
                             text = stringResource(R.string.trash_delete_forever),
@@ -227,14 +228,14 @@ private fun TrashRow(entry: TrashEntry, selected: Boolean, daysLeft: Int, onTogg
         Checkbox(
             checked = selected,
             onCheckedChange = null,
-            colors = CheckboxDefaults.colors(checkedColor = Lime, checkmarkColor = Ink, uncheckedColor = OnBlackSoft),
+            colors = CheckboxDefaults.colors(checkedColor = Accent, checkmarkColor = OnAccent, uncheckedColor = OnCardSoft),
             modifier = Modifier.padding(horizontal = 8.dp),
         )
         Column(Modifier.weight(1f)) {
             val original = File(entry.originalPath)
             Text(
                 original.name,
-                color = OnBlack,
+                color = OnCard,
                 fontWeight = AppWeights.Strong,
                 fontSize = 15.sp,
                 maxLines = 1,
@@ -243,20 +244,20 @@ private fun TrashRow(entry: TrashEntry, selected: Boolean, daysLeft: Int, onTogg
             // D6: only the folder's name ("Download"), not the full storage path.
             Text(
                 bidiWrap(original.parentFile?.name.orEmpty()),
-                color = OnBlackSoft,
+                color = OnCardSoft,
                 fontSize = 13.sp,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
             Text(
                 ByteFormatter.format(entry.sizeBytes),
-                color = OnBlackSoft,
+                color = OnCardSoft,
                 fontSize = 13.sp,
             )
         }
         Text(
             pluralStringResource(R.plurals.trash_days_left, daysLeft, daysLeft),
-            color = Lime,
+            color = Accent,
             fontWeight = AppWeights.Title,
             fontSize = 14.sp,
             textAlign = TextAlign.End,

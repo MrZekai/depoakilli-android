@@ -230,6 +230,7 @@ dependencies {
     // Faz 3B-2: bundled ML Kit models (closed eyes inside similar groups, photo types).
     implementation(libs.mlkit.face.detection)
     implementation(libs.mlkit.image.labeling)
+    implementation(libs.mlkit.text.recognition)
     // The daily trash purge.
     implementation(libs.androidx.work.runtime)
 

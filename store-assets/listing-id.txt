@@ -1,13 +1,13 @@
 ## id
 
-Title (24):
-Broomy AI: Phone Cleaner
+Title (22):
+Phone Cleaner AI Robot
 
 Short description (74):
 Pembersih HP AI: foto mirip & ganda, video besar, file sampah, penyimpanan
 
-Full description (3057):
-Penyimpanan HP penuh? Broomy AI adalah pembersih HP yang menemukan apa yang sebenarnya memakan ruang dan membantumu mendapatkannya kembali. Pembersih foto AI mengelompokkan jepretan mirip dan menyarankan yang terbaik untuk disimpan. Satu pemindaian juga menemukan video besar, file sampah, file ganda, dan unduhan lama.
+Full description (3109):
+Penyimpanan HP penuh? Phone Cleaner AI Robot adalah pembersih HP yang menemukan apa yang sebenarnya memakan ruang dan membantumu mendapatkannya kembali. Pembersih foto AI mengelompokkan jepretan mirip dan menyarankan yang terbaik untuk disimpan. Satu pemindaian juga menemukan video besar, file sampah, file ganda, dan unduhan lama.
 
 <b>Fotomu tidak pernah keluar dari HP.</b> Model AI berjalan di perangkat. Tanpa akun, tanpa daftar, tanpa unggah.
 
@@ -18,7 +18,7 @@ Penyimpanan HP penuh? Broomy AI adalah pembersih HP yang menemukan apa yang sebe
 • Jenis foto: tangkapan layar, dokumen, dan meme yang menumpuk di galeri
 
 <b>Kompres video tanpa menghapusnya</b>
-Video besar membuat HP penuh lebih cepat daripada apa pun. Broomy AI membuat salinan yang lebih kecil, memutar keduanya berdampingan, dan mengganti video asli hanya setelah kamu setuju.
+Video besar membuat HP penuh lebih cepat daripada apa pun. Phone Cleaner AI Robot membuat salinan yang lebih kecil, memutar keduanya berdampingan, dan mengganti video asli hanya setelah kamu setuju.
 
 <b>Bersihkan dengan sekali ketuk</b>
 • Pembersih sampah: file sisa, file sementara, dan unduhan yang belum selesai
@@ -39,7 +39,7 @@ Sebagian besar file yang dibersihkan masuk dulu ke Sampah aplikasi. Berubah piki
 Tanpa penguat kecepatan palsu, tanpa janji soal baterai, tanpa peringatan menakutkan. Setiap angka diukur di HP-mu.
 
 <b>Didukung iklan</b>
-Broomy AI menampilkan iklan dan tidak menjual apa pun. Pembersihan tidak pernah mengharuskanmu menonton video. Beberapa tambahan, seperti lebih banyak keputusan satu per satu, mengecilkan beberapa video sekaligus, atau 60 menit tanpa iklan lain, terbuka lewat video singkat jika kamu mau menontonnya.
+Phone Cleaner AI Robot menampilkan iklan dan tidak menjual apa pun. Pembersihan tidak pernah mengharuskanmu menonton video. Beberapa tambahan, seperti lebih banyak keputusan satu per satu, mengecilkan beberapa video sekaligus, atau 60 menit tanpa iklan lain, terbuka lewat video singkat jika kamu mau menontonnya.
 
 <b>Mengapa meminta akses ke semua file</b>
 Menemukan file ganda, file besar, APK, dan file sisa di semua folder adalah inti pengelola penyimpanan, dan Android mewajibkan izin ini. Aplikasi menjelaskannya dulu, dan kamu bisa mematikannya kapan saja. Data pribadi aplikasi lain tidak pernah disentuh. Akses penggunaan bersifat opsional dan menampilkan ukuran aplikasi serta aplikasi yang tidak dipakai.
@@ -48,4 +48,4 @@ Berjalan di Android 11 ke atas, dalam bahasa Indonesia, Inggris, Turki, Spanyol,
 
 Pindai HP-mu dan lihat berapa banyak ruang yang bisa didapat kembali.
 
-Broomy AI tidak berafiliasi dengan WhatsApp atau Meta.
+Phone Cleaner AI Robot tidak berafiliasi dengan WhatsApp atau Meta.

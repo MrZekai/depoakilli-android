@@ -30,7 +30,7 @@ fun AppOpenCover() {
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(com.bangiapps.aicleaner.ui.theme.Lime)
+            .background(com.bangiapps.aicleaner.ui.theme.PageBg)
             .clickable(
                 interactionSource = remember { MutableInteractionSource() },
                 indication = null,
