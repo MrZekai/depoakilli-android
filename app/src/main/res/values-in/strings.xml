@@ -478,16 +478,13 @@
     <string name="exclude_folder_action">Jangan sarankan file dari folder ini</string>
     <string name="message_folder_excluded">File dari %1$s tidak akan disarankan.</string>
     <string name="message_excluded_folders_full">Kamu bisa mengecualikan hingga 50 folder. Hapus satu di Pengaturan terlebih dahulu.</string>
-    <string name="plan_kept_hidden">File yang disimpan dan disembunyikan dari rencana ini: %1$d</string>
     <string name="home_first_label">Ponselmu</string>
     <string name="home_first_sub">penuh · sisa %1$s</string>
     <string name="home_cta_make_room">Pindai ponsel</string>
-    <string name="home_cta_hint_find">biar kucari berapa</string>
     <string name="home_trust_line">Tak ada yang dihapus sebelum kamu setuju. Filemu tetap di ponsel ini.</string>
     <string name="home_plan_label">Hingga</string>
     <string name="home_plan_sub">bisa dikosongkan</string>
     <string name="home_cta_clean">Bersihkan sekarang</string>
-    <string name="home_cta_hint_tap">sekali ketuk</string>
     <string name="home_plan_split">%1$s sampah langsung dibersihkan. Untuk %2$s sisanya aku tanya dulu.</string>
     <string name="home_plan_all_now">%1$s sampah langsung dibersihkan.</string>
     <string name="home_scan_label">Ditemukan sejauh ini</string>

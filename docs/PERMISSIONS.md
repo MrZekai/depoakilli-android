@@ -5,6 +5,9 @@ Phone Cleaner AI Robot requests only the permissions below.
 ## INTERNET, ACCESS_NETWORK_STATE, AD_ID and the ad-services permissions
 Google Mobile Ads and its consent form, nothing else. The app has no server; files, photos, names and scan results never leave the phone. The datatransport CCT backend stays unregistered, and the build gate checks the full permission list.
 
+## com.android.vending.BILLING
+The optional one-time purchase that removes ads. Declared by the Play Billing library; Google Play handles the payment.
+
 ## POST_NOTIFICATIONS
 Storage Watch notices and the video-shrinking progress notice. Asked only when the user turns one of them on.
 

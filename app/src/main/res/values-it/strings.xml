@@ -542,16 +542,13 @@
     <string name="exclude_folder_action">Non suggerire file da questa cartella</string>
     <string name="message_folder_excluded">I file di %1$s non verranno suggeriti.</string>
     <string name="message_excluded_folders_full">Puoi escludere fino a 50 cartelle. Rimuovine prima una nelle Impostazioni.</string>
-    <string name="plan_kept_hidden">File tenuti nascosti da questo piano: %1$d</string>
     <string name="home_first_label">Il tuo telefono è</string>
     <string name="home_first_sub">pieno · %1$s liberi</string>
     <string name="home_cta_make_room">Scansiona telefono</string>
-    <string name="home_cta_hint_find">vediamo quanto</string>
     <string name="home_trust_line">Niente viene eliminato senza il tuo ok. I tuoi file restano su questo telefono.</string>
     <string name="home_plan_label">Fino a</string>
     <string name="home_plan_sub">che puoi liberare</string>
     <string name="home_cta_clean">Pulisci ora</string>
-    <string name="home_cta_hint_tap">un tocco</string>
     <string name="home_plan_split">%1$s di file inutili vengono puliti subito. Per gli altri %2$s ti chiedo.</string>
     <string name="home_plan_all_now">%1$s di file inutili vengono puliti subito.</string>
     <string name="home_scan_label">Trovato finora</string>

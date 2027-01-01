@@ -574,16 +574,13 @@
     <string name="exclude_folder_action">Не предлагать файлы из этой папки</string>
     <string name="message_folder_excluded">Файлы из %1$s больше не будут предлагаться.</string>
     <string name="message_excluded_folders_full">Можно исключить до 50 папок. Сначала уберите одну в Настройках.</string>
-    <string name="plan_kept_hidden">Оставленные файлы, скрытые из плана: %1$d</string>
     <string name="home_first_label">Память телефона</string>
     <string name="home_first_sub">занято · свободно %1$s</string>
     <string name="home_cta_make_room">Проверить телефон</string>
-    <string name="home_cta_hint_find">посмотрю, сколько</string>
     <string name="home_trust_line">Ничего не удаляется без вашего подтверждения. Файлы остаются на этом телефоне.</string>
     <string name="home_plan_label">До</string>
     <string name="home_plan_sub">можно освободить</string>
     <string name="home_cta_clean">Очистить сейчас</string>
-    <string name="home_cta_hint_tap">одно касание</string>
     <string name="home_plan_split">%1$s мусора очистится сразу. Про остальные %2$s я спрошу.</string>
     <string name="home_plan_all_now">%1$s мусора очистится сразу.</string>
     <string name="home_scan_label">Найдено пока</string>

@@ -19,3 +19,6 @@ required com.google.android.gms.permission.AD_ID
 allowed android.permission.ACCESS_ADSERVICES_AD_ID
 allowed android.permission.ACCESS_ADSERVICES_ATTRIBUTION
 allowed android.permission.ACCESS_ADSERVICES_TOPICS
+
+# Google Play Billing: the one-time ad removal (declared by the billing library).
+required com.android.vending.BILLING

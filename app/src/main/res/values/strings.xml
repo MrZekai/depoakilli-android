@@ -528,16 +528,13 @@
     <string name="exclude_folder_action">Don’t suggest files from this folder</string>
     <string name="message_folder_excluded">Files from %1$s won’t be suggested.</string>
     <string name="message_excluded_folders_full">You can exclude up to 50 folders. Remove one in Settings first.</string>
-    <string name="plan_kept_hidden">Kept files hidden from this plan: %1$d</string>
     <string name="home_first_label">Your phone is</string>
     <string name="home_first_sub">full · %1$s free</string>
     <string name="home_cta_make_room">Scan phone</string>
-    <string name="home_cta_hint_find">let me find how much</string>
     <string name="home_trust_line">Nothing is deleted until you approve. Your files stay on this phone.</string>
     <string name="home_plan_label">Up to</string>
     <string name="home_plan_sub">you can free</string>
     <string name="home_cta_clean">Clean up now</string>
-    <string name="home_cta_hint_tap">one tap</string>
     <string name="home_plan_split">%1$s of junk gets cleaned right away. I’ll ask you about the other %2$s.</string>
     <string name="home_plan_all_now">%1$s of junk gets cleaned right away.</string>
     <string name="home_scan_label">Found so far</string>

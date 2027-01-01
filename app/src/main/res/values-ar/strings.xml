@@ -638,16 +638,13 @@
     <string name="exclude_folder_action">لا تقترح ملفات من هذا المجلد</string>
     <string name="message_folder_excluded">لن يتم اقتراح الملفات من %1$s.</string>
     <string name="message_excluded_folders_full">يمكنك استبعاد 50 مجلدًا كحد أقصى. أزل مجلدًا من الإعدادات أولًا.</string>
-    <string name="plan_kept_hidden">الملفات المحتفظ بها والمخفية من هذه الخطة: %1$d</string>
     <string name="home_first_label">هاتفك ممتلئ بنسبة</string>
     <string name="home_first_sub">· المساحة الفارغة %1$s</string>
     <string name="home_cta_make_room">افحص الهاتف</string>
-    <string name="home_cta_hint_find">دعني أعرف كم</string>
     <string name="home_trust_line">لا يُحذف شيء قبل موافقتك. تبقى ملفاتك على هذا الهاتف.</string>
     <string name="home_plan_label">حتى</string>
     <string name="home_plan_sub">يمكنك تحريرها</string>
     <string name="home_cta_clean">نظّف الآن</string>
-    <string name="home_cta_hint_tap">بلمسة واحدة</string>
     <string name="home_plan_split">يُنظَّف %1$s من الملفات غير الضرورية فورًا. وسأسألك عن الـ %2$s الباقية.</string>
     <string name="home_plan_all_now">يُنظَّف %1$s من الملفات غير الضرورية فورًا.</string>
     <string name="home_scan_label">ما وجدته حتى الآن</string>

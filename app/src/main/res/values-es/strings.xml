@@ -519,16 +519,13 @@
     <string name="exclude_folder_action">No sugerir archivos de esta carpeta</string>
     <string name="message_folder_excluded">No se sugerirán archivos de %1$s.</string>
     <string name="message_excluded_folders_full">Puedes excluir hasta 50 carpetas. Quita una en Ajustes primero.</string>
-    <string name="plan_kept_hidden">Archivos conservados ocultos en este plan: %1$d</string>
     <string name="home_first_label">Tu teléfono está</string>
     <string name="home_first_sub">lleno · %1$s libres</string>
     <string name="home_cta_make_room">Analizar teléfono</string>
-    <string name="home_cta_hint_find">déjame ver cuánto</string>
     <string name="home_trust_line">Nada se borra sin tu aprobación. Tus archivos se quedan en este teléfono.</string>
     <string name="home_plan_label">Hasta</string>
     <string name="home_plan_sub">que puedes liberar</string>
     <string name="home_cta_clean">Limpiar ahora</string>
-    <string name="home_cta_hint_tap">un toque</string>
     <string name="home_plan_split">%1$s de basura se limpia ahora mismo. Por los otros %2$s te pregunto.</string>
     <string name="home_plan_all_now">%1$s de basura se limpia ahora mismo.</string>
     <string name="home_scan_label">Encontrado hasta ahora</string>

@@ -510,16 +510,13 @@
     <string name="exclude_folder_action">Keine Dateien aus diesem Ordner vorschlagen</string>
     <string name="message_folder_excluded">Dateien aus %1$s werden nicht mehr vorgeschlagen.</string>
     <string name="message_excluded_folders_full">Du kannst bis zu 50 Ordner ausschließen. Entferne zuerst einen in den Einstellungen.</string>
-    <string name="plan_kept_hidden">Behaltene Dateien, die hier ausgeblendet sind: %1$d</string>
     <string name="home_first_label">Dein Handy ist</string>
     <string name="home_first_sub">voll · %1$s frei</string>
     <string name="home_cta_make_room">Handy scannen</string>
-    <string name="home_cta_hint_find">ich finde heraus, wie viel</string>
     <string name="home_trust_line">Nichts wird ohne dein OK gelöscht. Deine Dateien bleiben auf diesem Handy.</string>
     <string name="home_plan_label">Bis zu</string>
     <string name="home_plan_sub">kannst du freigeben</string>
     <string name="home_cta_clean">Jetzt aufräumen</string>
-    <string name="home_cta_hint_tap">einmal tippen</string>
     <string name="home_plan_split">%1$s Datenmüll wird sofort bereinigt. Bei den übrigen %2$s frage ich dich.</string>
     <string name="home_plan_all_now">%1$s Datenmüll wird sofort bereinigt.</string>
     <string name="home_scan_label">Bisher gefunden</string>

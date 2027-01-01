@@ -528,16 +528,13 @@
     <string name="exclude_folder_action">Bu klasörden dosya önerme</string>
     <string name="message_folder_excluded">%1$s klasöründeki dosyalar artık önerilmeyecek.</string>
     <string name="message_excluded_folders_full">En fazla 50 klasör hariç tutulabilir. Önce Ayarlar’dan birini kaldır.</string>
-    <string name="plan_kept_hidden">Bu plandan gizlenen tutulan dosyalar: %1$d</string>
     <string name="home_first_label">Telefonun</string>
     <string name="home_first_sub">dolu · %1$s boş kaldı</string>
     <string name="home_cta_make_room">Telefonu tara</string>
-    <string name="home_cta_hint_find">ne kadar açılır, bulayım</string>
     <string name="home_trust_line">Sen onaylamadan hiçbir dosya silinmez. Dosyaların telefonundan çıkmaz.</string>
     <string name="home_plan_label">En fazla</string>
     <string name="home_plan_sub">yer açabilirim</string>
     <string name="home_cta_clean">Şimdi temizle</string>
-    <string name="home_cta_hint_tap">tek dokunuş</string>
     <string name="home_plan_split">%1$s gereksiz dosya hemen temizlenir. Kalan %2$s için sana tek tek sorarım.</string>
     <string name="home_plan_all_now">%1$s gereksiz dosya hemen temizlenir.</string>
     <string name="home_scan_label">Şu ana kadar buldum</string>
