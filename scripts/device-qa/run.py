@@ -216,6 +216,56 @@ def seed_pick(tag, mb):
     sh("content call --uri content://media --method scan_volume --arg external_primary >/dev/null 2>&1")
 
 
+DOCUMENTS = (
+    "/sdcard/Download/Fatura_2026_11.pdf",  # known by its name
+    "/sdcard/Download/notlarim.txt",  # known by the text inside
+    "/sdcard/Pictures/Screenshots/Screenshot_qa_a.png",  # a receipt only the reading model can know
+)
+
+
+def seed_documents():
+    """Old files the app would like to suggest, if it did not know they are documents."""
+    stamp = time.strftime("%Y%m%d%H%M", time.gmtime(time.time() - 220 * DAY))
+    os.makedirs("qa-docs", exist_ok=True)
+    with open("qa-docs/notlarim.txt", "w", encoding="utf-8") as f:
+        f.write("Kurtarma kodları\n1234-5678\n8765-4321\n")
+    for name, lines in (("a", ("MARKET AS", "FIS NO 0042", "KDV 12,40", "TOPLAM 248,90 TL")), ("b", ("good night", "see you tomorrow"))):
+        draw = ",".join(f"drawtext=text='{t}':x=80:y={300 + 160 * i}:fontsize=72:fontcolor=black" for i, t in enumerate(lines))
+        subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-f", "lavfi", "-i", "color=white:size=1080x2000:rate=1",
+                        "-frames:v", "1", "-vf", draw, f"qa-docs/Screenshot_qa_{name}.png"], check=False)
+    sh(f"mkdir -p /sdcard/Pictures/Screenshots; dd if=/dev/urandom of={DOCUMENTS[0]} bs=1048576 count=3 2>/dev/null")
+    adb("push", "qa-docs/notlarim.txt", DOCUMENTS[1])
+    for name in ("a", "b"):
+        if os.path.exists(f"qa-docs/Screenshot_qa_{name}.png"):
+            adb("push", f"qa-docs/Screenshot_qa_{name}.png", f"/sdcard/Pictures/Screenshots/Screenshot_qa_{name}.png")
+    sh(f"touch -m -t {stamp} {' '.join(DOCUMENTS)} /sdcard/Pictures/Screenshots/Screenshot_qa_b.png")
+    sh("content call --uri content://media --method scan_volume --arg external_primary >/dev/null 2>&1")
+
+
+def document_section():
+    """The document shield: counted on the plan page, listed with their kind, in no cleaning list."""
+    to_home()
+    if not tap_text(r"^See what else I found$", 20):
+        check("Belge kalkanı: plan açıldı", False, screenshot=shot("shield-no-plan"))
+        return
+    check("Plan: 'Review' ve 'Keep' bölümleri var", scroll_to(r"^Review$", 8) and scroll_to(r"^Keep$", 14), screenshot=shot("plan-keep"))
+    card = scroll_to(r"^\d+ documents? protected$", 6)
+    log("shield log: " + " | ".join(adb("logcat", "-d", "-v", "brief", "CleanerShield:V", "*:S").splitlines()[-3:]))
+    check("Belge kalkanı: korunan belge kartı", card, note=getattr(card, "label", ""), screenshot=shot("shield-card"))
+    if card:
+        tap(card)
+        wait_for(r"^Receipt or invoice$", 10, dismiss=False)
+        seen = texts()
+        scroll_down()
+        seen += texts()
+        check("Belge kalkanı: fatura ve kurtarma kodu listede, türleri yazıyor",
+              "Receipt or invoice" in seen and "Recovery codes" in seen and "Fatura_2026_11.pdf" in seen, screenshot=shot("shield-list"))
+        # The reading model comes from Play services; an emulator may not have it. Reported, not required.
+        log("shield OCR: " + ("the receipt screenshot was recognised" if any("qa_a" in t for t in seen) else "no model on this device, the screenshot stays in 'ask'"))
+        back()
+    to_home()
+
+
 def seed_swipe_videos(count):
     """Old mid-size videos: the "I'll ask you" tier shown one by one (Y4)."""
     stamp = time.strftime("%Y%m%d%H%M", time.gmtime(time.time() - 220 * DAY))
@@ -452,6 +502,7 @@ def main():
     sh(f"appops set {PKG} GET_USAGE_STATS ignore")
     sh(f"pm grant {PKG} android.permission.POST_NOTIFICATIONS 2>/dev/null")
     seed_files("a")
+    seed_documents()
     seed_big_app()
 
     time.sleep(20)  # let the emulator settle after boot
@@ -466,6 +517,8 @@ def main():
         tap(first)
     plan = wait_for(r"^(?-i:Clean up now)$", 180)
     check("Tarama bitti, plan Home'da 'CLEAN UP' var", plan, screenshot=shot("home-plan"))
+
+    document_section()
 
     # 2. Findings without Usage access: one row offering access.
     if tap_text(r"^See what else I found$", 20):
@@ -522,7 +575,7 @@ def main():
     log("before apps line: " + " | ".join(texts())[:600])
 
     # 3b. Home "Apps hold X more" → findings, scrolled to the apps section.
-    line = wait_for(r"^Apps hold .+ more\. See what you can do\.$", 20)
+    line = scroll_to(r"^Apps hold .+ more\. See what you can do\.$", 3)
     check("Home: 'Apps hold X more' satırı var", line, screenshot=shot("home-apps-line"))
     if line:
         tap(line)
@@ -622,7 +675,7 @@ def main():
 
     # 10. Ads: the build may ask for the advertising id, and declares the one-time ad removal.
     pkg_dump = sh(f"dumpsys package {PKG}")
-    check("Reklam kimliği izni var, ödeme izni yok",
+    check("Reklam kimliği izni var, tek seferlik satın alma izni bildirilmiş",
           "permission.AD_ID" in pkg_dump and "com.android.vending.BILLING" in pkg_dump)
 
     def reward_sheet(tag, title):
