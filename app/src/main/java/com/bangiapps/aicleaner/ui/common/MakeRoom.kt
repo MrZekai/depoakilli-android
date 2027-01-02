@@ -351,6 +351,7 @@ fun CardRow(
     onClick: (() -> Unit)? = null,
     showArrow: Boolean = onClick != null,
     trailing: (@Composable RowScope.() -> Unit)? = null,
+    leading: (@Composable () -> Unit)? = null,
 ) {
     Row(
         modifier = modifier
@@ -361,6 +362,7 @@ fun CardRow(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
+        leading?.invoke()
         if (icon != null) Icon(icon, contentDescription = null, tint = Accent, modifier = Modifier.size(22.dp))
         Column(Modifier.weight(1f)) {
             Text(title, color = OnCard, fontWeight = AppWeights.Strong, fontSize = 15.sp, lineHeight = 20.sp)

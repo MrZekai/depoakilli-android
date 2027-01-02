@@ -47,7 +47,7 @@
         <item quantity="one">Time in Downloads • Age in days: %1$d</item>
         <item quantity="other">Time in Downloads • Age in days: %1$d</item>
     </plurals>
-    <string name="reason_exact_duplicate">Content fingerprint is an exact match</string>
+    <string name="reason_exact_duplicate">You have another copy of this file</string>
     <string name="reason_sampled_duplicate">Probable duplicate: same size and matching samples. Not fully verified — compare before deleting.</string>
     <string name="duplicate_original_kept">Protected original: %1$s</string>
     <string name="reason_whatsapp_status">Temporary WhatsApp status file</string>
@@ -187,7 +187,6 @@
     <string name="smart_scan_files_label">Files found</string>
     <string name="smart_scan_folders_label">Folders checked</string>
     <string name="smart_detail_selected_summary">%1$d of %2$d selected • %3$s</string>
-    <string name="smart_detail_grid_hint">Tap a card to preview it. Use the checkbox only to include or exclude it from cleanup.</string>
     <string name="smart_detail_select_all">Select all</string>
     <string name="smart_detail_unselect_all">Clear all selections</string>
     <string name="smart_detail_selected_label">Selected for cleanup</string>
@@ -528,18 +527,10 @@
     <string name="exclude_folder_action">Don’t suggest files from this folder</string>
     <string name="message_folder_excluded">Files from %1$s won’t be suggested.</string>
     <string name="message_excluded_folders_full">You can exclude up to 50 folders. Remove one in Settings first.</string>
-    <string name="home_first_label">Your phone is</string>
-    <string name="home_first_sub">full · %1$s free</string>
     <string name="home_cta_make_room">Scan phone</string>
     <string name="home_trust_line">Nothing is deleted until you approve. Your files stay on this phone.</string>
-    <string name="home_plan_label">Up to</string>
-    <string name="home_plan_sub">you can free</string>
     <string name="home_cta_clean">Clean up now</string>
-    <string name="home_plan_split">%1$s of junk gets cleaned right away. I’ll ask you about the other %2$s.</string>
-    <string name="home_plan_all_now">%1$s of junk gets cleaned right away.</string>
     <string name="home_scan_label">Found so far</string>
-    <string name="home_scan_now">Checking %1$s…</string>
-    <string name="home_hard_title">The easy part is done. Here’s what’s taking space:</string>
     <string name="home_hard_sub">Your phone is still %1$d%% full.</string>
     <string name="home_tidy_title">Nothing worth deleting right now.</string>
     <string name="home_check_again">Check again</string>
@@ -555,8 +546,6 @@
     <string name="confirm_permanent_flag">This can’t be undone</string>
     <string name="confirm_permanent_title">Delete %1$s for good?</string>
     <string name="confirm_permanent_action">Delete permanently</string>
-    <string name="plan_found_title">more I can free. Here’s what I found:</string>
-    <string name="swipe_title">Keep this one?</string>
     <string name="swipe_undo_last">Undo last choice</string>
     <string name="swipe_selected_note">%1$s selected · you confirm at the end</string>
     <string name="swipe_list">List</string>
@@ -564,11 +553,10 @@
     <string name="result_space_note">The space is freed when Trash is emptied: on its own in 7 days, or now.</string>
     <string name="result_done">Done</string>
     <string name="trash_waiting">waiting in Trash</string>
-    <string name="trash_note_v2">This space isn’t freed until Trash is emptied. Files can be restored for 7 days.</string>
+    <string name="trash_note_v2">Empty Trash to get this space back. Each file shows how many days are left before it goes for good.</string>
     <string name="trash_restore_all">Restore all</string>
     <string name="trash_empty_v2">Empty Trash and get %1$s back</string>
     <string name="tool_move_to_trash">Move to Trash</string>
-    <string name="home_review_rest">See what else I found</string>
     <string name="home_hard_photos">Photos &amp; videos</string>
     <string name="home_hard_apps">Apps</string>
     <string name="result_freed_for_good">%1$s freed</string>
@@ -659,7 +647,6 @@
     <string name="plan_app_big">Open its storage settings</string>
     <string name="plan_apps_note">I can\'t delete inside other apps. I\'ll take you to the right screen.</string>
     <string name="plan_apps_need_access">See which apps take the most space</string>
-    <string name="home_apps_line">Apps hold %1$s more. See what you can do.</string>
     <string name="result_free_now_bytes">Get %1$s back now</string>
     <string name="result_freed">freed</string>
     <string name="result_free_space_change">Free space: %1$s → %2$s</string>
@@ -672,13 +659,11 @@
         <item quantity="one">%1$d exact copy selected</item>
         <item quantity="other">%1$d exact copies selected</item>
     </plurals>
-    <string name="home_plan_sub_ready">I can clear. The first %s is ready:</string>
     <string name="limit_header">TODAY %1$d / %2$d DECISIONS</string>
     <string name="limit_title">That\'s it for today. You marked %s.</string>
     <string name="limit_title_none">That\'s it for today.</string>
     <string name="limit_clear">Clear %s</string>
     <string name="limit_tomorrow">I\'ll continue tomorrow</string>
-    <string name="plan_tier_now_title">Ready to clear</string>
     <string name="plan_tier_now_body">App leftovers, old APKs, exact copies.</string>
     <string name="plan_tier_now_action">Clean up</string>
     <string name="plan_ask_one_by_one">Show one by one</string>
@@ -944,7 +929,7 @@
 
     <!-- Faz 3C Personal Plan -->
     <string name="plan_title">Personal plan</string>
-    <string name="plan_tools_sub">The least painful order to your goal</string>
+    <string name="plan_tools_sub">Tell me how much space you need, I’ll set the order</string>
     <string name="plan_question">How much space do you need?</string>
     <string name="plan_now">Now %1$s full, %2$s free. I’ll set the least painful order.</string>
     <string name="plan_below">Get below %1$s</string>
@@ -1065,7 +1050,6 @@
     <string name="privacy_policy_body_v300">Phone Cleaner AI Robot works on this phone. Your photos, videos, files and file names never leave it, and there is no account.\n\nScans, video shrinking and photo analysis happen on this phone. Similar photos, blurry or dark shots, closed eyes and photo types are found with on-device models. There is no face recognition and no face data is kept.\n\nTo protect your documents, the app reads the text in screenshots, PDF files and other documents on this phone. It keeps only the kind of document it found, never the text.\n\nRemoving ads is an optional one-time purchase through Google Play. Google handles the payment; the app only learns whether you own it.\n\nThe app is supported by ads from Google AdMob. To show and measure ads and prevent fraud, Google may collect the advertising ID, IP address with approximate location, how you interact with ads, and diagnostic data. Google never gets your files or the results of a scan. Where the law requires it you are asked for consent first, and you can change your choice in Settings > Ad privacy choices. Google’s on-device components may also send Google usage and performance data about themselves, never your photos.\n\nAll files access is used for storage management: junk, duplicates, large files, downloads, APKs, WhatsApp media and video shrinking. Usage Access is optional and only reads app storage and cache statistics.\n\nStorage Watch checks storage sizes in the background about once a day and notifies you only if you turned it on. The personal plan counts your keep and delete choices on this phone only; you can reset them in What I learned.\n\nMost cleaned files wait 7 days in the app’s Trash; files deleted permanently cannot be restored. Settings and history stay in local app storage until you clear app data or uninstall the app.</string>
     <string name="terms_of_service_body_v300">Phone Cleaner AI Robot provides on-device storage analysis, file management, video shrinking, photo review and storage alerts. Results are recommendations, not backups; review selections before deleting. Document protection can miss a file.\n\nAndroid still protects other apps’ private data. Phone Cleaner AI Robot does not claim to boost RAM, cool the CPU or create fictional performance gains.\n\nMost cleaned files wait 7 days in Trash; files deleted permanently cannot be restored. A shrunk video replaces the original only after you approve it.\n\nThe app is supported by ads. Removing them is an optional one-time purchase through Google Play; Google’s refund rules apply. Some extras open for a while after you choose to watch a video ad; the screen says what you get before the video starts. Rewards stay on this phone, have no cash value and cannot be transferred. Cleaning works without watching any video.</string>
     <!-- Robot: plan reasons, document shield, removing ads -->
-    <string name="home_goal_all">Everything</string>
     <string name="home_map_files">Other files</string>
     <string name="home_map_rest">Apps and system</string>
     <string name="home_map_used">Used</string>
@@ -1130,4 +1114,50 @@
         <item quantity="one">%d file you chose to keep</item>
         <item quantity="other">%d files you chose to keep</item>
     </plurals>
+    <string name="guide_intro">We can free up to %1$s.</string>
+    <string name="guide_go_on">Good, let’s go on.</string>
+    <string name="guide_safe_title">Files you don’t need</string>
+    <string name="guide_safe_say">Start here. These are copies, leftover installers and temporary files. I suggest deleting them all.</string>
+    <string name="guide_picks_title">My picks for you</string>
+    <string name="guide_picks_say">You very likely don’t need these: %1$s. I suggest deleting them.</string>
+    <string name="guide_similar_say">You took several shots of the same moment. I picked the best one in each group, you can delete the rest.</string>
+    <string name="guide_review_say">I’ll show them to you, and you tell me what stays.</string>
+    <string name="guide_shrink_title">Big videos</string>
+    <string name="guide_shrink_say">I can make these smaller without deleting them. You see the result first.</string>
+    <string name="guide_apps_say">You haven’t opened these apps for a long time. Remove the ones you don’t want.</string>
+    <string name="guide_trash_say">Deleted files wait in Trash and still take space. Empty it if you need the space now.</string>
+    <string name="guide_advice_delete">I’d delete</string>
+    <string name="guide_advice_choose">You choose</string>
+    <string name="guide_advice_shrink">Make smaller</string>
+    <string name="guide_advice_empty">Empty</string>
+    <string name="guide_go_picks">Check and delete</string>
+    <string name="guide_go_show">Show me</string>
+    <string name="guide_go_trash">Open Trash</string>
+    <string name="guide_skip">Skip for now</string>
+    <string name="guide_all">See everything I found</string>
+    <string name="guide_done_title">That’s enough for now.</string>
+    <string name="guide_done_body">The steps you skipped are still here. We can go back to them whenever you like.</string>
+    <string name="guide_done_again">Show the skipped steps</string>
+    <string name="guide_map_title">What fills your phone?</string>
+    <string name="guide_map_hint">Tap a box and I’ll show you what’s inside.</string>
+    <string name="guide_saved_say">Last time I found up to %1$s. Let me look again before we start.</string>
+    <string name="guide_first_title">Hi! I’m your cleaning robot.</string>
+    <string name="guide_first_say">Let me look at your phone. Then I’ll tell you step by step what you can delete.</string>
+    <string name="guide_tools_say">Looking for something specific? Pick it here. If you’re not sure, follow my steps on the Clean page.</string>
+    <plurals name="guide_next">
+        <item quantity="one">%1$d more step</item>
+        <item quantity="other">%1$d more steps</item>
+    </plurals>
+    <string name="guide_used">Your phone is %1$s full</string>
+    <string name="guide_left">%1$s left.</string>
+    <string name="guide_scan_say">I’m only looking for now. Nothing is deleted until you say so.</string>
+    <string name="guide_list_say">Everything I found is here. Start at the top, that’s what you need least.</string>
+    <string name="advice_keep_habit">You usually keep files like this. I’d keep it.</string>
+    <string name="advice_your_shot">You shot this with your camera. If you’re not sure, keep it.</string>
+    <string name="advice_old">It hasn’t changed for over a year. I’d delete it.</string>
+    <string name="advice_unsure">I can’t tell if you need this one. You know best.</string>
+    <string name="advice_pick">The biggest are on top. Tick what you don’t need. Tap a picture if you’re not sure.</string>
+    <string name="guide_trash_hint">You can restore files from Trash for 7 days. The space opens when Trash is emptied.</string>
+    <string name="guide_saving">%1$s, about this much saved</string>
+    <string name="guide_hard_say">Photos and videos take the most space: %1$s. Let’s look at the biggest ones first.</string>
 </resources>

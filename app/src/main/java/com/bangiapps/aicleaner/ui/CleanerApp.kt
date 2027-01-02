@@ -129,19 +129,22 @@ fun CleanerApp(
     var allFilesAskedOnce by rememberSaveable { mutableStateOf(false) }
     // C2: the result screen's "My pick" line opens the findings list with its confirmation.
     var openSuggestionRequested by rememberSaveable { mutableStateOf(false) }
+    /** A review opened by a step or the map on Home: Back goes straight to Home. */
+    var openedFromGuide by rememberSaveable { mutableStateOf(false) }
     var scrollToAppsRequested by rememberSaveable { mutableStateOf(false) }
     // Faz 3A-2: video candidates (headers only, cached) are looked for after each scan.
     val shrinkApp = androidx.compose.ui.platform.LocalContext.current.applicationContext as? com.bangiapps.aicleaner.CleanerApplication
     val videoFinder = shrinkApp?.videoShrink?.state?.collectAsStateWithLifecycle()?.value
     val videoResult = (videoFinder as? com.bangiapps.aicleaner.video.VideoFinderState.Ready)?.result
-    LaunchedEffect(state.summary, state.hasAllFilesAccess) {
+    // Once per scan and once per cleanup; every change of the list used to start them again.
+    LaunchedEffect(state.planScannedAtElapsed, state.cleanupResult == null, state.hasAllFilesAccess) {
         if (state.hasAllFilesAccess && com.bangiapps.aicleaner.rewards.FeatureSwitches.VIDEO_COMPRESSION_AVAILABLE) shrinkApp?.videoShrink?.refresh()
     }
     val shieldState = shrinkApp?.shield?.state?.collectAsStateWithLifecycle()?.value ?: com.bangiapps.aicleaner.shield.ShieldState()
     // Faz 3B-1: similar photos, looked at only while the app is in front (no service).
     val similarState = shrinkApp?.similarPhotos?.state?.collectAsStateWithLifecycle()?.value
     val similarResult = (similarState as? com.bangiapps.aicleaner.photo.SimilarState.Ready)?.result
-    LaunchedEffect(state.summary, state.hasAllFilesAccess) {
+    LaunchedEffect(state.planScannedAtElapsed, state.summary.scannedFileCount > 0, state.hasAllFilesAccess) {
         if (state.hasAllFilesAccess && com.bangiapps.aicleaner.rewards.FeatureSwitches.SIMILAR_PHOTOS_AVAILABLE &&
             shrinkApp?.similarPhotos?.state?.value is com.bangiapps.aicleaner.photo.SimilarState.Idle && state.summary.scannedFileCount > 0
         ) {
@@ -241,6 +244,66 @@ fun CleanerApp(
         detailScreen = DetailScreen.CLEAN_RESULTS
     }
 
+    /** One kind of files, one by one or as a grid. */
+    fun openReview(group: com.bangiapps.aicleaner.model.CleanupGroup, items: List<com.bangiapps.aicleaner.model.CleanableItem>) {
+        if (group in com.bangiapps.aicleaner.ui.review.SwipeReviewState.SWIPE_GROUPS) {
+            viewModel.openSwipeReview(group)
+        } else {
+            viewModel.openPlanGroupGrid(group, items)
+        }
+        detailScreen = DetailScreen.CLEAN_RESULTS
+    }
+
+    /** The page behind a step of the robot's order; Back returns to Home, not to the full list. */
+    fun openGuideStep(step: com.bangiapps.aicleaner.guide.GuideStep) {
+        legalReturnScreen = null
+        when (step.kind) {
+            com.bangiapps.aicleaner.guide.GuideStep.Kind.SAFE -> Unit
+            com.bangiapps.aicleaner.guide.GuideStep.Kind.PICKS -> {
+                openFindings()
+                openSuggestionRequested = true
+            }
+            com.bangiapps.aicleaner.guide.GuideStep.Kind.SIMILAR -> detailScreen = DetailScreen.SIMILAR
+            com.bangiapps.aicleaner.guide.GuideStep.Kind.SHRINK -> detailScreen = DetailScreen.VIDEOS
+            com.bangiapps.aicleaner.guide.GuideStep.Kind.APPS -> {
+                detailScreen = DetailScreen.APP_MANAGER
+                viewModel.refreshInstalledApps()
+            }
+            com.bangiapps.aicleaner.guide.GuideStep.Kind.TRASH -> selectedTabIndex = AppTab.TRASH.ordinal
+            com.bangiapps.aicleaner.guide.GuideStep.Kind.REVIEW -> {
+                val row = state.summary.plan.askRows.firstOrNull { it.group == step.group }
+                if (row?.group != null) {
+                    viewModel.showPlan()
+                    openReview(row.group, row.items)
+                    openedFromGuide = true
+                }
+            }
+        }
+    }
+
+    /** A block of Home's map opens what it stands for. */
+    fun openMapPart(part: MapPart.Key) {
+        legalReturnScreen = null
+        when (part) {
+            MapPart.Key.PHOTOS -> com.bangiapps.aicleaner.model.StorageFileType.IMAGES
+            MapPart.Key.VIDEOS -> com.bangiapps.aicleaner.model.StorageFileType.VIDEOS
+            MapPart.Key.FILES -> {
+                launchScan(ScanFocus.ANALYZE)
+                null
+            }
+            MapPart.Key.APPS -> {
+                detailScreen = DetailScreen.APP_MANAGER
+                viewModel.refreshInstalledApps()
+                null
+            }
+            MapPart.Key.USED, MapPart.Key.FREE -> null
+        }?.let { type ->
+            viewModel.openStorageReview(type)
+            detailScreen = DetailScreen.CLEAN_RESULTS
+            openedFromGuide = true
+        }
+    }
+
     /** C4: switches between the two tabs of the Apps or Storage tool. */
     fun openHubTab(hub: HubSpec, index: Int) {
         when (hub.kind) {
@@ -274,6 +337,15 @@ fun CleanerApp(
     }
 
     fun navigateBackInApp() {
+        val backToHome = openedFromGuide && detailScreen == DetailScreen.CLEAN_RESULTS
+        openedFromGuide = false
+        if (backToHome) {
+            viewModel.closeSwipeReview()
+            viewModel.closeSmartCategoryReview()
+            viewModel.closeStorageReview()
+            detailScreen = null
+            return
+        }
         when {
             detailScreen == DetailScreen.CLEAN_RESULTS && state.storageReview.type != null -> {
                 // Folders and groups open from the findings list (T5.4); going
@@ -423,16 +495,16 @@ fun CleanerApp(
                         }
                         val folderTitle = state.storageReview.folder?.name
                             ?.takeIf { detailScreen == DetailScreen.CLEAN_RESULTS }
-                        // Tabs carry their own large title or giant figure (Faz 5). The
-                        // findings list has only the back arrow (C5): its giant figure is the title.
+                        // The findings list has only the back arrow (C5): its giant figure is the title.
                         val findingsList = detailScreen == DetailScreen.CLEAN_RESULTS &&
                             state.scanFocus == ScanFocus.SMART &&
                             storageReviewTitle == null &&
                             categoryReviewTitle == null &&
                             folderTitle == null
-                        if (detailScreen != null && !findingsList) {
+                        // The tabs use the bar for their own name, so no empty strip stands above them.
+                        if (!findingsList) {
                             Text(
-                                folderTitle ?: stringResource(titleRes),
+                                folderTitle ?: stringResource(if (detailScreen == null && selectedTabIndex == AppTab.HOME.ordinal) R.string.app_name else titleRes),
                                 fontWeight = FontWeight.Black,
                                 fontSize = 20.sp,
                                 maxLines = 1,
@@ -824,29 +896,16 @@ fun CleanerApp(
                                 onClean = { ids -> onPrepareCleanup(ids) },
                                 onToggleItem = viewModel::toggleItem,
                                 onOpenFindings = ::openFindings,
-                                // E1: "Apps hold X more" opens the findings at the apps section.
-                                onOpenAppsSection = {
-                                    scrollToAppsRequested = true
-                                    openFindings()
+                                similar = remember(similarResult) {
+                                    similarResult?.takeIf { com.bangiapps.aicleaner.rewards.FeatureSwitches.SIMILAR_PHOTOS_AVAILABLE }
+                                        ?.let { com.bangiapps.aicleaner.guide.GuideExtra(it.trashBytes, it.trashCount) }
                                 },
-                                onGoal = { bytes ->
-                                    shrinkApp?.let { app ->
-                                        val plan = com.bangiapps.aicleaner.plan.PlanBuilder.build(
-                                            planCandidates(state, videoResult, similarResult),
-                                            bytes,
-                                            app.preferences.state.value,
-                                        )
-                                        app.personalPlan.save(
-                                            com.bangiapps.aicleaner.plan.SavedPlan(
-                                                bytes,
-                                                state.storage.availableBytes,
-                                                plan.steps.map { it.candidate.key },
-                                                System.currentTimeMillis(),
-                                            ),
-                                        )
-                                        detailScreen = DetailScreen.PLAN
-                                    }
+                                shrink = remember(videoResult) {
+                                    videoResult?.takeIf { com.bangiapps.aicleaner.rewards.FeatureSwitches.VIDEO_COMPRESSION_AVAILABLE }
+                                        ?.let { com.bangiapps.aicleaner.guide.GuideExtra(it.totalSavingBytes, it.candidates.size) }
                                 },
+                                onGuide = ::openGuideStep,
+                                onMapPart = ::openMapPart,
                                 onOpenTrash = { selectedTabIndex = AppTab.TRASH.ordinal },
                                 hardActions = HomeHardActions(
                                     onOpenMedia = { launchScan(ScanFocus.MEDIA) },
@@ -978,6 +1037,7 @@ fun CleanerApp(
     if (!rewards.fullScreenAdActive) {
         state.cleanupResult?.let { result ->
             val dismissResultAndReturn: () -> Unit = {
+                openedFromGuide = false
                 val returnScreen = detailScreen
                 val returnTabIndex = selectedTabIndex
 
@@ -1041,12 +1101,8 @@ fun CleanerApp(
                     dismissResultAndReturn()
                     val group = next?.group
                     if (next != null && group != null) {
-                        if (group in com.bangiapps.aicleaner.ui.review.SwipeReviewState.SWIPE_GROUPS) {
-                            viewModel.openSwipeReview(group)
-                        } else {
-                            viewModel.openPlanGroupGrid(group, next.items)
-                        }
-                        detailScreen = DetailScreen.CLEAN_RESULTS
+                        openReview(group, next.items)
+                        openedFromGuide = true
                     }
                 },
                 onDone = {

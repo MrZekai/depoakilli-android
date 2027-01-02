@@ -39,10 +39,7 @@ class CleanerViewModel internal constructor(
         shieldApp?.shield?.let { shield ->
             viewModelScope.launch {
                 shield.state.map { it.generation }.distinctUntilChanged().drop(1).collect {
-                    if (_state.value.cleanupInProgress) return@collect
-                    _state.update { state ->
-                        state.copy(summary = shielded(state.summary), planSummary = state.planSummary?.let(::shielded))
-                    }
+                    changeSummaries { summary, _ -> shielded(summary) }
                 }
             }
         }

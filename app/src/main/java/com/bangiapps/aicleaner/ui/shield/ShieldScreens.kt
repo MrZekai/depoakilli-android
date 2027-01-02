@@ -26,7 +26,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -66,7 +66,7 @@ import com.bangiapps.aicleaner.ui.theme.Turquoise
 /** What the plan page shows about the shield; provided by CleanerApp. */
 internal data class ShieldEntry(val state: ShieldState, val items: List<CleanableItem>, val onOpen: () -> Unit)
 
-internal val LocalShieldEntry = staticCompositionLocalOf<ShieldEntry?> { null }
+internal val LocalShieldEntry = compositionLocalOf<ShieldEntry?> { null }
 
 internal fun DocumentKind.titleRes(): Int = when (this) {
     DocumentKind.RECEIPT -> R.string.shield_kind_receipt

@@ -75,7 +75,7 @@ class SimilarRepository(private val appContext: Context) {
         const val TAG = "CleanerPhotos"
     }
 
-    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+    private val scope = CoroutineScope(SupervisorJob() + com.bangiapps.aicleaner.work.QuietWork.dispatcher)
     private val finder = SimilarFinder(appContext)
     val store = SimilarStore(appContext)
     private val _state = MutableStateFlow<SimilarState>(SimilarState.Idle)

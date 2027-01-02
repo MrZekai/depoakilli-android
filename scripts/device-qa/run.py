@@ -242,10 +242,23 @@ def seed_documents():
     sh("content call --uri content://media --method scan_volume --arg external_primary >/dev/null 2>&1")
 
 
+# Home with a plan: whichever step the robot is on, it can be put off.
+STEP = r"^(?-i:Clean up now|Skip for now)$"
+HOME = r"^(?-i:Scan phone|Clean up now|Skip for now|Check again|Show the skipped steps)$"
+
+
+def open_findings():
+    """The full list, from the last row under the robot's next steps."""
+    row = scroll_to(r"^See everything I found$", 4)
+    if row:
+        tap(row)
+    return row
+
+
 def document_section():
     """The document shield: counted on the plan page, listed with their kind, in no cleaning list."""
     to_home()
-    if not tap_text(r"^See what else I found$", 20):
+    if not open_findings():
         check("Belge kalkanı: plan açıldı", False, screenshot=shot("shield-no-plan"))
         return
     check("Plan: 'Review' ve 'Keep' bölümleri var", scroll_to(r"^Review$", 8) and scroll_to(r"^Keep$", 14), screenshot=shot("plan-keep"))
@@ -478,12 +491,12 @@ def to_home():
     if tab and tab.y1 > H * 0.85:
         tap(tab)
     for step in range(4):
-        if find(r"^(?-i:Scan phone|Clean up now)$") or find(r"^Up to$"):
+        if find(HOME):
             return True
         back()
         log(f"to_home back {step}: {resumed_activity()[-80:]} :: " + " | ".join(texts())[:160])
     launch()
-    return bool(wait_for(r"^(?-i:Scan phone|Clean up now)$", 20))
+    return bool(wait_for(HOME, 20))
 
 
 # ---------------- scenario ----------------
@@ -521,7 +534,7 @@ def main():
     document_section()
 
     # 2. Findings without Usage access: one row offering access.
-    if tap_text(r"^See what else I found$", 20):
+    if open_findings():
         dismiss_ads()
         row = scroll_to(r"^See which apps take the most space$")
         check("Erişim yokken uygulamalar bölümü tek satır: 'See which apps take the most space'",
@@ -537,7 +550,7 @@ def main():
             log("after disclosure back: " + " | ".join(texts())[:300])
         to_home()
     else:
-        check("Home'da 'See what else I found' bağlantısı var", False, screenshot=shot("home-no-findings-link"))
+        check("Home'da 'See everything I found' satırı var", False, screenshot=shot("home-no-findings-link"))
 
     # 3. Grant Usage access, come back (onResume refreshes the apps).
     sh(f"appops set {PKG} GET_USAGE_STATS allow")
@@ -546,7 +559,7 @@ def main():
     launch()
     to_home()
     log("after usage access: " + " | ".join(texts())[:600])
-    if tap_text(r"^See what else I found$", 20):
+    if open_findings():
         dismiss_ads()
         title = scroll_to(r"^Apps take the most space$")
         row = scroll_to(r"^Mostly saved data · Open its storage settings$", 4) if title else None
@@ -574,16 +587,28 @@ def main():
     to_home()
     log("before apps line: " + " | ".join(texts())[:600])
 
-    # 3b. Home "Apps hold X more" → findings, scrolled to the apps section.
-    line = scroll_to(r"^Apps hold .+ more\. See what you can do\.$", 3)
-    check("Home: 'Apps hold X more' satırı var", line, screenshot=shot("home-apps-line"))
-    if line:
-        tap(line)
-        dismiss_ads()
-        time.sleep(2)
-        check("Satıra basınca bulgular uygulamalar bölümüne kayıyor", wait_for(r"^Apps take the most space$", 15),
-              screenshot=shot("findings-scrolled-to-apps"))
-    to_home()
+    # 3b. The robot leads: one step, the next ones below it, and the map opens what it shows.
+    check("Home: robot sıradaki adımları sayıyor", find(r"^\d+ more steps?$"), screenshot=shot("home-guide"))
+    before = texts()
+    tap_text(r"^Skip for now$", 10)
+    time.sleep(1)
+    check("'Skip for now' sıradaki adıma geçiyor", texts() != before and find(HOME), screenshot=shot("home-next-step"))
+    sh(f"input swipe {W // 2} {int(H * 0.35)} {W // 2} {int(H * 0.75)} 350")
+    photos = scroll_to(r"^(Images|Photos)$", 6)
+    check("Home: telefon haritasının satırları var", photos, screenshot=shot("home-map"))
+    if photos:
+        tap(photos)
+        opened = wait_for(r"^Select all$", 20, dismiss=False)
+        check("Haritadaki kutu kendi dosyalarını açıyor", opened, screenshot=shot("map-opened"))
+        back()
+        check("Geri tuşu doğrudan Home'a dönüyor", wait_for(HOME, 10), note=" | ".join(texts())[:160])
+    # A fresh process forgets the skipped step, so the cleanup below starts at the first one.
+    sh(f"am force-stop {PKG}")
+    launch()
+    again = wait_for(HOME, 30)
+    if again and again.label == "Check again":
+        tap(again)
+    wait_for(r"^(?-i:Clean up now)$", 180)
 
     # 4. Clean up → result button order.
     before_trash_files = sh("ls /sdcard/Download | grep -c qa-a-").strip()
@@ -619,7 +644,8 @@ def main():
     # 6. Done → Home shows the black Trash chip; it opens the Trash tab.
     tap_text(r"^Done$", 10)
     dismiss_ads()
-    chip = wait_for(r"^Trash: .+ · Empty now$", 20)
+    wait_for(HOME, 20)
+    chip = scroll_to(r"^Trash: .+ · Empty now$", 6)
     check("Home: siyah 'Trash: X · Empty now' çipi var", chip, screenshot=shot("home-trash-chip"))
     if chip:
         tap(chip)
@@ -708,14 +734,14 @@ def main():
     sh(f"appops set {PKG} MANAGE_EXTERNAL_STORAGE allow")
     sh(f"appops set {PKG} GET_USAGE_STATS allow")
     launch()
-    n = wait_for(r"^(?-i:Scan phone|Clean up now)$", 30) or (tap_text(r"^Clean$", 10) and wait_for(r"^(?-i:Scan phone|Clean up now)$", 20))
+    n = wait_for(HOME, 30) or (tap_text(r"^Clean$", 10) and wait_for(HOME, 20))
     if n and n.label.upper() == "SCAN PHONE":
         tap(n)
-    wait_for(r"^(?-i:Clean up now)$", 180)
+    wait_for(STEP, 180)
 
     # Y4: 20 decisions, then the daily-limit sheet.
     to_home()
-    if tap_text(r"^See what else I found$", 20):
+    if open_findings():
         ask = scroll_to(r"^Show one by one$", 6)
         check("Y7: 'I'll ask you' kartında günlük karar satırı",
               find(r"20 decisions today"), screenshot=shot("y7-ask-card"))
@@ -749,7 +775,7 @@ def main():
         to_home()
 
     # Y7: the first "My pick" cleanup is free and complete.
-    if tap_text(r"^See what else I found$", 20):
+    if open_findings():
         move = scroll_to(r"^Move .+ to Trash$", 4)
         check("Y7: ilk 'Önerim' temizliği açık ('Move X to Trash')", move, screenshot=shot("y7-first-free"))
         if move:
@@ -760,7 +786,7 @@ def main():
     # New files the app would pick: one tap stays open to everyone.
     seed_pick("p1", 1100)
     to_home()
-    if tap_text(r"^See what else I found$", 20):
+    if open_findings():
         rescan = scroll_to(r"^Scan again$", 14)
         if rescan:
             tap(rescan)
@@ -881,14 +907,14 @@ def main():
     sh(f"appops set {PKG} MANAGE_EXTERNAL_STORAGE allow")
     sh(f"appops set {PKG} GET_USAGE_STATS allow")
     launch()
-    home_offline = wait_for(r"^(?-i:Scan phone|Clean up now)$", 40, dismiss=False)
+    home_offline = wait_for(HOME, 40, dismiss=False)
     if not home_offline:
         tap_text(r"^Clean$", 10)
-        home_offline = wait_for(r"^(?-i:Scan phone|Clean up now)$", 20, dismiss=False)
+        home_offline = wait_for(HOME, 20, dismiss=False)
     check("Uçak modunda uygulama açılıyor, Home çalışıyor", home_offline, screenshot=shot("home-airplane"))
-    if home_offline and home_offline.label.upper() == "SCAN PHONE":
+    if home_offline and home_offline.label in ("Scan phone", "Check again"):
         tap(home_offline)
-    check("Uçak modunda tarama bitiyor (plan 'CLEAN UP' geldi)", wait_for(r"^(?-i:Clean up now)$", 180, dismiss=False),
+    check("Uçak modunda tarama bitiyor (plan 'CLEAN UP' geldi)", wait_for(STEP, 180, dismiss=False),
           screenshot=shot("scan-airplane"))
     # Offline there is no video: the reward is given anyway, nobody is stuck.
     row = open_settings_row(r"^No ads for 60 minutes$")
@@ -904,7 +930,7 @@ def main():
     sh(f"am force-stop {PKG}")
     launch()
     dismiss_ads()
-    home_big = wait_for(r"^(?-i:Scan phone|Clean up now)$", 40)
+    home_big = wait_for(HOME, 40)
     check("Büyük yazı (1.3): Home açılıyor, ana düğme ekranda", home_big and home_big.y2 <= H,
           screenshot=shot("home-font-1.3"))
     sh("settings put system font_scale 1.0")

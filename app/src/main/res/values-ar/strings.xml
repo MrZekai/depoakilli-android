@@ -56,7 +56,7 @@
         <item quantity="many">الوقت في التنزيلات • العمر بالأيام: %1$d</item>
         <item quantity="other">الوقت في التنزيلات • العمر بالأيام: %1$d</item>
     </plurals>
-    <string name="reason_exact_duplicate">بصمة المحتوى متطابقة تمامًا</string>
+    <string name="reason_exact_duplicate">لديك نسخة أخرى من هذا الملف</string>
     <string name="reason_sampled_duplicate">التكرار المحتمل: نفس الحجم والعينات المطابقة. لم يتم التحقق منه بالكامل — قارن قبل الحذف.</string>
     <string name="duplicate_original_kept">الأصل المحمي: %1$s</string>
     <string name="reason_whatsapp_status">ملف حالة WhatsApp مؤقت</string>
@@ -219,7 +219,6 @@
     <string name="smart_scan_files_label">تم العثور على الملفات</string>
     <string name="smart_scan_folders_label">تم فحص المجلدات</string>
     <string name="smart_detail_selected_summary">تم تحديد %1$d من %2$d • %3$s</string>
-    <string name="smart_detail_grid_hint">اضغط على البطاقة لمعاينتها. استخدم خانة الاختيار فقط لتضمينها أو استبعادها من عملية التنظيف.</string>
     <string name="smart_detail_select_all">حدد الكل</string>
     <string name="smart_detail_unselect_all">مسح كافة التحديدات</string>
     <string name="smart_detail_selected_label">تم اختياره للتنظيف</string>
@@ -638,18 +637,10 @@
     <string name="exclude_folder_action">لا تقترح ملفات من هذا المجلد</string>
     <string name="message_folder_excluded">لن يتم اقتراح الملفات من %1$s.</string>
     <string name="message_excluded_folders_full">يمكنك استبعاد 50 مجلدًا كحد أقصى. أزل مجلدًا من الإعدادات أولًا.</string>
-    <string name="home_first_label">هاتفك ممتلئ بنسبة</string>
-    <string name="home_first_sub">· المساحة الفارغة %1$s</string>
     <string name="home_cta_make_room">افحص الهاتف</string>
     <string name="home_trust_line">لا يُحذف شيء قبل موافقتك. تبقى ملفاتك على هذا الهاتف.</string>
-    <string name="home_plan_label">حتى</string>
-    <string name="home_plan_sub">يمكنك تحريرها</string>
     <string name="home_cta_clean">نظّف الآن</string>
-    <string name="home_plan_split">يُنظَّف %1$s من الملفات غير الضرورية فورًا. وسأسألك عن الـ %2$s الباقية.</string>
-    <string name="home_plan_all_now">يُنظَّف %1$s من الملفات غير الضرورية فورًا.</string>
     <string name="home_scan_label">ما وجدته حتى الآن</string>
-    <string name="home_scan_now">أفحص %1$s…</string>
-    <string name="home_hard_title">انتهى الجزء السهل. هذا ما يشغل المساحة:</string>
     <string name="home_hard_sub">ما زال هاتفك ممتلئًا بنسبة %1$d%%.</string>
     <string name="home_tidy_title">لا يوجد ما يستحق الحذف الآن.</string>
     <string name="home_check_again">افحص مجددًا</string>
@@ -665,8 +656,6 @@
     <string name="confirm_permanent_flag">لا يمكن التراجع عن هذا</string>
     <string name="confirm_permanent_title">حذف %1$s نهائيًا؟</string>
     <string name="confirm_permanent_action">احذف نهائيًا</string>
-    <string name="plan_found_title">إضافية يمكنني تحريرها. هذا ما وجدته:</string>
-    <string name="swipe_title">هل تحتفظ بهذا؟</string>
     <string name="swipe_undo_last">تراجع عن آخر اختيار</string>
     <string name="swipe_selected_note">تم اختيار %1$s · تؤكد في النهاية</string>
     <string name="swipe_list">قائمة</string>
@@ -674,11 +663,10 @@
     <string name="result_space_note">تتحرر المساحة عند إفراغ المهملات: تلقائيًا خلال 7 أيام، أو الآن.</string>
     <string name="result_done">تم</string>
     <string name="trash_waiting">تنتظر في المهملات</string>
-    <string name="trash_note_v2">لا تتحرر هذه المساحة حتى تُفرغ المهملات. يمكن استعادة الملفات خلال 7 أيام.</string>
+    <string name="trash_note_v2">أفرغ السلة لاستعادة هذه المساحة. يظهر بجانب كل ملف عدد الأيام قبل حذفه نهائيًا.</string>
     <string name="trash_restore_all">استعادة الكل</string>
     <string name="trash_empty_v2">أفرغ المهملات وحرّر %1$s</string>
     <string name="tool_move_to_trash">نقل إلى المهملات</string>
-    <string name="home_review_rest">شاهد ما وجدته أيضًا</string>
     <string name="home_hard_photos">الصور والفيديوهات</string>
     <string name="home_hard_apps">التطبيقات</string>
     <string name="result_freed_for_good">تم تحرير %1$s</string>
@@ -817,7 +805,6 @@
     <string name="plan_app_big">افتح إعدادات التخزين</string>
     <string name="plan_apps_note">لا يمكنني الحذف داخل تطبيقات أخرى. سآخذك إلى الشاشة الصحيحة.</string>
     <string name="plan_apps_need_access">اعرف أي التطبيقات تشغل أكبر مساحة</string>
-    <string name="home_apps_line">التطبيقات تشغل %1$s إضافية. اعرف ما يمكنك فعله.</string>
     <string name="result_free_now_bytes">حرّر %1$s الآن</string>
     <string name="result_freed">تم تحريرها</string>
     <string name="result_free_space_change">المساحة الفارغة: %1$s ← %2$s</string>
@@ -838,13 +825,11 @@
         <item quantity="many">تم تحديد %1$d نسخة مطابقة</item>
         <item quantity="other">تم تحديد %1$d نسخة مطابقة</item>
     </plurals>
-    <string name="home_plan_sub_ready">يمكنني تحريرها. أول %s جاهزة:</string>
     <string name="limit_header">اليوم %1$d / %2$d قرارًا</string>
     <string name="limit_title">هذا كل شيء لليوم. حددت %s.</string>
     <string name="limit_title_none">هذا كل شيء لليوم.</string>
     <string name="limit_clear">حرّر %s</string>
     <string name="limit_tomorrow">سأكمل غدًا</string>
-    <string name="plan_tier_now_title">جاهز للتنظيف</string>
     <string name="plan_tier_now_body">بقايا التطبيقات وملفات APK قديمة ونسخ مطابقة.</string>
     <string name="plan_tier_now_action">نظّف</string>
     <string name="plan_ask_one_by_one">اعرض واحدًا تلو الآخر</string>
@@ -1335,7 +1320,6 @@
     <string name="privacy_policy_body_v300">يعمل Phone Cleaner AI Robot على هذا الهاتف. صورك وفيديوهاتك وملفاتك وأسماء الملفات لا تغادره أبدًا، ولا يوجد حساب.\n\nيتم الفحص وتصغير الفيديو وتحليل الصور على هذا الهاتف. يتم العثور على الصور المتشابهة واللقطات الضبابية أو المظلمة والعيون المغمضة وأنواع الصور بنماذج تعمل على الجهاز. لا يوجد تعرّف على الوجوه ولا تُحفظ بيانات الوجوه.\n\nلحماية مستنداتك، يقرأ التطبيق على هذا الهاتف النص في لقطات الشاشة وملفات PDF والمستندات الأخرى. ولا يحتفظ إلا بنوع المستند الذي وجده، وليس النص أبدًا.\n\nإزالة الإعلانات عملية شراء اختيارية لمرة واحدة عبر Google Play. تتولى Google الدفع، ولا يعرف التطبيق سوى ما إذا كنت تملكها.\n\nالتطبيق مدعوم بإعلانات من Google AdMob. لعرض الإعلانات وقياسها ومنع الاحتيال، قد تجمع Google معرّف الإعلان وعنوان IP مع الموقع التقريبي وكيفية تفاعلك مع الإعلانات وبيانات تشخيصية. لا تحصل Google أبدًا على ملفاتك أو نتائج الفحص. حيث يشترط القانون ذلك تُطلب موافقتك أولًا، ويمكنك تغيير اختيارك من الإعدادات > خيارات خصوصية الإعلانات. قد ترسل مكوّنات Google على الجهاز أيضًا إلى Google بيانات الاستخدام والأداء الخاصة بها، وليس صورك أبدًا.\n\nيُستخدم الوصول إلى جميع الملفات لإدارة التخزين: الملفات غير الضرورية والمكررات والملفات الكبيرة والتنزيلات وملفات APK ووسائط WhatsApp وتصغير الفيديو. الوصول إلى بيانات الاستخدام اختياري ويقرأ فقط إحصاءات التخزين وذاكرة التخزين المؤقت للتطبيقات.\n\nيتحقق الحارس من أحجام التخزين في الخلفية مرة واحدة يوميًا تقريبًا ولا يرسل إشعارات إلا إذا فعّلته. تحسب الخطة الشخصية ما تحتفظ به وما تحذفه على هذا الهاتف فقط؛ يمكنك إعادة تعيينها من «ما تعلمته».\n\nتبقى معظم الملفات التي تم تنظيفها 7 أيام في سلة المهملات بالتطبيق؛ ولا يمكن استعادة الملفات المحذوفة نهائيًا. تبقى الإعدادات والسجل في التخزين المحلي للتطبيق حتى تمسح بياناته أو تُلغي تثبيته.</string>
     <string name="terms_of_service_body_v300">يوفّر Phone Cleaner AI Robot تحليل التخزين على الجهاز وإدارة الملفات وتصغير الفيديو ومراجعة الصور وتنبيهات التخزين. النتائج توصيات وليست نسخًا احتياطية؛ راجع اختياراتك قبل الحذف. قد تفوّت حماية المستندات أحد الملفات.\n\nيواصل Android حماية البيانات الخاصة للتطبيقات الأخرى. لا يدّعي Phone Cleaner AI Robot تسريع الذاكرة أو تبريد المعالج أو تحقيق تحسينات أداء وهمية.\n\nتبقى معظم الملفات التي تم تنظيفها 7 أيام في سلة المهملات؛ ولا يمكن استعادة الملفات المحذوفة نهائيًا. يحلّ الفيديو المصغّر محل الأصلي فقط بعد موافقتك.\n\nالتطبيق مدعوم بالإعلانات. إزالتها عملية شراء اختيارية لمرة واحدة عبر Google Play، وتسري قواعد استرداد الأموال لدى Google. تُفتح بعض الإضافات لفترة بعد أن تختار مشاهدة إعلان فيديو؛ وتوضّح الشاشة ما ستحصل عليه قبل أن يبدأ الفيديو. تبقى المكافآت على هذا الهاتف، وليست لها قيمة نقدية ولا يمكن نقلها. يعمل التنظيف دون مشاهدة أي فيديو.</string>
     <!-- Robot: plan reasons, document shield, removing ads -->
-    <string name="home_goal_all">الكل</string>
     <string name="home_map_files">ملفات أخرى</string>
     <string name="home_map_rest">التطبيقات والنظام</string>
     <string name="home_map_used">المستخدمة</string>
@@ -1408,4 +1392,54 @@
         <item quantity="many">%d ملفًا اخترت الاحتفاظ به</item>
         <item quantity="other">%d ملف اخترت الاحتفاظ به</item>
     </plurals>
+    <string name="guide_intro">يمكنني تحرير حتى %1$s.</string>
+    <string name="guide_go_on">جيد، لنكمل.</string>
+    <string name="guide_safe_title">ملفات غير ضرورية</string>
+    <string name="guide_safe_say">ابدأ من هنا. هذه نسخ مكررة وملفات تثبيت قديمة وملفات مؤقتة. أنصحك بحذفها كلها.</string>
+    <string name="guide_picks_title">اختياراتي لك</string>
+    <string name="guide_picks_say">على الأرجح لا تحتاج إلى هذه: %1$s. أنصحك بحذفها.</string>
+    <string name="guide_similar_say">التقطت صورًا عدة للحظة نفسها. اخترت أفضل صورة في كل مجموعة، ويمكنك حذف البقية.</string>
+    <string name="guide_review_say">سأعرضها عليك، وأنت تحدد ما الذي يبقى.</string>
+    <string name="guide_shrink_title">فيديوهات كبيرة</string>
+    <string name="guide_shrink_say">يمكنني تصغيرها دون حذفها. ستشاهد النتيجة أولًا.</string>
+    <string name="guide_apps_say">لم تُفتح هذه التطبيقات منذ وقت طويل. أزل ما لا تريده.</string>
+    <string name="guide_trash_say">الملفات المحذوفة تبقى في المهملات وما زالت تشغل مساحة. أفرغها إذا احتجت المساحة الآن.</string>
+    <string name="guide_advice_delete">أنصح بالحذف</string>
+    <string name="guide_advice_choose">أنت تختار</string>
+    <string name="guide_advice_shrink">تصغير</string>
+    <string name="guide_advice_empty">إفراغ</string>
+    <string name="guide_go_picks">راجع واحذف</string>
+    <string name="guide_go_show">أرني</string>
+    <string name="guide_go_trash">افتح المهملات</string>
+    <string name="guide_skip">تخطَّ الآن</string>
+    <string name="guide_all">اعرض كل ما وجدته</string>
+    <string name="guide_done_title">هذا يكفي الآن.</string>
+    <string name="guide_done_body">الخطوات التي تخطيتها ما زالت موجودة. يمكننا العودة إليها متى شئت.</string>
+    <string name="guide_done_again">اعرض الخطوات المتخطاة</string>
+    <string name="guide_map_title">ما الذي يملأ هاتفك؟</string>
+    <string name="guide_map_hint">اضغط على مربع وسأعرض لك ما بداخله.</string>
+    <string name="guide_saved_say">في المرة الماضية وجدت حتى %1$s. دعني أفحص مجددًا قبل أن نبدأ.</string>
+    <string name="guide_first_title">مرحبًا! أنا روبوت التنظيف الخاص بك.</string>
+    <string name="guide_first_say">دعني أنظر إلى هاتفك. ثم سأخبرك خطوة بخطوة بما يمكنك حذفه.</string>
+    <string name="guide_tools_say">تبحث عن شيء محدد؟ اختره من هنا. وإذا لم تكن متأكدًا، اتبع خطواتي في تبويب تنظيف.</string>
+    <plurals name="guide_next">
+        <item quantity="zero">%1$d خطوات متبقية</item>
+        <item quantity="one">%1$d خطوة متبقية</item>
+        <item quantity="two">%1$d خطوتان متبقيتان</item>
+        <item quantity="few">%1$d خطوات متبقية</item>
+        <item quantity="many">%1$d خطوة متبقية</item>
+        <item quantity="other">%1$d خطوة متبقية</item>
+    </plurals>
+    <string name="guide_used">هاتفك ممتلئ بنسبة %1$s</string>
+    <string name="guide_left">بقي لديك %1$s.</string>
+    <string name="guide_scan_say">أنا أنظر فقط الآن. لن يُحذف شيء قبل موافقتك.</string>
+    <string name="guide_list_say">كل ما وجدته هنا. ابدأ من الأعلى، فهو أقل ما تحتاج إليه.</string>
+    <string name="advice_keep_habit">عادةً تحتفظ بملفات كهذه. أنصح بالاحتفاظ به.</string>
+    <string name="advice_your_shot">هذا من كاميرا هاتفك. إن كان ذكرى فاحتفظ به.</string>
+    <string name="advice_old">لم يتغير منذ أكثر من عام. أنصح بحذفه.</string>
+    <string name="advice_unsure">لا أعرف إن كنت تحتاج إليه. أنت أدرى.</string>
+    <string name="advice_pick">الأكبر في الأعلى. حدّد ما لا تحتاج إليه. اضغط على الصورة إن لم تكن متأكدًا.</string>
+    <string name="guide_trash_hint">يمكنك استعادة ما في السلة خلال 7 أيام. تتوفر المساحة عند إفراغها.</string>
+    <string name="guide_saving">%1$s، توفير تقريبي</string>
+    <string name="guide_hard_say">الصور والفيديوهات تشغل أكبر مساحة: %1$s. لنبدأ بالأكبر.</string>
 </resources>

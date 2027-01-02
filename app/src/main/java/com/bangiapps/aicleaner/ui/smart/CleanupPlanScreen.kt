@@ -1,15 +1,9 @@
 package com.bangiapps.aicleaner.ui.smart
 
-import com.bangiapps.aicleaner.ui.shield.ShieldReadingLine
-import com.bangiapps.aicleaner.ui.shield.ShieldCard
-import com.bangiapps.aicleaner.ui.shield.LocalShieldEntry
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.semantics.heading
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -38,6 +32,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.bangiapps.aicleaner.R
@@ -52,13 +48,14 @@ import com.bangiapps.aicleaner.model.InstalledAppEntry
 import com.bangiapps.aicleaner.model.PlanFigures
 import com.bangiapps.aicleaner.model.PlanGroup
 import com.bangiapps.aicleaner.ui.common.BigRow
-import com.bangiapps.aicleaner.ui.common.GiantNumber
 import com.bangiapps.aicleaner.ui.common.LinkButton
 import com.bangiapps.aicleaner.ui.common.PillButton
 import com.bangiapps.aicleaner.ui.common.PillStyle
 import com.bangiapps.aicleaner.ui.common.SurfaceCard
 import com.bangiapps.aicleaner.ui.common.bidiWrap
-import com.bangiapps.aicleaner.ui.common.rememberGiantScale
+import com.bangiapps.aicleaner.ui.shield.LocalShieldEntry
+import com.bangiapps.aicleaner.ui.shield.ShieldCard
+import com.bangiapps.aicleaner.ui.shield.ShieldReadingLine
 import com.bangiapps.aicleaner.ui.theme.Accent
 import com.bangiapps.aicleaner.ui.theme.AppWeights
 import com.bangiapps.aicleaner.ui.theme.Ink
@@ -235,23 +232,14 @@ internal fun LazyListScope.cleanupPlanItems(
     }
     val showSafeCard = tiers.safeItems.isNotEmpty() && figures.safeBytes >= com.bangiapps.aicleaner.data.CleaningThresholds.PLAN_MIN_BYTES
     item(key = "plan-card") {
-        val scale = rememberGiantScale()
-        Column(
-            modifier = Modifier.fillMaxWidth().padding(top = 8.dp, bottom = 6.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
-        ) {
-            // C1: the same figure Home subtracts from its "up to X".
-            // Y7: with the "Ready to clear" card on this page, its bytes are part of the figure.
-            val giantBytes = if (showSafeCard) figures.homeMaxBytes else figures.findingsBytes
-            GiantNumber(ByteFormatter.format(giantBytes), scale, modifier = Modifier.fillMaxWidth())
-            Text(
-                stringResource(R.string.plan_found_title),
-                color = Ink,
-                fontSize = 18.sp,
-                lineHeight = 24.sp,
-                fontWeight = AppWeights.Title,
-            )
-        }
+        // C1: the same figure Home subtracts from its "up to X".
+        // Y7: with the "Ready to clear" card on this page, its bytes are part of the figure.
+        val giantBytes = if (showSafeCard) figures.homeMaxBytes else figures.findingsBytes
+        com.bangiapps.aicleaner.ui.guide.RobotSays(
+            title = stringResource(R.string.guide_intro, ByteFormatter.format(giantBytes)),
+            text = stringResource(R.string.guide_list_say),
+            pose = com.bangiapps.aicleaner.ui.robot.RobotPose.ASKING,
+        )
     }
     item(key = "plan-shield-reading") { LocalShieldEntry.current?.let { entry -> ShieldReadingLine(entry) } }
     if (showSafeCard || figures.showsSuggestion) {
@@ -577,7 +565,7 @@ internal data class PlanTiers(
 private fun ReadyNowCard(bytes: Long, onClean: () -> Unit) {
     SurfaceCard(modifier = Modifier.padding(top = 6.dp), contentPadding = PaddingValues(18.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(stringResource(R.string.plan_tier_now_title), color = OnCard, fontSize = 18.sp, fontWeight = AppWeights.Title, modifier = Modifier.weight(1f))
+            Text(stringResource(R.string.guide_safe_title), color = OnCard, fontSize = 18.sp, fontWeight = AppWeights.Title, modifier = Modifier.weight(1f))
             Text(ByteFormatter.format(bytes), color = Accent, fontSize = 18.sp, fontWeight = AppWeights.Giant)
         }
         Text(stringResource(R.string.plan_tier_now_body), color = OnCardSoft, fontSize = 14.sp, lineHeight = 19.sp, modifier = Modifier.padding(top = 6.dp))
@@ -626,7 +614,7 @@ private fun AskCard(plan: CleanupPlan, fileCount: Int, decisionsToday: Int, onSh
 /** Faz 3A-2: what Y7 needs to offer shrinking videos; provided by CleanerApp only while there are candidates. */
 internal data class VideoShrinkEntry(val savingBytes: Long, val count: Int, val onOpen: () -> Unit)
 
-internal val LocalVideoShrinkEntry = androidx.compose.runtime.staticCompositionLocalOf<VideoShrinkEntry?> { null }
+internal val LocalVideoShrinkEntry = androidx.compose.runtime.compositionLocalOf<VideoShrinkEntry?> { null }
 
 @Composable
 private fun VideoShrinkCard(entry: VideoShrinkEntry) {
@@ -657,7 +645,7 @@ private fun VideoShrinkCard(entry: VideoShrinkEntry) {
 /** Faz 3B-1: Y7 row for similar photos; provided by CleanerApp only while there are groups. */
 internal data class SimilarEntry(val bytes: Long, val frames: Int, val groups: Int, val onOpen: () -> Unit)
 
-internal val LocalSimilarEntry = androidx.compose.runtime.staticCompositionLocalOf<SimilarEntry?> { null }
+internal val LocalSimilarEntry = androidx.compose.runtime.compositionLocalOf<SimilarEntry?> { null }
 
 @Composable
 private fun SimilarCard(entry: SimilarEntry) {

@@ -14,6 +14,7 @@ import com.bangiapps.aicleaner.model.StorageReviewSummary
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -82,6 +83,40 @@ abstract class CleanerScanLayer(
         )
     }
 
+    /** Works the plan's sums out before the screen asks for them, so no page waits for a few thousand files. */
+    internal fun com.bangiapps.aicleaner.model.ScanSummary.prepared(): com.bangiapps.aicleaner.model.ScanSummary = apply {
+        plan.suggestedBytes
+        plan.askBytes
+        plan.autoItems
+        selectedBytes
+        reviewBytes
+        byCategory
+    }
+
+    /**
+     * Changes the scanned lists off the main thread; [change] also learns
+     * whether a list is the plan (a tool's own list is not). Waits for a running
+     * scan or cleanup, and starts over when the list changed in the meantime.
+     */
+    internal suspend fun changeSummaries(
+        change: (summary: com.bangiapps.aicleaner.model.ScanSummary, plan: Boolean) -> com.bangiapps.aicleaner.model.ScanSummary,
+    ) {
+        while (true) {
+            val before = _state.first { !it.cleanupInProgress && !it.scanning }
+            val (summary, plan) = withContext(Dispatchers.Default) {
+                change(before.summary, before.scanFocus == ScanFocus.SMART).prepared() to
+                    before.planSummary?.let { change(it, true).prepared() }
+            }
+            var done = false
+            _state.update { state ->
+                done = state.summary === before.summary && state.planSummary === before.planSummary &&
+                    !state.cleanupInProgress && !state.scanning
+                if (done) state.copy(summary = summary, planSummary = plan) else state
+            }
+            if (done) return
+        }
+    }
+
     private var videoCopyJob: Job? = null
 
     /** After the plan is on screen: the same video saved twice. Joins the plan as files to ask about. */
@@ -89,7 +124,7 @@ abstract class CleanerScanLayer(
         videoCopyJob?.cancel()
         videoCopyJob = viewModelScope.launch {
             runSuspendCatching {
-                val twins = withContext(Dispatchers.IO) {
+                val twins = withContext(com.bangiapps.aicleaner.work.QuietWork.dispatcher) {
                     val job = kotlin.coroutines.coroutineContext[Job]
                     com.bangiapps.aicleaner.video.VideoTwinFinder(getApplication()).find(shouldStop = { job?.isActive == false })
                 }
@@ -104,14 +139,7 @@ abstract class CleanerScanLayer(
                             .sortedByDescending(CleanableItem::sizeBytes),
                     )
                 }
-                _state.update { state ->
-                    when {
-                        state.cleanupInProgress || state.scanning -> state
-                        state.scanFocus == ScanFocus.SMART -> state.copy(summary = joined(state.summary))
-                        state.planSummary != null -> state.copy(planSummary = joined(state.planSummary))
-                        else -> state
-                    }
-                }
+                changeSummaries { summary, plan -> if (plan) joined(summary) else summary }
             }
         }
     }
@@ -252,7 +280,7 @@ abstract class CleanerScanLayer(
                 )
             }.onSuccess { scanned ->
                 // Documents leave the list before anything is shown.
-                val summary = withContext(Dispatchers.Default) { shielded(scanned) }
+                val summary = withContext(Dispatchers.Default) { shielded(scanned).prepared() }
                 AppDiagnostics.breadcrumb(
                     "scan_completed",
                     mapOf(

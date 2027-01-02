@@ -1,5 +1,6 @@
 package com.bangiapps.aicleaner.ui
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -35,24 +36,20 @@ import com.bangiapps.aicleaner.R
 import com.bangiapps.aicleaner.data.TrashEntry
 import com.bangiapps.aicleaner.model.ByteFormatter
 import com.bangiapps.aicleaner.ui.common.CardDivider
-import com.bangiapps.aicleaner.ui.common.GiantNumber
 import com.bangiapps.aicleaner.ui.common.LinkButton
 import com.bangiapps.aicleaner.ui.common.MakeRoomShapes
 import com.bangiapps.aicleaner.ui.common.PageFrame
-import com.bangiapps.aicleaner.ui.common.PageLabel
 import com.bangiapps.aicleaner.ui.common.PermanentDeleteSheet
 import com.bangiapps.aicleaner.ui.common.PillButton
 import com.bangiapps.aicleaner.ui.common.PillStyle
 import com.bangiapps.aicleaner.ui.common.bidiWrap
-import com.bangiapps.aicleaner.ui.common.rememberGiantScale
 import com.bangiapps.aicleaner.ui.theme.Accent
 import com.bangiapps.aicleaner.ui.theme.AppWeights
 import com.bangiapps.aicleaner.ui.theme.CardBg
-import com.bangiapps.aicleaner.ui.theme.Ink
-import com.bangiapps.aicleaner.ui.theme.InkSoft
 import com.bangiapps.aicleaner.ui.theme.OnAccent
 import com.bangiapps.aicleaner.ui.theme.OnCard
 import com.bangiapps.aicleaner.ui.theme.OnCardSoft
+import com.bangiapps.aicleaner.ui.theme.PageBg
 import java.io.File
 import java.util.concurrent.TimeUnit
 
@@ -85,39 +82,25 @@ internal fun TrashScreen(
     val visibleIds = entries.mapTo(hashSetOf(), TrashEntry::id)
     val activeSelection = selected intersect visibleIds
     val totalBytes = entries.sumOf(TrashEntry::sizeBytes)
-    val scale = rememberGiantScale()
 
     LaunchedEffect(Unit) { onRefresh() }
 
     PageFrame(modifier = modifier) {
         if (entries.isEmpty()) {
             Box(Modifier.fillMaxSize().padding(24.dp), contentAlignment = Alignment.Center) {
-                Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    Text(
-                        stringResource(R.string.trash_empty_state),
-                        color = Ink,
-                        fontSize = 26.sp,
-                        lineHeight = 32.sp,
-                        fontWeight = AppWeights.Giant,
-                        textAlign = TextAlign.Center,
-                    )
+                com.bangiapps.aicleaner.ui.guide.RobotSays(
+                    title = stringResource(R.string.trash_empty_state),
                     // C6: one line on what Trash is for.
-                    Text(
-                        stringResource(R.string.trash_empty_hint),
-                        color = InkSoft,
-                        fontSize = 15.sp,
-                        lineHeight = 21.sp,
-                        fontWeight = AppWeights.Strong,
-                        textAlign = TextAlign.Center,
-                        modifier = Modifier.padding(top = 8.dp),
-                    )
-                }
+                    text = stringResource(R.string.trash_empty_hint),
+                    pose = com.bangiapps.aicleaner.ui.robot.RobotPose.DONE,
+                )
             }
             return@PageFrame
         }
         val sorted = entries.sortedBy { it.deletedAtMillis }
+        Column(Modifier.fillMaxSize()) {
         LazyColumn(
-            modifier = Modifier.fillMaxSize(),
+            modifier = Modifier.weight(1f).fillMaxWidth(),
             contentPadding = PaddingValues(start = 16.dp, top = 12.dp, end = 16.dp, bottom = 20.dp),
             verticalArrangement = Arrangement.spacedBy(0.dp),
         ) {
@@ -126,9 +109,11 @@ internal fun TrashScreen(
                     Modifier.fillMaxWidth().padding(bottom = 14.dp),
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
-                    GiantNumber(ByteFormatter.format(totalBytes), scale, modifier = Modifier.fillMaxWidth())
-                    PageLabel(stringResource(R.string.trash_waiting), strong = true)
-                    PageLabel(stringResource(R.string.trash_note_v2))
+                    com.bangiapps.aicleaner.ui.guide.RobotSays(
+                        title = ByteFormatter.format(totalBytes) + " " + stringResource(R.string.trash_waiting),
+                        text = stringResource(R.string.trash_note_v2),
+                        pose = com.bangiapps.aicleaner.ui.robot.RobotPose.GUARDING,
+                    )
                 }
             }
             itemsIndexed(sorted, key = { _, entry -> entry.id }) { index, entry ->
@@ -152,37 +137,36 @@ internal fun TrashScreen(
                     }
                 }
             }
-            item(key = "trash-actions") {
-                Column(
-                    Modifier.fillMaxWidth().padding(top = 18.dp),
-                    verticalArrangement = Arrangement.spacedBy(8.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                ) {
-                    if (activeSelection.isEmpty()) {
-                        PillButton(
-                            text = stringResource(R.string.trash_restore_all),
-                            onClick = { onRestore(visibleIds) },
-                            // D6: restore reads in Accent on the black pill.
-                            style = PillStyle.PAGE_ACTION,
-                        )
-                        LinkButton(
-                            text = stringResource(R.string.trash_empty_v2, ByteFormatter.format(totalBytes)),
-                            onClick = { confirmEmptyAll = true },
-                        )
-                    } else {
-                        PillButton(
-                            text = stringResource(R.string.trash_restore),
-                            onClick = {
-                                onRestore(activeSelection)
-                                selected = emptySet()
-                            },
-                            style = PillStyle.PAGE_ACTION,
-                        )
-                        LinkButton(
-                            text = stringResource(R.string.trash_delete_forever),
-                            onClick = { confirmDelete = activeSelection },
-                        )
-                    }
+        }
+            // Always in sight: a way back for every file, and the one way to get the space now.
+            Column(
+                Modifier.fillMaxWidth().background(PageBg).padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 4.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
+                if (activeSelection.isEmpty()) {
+                    PillButton(
+                        text = stringResource(R.string.trash_restore_all),
+                        onClick = { onRestore(visibleIds) },
+                        // D6: restore reads in Accent on the black pill.
+                        style = PillStyle.PAGE_ACTION,
+                    )
+                    LinkButton(
+                        text = stringResource(R.string.trash_empty_v2, ByteFormatter.format(totalBytes)),
+                        onClick = { confirmEmptyAll = true },
+                    )
+                } else {
+                    PillButton(
+                        text = stringResource(R.string.trash_restore),
+                        onClick = {
+                            onRestore(activeSelection)
+                            selected = emptySet()
+                        },
+                        style = PillStyle.PAGE_ACTION,
+                    )
+                    LinkButton(
+                        text = stringResource(R.string.trash_delete_forever),
+                        onClick = { confirmDelete = activeSelection },
+                    )
                 }
             }
         }

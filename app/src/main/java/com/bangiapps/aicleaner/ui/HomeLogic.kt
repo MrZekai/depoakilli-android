@@ -52,22 +52,4 @@ internal object HomeLogic {
         usedPercent == null || usedPercent >= FULL_PERCENT -> HomeMode.HARD
         else -> HomeMode.TIDY
     }
-
-    /** What the giant button does on the PLAN look. */
-    enum class CleanAction {
-        /** Safe files are selected: open the "Move to Trash?" confirmation. */
-        CONFIRM_SAFE,
-
-        /** Nothing safe is selected: go straight to the findings (T5.4). */
-        OPEN_FINDINGS,
-
-        /** Only a saved summary is known: run a quick scan first. */
-        SCAN,
-    }
-
-    fun cleanAction(hasLiveItems: Boolean, selectedBytes: Long): CleanAction = when {
-        !hasLiveItems -> CleanAction.SCAN
-        selectedBytes > 0L -> CleanAction.CONFIRM_SAFE
-        else -> CleanAction.OPEN_FINDINGS
-    }
 }

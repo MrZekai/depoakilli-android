@@ -52,7 +52,7 @@
         <item quantity="many">Время в загрузках • Возраст (дней): %1$d</item>
         <item quantity="other">Время в загрузках • Возраст (дней): %1$d</item>
     </plurals>
-    <string name="reason_exact_duplicate">Отпечаток контента точно совпадает</string>
+    <string name="reason_exact_duplicate">Есть точно такой же файл</string>
     <string name="reason_sampled_duplicate">Вероятный дубликат: тот же размер и совпадающие образцы. Не полностью проверено — сравните перед удалением.</string>
     <string name="duplicate_original_kept">Защищенный оригинал: %1$s</string>
     <string name="reason_whatsapp_status">Временный файл состояния WhatsApp</string>
@@ -201,7 +201,6 @@
     <string name="smart_scan_files_label">Найдено файлов</string>
     <string name="smart_scan_folders_label">Проверено папок</string>
     <string name="smart_detail_selected_summary">%1$d из %2$d выбран • %3$s</string>
-    <string name="smart_detail_grid_hint">Коснитесь карточки, чтобы просмотреть ее. Используйте этот флажок только для включения или исключения его из очистки.</string>
     <string name="smart_detail_select_all">Выбрать все</string>
     <string name="smart_detail_unselect_all">Снять выделение</string>
     <string name="smart_detail_selected_label">Выбрано для очистки</string>
@@ -574,18 +573,10 @@
     <string name="exclude_folder_action">Не предлагать файлы из этой папки</string>
     <string name="message_folder_excluded">Файлы из %1$s больше не будут предлагаться.</string>
     <string name="message_excluded_folders_full">Можно исключить до 50 папок. Сначала уберите одну в Настройках.</string>
-    <string name="home_first_label">Память телефона</string>
-    <string name="home_first_sub">занято · свободно %1$s</string>
     <string name="home_cta_make_room">Проверить телефон</string>
     <string name="home_trust_line">Ничего не удаляется без вашего подтверждения. Файлы остаются на этом телефоне.</string>
-    <string name="home_plan_label">До</string>
-    <string name="home_plan_sub">можно освободить</string>
     <string name="home_cta_clean">Очистить сейчас</string>
-    <string name="home_plan_split">%1$s мусора очистится сразу. Про остальные %2$s я спрошу.</string>
-    <string name="home_plan_all_now">%1$s мусора очистится сразу.</string>
     <string name="home_scan_label">Найдено пока</string>
-    <string name="home_scan_now">Проверяю: %1$s…</string>
-    <string name="home_hard_title">Простое уже сделано. Вот что занимает место:</string>
     <string name="home_hard_sub">Память всё ещё занята на %1$d%%.</string>
     <string name="home_tidy_title">Сейчас удалять нечего.</string>
     <string name="home_check_again">Проверить снова</string>
@@ -601,8 +592,6 @@
     <string name="confirm_permanent_flag">Это нельзя отменить</string>
     <string name="confirm_permanent_title">Удалить %1$s навсегда?</string>
     <string name="confirm_permanent_action">Удалить навсегда</string>
-    <string name="plan_found_title">ещё можно освободить. Вот что я нашёл:</string>
-    <string name="swipe_title">Оставить?</string>
     <string name="swipe_undo_last">Отменить последнее</string>
     <string name="swipe_selected_note">Выбрано %1$s · подтверждение в конце</string>
     <string name="swipe_list">Список</string>
@@ -610,11 +599,10 @@
     <string name="result_space_note">Место освободится после очистки корзины: сама через 7 дней или сейчас.</string>
     <string name="result_done">Готово</string>
     <string name="trash_waiting">ждёт в корзине</string>
-    <string name="trash_note_v2">Место освободится только после очистки корзины. Файлы можно восстановить в течение 7 дней.</string>
+    <string name="trash_note_v2">Очисти корзину, чтобы вернуть место. У каждого файла указано, через сколько дней он удалится навсегда.</string>
     <string name="trash_restore_all">Восстановить всё</string>
     <string name="trash_empty_v2">Очистить корзину и освободить %1$s</string>
     <string name="tool_move_to_trash">В корзину</string>
-    <string name="home_review_rest">Что ещё я нашёл</string>
     <string name="home_hard_photos">Фото и видео</string>
     <string name="home_hard_apps">Приложения</string>
     <string name="result_freed_for_good">Освобождено %1$s</string>
@@ -729,7 +717,6 @@
     <string name="plan_app_big">Открыть настройки хранилища</string>
     <string name="plan_apps_note">Я не могу удалять внутри других приложений. Открою нужный экран.</string>
     <string name="plan_apps_need_access">Посмотреть, какие приложения занимают больше всего места</string>
-    <string name="home_apps_line">Приложения занимают ещё %1$s. Посмотрите, что можно сделать.</string>
     <string name="result_free_now_bytes">Освободить %1$s сейчас</string>
     <string name="result_freed">освобождено</string>
     <string name="result_free_space_change">Свободно: %1$s → %2$s</string>
@@ -746,13 +733,11 @@
         <item quantity="many">Выбрано %1$d точных копий</item>
         <item quantity="other">Выбрано %1$d точных копий</item>
     </plurals>
-    <string name="home_plan_sub_ready">могу освободить. Первые %s готовы:</string>
     <string name="limit_header">СЕГОДНЯ %1$d / %2$d РЕШЕНИЙ</string>
     <string name="limit_title">На сегодня всё. Вы отметили %s.</string>
     <string name="limit_title_none">На сегодня всё.</string>
     <string name="limit_clear">Очистить %s</string>
     <string name="limit_tomorrow">Продолжу завтра</string>
-    <string name="plan_tier_now_title">Готово к очистке</string>
     <string name="plan_tier_now_body">Остатки приложений, старые APK, точные копии.</string>
     <string name="plan_tier_now_action">Очистить</string>
     <string name="plan_ask_one_by_one">Показать по одному</string>
@@ -1191,7 +1176,6 @@
     <string name="privacy_policy_body_v300">Phone Cleaner AI Robot работает на этом телефоне. Ваши фото, видео, файлы и их имена никогда его не покидают, а аккаунт не нужен.\n\nПроверка, сжатие видео и анализ фото выполняются на этом телефоне. Похожие фото, размытые или тёмные снимки, закрытые глаза и типы фото находятся моделями на устройстве. Распознавания лиц нет, данные о лицах не сохраняются.\n\nЧтобы защитить ваши документы, приложение читает на этом телефоне текст на скриншотах, в PDF-файлах и других документах. Оно сохраняет только вид найденного документа, но не сам текст.\n\nОтключение рекламы — необязательная разовая покупка через Google Play. Платёж обрабатывает Google; приложение узнаёт только, есть ли у вас эта покупка.\n\nПриложение существует за счёт рекламы Google AdMob. Чтобы показывать и измерять рекламу и предотвращать мошенничество, Google может собирать рекламный идентификатор, IP-адрес с примерным местоположением, сведения о вашем взаимодействии с рекламой и диагностические данные. Google никогда не получает ваши файлы и результаты проверки. Где этого требует закон, сначала спрашивается ваше согласие, а изменить выбор можно в разделе Настройки > Конфиденциальность рекламы. Компоненты Google на устройстве также могут отправлять в Google данные о собственной работе и производительности, но не ваши фото.\n\nДоступ ко всем файлам нужен для управления памятью: мусор, дубликаты, большие файлы, загрузки, APK, медиа WhatsApp и сжатие видео. Доступ к истории использования необязателен и читает только статистику памяти и кеша приложений.\n\nДозорный проверяет размер памяти в фоне примерно раз в день и присылает уведомления, только если вы его включили. Личный план считает, что вы оставляете и удаляете, только на этом телефоне; сбросить можно в разделе «Что я узнал».\n\nБольшинство очищенных файлов 7 дней хранятся в Корзине приложения; окончательно удалённые файлы восстановить нельзя. Настройки и история хранятся в локальной памяти приложения, пока вы не очистите его данные или не удалите его.</string>
     <string name="terms_of_service_body_v300">Phone Cleaner AI Robot предоставляет анализ памяти на устройстве, управление файлами, сжатие видео, просмотр фото и уведомления о памяти. Результаты — это рекомендации, а не резервные копии; проверяйте выбор перед удалением. Защита документов может пропустить файл.\n\nAndroid по-прежнему защищает личные данные других приложений. Phone Cleaner AI Robot не обещает ускорить оперативную память, охладить процессор или дать вымышленный прирост производительности.\n\nБольшинство очищенных файлов 7 дней хранятся в Корзине; окончательно удалённые файлы восстановить нельзя. Сжатое видео заменяет оригинал только после вашего подтверждения.\n\nПриложение существует за счёт рекламы. Её отключение — необязательная разовая покупка через Google Play; действуют правила возврата средств Google. Некоторые дополнительные возможности открываются на время после того, как вы решите посмотреть рекламное видео; до начала видео на экране написано, что вы получите. Награды остаются на этом телефоне, не имеют денежной стоимости и не передаются. Очистка работает и без просмотра видео.</string>
     <!-- Robot: plan reasons, document shield, removing ads -->
-    <string name="home_goal_all">Всё</string>
     <string name="home_map_files">Другие файлы</string>
     <string name="home_map_rest">Приложения и система</string>
     <string name="home_map_used">Занято</string>
@@ -1260,4 +1244,52 @@
         <item quantity="many">%d файлов, которые вы решили оставить</item>
         <item quantity="other">%d файла, которые вы решили оставить</item>
     </plurals>
+    <string name="guide_intro">Могу освободить до %1$s.</string>
+    <string name="guide_go_on">Продолжим</string>
+    <string name="guide_safe_title">Ненужные файлы</string>
+    <string name="guide_safe_say">Начни отсюда. Это копии, старые установщики и временные файлы. Советую удалить все.</string>
+    <string name="guide_picks_title">Мой выбор для тебя</string>
+    <string name="guide_picks_say">Скорее всего, это тебе не нужно: %1$s. Советую удалить.</string>
+    <string name="guide_similar_say">Один и тот же момент снят несколько раз. Я выбрал лучший снимок в каждой группе, остальные можно удалить.</string>
+    <string name="guide_review_say">Я покажу их, а ты скажешь, что оставить.</string>
+    <string name="guide_shrink_title">Большие видео</string>
+    <string name="guide_shrink_say">Могу уменьшить их, не удаляя. Сначала ты увидишь результат.</string>
+    <string name="guide_apps_say">Эти приложения давно не запускались. Убери те, которые не нужны.</string>
+    <string name="guide_trash_say">Удалённые файлы лежат в Корзине и всё ещё занимают место. Если место нужно сейчас, очисти её.</string>
+    <string name="guide_advice_delete">Советую удалить</string>
+    <string name="guide_advice_choose">Тебе решать</string>
+    <string name="guide_advice_shrink">Уменьшить</string>
+    <string name="guide_advice_empty">Очистить</string>
+    <string name="guide_go_picks">Проверить, удалить</string>
+    <string name="guide_go_show">Показать их</string>
+    <string name="guide_go_trash">Открыть Корзину</string>
+    <string name="guide_skip">Пропустить пока</string>
+    <string name="guide_all">Показать всё, что найдено</string>
+    <string name="guide_done_title">Пока хватит.</string>
+    <string name="guide_done_body">Пропущенные шаги никуда не делись. Вернуться к ним можно в любой момент.</string>
+    <string name="guide_done_again">Показать пропущенные шаги</string>
+    <string name="guide_map_title">Что занимает память телефона?</string>
+    <string name="guide_map_hint">Нажми на блок, и я покажу, что в нём.</string>
+    <string name="guide_saved_say">В прошлый раз было найдено до %1$s. Перед началом проверю ещё раз.</string>
+    <string name="guide_first_title">Привет! Я твой робот-уборщик.</string>
+    <string name="guide_first_say">Сейчас посмотрю, что в телефоне. Потом шаг за шагом подскажу, что можно удалить.</string>
+    <string name="guide_tools_say">Ищешь что-то конкретное? Выбери здесь. Если не уверен, следуй моим советам на вкладке Очистка.</string>
+    <plurals name="guide_next">
+        <item quantity="one">Ещё %1$d шаг</item>
+        <item quantity="few">Ещё %1$d шага</item>
+        <item quantity="many">Ещё %1$d шагов</item>
+        <item quantity="other">Ещё %1$d шага</item>
+    </plurals>
+    <string name="guide_used">Телефон заполнен на %1$s</string>
+    <string name="guide_left">Осталось %1$s.</string>
+    <string name="guide_scan_say">Пока я только смотрю. Без твоего согласия ничего не удалится.</string>
+    <string name="guide_list_say">Здесь всё, что я нашёл. Начни сверху, это нужно меньше всего.</string>
+    <string name="advice_keep_habit">Такие файлы ты обычно оставляешь. Я бы оставил.</string>
+    <string name="advice_your_shot">Это снято твоей камерой. Если это память, оставь.</string>
+    <string name="advice_old">Не менялся больше года. Я бы удалил.</string>
+    <string name="advice_unsure">Не знаю, нужен ли он тебе. Тебе виднее.</string>
+    <string name="advice_pick">Самые большие сверху. Отметь ненужное. Если сомневаешься, нажми на картинку.</string>
+    <string name="guide_trash_hint">Файлы из корзины можно вернуть 7 дней. Место освободится, когда она опустеет.</string>
+    <string name="guide_saving">%1$s, примерная экономия</string>
+    <string name="guide_hard_say">Больше всего занимают фото и видео: %1$s. Начнём с самых больших.</string>
 </resources>

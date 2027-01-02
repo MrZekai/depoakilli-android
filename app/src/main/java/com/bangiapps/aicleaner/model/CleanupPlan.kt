@@ -113,14 +113,15 @@ data class CleanupPlan(
     /** Review groups too small for their own row, merged into one "Smaller groups" row. */
     val smallReview: PlanGroup? = null,
 ) {
-    private val autoRows: List<PlanGroup> get() = included + listOfNotNull(smallItems)
-    private val reviewRows: List<PlanGroup> get() = review + listOfNotNull(smallReview)
-    private val allRows: List<PlanGroup> get() = autoRows + reviewRows
+    // Worked out once per plan: the screens read these many times while drawing.
+    private val autoRows: List<PlanGroup> by lazy(LazyThreadSafetyMode.NONE) { included + listOfNotNull(smallItems) }
+    private val reviewRows: List<PlanGroup> by lazy(LazyThreadSafetyMode.NONE) { review + listOfNotNull(smallReview) }
+    private val allRows: List<PlanGroup> by lazy(LazyThreadSafetyMode.NONE) { autoRows + reviewRows }
 
-    val recommendedBytes: Long get() = autoRows.sumOf(PlanGroup::bytes)
+    val recommendedBytes: Long by lazy(LazyThreadSafetyMode.NONE) { autoRows.sumOf(PlanGroup::bytes) }
 
     /** Every review group, small ones included (V7). */
-    val reviewBytes: Long get() = reviewRows.sumOf(PlanGroup::bytes)
+    val reviewBytes: Long by lazy(LazyThreadSafetyMode.NONE) { reviewRows.sumOf(PlanGroup::bytes) }
 
     /**
      * "Up to X can be freed": only listed, deletable files. App cache is never
@@ -131,43 +132,43 @@ data class CleanupPlan(
     /** Row the "Review" button opens when nothing is preselected. */
     val firstReviewRow: PlanGroup? get() = review.firstOrNull() ?: smallReview
     val recommendedGroupCount: Int get() = autoRows.size
-    val selectedBytes: Long get() = allRows.sumOf(PlanGroup::selectedBytes)
+    val selectedBytes: Long by lazy(LazyThreadSafetyMode.NONE) { allRows.sumOf(PlanGroup::selectedBytes) }
     val selectedGroupCount: Int get() = allRows.count { it.selectedBytes > 0L || it.selectedCount > 0 }
-    val selectedItems: List<CleanableItem> get() = allRows.flatMap { row -> row.items.filter(CleanableItem::selected) }
+    val selectedItems: List<CleanableItem> by lazy(LazyThreadSafetyMode.NONE) { allRows.flatMap { row -> row.items.filter(CleanableItem::selected) } }
     val isAlreadyTidy: Boolean get() = potentialBytes < CleaningThresholds.PLAN_MIN_BYTES
 
     /** Tier 1 files (preselected Auto groups), listed or not. */
-    val autoItems: List<CleanableItem> get() = autoRows.flatMap(PlanGroup::items)
+    val autoItems: List<CleanableItem> by lazy(LazyThreadSafetyMode.NONE) { autoRows.flatMap(PlanGroup::items) }
 
     /** Tier 2 ("My pick", C2): suggested together, confirmed once, always to Trash. */
-    val suggestedItems: List<CleanableItem>
-        get() = reviewRows.flatMap(PlanGroup::items).filter(CleanableItem::isSuggestedPick)
-    val suggestedBytes: Long get() = suggestedItems.sumOf(CleanableItem::sizeBytes)
+    val suggestedItems: List<CleanableItem> by lazy(LazyThreadSafetyMode.NONE) {
+        reviewRows.flatMap(PlanGroup::items).filter(CleanableItem::isSuggestedPick)
+    }
+    val suggestedBytes: Long by lazy(LazyThreadSafetyMode.NONE) { suggestedItems.sumOf(CleanableItem::sizeBytes) }
 
     /**
      * Tier 3 ("I'll ask you", C2): the review rows without the suggested files,
      * with "Old videos" and "Large old videos" in one row (C5), biggest first.
      */
-    val askRows: List<PlanGroup>
-        get() {
-            val groupRows = reviewRows.filterNot(PlanGroup::smallReview)
-                .flatMap(PlanGroup::items)
-                .filter(CleanableItem::isAskTier)
-                .groupBy { it.rowGroup }
-                .map { (group, items) -> planGroup(group, items) }
-            val small = smallReview?.let { row ->
-                row.items.filter(CleanableItem::isAskTier).takeIf { it.isNotEmpty() }?.let { items ->
-                    val sorted = items.sortedByDescending(CleanableItem::sizeBytes)
-                    row.copy(
-                        items = sorted,
-                        bytes = sorted.sumOf(CleanableItem::sizeBytes),
-                        selectedBytes = sorted.filter(CleanableItem::selected).sumOf(CleanableItem::sizeBytes),
-                    )
-                }
+    val askRows: List<PlanGroup> by lazy(LazyThreadSafetyMode.NONE) {
+        val groupRows = reviewRows.filterNot(PlanGroup::smallReview)
+            .flatMap(PlanGroup::items)
+            .filter(CleanableItem::isAskTier)
+            .groupBy { it.rowGroup }
+            .map { (group, items) -> planGroup(group, items) }
+        val small = smallReview?.let { row ->
+            row.items.filter(CleanableItem::isAskTier).takeIf { it.isNotEmpty() }?.let { items ->
+                val sorted = items.sortedByDescending(CleanableItem::sizeBytes)
+                row.copy(
+                    items = sorted,
+                    bytes = sorted.sumOf(CleanableItem::sizeBytes),
+                    selectedBytes = sorted.filter(CleanableItem::selected).sumOf(CleanableItem::sizeBytes),
+                )
             }
-            return (groupRows + listOfNotNull(small)).sortedByDescending(PlanGroup::bytes)
         }
-    val askBytes: Long get() = askRows.sumOf(PlanGroup::bytes)
+        (groupRows + listOfNotNull(small)).sortedByDescending(PlanGroup::bytes)
+    }
+    val askBytes: Long by lazy(LazyThreadSafetyMode.NONE) { askRows.sumOf(PlanGroup::bytes) }
 }
 
 /**

@@ -60,7 +60,6 @@ import com.bangiapps.aicleaner.model.ToolSuggestion
 import com.bangiapps.aicleaner.ui.common.IconChip
 import com.bangiapps.aicleaner.ui.common.MakeRoomShapes
 import com.bangiapps.aicleaner.ui.common.PageFrame
-import com.bangiapps.aicleaner.ui.common.PageTitle
 import com.bangiapps.aicleaner.ui.common.PillButton
 import com.bangiapps.aicleaner.ui.common.PillStyle
 import com.bangiapps.aicleaner.ui.common.SurfaceCard
@@ -251,7 +250,7 @@ internal fun DeviceCenterScreen(
     PageFrame(modifier = modifier) {
         BoxWithConstraints(Modifier.fillMaxSize()) {
             // D4: the rows share the height under the title (and the access card).
-            val header = if (state.hasAllFilesAccess) 80.dp else 240.dp
+            val header = if (state.hasAllFilesAccess) 120.dp else 280.dp
             val spacing = 10.dp
             val rowHeight = ((maxHeight - header - 32.dp - spacing * rows.size) / rows.size).coerceAtLeast(96.dp)
             LazyColumn(
@@ -261,7 +260,7 @@ internal fun DeviceCenterScreen(
                 verticalArrangement = Arrangement.spacedBy(spacing),
             ) {
                 item(key = "tools-title") {
-                    PageTitle(stringResource(R.string.tab_tools), modifier = Modifier.padding(start = 4.dp, bottom = 6.dp))
+                    com.bangiapps.aicleaner.ui.guide.RobotSays(text = stringResource(R.string.guide_tools_say), pose = com.bangiapps.aicleaner.ui.robot.RobotPose.ASKING)
                 }
                 if (!state.hasAllFilesAccess) {
                     item(key = "tools-access") {
@@ -325,7 +324,7 @@ private fun ToolRowCard(row: ToolRow, modifier: Modifier = Modifier) {
                     color = OnCardSoft,
                     fontSize = 13.sp,
                     lineHeight = 17.sp,
-                    maxLines = 1,
+                    maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                 )
             }

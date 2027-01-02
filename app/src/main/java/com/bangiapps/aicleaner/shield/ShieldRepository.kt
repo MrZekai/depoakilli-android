@@ -29,7 +29,7 @@ data class ShieldState(
  */
 class ShieldRepository(private val context: Context) {
     val store = ShieldStore.create(context)
-    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+    private val scope = CoroutineScope(SupervisorJob() + com.bangiapps.aicleaner.work.QuietWork.dispatcher)
     private val _state = MutableStateFlow(ShieldState())
     val state: StateFlow<ShieldState> = _state.asStateFlow()
 
@@ -70,7 +70,8 @@ class ShieldRepository(private val context: Context) {
         DocumentReader().use { reader ->
             while (!stopRequested) {
                 val next = next() ?: break
-                _state.update { it.copy(reading = true, done = done, total = done + queue.size + 1) }
+                // The line on the plan page moves in steps; one update per file redrew the page for nothing.
+                if (done % SHOW_EVERY == 0) _state.update { it.copy(reading = true, done = done, total = done + queue.size + 1) }
                 val path = Uri.parse(next.uri).path
                 val file = path?.let(::File)?.takeIf { it.isFile && it.length() == next.sizeBytes }
                 val answer = if (file == null) ShieldAnswer(ShieldVerdict.UNREADABLE) else reader.read(file, next.mimeType)
@@ -120,6 +121,7 @@ class ShieldRepository(private val context: Context) {
     }
 
     private companion object {
-        const val PUBLISH_EVERY = 20
+        const val PUBLISH_EVERY = 60
+        const val SHOW_EVERY = 10
     }
 }

@@ -27,7 +27,6 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CheckboxDefaults
 import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TriStateCheckbox
@@ -50,6 +49,7 @@ import com.bangiapps.aicleaner.R
 import com.bangiapps.aicleaner.model.ByteFormatter
 import com.bangiapps.aicleaner.model.CleanCategory
 import com.bangiapps.aicleaner.model.CleanableItem
+import com.bangiapps.aicleaner.model.rowGroup
 import com.bangiapps.aicleaner.ui.*
 import com.bangiapps.aicleaner.ui.common.DeleteConfirmDialog
 import com.bangiapps.aicleaner.ui.common.FileVisuals
@@ -90,6 +90,14 @@ internal fun CategoryDetailPage(
             .fillMaxSize()
             .background(SmartBackground),
     ) {
+        // Why these files are here; mixed groups get the general line.
+        val reason = items.map { it.rowGroup }.distinct().singleOrNull()?.let(::askReasonRes)
+        com.bangiapps.aicleaner.ui.guide.RobotSays(
+            text = listOfNotNull(reason?.let { stringResource(it) }, stringResource(R.string.advice_pick)).joinToString(" "),
+            pose = com.bangiapps.aicleaner.ui.robot.RobotPose.ASKING,
+            robot = 72.dp,
+            modifier = Modifier.padding(horizontal = 14.dp),
+        )
         Card(
             modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 6.dp),
             shape = RoundedCornerShape(22.dp),
@@ -113,11 +121,6 @@ internal fun CategoryDetailPage(
                             ),
                             color = OnCard,
                             fontWeight = FontWeight.Black,
-                        )
-                        Text(
-                            stringResource(R.string.smart_detail_grid_hint),
-                            color = SmartTextSecondary,
-                            style = MaterialTheme.typography.bodySmall,
                         )
                     }
                     Surface(
@@ -339,13 +342,6 @@ internal fun CategoryGridItem(
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                     fontSize = 12.sp,
-                )
-                Text(
-                    stringResource(if (item.selected) R.string.smart_included_in_cleanup else R.string.smart_not_included_in_cleanup),
-                    color = if (item.selected) Accent else OnCardSoft,
-                    fontSize = 12.sp,
-                    fontWeight = FontWeight.Bold,
-                    maxLines = 1,
                 )
             }
         }

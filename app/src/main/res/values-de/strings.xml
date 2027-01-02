@@ -48,7 +48,7 @@
         <item quantity="one">Zeit in Downloads • Alter in Tagen: %1$d</item>
         <item quantity="other">Zeit in Downloads • Alter in Tagen: %1$d</item>
     </plurals>
-    <string name="reason_exact_duplicate">Der Fingerabdruck des Inhalts stimmt genau überein</string>
+    <string name="reason_exact_duplicate">Diese Datei gibt es noch einmal</string>
     <string name="reason_sampled_duplicate">Wahrscheinliches Duplikat: gleiche Größe und passende Proben. Nicht vollständig überprüft – vor dem Löschen vergleichen.</string>
     <string name="duplicate_original_kept">Geschütztes Original: %1$s</string>
     <string name="reason_whatsapp_status">Temporäre WhatsApp-Statusdatei</string>
@@ -183,7 +183,6 @@
     <string name="smart_scan_files_label">Dateien gefunden</string>
     <string name="smart_scan_folders_label">Ordner überprüft</string>
     <string name="smart_detail_selected_summary">%1$d oder %2$d ausgewählt • %3$s</string>
-    <string name="smart_detail_grid_hint">Tippe auf eine Karte, um eine Vorschau zu sehen. Nutze das Kontrollkästchen nur, um sie in die Bereinigung aufzunehmen oder davon auszuschließen.</string>
     <string name="smart_detail_select_all">Alles auswählen</string>
     <string name="smart_detail_unselect_all">Auswahl aufheben</string>
     <string name="smart_detail_selected_label">Zur Bereinigung ausgewählt</string>
@@ -510,18 +509,10 @@
     <string name="exclude_folder_action">Keine Dateien aus diesem Ordner vorschlagen</string>
     <string name="message_folder_excluded">Dateien aus %1$s werden nicht mehr vorgeschlagen.</string>
     <string name="message_excluded_folders_full">Du kannst bis zu 50 Ordner ausschließen. Entferne zuerst einen in den Einstellungen.</string>
-    <string name="home_first_label">Dein Handy ist</string>
-    <string name="home_first_sub">voll · %1$s frei</string>
     <string name="home_cta_make_room">Handy scannen</string>
     <string name="home_trust_line">Nichts wird ohne dein OK gelöscht. Deine Dateien bleiben auf diesem Handy.</string>
-    <string name="home_plan_label">Bis zu</string>
-    <string name="home_plan_sub">kannst du freigeben</string>
     <string name="home_cta_clean">Jetzt aufräumen</string>
-    <string name="home_plan_split">%1$s Datenmüll wird sofort bereinigt. Bei den übrigen %2$s frage ich dich.</string>
-    <string name="home_plan_all_now">%1$s Datenmüll wird sofort bereinigt.</string>
     <string name="home_scan_label">Bisher gefunden</string>
-    <string name="home_scan_now">Prüfe %1$s…</string>
-    <string name="home_hard_title">Das Einfache ist erledigt. Das belegt den Platz:</string>
     <string name="home_hard_sub">Dein Handy ist noch zu %1$d %% voll.</string>
     <string name="home_tidy_title">Gerade lohnt sich nichts zum Löschen.</string>
     <string name="home_check_again">Erneut prüfen</string>
@@ -537,8 +528,6 @@
     <string name="confirm_permanent_flag">Kann nicht rückgängig gemacht werden</string>
     <string name="confirm_permanent_title">%1$s endgültig löschen?</string>
     <string name="confirm_permanent_action">Endgültig löschen</string>
-    <string name="plan_found_title">kann ich noch freigeben. Das habe ich gefunden:</string>
-    <string name="swipe_title">Behalten?</string>
     <string name="swipe_undo_last">Letzte Wahl rückgängig</string>
     <string name="swipe_selected_note">%1$s ausgewählt · du bestätigst am Ende</string>
     <string name="swipe_list">Liste</string>
@@ -546,11 +535,10 @@
     <string name="result_space_note">Der Platz wird frei, wenn der Papierkorb geleert wird: von selbst in 7 Tagen oder jetzt.</string>
     <string name="result_done">Fertig</string>
     <string name="trash_waiting">wartet im Papierkorb</string>
-    <string name="trash_note_v2">Dieser Platz wird erst frei, wenn der Papierkorb geleert ist. Dateien lassen sich 7 Tage lang wiederherstellen.</string>
+    <string name="trash_note_v2">Leere den Papierkorb, um den Platz zurückzubekommen. Bei jeder Datei steht, in wie vielen Tagen sie endgültig weg ist.</string>
     <string name="trash_restore_all">Alle wiederherstellen</string>
     <string name="trash_empty_v2">Papierkorb leeren und %1$s freigeben</string>
     <string name="tool_move_to_trash">In den Papierkorb</string>
-    <string name="home_review_rest">Sieh, was ich noch gefunden habe</string>
     <string name="home_hard_photos">Fotos &amp; Videos</string>
     <string name="home_hard_apps">Apps</string>
     <string name="result_freed_for_good">%1$s freigegeben</string>
@@ -641,7 +629,6 @@
     <string name="plan_app_big">Speichereinstellungen öffnen</string>
     <string name="plan_apps_note">In anderen Apps kann ich nichts löschen. Ich bringe dich zum richtigen Bildschirm.</string>
     <string name="plan_apps_need_access">Sieh, welche Apps am meisten Platz belegen</string>
-    <string name="home_apps_line">Apps belegen weitere %1$s. Sieh, was du tun kannst.</string>
     <string name="result_free_now_bytes">%1$s jetzt freigeben</string>
     <string name="result_freed">freigegeben</string>
     <string name="result_free_space_change">Freier Speicher: %1$s → %2$s</string>
@@ -654,13 +641,11 @@
         <item quantity="one">%1$d exakte Kopie ausgewählt</item>
         <item quantity="other">%1$d exakte Kopien ausgewählt</item>
     </plurals>
-    <string name="home_plan_sub_ready">kann ich freigeben. Die ersten %s sind bereit:</string>
     <string name="limit_header">HEUTE %1$d / %2$d ENTSCHEIDUNGEN</string>
     <string name="limit_title">Das war\'s für heute. Du hast %s markiert.</string>
     <string name="limit_title_none">Das war\'s für heute.</string>
     <string name="limit_clear">%s freigeben</string>
     <string name="limit_tomorrow">Ich mache morgen weiter</string>
-    <string name="plan_tier_now_title">Sofort freigebbar</string>
     <string name="plan_tier_now_body">App-Reste, alte APKs, exakte Kopien.</string>
     <string name="plan_tier_now_action">Aufräumen</string>
     <string name="plan_ask_one_by_one">Einzeln zeigen</string>
@@ -1047,7 +1032,6 @@
     <string name="privacy_policy_body_v300">Phone Cleaner AI Robot arbeitet auf diesem Handy. Deine Fotos, Videos, Dateien und Dateinamen verlassen es nie, und es gibt kein Konto.\n\nScans, Video-Verkleinerung und Fotoanalyse laufen auf diesem Handy. Ähnliche Fotos, unscharfe oder dunkle Aufnahmen, geschlossene Augen und Fototypen werden mit Modellen auf dem Gerät gefunden. Es gibt keine Gesichtserkennung, und es werden keine Gesichtsdaten gespeichert.\n\nUm deine Dokumente zu schützen, liest die App auf diesem Handy den Text in Screenshots, PDF-Dateien und anderen Dokumenten. Sie speichert nur die Art des gefundenen Dokuments, nie den Text.\n\nDas Entfernen der Werbung ist ein optionaler einmaliger Kauf über Google Play. Google wickelt die Zahlung ab; die App erfährt nur, ob du den Kauf besitzt.\n\nDie App wird durch Werbung von Google AdMob unterstützt. Um Werbung anzuzeigen, zu messen und Betrug zu verhindern, kann Google die Werbe-ID, die IP-Adresse mit ungefährem Standort, deine Interaktion mit Werbung und Diagnosedaten erfassen. Google erhält nie deine Dateien oder die Ergebnisse eines Scans. Wo das Gesetz es verlangt, wirst du zuerst um deine Einwilligung gebeten, und du kannst deine Wahl unter Einstellungen > Datenschutz bei Werbung ändern. Googles Komponenten auf dem Gerät können auch Nutzungs- und Leistungsdaten über sich selbst an Google senden, nie deine Fotos.\n\nDer Zugriff auf alle Dateien dient der Speicherverwaltung: Datenmüll, Duplikate, große Dateien, Downloads, APKs, WhatsApp-Medien und Video-Verkleinerung. Der Nutzungszugriff ist optional und liest nur Speicher- und Cache-Statistiken der Apps.\n\nDer Wächter prüft die Speichergröße im Hintergrund etwa einmal am Tag und benachrichtigt dich nur, wenn du ihn eingeschaltet hast. Der persönliche Plan zählt nur auf diesem Handy, was du behältst und löschst; du kannst das unter Was ich gelernt habe zurücksetzen.\n\nDie meisten bereinigten Dateien bleiben 7 Tage im Papierkorb der App; endgültig gelöschte Dateien lassen sich nicht wiederherstellen. Einstellungen und Verlauf bleiben im lokalen App-Speicher, bis du die App-Daten löschst oder die App deinstallierst.</string>
     <string name="terms_of_service_body_v300">Phone Cleaner AI Robot bietet Speicheranalyse auf dem Gerät, Dateiverwaltung, Video-Verkleinerung, Fotoprüfung und Speicherhinweise. Ergebnisse sind Empfehlungen, keine Backups; prüfe deine Auswahl vor dem Löschen. Der Dokumentenschutz kann eine Datei übersehen.\n\nAndroid schützt weiterhin die privaten Daten anderer Apps. Phone Cleaner AI Robot behauptet nicht, den RAM zu beschleunigen, die CPU zu kühlen oder erfundene Leistungsgewinne zu schaffen.\n\nDie meisten bereinigten Dateien bleiben 7 Tage im Papierkorb; endgültig gelöschte Dateien lassen sich nicht wiederherstellen. Ein verkleinertes Video ersetzt das Original erst, nachdem du es bestätigst.\n\nDie App wird durch Werbung unterstützt. Das Entfernen der Werbung ist ein optionaler einmaliger Kauf über Google Play; es gelten die Erstattungsregeln von Google. Manche Extras öffnen sich für eine Weile, nachdem du dich entschieden hast, ein Werbevideo anzusehen; der Bildschirm zeigt, was du bekommst, bevor das Video startet. Belohnungen bleiben auf diesem Handy, haben keinen Geldwert und sind nicht übertragbar. Das Bereinigen funktioniert, ohne ein Video anzusehen.</string>
     <!-- Robot: plan reasons, document shield, removing ads -->
-    <string name="home_goal_all">Alles</string>
     <string name="home_map_files">Andere Dateien</string>
     <string name="home_map_rest">Apps und System</string>
     <string name="home_map_used">Belegt</string>
@@ -1112,4 +1096,50 @@
         <item quantity="one">%d Datei, die du behalten wolltest</item>
         <item quantity="other">%d Dateien, die du behalten wolltest</item>
     </plurals>
+    <string name="guide_intro">Ich kann bis zu %1$s freimachen.</string>
+    <string name="guide_go_on">Weiter</string>
+    <string name="guide_safe_title">Unnötige Dateien</string>
+    <string name="guide_safe_say">Fang hier an. Das sind Kopien, alte Installationsdateien und temporäre Dateien. Ich würde alle löschen.</string>
+    <string name="guide_picks_title">Meine Auswahl für dich</string>
+    <string name="guide_picks_say">Die brauchst du wahrscheinlich nicht: %1$s. Ich würde sie löschen.</string>
+    <string name="guide_similar_say">Du hast denselben Moment mehrmals fotografiert. Ich habe in jeder Gruppe das beste Bild ausgesucht, den Rest kannst du löschen.</string>
+    <string name="guide_review_say">Ich zeige sie dir, und du sagst mir, was bleibt.</string>
+    <string name="guide_shrink_title">Große Videos</string>
+    <string name="guide_shrink_say">Ich kann sie verkleinern, ohne sie zu löschen. Das Ergebnis siehst du vorher.</string>
+    <string name="guide_apps_say">Diese Apps werden seit Langem nicht geöffnet. Entfern die, die du nicht willst.</string>
+    <string name="guide_trash_say">Gelöschte Dateien liegen im Papierkorb und belegen weiter Platz. Wenn du den Platz jetzt brauchst, leer ihn.</string>
+    <string name="guide_advice_delete">Ich würde löschen</string>
+    <string name="guide_advice_choose">Du entscheidest</string>
+    <string name="guide_advice_shrink">Verkleinern</string>
+    <string name="guide_advice_empty">Leeren</string>
+    <string name="guide_go_picks">Prüfen und löschen</string>
+    <string name="guide_go_show">Zeig sie mir</string>
+    <string name="guide_go_trash">Papierkorb öffnen</string>
+    <string name="guide_skip">Jetzt überspringen</string>
+    <string name="guide_all">Alles sehen, was ich fand</string>
+    <string name="guide_done_title">Das reicht fürs Erste.</string>
+    <string name="guide_done_body">Die Schritte, die du übersprungen hast, sind noch da. Wir können jederzeit dorthin zurückkehren.</string>
+    <string name="guide_done_again">Übersprungene Schritte zeigen</string>
+    <string name="guide_map_title">Was füllt dein Telefon?</string>
+    <string name="guide_map_hint">Tipp auf ein Feld, dann zeige ich dir, was drin ist.</string>
+    <string name="guide_saved_say">Beim letzten Mal habe ich bis zu %1$s gefunden. Bevor wir anfangen, schaue ich noch mal nach.</string>
+    <string name="guide_first_title">Hallo! Ich bin dein Reinigungsroboter.</string>
+    <string name="guide_first_say">Ich schaue mir dein Telefon mal an. Dann sage ich dir Schritt für Schritt, was du löschen kannst.</string>
+    <string name="guide_tools_say">Suchst du etwas Bestimmtes? Wähl es hier aus. Wenn du unsicher bist, folge meinen Schritten im Tab Bereinigen.</string>
+    <plurals name="guide_next">
+        <item quantity="one">Noch %1$d Schritt</item>
+        <item quantity="other">Noch %1$d Schritte</item>
+    </plurals>
+    <string name="guide_used">Dein Handy ist zu %1$s voll</string>
+    <string name="guide_left">Noch %1$s frei.</string>
+    <string name="guide_scan_say">Ich schaue erst mal nur. Gelöscht wird nichts, bis du zustimmst.</string>
+    <string name="guide_list_say">Hier ist alles, was ich gefunden habe. Fang oben an, das brauchst du am wenigsten.</string>
+    <string name="advice_keep_habit">So etwas behältst du meistens. Ich würde es behalten.</string>
+    <string name="advice_your_shot">Das hast du selbst aufgenommen. Wenn es eine Erinnerung ist, behalte es.</string>
+    <string name="advice_old">Seit über einem Jahr unverändert. Ich würde es löschen.</string>
+    <string name="advice_unsure">Ob du das brauchst, kann ich nicht sagen. Das weißt du besser.</string>
+    <string name="advice_pick">Die größten stehen oben. Hake an, was weg kann. Tippe auf ein Bild, wenn du unsicher bist.</string>
+    <string name="guide_trash_hint">Aus dem Papierkorb kannst du 7 Tage lang alles zurückholen. Platz entsteht, wenn er geleert ist.</string>
+    <string name="guide_saving">%1$s, etwa so viel gespart</string>
+    <string name="guide_hard_say">Fotos und Videos brauchen am meisten: %1$s. Schauen wir zuerst die größten an.</string>
 </resources>

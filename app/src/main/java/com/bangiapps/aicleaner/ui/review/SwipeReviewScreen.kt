@@ -153,12 +153,20 @@ internal fun SwipeReviewScreen(
                         )
                     }
                 } else if (currentItem != null) {
-                    Text(
-                        stringResource(R.string.swipe_title),
-                        color = OnCard,
-                        fontSize = 26.sp,
-                        lineHeight = 32.sp,
-                        fontWeight = AppWeights.Giant,
+                    // The robot has a word on every file; the decision stays with the user.
+                    com.bangiapps.aicleaner.ui.guide.RobotSays(
+                        text = stringResource(
+                            when (com.bangiapps.aicleaner.guide.FileAdvice.of(currentItem, System.currentTimeMillis())) {
+                                com.bangiapps.aicleaner.guide.FileAdvice.KEEP_HABIT -> R.string.advice_keep_habit
+                                com.bangiapps.aicleaner.guide.FileAdvice.YOUR_SHOT -> R.string.advice_your_shot
+                                com.bangiapps.aicleaner.guide.FileAdvice.DELETE_OLD -> R.string.advice_old
+                                com.bangiapps.aicleaner.guide.FileAdvice.UNSURE -> R.string.advice_unsure
+                            },
+                        ),
+                        pose = com.bangiapps.aicleaner.ui.robot.RobotPose.ASKING,
+                        robot = 72.dp,
+                        bubble = com.bangiapps.aicleaner.ui.theme.PageBg,
+                        gesture = currentItem.id,
                     )
                     Box(Modifier.weight(1f).fillMaxWidth()) {
                         SwipeCard(item = currentItem, onMark = onMark)

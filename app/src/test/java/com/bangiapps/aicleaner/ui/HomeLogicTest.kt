@@ -45,13 +45,6 @@ class HomeLogicTest {
         assertEquals(100, HomeLogic.usedPercent(100L, -5L))
         assertNull(HomeLogic.usedPercent(0L, 0L))
     }
-
-    @Test
-    fun `the giant button confirms safe files, opens findings or scans first`() {
-        assertEquals(HomeLogic.CleanAction.CONFIRM_SAFE, HomeLogic.cleanAction(hasLiveItems = true, selectedBytes = 1L))
-        assertEquals(HomeLogic.CleanAction.OPEN_FINDINGS, HomeLogic.cleanAction(hasLiveItems = true, selectedBytes = 0L))
-        assertEquals(HomeLogic.CleanAction.SCAN, HomeLogic.cleanAction(hasLiveItems = false, selectedBytes = 10L))
-    }
 }
 
 /** P3: the Xiaomi warning line appears only on Xiaomi, Redmi and POCO phones. */

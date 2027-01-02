@@ -394,10 +394,18 @@ object ByteFormatter {
                 android.text.format.Formatter.formatShortFileSize(context, bytes.coerceAtLeast(0L))
             }.getOrNull()
             // Kept in one direction inside right-to-left text (Arabic).
-            if (!localized.isNullOrBlank()) return runCatching { android.text.BidiFormatter.getInstance().unicodeWrap(localized) }.getOrDefault(localized)
+            if (!localized.isNullOrBlank()) {
+                val short = withoutEmptyDecimal(localized)
+                return runCatching { android.text.BidiFormatter.getInstance().unicodeWrap(short) }.getOrDefault(short)
+            }
         }
         return formatRoot(bytes)
     }
+
+    /** "2,0 GB" reads as "2 GB"; "2,5 GB" and "1.000 MB" stay. */
+    internal fun withoutEmptyDecimal(text: String): String = EMPTY_DECIMAL.replace(text, "")
+
+    private val EMPTY_DECIMAL = Regex("[.,\u066B][0\u0660](?![0-9\u0660-\u0669])")
 
     /** Locale-independent fallback, also used by unit tests (no Android context). */
     internal fun formatRoot(bytes: Long): String {

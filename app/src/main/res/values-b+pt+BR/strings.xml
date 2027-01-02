@@ -48,7 +48,7 @@
         <item quantity="one">Tempo em Downloads • Idade em dias: %1$d</item>
         <item quantity="other">Tempo em Downloads • Idade em dias: %1$d</item>
     </plurals>
-    <string name="reason_exact_duplicate">A impressão digital de conteúdo é uma correspondência exata</string>
+    <string name="reason_exact_duplicate">Há outra cópia deste arquivo</string>
     <string name="reason_sampled_duplicate">Duplicado provável: mesmo tamanho e amostras correspondentes. Não verificado por completo — compare antes de excluir.</string>
     <string name="duplicate_original_kept">Original protegido: %1$s</string>
     <string name="reason_whatsapp_status">Arquivo de status temporário do WhatsApp</string>
@@ -186,7 +186,6 @@
     <string name="smart_scan_files_label">Arquivos encontrados</string>
     <string name="smart_scan_folders_label">Pastas verificadas</string>
     <string name="smart_detail_selected_summary">Selecionados: %1$d/%2$d • %3$s</string>
-    <string name="smart_detail_grid_hint">Toque em um cartão para pré-visualizá-lo. Use a caixa de seleção apenas para incluí-lo ou excluí-lo da limpeza.</string>
     <string name="smart_detail_select_all">Selecionar tudo</string>
     <string name="smart_detail_unselect_all">Limpar todas as seleções</string>
     <string name="smart_detail_selected_label">Selecionado para limpeza</string>
@@ -519,18 +518,10 @@
     <string name="exclude_folder_action">Não sugerir arquivos desta pasta</string>
     <string name="message_folder_excluded">Arquivos de %1$s não serão sugeridos.</string>
     <string name="message_excluded_folders_full">Você pode excluir até 50 pastas. Remova uma em Configurações primeiro.</string>
-    <string name="home_first_label">Seu celular está</string>
-    <string name="home_first_sub">cheio · %1$s livres</string>
     <string name="home_cta_make_room">Verificar celular</string>
     <string name="home_trust_line">Nada é apagado sem sua aprovação. Seus arquivos ficam neste celular.</string>
-    <string name="home_plan_label">Até</string>
-    <string name="home_plan_sub">que dá para liberar</string>
     <string name="home_cta_clean">Limpar agora</string>
-    <string name="home_plan_split">%1$s de lixo é limpo agora. Sobre os outros %2$s eu te pergunto.</string>
-    <string name="home_plan_all_now">%1$s de lixo é limpo agora.</string>
     <string name="home_scan_label">Encontrado até agora</string>
-    <string name="home_scan_now">Verificando %1$s…</string>
-    <string name="home_hard_title">A parte fácil já foi. Isto é o que ocupa espaço:</string>
     <string name="home_hard_sub">Seu celular ainda está %1$d%% cheio.</string>
     <string name="home_tidy_title">Agora não há nada que valha a pena apagar.</string>
     <string name="home_check_again">Verificar de novo</string>
@@ -546,8 +537,6 @@
     <string name="confirm_permanent_flag">Não dá para desfazer</string>
     <string name="confirm_permanent_title">Apagar %1$s de vez?</string>
     <string name="confirm_permanent_action">Apagar de vez</string>
-    <string name="plan_found_title">a mais que posso liberar. Encontrei isto:</string>
-    <string name="swipe_title">Manter este?</string>
     <string name="swipe_undo_last">Desfazer a última</string>
     <string name="swipe_selected_note">%1$s escolhidos · você confirma no final</string>
     <string name="swipe_list">Lista</string>
@@ -555,11 +544,10 @@
     <string name="result_space_note">O espaço é liberado quando a lixeira é esvaziada: sozinha em 7 dias, ou agora.</string>
     <string name="result_done">Pronto</string>
     <string name="trash_waiting">esperando na lixeira</string>
-    <string name="trash_note_v2">Esse espaço só é liberado quando a lixeira é esvaziada. Os arquivos podem ser restaurados por 7 dias.</string>
+    <string name="trash_note_v2">Esvazie a lixeira para recuperar este espaço. Cada arquivo mostra quantos dias faltam para sumir de vez.</string>
     <string name="trash_restore_all">Restaurar tudo</string>
     <string name="trash_empty_v2">Esvaziar a lixeira e liberar %1$s</string>
     <string name="tool_move_to_trash">Mover para a lixeira</string>
-    <string name="home_review_rest">Ver o que mais encontrei</string>
     <string name="home_hard_photos">Fotos e vídeos</string>
     <string name="home_hard_apps">Apps</string>
     <string name="result_freed_for_good">%1$s liberados</string>
@@ -650,7 +638,6 @@
     <string name="plan_app_big">Abrir ajustes de armazenamento</string>
     <string name="plan_apps_note">Não consigo apagar dentro de outros apps. Levo você à tela certa.</string>
     <string name="plan_apps_need_access">Veja quais apps ocupam mais espaço</string>
-    <string name="home_apps_line">Os apps ocupam mais %1$s. Veja o que dá para fazer.</string>
     <string name="result_free_now_bytes">Liberar %1$s agora</string>
     <string name="result_freed">liberados</string>
     <string name="result_free_space_change">Espaço livre: %1$s → %2$s</string>
@@ -663,13 +650,11 @@
         <item quantity="one">%1$d cópia exata selecionada</item>
         <item quantity="other">%1$d cópias exatas selecionadas</item>
     </plurals>
-    <string name="home_plan_sub_ready">posso liberar. Os primeiros %s estão prontos:</string>
     <string name="limit_header">HOJE %1$d / %2$d DECISÕES</string>
     <string name="limit_title">Por hoje é só. Você marcou %s.</string>
     <string name="limit_title_none">Por hoje é só.</string>
     <string name="limit_clear">Liberar %s</string>
     <string name="limit_tomorrow">Continuo amanhã</string>
-    <string name="plan_tier_now_title">Pronto para limpar</string>
     <string name="plan_tier_now_body">Restos de apps, APKs antigos, cópias exatas.</string>
     <string name="plan_tier_now_action">Limpar</string>
     <string name="plan_ask_one_by_one">Mostrar um a um</string>
@@ -1071,7 +1056,6 @@
     <string name="privacy_policy_body_v300">O Phone Cleaner AI Robot funciona neste celular. Suas fotos, vídeos, arquivos e nomes de arquivo nunca saem dele, e não há conta.\n\nAs verificações, a redução de vídeos e a análise de fotos acontecem neste celular. Fotos parecidas, fotos borradas ou escuras, olhos fechados e tipos de foto são encontrados com modelos no dispositivo. Não há reconhecimento facial e nenhum dado de rosto é guardado.\n\nPara proteger seus documentos, o app lê neste celular o texto de capturas de tela, arquivos PDF e outros documentos. Ele guarda apenas o tipo de documento encontrado, nunca o texto.\n\nRemover os anúncios é uma compra única opcional pelo Google Play. O Google cuida do pagamento; o app só fica sabendo se você a possui.\n\nO app é mantido por anúncios do Google AdMob. Para exibir e medir anúncios e prevenir fraudes, o Google pode coletar o ID de publicidade, o endereço IP com a localização aproximada, sua interação com os anúncios e dados de diagnóstico. O Google nunca recebe seus arquivos nem os resultados de uma verificação. Onde a lei exige, seu consentimento é pedido antes, e você pode mudar sua escolha em Configurações > Privacidade dos anúncios. Os componentes do Google no dispositivo também podem enviar ao Google dados de uso e desempenho sobre eles mesmos, nunca suas fotos.\n\nO acesso a todos os arquivos é usado para gerenciar o armazenamento: arquivos inúteis, duplicados, arquivos grandes, downloads, APKs, mídia do WhatsApp e redução de vídeos. O acesso de uso é opcional e só lê estatísticas de armazenamento e cache dos apps.\n\nO Vigia confere o tamanho do armazenamento em segundo plano cerca de uma vez por dia e só avisa você se você o ativou. O plano pessoal conta o que você mantém e apaga somente neste celular; você pode zerar isso em O que aprendi.\n\nA maioria dos arquivos limpos fica 7 dias na Lixeira do app; arquivos apagados permanentemente não podem ser recuperados. Configurações e histórico ficam no armazenamento local do app até você limpar os dados ou desinstalar o app.</string>
     <string name="terms_of_service_body_v300">O Phone Cleaner AI Robot oferece análise de armazenamento no dispositivo, gerenciamento de arquivos, redução de vídeos, revisão de fotos e alertas de armazenamento. Os resultados são recomendações, não backups; revise a seleção antes de apagar. A proteção de documentos pode deixar passar um arquivo.\n\nO Android continua protegendo os dados privados de outros apps. O Phone Cleaner AI Robot não afirma acelerar a RAM, resfriar a CPU nem criar ganhos de desempenho fictícios.\n\nA maioria dos arquivos limpos fica 7 dias na Lixeira; arquivos apagados permanentemente não podem ser recuperados. Um vídeo reduzido substitui o original só depois que você aprova.\n\nO app é mantido por anúncios. Removê-los é uma compra única opcional pelo Google Play; valem as regras de reembolso do Google. Alguns extras abrem por um tempo depois que você escolhe assistir a um anúncio em vídeo; a tela mostra o que você recebe antes de o vídeo começar. As recompensas ficam neste celular, não têm valor em dinheiro e não podem ser transferidas. A limpeza funciona sem assistir a nenhum vídeo.</string>
     <!-- Robot: plan reasons, document shield, removing ads -->
-    <string name="home_goal_all">Tudo</string>
     <string name="home_map_files">Outros arquivos</string>
     <string name="home_map_rest">Apps e sistema</string>
     <string name="home_map_used">Usado</string>
@@ -1138,4 +1122,51 @@
         <item quantity="many">%d de arquivos que você escolheu manter</item>
         <item quantity="other">%d arquivos que você escolheu manter</item>
     </plurals>
+    <string name="guide_intro">Posso liberar até %1$s.</string>
+    <string name="guide_go_on">Vamos lá</string>
+    <string name="guide_safe_title">Arquivos que você não precisa</string>
+    <string name="guide_safe_say">Comece por aqui. São cópias, instaladores antigos e arquivos temporários. Sugiro apagar todos.</string>
+    <string name="guide_picks_title">Minhas escolhas para você</string>
+    <string name="guide_picks_say">Você provavelmente não precisa destes: %1$s. Sugiro apagá-los.</string>
+    <string name="guide_similar_say">Você tirou várias fotos do mesmo momento. Escolhi a melhor de cada grupo, e você pode apagar o resto.</string>
+    <string name="guide_review_say">Eu mostro, e você me diz o que fica.</string>
+    <string name="guide_shrink_title">Vídeos grandes</string>
+    <string name="guide_shrink_say">Posso diminuí-los sem apagar. Você vê o resultado antes.</string>
+    <string name="guide_apps_say">Você não abre estes apps há muito tempo. Remova os que não quiser.</string>
+    <string name="guide_trash_say">Arquivos apagados ficam na Lixeira e continuam ocupando espaço. Esvazie se precisar do espaço agora.</string>
+    <string name="guide_advice_delete">Eu apagaria</string>
+    <string name="guide_advice_choose">Você escolhe</string>
+    <string name="guide_advice_shrink">Diminuir</string>
+    <string name="guide_advice_empty">Esvaziar</string>
+    <string name="guide_go_picks">Revisar e apagar</string>
+    <string name="guide_go_show">Me mostra</string>
+    <string name="guide_go_trash">Abrir Lixeira</string>
+    <string name="guide_skip">Pular por enquanto</string>
+    <string name="guide_all">Ver tudo o que encontrei</string>
+    <string name="guide_done_title">Por enquanto é só isso.</string>
+    <string name="guide_done_body">Os passos que você pulou continuam aqui. Podemos voltar a eles quando quiser.</string>
+    <string name="guide_done_again">Mostrar os passos pulados</string>
+    <string name="guide_map_title">O que está enchendo seu celular?</string>
+    <string name="guide_map_hint">Toque em um bloco e eu mostro o que tem dentro.</string>
+    <string name="guide_saved_say">Da última vez encontrei até %1$s. Deixa eu olhar de novo antes de começarmos.</string>
+    <string name="guide_first_title">Oi! Eu sou seu robô de limpeza.</string>
+    <string name="guide_first_say">Deixa eu dar uma olhada no seu celular. Depois digo, passo a passo, o que você pode apagar.</string>
+    <string name="guide_tools_say">Procurando algo específico? Escolha aqui. Se não tiver certeza, siga meus passos na aba Limpar.</string>
+    <plurals name="guide_next">
+        <item quantity="one">Mais %1$d passo</item>
+        <item quantity="many">Mais %1$d passos</item>
+        <item quantity="other">Mais %1$d passos</item>
+    </plurals>
+    <string name="guide_used">Seu celular está %1$s cheio</string>
+    <string name="guide_left">Restam %1$s.</string>
+    <string name="guide_scan_say">Por enquanto só estou olhando. Nada é apagado sem você aprovar.</string>
+    <string name="guide_list_say">Tudo o que encontrei está aqui. Comece por cima, é o que você menos precisa.</string>
+    <string name="advice_keep_habit">Você costuma manter arquivos assim. Eu manteria.</string>
+    <string name="advice_your_shot">Isto veio da sua câmera. Se for uma lembrança, guarde.</string>
+    <string name="advice_old">Não muda há mais de um ano. Eu apagaria.</string>
+    <string name="advice_unsure">Não sei se você precisa deste. Você sabe melhor.</string>
+    <string name="advice_pick">Os maiores ficam em cima. Marque o que não precisa. Toque na imagem se tiver dúvida.</string>
+    <string name="guide_trash_hint">Dá para recuperar da lixeira por 7 dias. O espaço só abre quando ela é esvaziada.</string>
+    <string name="guide_saving">%1$s, economia aproximada</string>
+    <string name="guide_hard_say">Fotos e vídeos ocupam mais espaço: %1$s. Vamos ver os maiores primeiro.</string>
 </resources>

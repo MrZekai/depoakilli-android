@@ -380,7 +380,7 @@ for expected in ("INTERSTITIAL_MAX_PER_DAY = 4", "INTERSTITIAL_MIN_INTERVAL_SEC 
 shield_dir = ROOT / "app/src/main/java/com/bangiapps/aicleaner/shield"
 if "shield.allowsSuggestion" not in read("app/src/main/java/com/bangiapps/aicleaner/model/CleanupPlan.kt"):
     errors.append("a file the shield has not cleared must never be suggested")
-if "val summary = withContext(Dispatchers.Default) { shielded(scanned) }" not in read("app/src/main/java/com/bangiapps/aicleaner/ui/CleanerScanLayer.kt"):
+if "val summary = withContext(Dispatchers.Default) { shielded(scanned).prepared() }" not in read("app/src/main/java/com/bangiapps/aicleaner/ui/CleanerScanLayer.kt"):
     errors.append("documents must leave the list before a scan result is shown")
 for kt in shield_dir.rglob("*.kt"):
     for forbidden in ("RewardGate", "moveToTrash", "deleteDirectItems", "java.net"):
@@ -1263,7 +1263,7 @@ clean_tab_ui = read("app/src/main/java/com/bangiapps/aicleaner/ui/CleanTab.kt")
 for expected in ("fun findingsRows(", "plan-ask-card", "plan-system-cache", "plan-kept-note"):
     if expected not in cleanup_plan_ui:
         errors.append(f"missing cleanup plan invariant: {expected}")
-for expected in ("state.planFigures()", "HomeLogic.mode(", "DeleteConfirmDialog("):
+for expected in ("state.smartSummary()", "PlanFigures.of(", "GuideRules.steps(", "HomeLogic.mode(", "DeleteConfirmDialog("):
     if expected not in clean_tab_ui:
         errors.append(f"missing Home plan invariant: {expected}")
 for expected in ("ModalBottomSheet", "plan_preview_cloud", "plan_preview_whatsapp", "onRemoveItem"):

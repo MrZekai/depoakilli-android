@@ -46,7 +46,7 @@
     <plurals name="reason_old_download">
         <item quantity="other">Waktu di Unduhan • Usia dalam hari: %1$d</item>
     </plurals>
-    <string name="reason_exact_duplicate">Sidik jari konten sama persis</string>
+    <string name="reason_exact_duplicate">Ada salinan lain dari file ini</string>
     <string name="reason_sampled_duplicate">Kemungkinan duplikat: ukuran yang sama dan sampel yang cocok. Belum sepenuhnya terverifikasi — bandingkan sebelum menghapus.</string>
     <string name="duplicate_original_kept">Asli yang dilindungi: %1$s</string>
     <string name="reason_whatsapp_status">File status WhatsApp sementara</string>
@@ -174,7 +174,6 @@
     <string name="smart_scan_files_label">File ditemukan</string>
     <string name="smart_scan_folders_label">Folder diperiksa</string>
     <string name="smart_detail_selected_summary">%1$d dari %2$d dipilih • %3$s</string>
-    <string name="smart_detail_grid_hint">Ketuk kartu untuk mempratinjaunya. Gunakan kotak centang hanya untuk menyertakan atau mengecualikannya dari pembersihan.</string>
     <string name="smart_detail_select_all">Pilih semua</string>
     <string name="smart_detail_unselect_all">Hapus semua pilihan</string>
     <string name="smart_detail_selected_label">Dipilih untuk dibersihkan</string>
@@ -478,18 +477,10 @@
     <string name="exclude_folder_action">Jangan sarankan file dari folder ini</string>
     <string name="message_folder_excluded">File dari %1$s tidak akan disarankan.</string>
     <string name="message_excluded_folders_full">Kamu bisa mengecualikan hingga 50 folder. Hapus satu di Pengaturan terlebih dahulu.</string>
-    <string name="home_first_label">Ponselmu</string>
-    <string name="home_first_sub">penuh · sisa %1$s</string>
     <string name="home_cta_make_room">Pindai ponsel</string>
     <string name="home_trust_line">Tak ada yang dihapus sebelum kamu setuju. Filemu tetap di ponsel ini.</string>
-    <string name="home_plan_label">Hingga</string>
-    <string name="home_plan_sub">bisa dikosongkan</string>
     <string name="home_cta_clean">Bersihkan sekarang</string>
-    <string name="home_plan_split">%1$s sampah langsung dibersihkan. Untuk %2$s sisanya aku tanya dulu.</string>
-    <string name="home_plan_all_now">%1$s sampah langsung dibersihkan.</string>
     <string name="home_scan_label">Ditemukan sejauh ini</string>
-    <string name="home_scan_now">Memeriksa %1$s…</string>
-    <string name="home_hard_title">Bagian mudah sudah beres. Ini yang makan tempat:</string>
     <string name="home_hard_sub">Ponselmu masih penuh %1$d%%.</string>
     <string name="home_tidy_title">Saat ini tak ada yang perlu dihapus.</string>
     <string name="home_check_again">Periksa lagi</string>
@@ -505,8 +496,6 @@
     <string name="confirm_permanent_flag">Tidak bisa dibatalkan</string>
     <string name="confirm_permanent_title">Hapus %1$s selamanya?</string>
     <string name="confirm_permanent_action">Hapus permanen</string>
-    <string name="plan_found_title">lagi yang bisa kukosongkan. Ini temuanku:</string>
-    <string name="swipe_title">Simpan yang ini?</string>
     <string name="swipe_undo_last">Urungkan pilihan terakhir</string>
     <string name="swipe_selected_note">%1$s dipilih · konfirmasi di akhir</string>
     <string name="swipe_list">Daftar</string>
@@ -514,11 +503,10 @@
     <string name="result_space_note">Ruang kosong setelah Sampah dikosongkan: otomatis dalam 7 hari, atau sekarang.</string>
     <string name="result_done">Selesai</string>
     <string name="trash_waiting">menunggu di Sampah</string>
-    <string name="trash_note_v2">Ruang ini baru kosong setelah Sampah dikosongkan. File bisa dipulihkan selama 7 hari.</string>
+    <string name="trash_note_v2">Kosongkan Sampah untuk mendapat ruang ini lagi. Sisa hari sebelum terhapus permanen tertulis di tiap file.</string>
     <string name="trash_restore_all">Pulihkan semua</string>
     <string name="trash_empty_v2">Kosongkan Sampah dan bebaskan %1$s</string>
     <string name="tool_move_to_trash">Pindahkan ke Sampah</string>
-    <string name="home_review_rest">Lihat temuan lainnya</string>
     <string name="home_hard_photos">Foto &amp; video</string>
     <string name="home_hard_apps">Aplikasi</string>
     <string name="result_freed_for_good">%1$s dikosongkan</string>
@@ -597,7 +585,6 @@
     <string name="plan_app_big">Buka setelan penyimpanan</string>
     <string name="plan_apps_note">Aku tidak bisa menghapus di dalam aplikasi lain. Kuantar ke layar yang tepat.</string>
     <string name="plan_apps_need_access">Lihat aplikasi mana yang memakan ruang terbanyak</string>
-    <string name="home_apps_line">Aplikasi memakan %1$s lagi. Lihat yang bisa kamu lakukan.</string>
     <string name="result_free_now_bytes">Kosongkan %1$s sekarang</string>
     <string name="result_freed">dikosongkan</string>
     <string name="result_free_space_change">Ruang kosong: %1$s → %2$s</string>
@@ -608,13 +595,11 @@
     <plurals name="verify_selected_exact">
         <item quantity="other">%1$d salinan persis dipilih</item>
     </plurals>
-    <string name="home_plan_sub_ready">bisa kukosongkan. %s pertama siap:</string>
     <string name="limit_header">HARI INI %1$d / %2$d KEPUTUSAN</string>
     <string name="limit_title">Cukup untuk hari ini. Kamu menandai %s.</string>
     <string name="limit_title_none">Cukup untuk hari ini.</string>
     <string name="limit_clear">Bersihkan %s</string>
     <string name="limit_tomorrow">Lanjut besok</string>
-    <string name="plan_tier_now_title">Siap dibersihkan</string>
     <string name="plan_tier_now_body">Sisa aplikasi, APK lama, salinan persis.</string>
     <string name="plan_tier_now_action">Bersihkan</string>
     <string name="plan_ask_one_by_one">Tampilkan satu per satu</string>
@@ -975,7 +960,6 @@
     <string name="privacy_policy_body_v300">Phone Cleaner AI Robot bekerja di ponsel ini. Foto, video, file, dan nama filemu tidak pernah keluar dari ponsel, dan tidak ada akun.\n\nPemindaian, pengecilan video, dan analisis foto berlangsung di ponsel ini. Foto mirip, jepretan buram atau gelap, mata terpejam, dan jenis foto ditemukan dengan model di perangkat. Tidak ada pengenalan wajah dan tidak ada data wajah yang disimpan.\n\nUntuk melindungi dokumenmu, aplikasi membaca teks dalam tangkapan layar, file PDF, dan dokumen lain di ponsel ini. Yang disimpan hanya jenis dokumen yang ditemukan, tidak pernah teksnya.\n\nMenghapus iklan adalah pembelian opsional sekali bayar melalui Google Play. Google yang menangani pembayaran; aplikasi hanya tahu apakah kamu memilikinya.\n\nAplikasi ini didukung oleh iklan dari Google AdMob. Untuk menampilkan dan mengukur iklan serta mencegah penipuan, Google dapat mengumpulkan ID iklan, alamat IP dengan perkiraan lokasi, interaksimu dengan iklan, dan data diagnostik. Google tidak pernah menerima file atau hasil pemindaianmu. Jika diwajibkan hukum, persetujuanmu diminta lebih dulu, dan kamu bisa mengubah pilihanmu di Pengaturan > Pilihan privasi iklan. Komponen Google di perangkat juga dapat mengirim ke Google data penggunaan dan performa tentang dirinya sendiri, tidak pernah fotomu.\n\nAkses semua file dipakai untuk mengelola penyimpanan: file sampah, duplikat, file besar, unduhan, APK, media WhatsApp, dan pengecilan video. Akses penggunaan bersifat opsional dan hanya membaca statistik penyimpanan dan cache aplikasi.\n\nPenjaga memeriksa ukuran penyimpanan di latar belakang sekitar sekali sehari dan hanya memberi tahu jika kamu menyalakannya. Rencana pribadi menghitung pilihan simpan dan hapusmu hanya di ponsel ini; kamu bisa meresetnya di Yang kupelajari.\n\nSebagian besar file yang dibersihkan menunggu 7 hari di Sampah aplikasi; file yang dihapus permanen tidak bisa dipulihkan. Pengaturan dan riwayat tetap di penyimpanan lokal aplikasi sampai kamu menghapus data aplikasi atau mencopot pemasangannya.</string>
     <string name="terms_of_service_body_v300">Phone Cleaner AI Robot menyediakan analisis penyimpanan di perangkat, pengelolaan file, pengecilan video, peninjauan foto, dan peringatan penyimpanan. Hasilnya adalah saran, bukan cadangan; periksa pilihanmu sebelum menghapus. Perlindungan dokumen bisa melewatkan file.\n\nAndroid tetap melindungi data pribadi aplikasi lain. Phone Cleaner AI Robot tidak mengklaim mempercepat RAM, mendinginkan CPU, atau menciptakan peningkatan performa palsu.\n\nSebagian besar file yang dibersihkan menunggu 7 hari di Sampah; file yang dihapus permanen tidak bisa dipulihkan. Video yang dikecilkan menggantikan aslinya hanya setelah kamu menyetujuinya.\n\nAplikasi ini didukung iklan. Menghapusnya adalah pembelian opsional sekali bayar melalui Google Play; berlaku aturan pengembalian dana Google. Beberapa fitur ekstra terbuka untuk sementara setelah kamu memilih menonton iklan video; layar menyebutkan apa yang kamu dapat sebelum video dimulai. Hadiah tetap di ponsel ini, tidak bernilai uang, dan tidak bisa dipindahtangankan. Pembersihan tetap berfungsi tanpa menonton video apa pun.</string>
     <!-- Robot: plan reasons, document shield, removing ads -->
-    <string name="home_goal_all">Semua</string>
     <string name="home_map_files">File lain</string>
     <string name="home_map_rest">Aplikasi dan sistem</string>
     <string name="home_map_used">Terpakai</string>
@@ -1038,4 +1022,49 @@
     <plurals name="plan_keep_kept">
         <item quantity="other">%d file yang kamu pilih untuk disimpan</item>
     </plurals>
+    <string name="guide_intro">Aku bisa membebaskan hingga %1$s.</string>
+    <string name="guide_go_on">Lanjut</string>
+    <string name="guide_safe_title">File yang tidak perlu</string>
+    <string name="guide_safe_say">Mulai dari sini. Ini salinan, installer lama, dan file sementara. Aku sarankan hapus semuanya.</string>
+    <string name="guide_picks_title">Pilihanku untukmu</string>
+    <string name="guide_picks_say">Kamu kemungkinan besar tidak membutuhkan ini: %1$s. Aku sarankan menghapusnya.</string>
+    <string name="guide_similar_say">Kamu memotret momen yang sama beberapa kali. Aku memilih yang terbaik di tiap grup, sisanya bisa kamu hapus.</string>
+    <string name="guide_review_say">Aku tampilkan, lalu kamu yang memutuskan mana yang disimpan.</string>
+    <string name="guide_shrink_title">Video besar</string>
+    <string name="guide_shrink_say">Aku bisa mengecilkannya tanpa menghapus. Kamu lihat hasilnya dulu.</string>
+    <string name="guide_apps_say">Kamu sudah lama tidak membuka aplikasi ini. Hapus yang tidak kamu mau.</string>
+    <string name="guide_trash_say">File yang dihapus menunggu di Sampah dan masih memakan ruang. Kosongkan jika kamu butuh ruang sekarang.</string>
+    <string name="guide_advice_delete">Sebaiknya hapus</string>
+    <string name="guide_advice_choose">Kamu pilih</string>
+    <string name="guide_advice_shrink">Kecilkan</string>
+    <string name="guide_advice_empty">Kosongkan</string>
+    <string name="guide_go_picks">Cek dan hapus</string>
+    <string name="guide_go_show">Tunjukkan</string>
+    <string name="guide_go_trash">Buka Sampah</string>
+    <string name="guide_skip">Lewati dulu</string>
+    <string name="guide_all">Lihat semua temuanku</string>
+    <string name="guide_done_title">Cukup dulu untuk sekarang.</string>
+    <string name="guide_done_body">Langkah yang kamu lewati masih ada. Kita bisa kembali kapan saja.</string>
+    <string name="guide_done_again">Tampilkan langkah yang dilewati</string>
+    <string name="guide_map_title">Apa yang memenuhi ponselmu?</string>
+    <string name="guide_map_hint">Ketuk kotak, nanti aku tunjukkan isinya.</string>
+    <string name="guide_saved_say">Terakhir kali aku menemukan hingga %1$s. Aku cek lagi sebelum kita mulai.</string>
+    <string name="guide_first_title">Halo! Aku robot pembersihmu.</string>
+    <string name="guide_first_say">Biar aku lihat ponselmu dulu. Lalu aku beri tahu langkah demi langkah apa yang bisa kamu hapus.</string>
+    <string name="guide_tools_say">Cari sesuatu yang spesifik? Pilih di sini. Kalau ragu, ikuti langkahku di tab Bersihkan.</string>
+    <plurals name="guide_next">
+        <item quantity="other">Masih ada %1$d langkah lagi</item>
+    </plurals>
+    <string name="guide_used">Ponselmu terisi %1$s</string>
+    <string name="guide_left">Tersisa %1$s.</string>
+    <string name="guide_scan_say">Aku baru melihat-lihat. Tidak ada yang dihapus sebelum kamu setuju.</string>
+    <string name="guide_list_say">Semua yang kutemukan ada di sini. Mulai dari atas, itu yang paling tidak kamu perlukan.</string>
+    <string name="advice_keep_habit">Kamu biasanya menyimpan file seperti ini. Sebaiknya simpan.</string>
+    <string name="advice_your_shot">Ini dari kameramu. Kalau kenangan, simpan saja.</string>
+    <string name="advice_old">Tidak berubah lebih dari setahun. Sebaiknya hapus.</string>
+    <string name="advice_unsure">Aku tidak tahu apakah kamu perlu ini. Kamu lebih tahu.</string>
+    <string name="advice_pick">Yang terbesar di atas. Centang yang tidak perlu. Ketuk gambar kalau ragu.</string>
+    <string name="guide_trash_hint">File di Sampah bisa dipulihkan selama 7 hari. Ruang baru terbuka setelah dikosongkan.</string>
+    <string name="guide_saving">%1$s, perkiraan hemat</string>
+    <string name="guide_hard_say">Foto dan video paling banyak makan tempat: %1$s. Lihat yang terbesar dulu.</string>
 </resources>

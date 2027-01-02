@@ -50,7 +50,7 @@
         <item quantity="many">Tempo in Download • Età in giorni: %1$d</item>
         <item quantity="other">Tempo in Download • Età in giorni: %1$d</item>
     </plurals>
-    <string name="reason_exact_duplicate">L\'impronta digitale del contenuto corrisponde esattamente</string>
+    <string name="reason_exact_duplicate">Hai un’altra copia di questo file</string>
     <string name="reason_sampled_duplicate">Probabile duplicato: stesse dimensioni e campioni corrispondenti. Non completamente verificato: confronta prima di eliminare.</string>
     <string name="duplicate_original_kept">Originale protetto: %1$s</string>
     <string name="reason_whatsapp_status">File di stato temporaneo WhatsApp</string>
@@ -192,7 +192,6 @@
     <string name="smart_scan_files_label">File trovati</string>
     <string name="smart_scan_folders_label">Cartelle controllate</string>
     <string name="smart_detail_selected_summary">%1$d di %2$d selezionato • %3$s</string>
-    <string name="smart_detail_grid_hint">Tocca una carta per visualizzarne l\'anteprima. Utilizza la casella di controllo solo per includerla o escluderla dalla pulizia.</string>
     <string name="smart_detail_select_all">Seleziona tutto</string>
     <string name="smart_detail_unselect_all">Cancella tutte le selezioni</string>
     <string name="smart_detail_selected_label">Selezionato per la pulizia</string>
@@ -542,18 +541,10 @@
     <string name="exclude_folder_action">Non suggerire file da questa cartella</string>
     <string name="message_folder_excluded">I file di %1$s non verranno suggeriti.</string>
     <string name="message_excluded_folders_full">Puoi escludere fino a 50 cartelle. Rimuovine prima una nelle Impostazioni.</string>
-    <string name="home_first_label">Il tuo telefono è</string>
-    <string name="home_first_sub">pieno · %1$s liberi</string>
     <string name="home_cta_make_room">Scansiona telefono</string>
     <string name="home_trust_line">Niente viene eliminato senza il tuo ok. I tuoi file restano su questo telefono.</string>
-    <string name="home_plan_label">Fino a</string>
-    <string name="home_plan_sub">che puoi liberare</string>
     <string name="home_cta_clean">Pulisci ora</string>
-    <string name="home_plan_split">%1$s di file inutili vengono puliti subito. Per gli altri %2$s ti chiedo.</string>
-    <string name="home_plan_all_now">%1$s di file inutili vengono puliti subito.</string>
     <string name="home_scan_label">Trovato finora</string>
-    <string name="home_scan_now">Controllo %1$s…</string>
-    <string name="home_hard_title">La parte facile è fatta. Ecco cosa occupa spazio:</string>
     <string name="home_hard_sub">Il telefono è ancora pieno al %1$d%%.</string>
     <string name="home_tidy_title">Al momento non c’è niente che valga la pena eliminare.</string>
     <string name="home_check_again">Ricontrolla</string>
@@ -569,8 +560,6 @@
     <string name="confirm_permanent_flag">Non si può annullare</string>
     <string name="confirm_permanent_title">Eliminare %1$s per sempre?</string>
     <string name="confirm_permanent_action">Elimina per sempre</string>
-    <string name="plan_found_title">in più che posso liberare. Ecco cosa ho trovato:</string>
-    <string name="swipe_title">Lo tieni?</string>
     <string name="swipe_undo_last">Annulla l’ultima scelta</string>
     <string name="swipe_selected_note">%1$s scelti · confermi alla fine</string>
     <string name="swipe_list">Elenco</string>
@@ -578,11 +567,10 @@
     <string name="result_space_note">Lo spazio si libera quando il cestino viene svuotato: da solo tra 7 giorni, o adesso.</string>
     <string name="result_done">Fatto</string>
     <string name="trash_waiting">in attesa nel cestino</string>
-    <string name="trash_note_v2">Questo spazio non si libera finché il cestino non viene svuotato. I file si possono ripristinare per 7 giorni.</string>
+    <string name="trash_note_v2">Svuota il cestino per riavere questo spazio. Ogni file mostra tra quanti giorni sparirà per sempre.</string>
     <string name="trash_restore_all">Ripristina tutto</string>
     <string name="trash_empty_v2">Svuota il cestino e libera %1$s</string>
     <string name="tool_move_to_trash">Sposta nel cestino</string>
-    <string name="home_review_rest">Guarda cos’altro ho trovato</string>
     <string name="home_hard_photos">Foto e video</string>
     <string name="home_hard_apps">App</string>
     <string name="result_freed_for_good">%1$s liberati</string>
@@ -685,7 +673,6 @@
     <string name="plan_app_big">Apri impostazioni spazio</string>
     <string name="plan_apps_note">Non posso eliminare dentro altre app. Ti porto alla schermata giusta.</string>
     <string name="plan_apps_need_access">Scopri quali app occupano più spazio</string>
-    <string name="home_apps_line">Le app occupano altri %1$s. Guarda cosa puoi fare.</string>
     <string name="result_free_now_bytes">Libera %1$s ora</string>
     <string name="result_freed">liberati</string>
     <string name="result_free_space_change">Spazio libero: %1$s → %2$s</string>
@@ -700,13 +687,11 @@
         <item quantity="many">%1$d copie esatte selezionate</item>
         <item quantity="other">%1$d copie esatte selezionate</item>
     </plurals>
-    <string name="home_plan_sub_ready">posso liberare. I primi %s sono pronti:</string>
     <string name="limit_header">OGGI %1$d / %2$d DECISIONI</string>
     <string name="limit_title">Per oggi è tutto. Hai segnato %s.</string>
     <string name="limit_title_none">Per oggi è tutto.</string>
     <string name="limit_clear">Libera %s</string>
     <string name="limit_tomorrow">Continuo domani</string>
-    <string name="plan_tier_now_title">Pronto da liberare</string>
     <string name="plan_tier_now_body">Residui di app, vecchi APK, copie identiche.</string>
     <string name="plan_tier_now_action">Pulisci</string>
     <string name="plan_ask_one_by_one">Mostra uno a uno</string>
@@ -1119,7 +1104,6 @@
     <string name="privacy_policy_body_v300">Phone Cleaner AI Robot funziona su questo telefono. Foto, video, file e nomi dei file non lo lasciano mai, e non c’è nessun account.\n\nScansioni, riduzione dei video e analisi delle foto avvengono su questo telefono. Foto simili, scatti mossi o scuri, occhi chiusi e tipi di foto vengono trovati con modelli sul dispositivo. Non c’è riconoscimento facciale e nessun dato del volto viene conservato.\n\nPer proteggere i tuoi documenti, l’app legge su questo telefono il testo di screenshot, file PDF e altri documenti. Conserva solo il tipo di documento trovato, mai il testo.\n\nRimuovere la pubblicità è un acquisto una tantum facoltativo tramite Google Play. Google gestisce il pagamento; l’app sa soltanto se lo possiedi.\n\nL’app è sostenuta dalla pubblicità di Google AdMob. Per mostrare e misurare gli annunci e prevenire le frodi, Google può raccogliere l’ID pubblicità, l’indirizzo IP con la posizione approssimativa, le tue interazioni con gli annunci e dati diagnostici. Google non riceve mai i tuoi file né i risultati di una scansione. Dove la legge lo richiede ti viene prima chiesto il consenso, e puoi cambiare la tua scelta in Impostazioni > Privacy degli annunci. I componenti di Google sul dispositivo possono anche inviare a Google dati di utilizzo e prestazioni su sé stessi, mai le tue foto.\n\nL’accesso a tutti i file serve alla gestione dello spazio: file inutili, duplicati, file grandi, download, APK, contenuti di WhatsApp e riduzione dei video. L’accesso ai dati di utilizzo è facoltativo e legge solo le statistiche di spazio e cache delle app.\n\nLa Sentinella controlla le dimensioni dello spazio in background circa una volta al giorno e ti avvisa solo se l’hai attivata. Il piano personale conta cosa tieni e cosa elimini solo su questo telefono; puoi azzerarlo in Cosa ho imparato.\n\nLa maggior parte dei file puliti resta 7 giorni nel Cestino dell’app; i file eliminati definitivamente non si possono recuperare. Impostazioni e cronologia restano nella memoria locale dell’app finché non ne cancelli i dati o la disinstalli.</string>
     <string name="terms_of_service_body_v300">Phone Cleaner AI Robot offre analisi dello spazio sul dispositivo, gestione dei file, riduzione dei video, revisione delle foto e avvisi sullo spazio. I risultati sono consigli, non backup; controlla la selezione prima di eliminare. La protezione dei documenti può non riconoscere un file.\n\nAndroid continua a proteggere i dati privati delle altre app. Phone Cleaner AI Robot non dichiara di velocizzare la RAM, raffreddare la CPU o creare miglioramenti di prestazioni fittizi.\n\nLa maggior parte dei file puliti resta 7 giorni nel Cestino; i file eliminati definitivamente non si possono recuperare. Un video ridotto sostituisce l’originale solo dopo la tua approvazione.\n\nL’app è sostenuta dalla pubblicità. Rimuoverla è un acquisto una tantum facoltativo tramite Google Play; si applicano le regole di rimborso di Google. Alcuni extra si aprono per un po’ dopo che scegli di guardare un video pubblicitario; lo schermo dice cosa ottieni prima che il video inizi. I premi restano su questo telefono, non hanno valore in denaro e non si possono trasferire. La pulizia funziona senza guardare alcun video.</string>
     <!-- Robot: plan reasons, document shield, removing ads -->
-    <string name="home_goal_all">Tutto</string>
     <string name="home_map_files">Altri file</string>
     <string name="home_map_rest">App e sistema</string>
     <string name="home_map_used">Occupato</string>
@@ -1186,4 +1170,51 @@
         <item quantity="many">%d di file che hai scelto di tenere</item>
         <item quantity="other">%d file che hai scelto di tenere</item>
     </plurals>
+    <string name="guide_intro">Posso liberare fino a %1$s.</string>
+    <string name="guide_go_on">Andiamo</string>
+    <string name="guide_safe_title">File inutili</string>
+    <string name="guide_safe_say">Inizia da qui. Sono copie, vecchi installer e file temporanei. Ti consiglio di eliminarli tutti.</string>
+    <string name="guide_picks_title">I miei consigli per te</string>
+    <string name="guide_picks_say">Probabilmente non ti servono: %1$s. Ti consiglio di eliminarli.</string>
+    <string name="guide_similar_say">Hai scattato più foto dello stesso momento. Ho scelto la migliore di ogni gruppo, puoi eliminare le altre.</string>
+    <string name="guide_review_say">Te li mostro io, e tu dimmi cosa tenere.</string>
+    <string name="guide_shrink_title">Video grandi</string>
+    <string name="guide_shrink_say">Posso ridurli senza eliminarli. Prima vedi il risultato.</string>
+    <string name="guide_apps_say">Non apri queste app da tanto tempo. Rimuovi quelle che non ti servono.</string>
+    <string name="guide_trash_say">I file eliminati restano nel Cestino e occupano ancora spazio. Svuotalo se ti serve spazio adesso.</string>
+    <string name="guide_advice_delete">Eliminerei</string>
+    <string name="guide_advice_choose">Scegli tu</string>
+    <string name="guide_advice_shrink">Riduci</string>
+    <string name="guide_advice_empty">Svuota</string>
+    <string name="guide_go_picks">Vedi ed elimina</string>
+    <string name="guide_go_show">Mostrameli</string>
+    <string name="guide_go_trash">Apri Cestino</string>
+    <string name="guide_skip">Salta per ora</string>
+    <string name="guide_all">Vedi tutto quello che ho trovato</string>
+    <string name="guide_done_title">Per ora basta così.</string>
+    <string name="guide_done_body">I passaggi che hai saltato sono ancora qui. Possiamo tornarci quando vuoi.</string>
+    <string name="guide_done_again">Mostra i passaggi saltati</string>
+    <string name="guide_map_title">Cosa riempie il telefono?</string>
+    <string name="guide_map_hint">Tocca un riquadro e ti mostro cosa c’è dentro.</string>
+    <string name="guide_saved_say">L’ultima volta ho trovato fino a %1$s. Prima di iniziare ricontrollo.</string>
+    <string name="guide_first_title">Ciao! Sono il tuo robot per le pulizie.</string>
+    <string name="guide_first_say">Do un’occhiata al tuo telefono. Poi ti dico passo passo cosa puoi eliminare.</string>
+    <string name="guide_tools_say">Cerchi qualcosa di preciso? Scegli qui. Se non sei sicuro, segui i miei passaggi nella scheda Pulisci.</string>
+    <plurals name="guide_next">
+        <item quantity="one">Resta %1$d passaggio</item>
+        <item quantity="many">Restano %1$d passaggi</item>
+        <item quantity="other">Restano %1$d passaggi</item>
+    </plurals>
+    <string name="guide_used">Il tuo telefono è pieno al %1$s</string>
+    <string name="guide_left">Ti restano %1$s.</string>
+    <string name="guide_scan_say">Per ora guardo e basta. Non si elimina niente senza il tuo ok.</string>
+    <string name="guide_list_say">Ecco tutto quello che ho trovato. Parti dall’alto, è ciò che ti serve meno.</string>
+    <string name="advice_keep_habit">Di solito tieni file così. Io lo terrei.</string>
+    <string name="advice_your_shot">Viene dalla tua fotocamera. Se è un ricordo, tienilo.</string>
+    <string name="advice_old">Non cambia da più di un anno. Io lo eliminerei.</string>
+    <string name="advice_unsure">Non so se questo ti serve. Lo sai meglio tu.</string>
+    <string name="advice_pick">I più grandi sono in alto. Spunta ciò che non ti serve. Tocca un’immagine se hai dubbi.</string>
+    <string name="guide_trash_hint">Puoi recuperare dal cestino per 7 giorni. Lo spazio si libera quando viene svuotato.</string>
+    <string name="guide_saving">%1$s, risparmio stimato</string>
+    <string name="guide_hard_say">Foto e video occupano di più: %1$s. Guardiamo prima i più grandi.</string>
 </resources>

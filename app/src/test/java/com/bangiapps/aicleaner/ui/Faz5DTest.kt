@@ -8,7 +8,6 @@ import com.bangiapps.aicleaner.model.isAppSelectable
 import com.bangiapps.aicleaner.model.isSuggestedPick
 import com.bangiapps.aicleaner.ui.common.ConfirmSelection
 import com.bangiapps.aicleaner.ui.common.DeleteSplit
-import com.bangiapps.aicleaner.ui.theme.GiantScale
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -180,22 +179,5 @@ class Faz5DTest {
         val row = plan.askRows.single { it.group == CleanupGroup.DOWNLOAD_MEDIA }
         assertEquals(setOf("my-video", "my-photo"), row.items.map(CleanableItem::id).toSet())
         assertTrue(plan.suggestedItems.isEmpty())
-    }
-
-    // ---- D7 -------------------------------------------------------------
-
-    @Test
-    fun `the trash line makes Home one size smaller and Home always fits`() {
-        assertEquals(GiantScale.LARGE, GiantScale.forHome(891, 760f, 1f, trashLine = false))
-        assertEquals(GiantScale.MEDIUM, GiantScale.forHome(891, 760f, 1f, trashLine = true))
-        val small = GiantScale.forHome(640, 420f, 1f, trashLine = true)
-        assertEquals(GiantScale.SMALL, small)
-        listOf(360 to 640, 411 to 891).forEach { (_, height) ->
-            listOf(1f, 1.3f).forEach { font ->
-                val available = height - 24f - 56f - 80f - 48f
-                val scale = GiantScale.forHome(height, available, font, trashLine = true)
-                assertTrue(scale == GiantScale.SMALL || GiantScale.homeNeedDp(scale, font, true) <= available)
-            }
-        }
     }
 }

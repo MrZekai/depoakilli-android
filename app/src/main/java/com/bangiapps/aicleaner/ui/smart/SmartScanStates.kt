@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -35,21 +34,16 @@ import com.bangiapps.aicleaner.model.CleanCategory
 import com.bangiapps.aicleaner.model.ScanFocus
 import com.bangiapps.aicleaner.ui.CleanerUiState
 import com.bangiapps.aicleaner.ui.common.AccentProgressBar
-import com.bangiapps.aicleaner.ui.common.GiantNumber
 import com.bangiapps.aicleaner.ui.common.IconChip
 import com.bangiapps.aicleaner.ui.common.PageFrame
-import com.bangiapps.aicleaner.ui.common.PageLabel
 import com.bangiapps.aicleaner.ui.common.PillButton
 import com.bangiapps.aicleaner.ui.common.PillStyle
 import com.bangiapps.aicleaner.ui.common.SurfaceCard
 import com.bangiapps.aicleaner.ui.common.indexingProgress
-import com.bangiapps.aicleaner.ui.common.rememberGiantScale
-import com.bangiapps.aicleaner.ui.robot.Robot
+import com.bangiapps.aicleaner.ui.guide.RobotSays
 import com.bangiapps.aicleaner.ui.robot.RobotPose
 import com.bangiapps.aicleaner.ui.theme.Accent
 import com.bangiapps.aicleaner.ui.theme.AppWeights
-import com.bangiapps.aicleaner.ui.theme.GiantScale
-import com.bangiapps.aicleaner.ui.theme.Ink
 import com.bangiapps.aicleaner.ui.theme.InkSoft
 import com.bangiapps.aicleaner.ui.theme.OnCard
 import com.bangiapps.aicleaner.ui.theme.OnCardSoft
@@ -82,7 +76,6 @@ internal fun SmartAccessRequired(onRequest: () -> Unit, modifier: Modifier) {
 /** A tool scan in progress: the same "Found so far" look as Home. */
 @Composable
 internal fun SmartScanningState(state: CleanerUiState, onCancel: () -> Unit, modifier: Modifier) {
-    val scale = rememberGiantScale()
     PageFrame(modifier = modifier) {
         Column(
             modifier = Modifier
@@ -91,7 +84,7 @@ internal fun SmartScanningState(state: CleanerUiState, onCancel: () -> Unit, mod
                 .padding(horizontal = 20.dp, vertical = 18.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            ScanProgressBody(state = state, scale = scale, onCancel = onCancel)
+            ScanProgressBody(state = state, onCancel = onCancel)
             Spacer(Modifier.height(14.dp))
             Text(
                 stringResource(R.string.scan_private),
@@ -138,7 +131,6 @@ private enum class StageStatus { WAITING, RUNNING, DONE }
 @Composable
 internal fun ScanProgressBody(
     state: CleanerUiState,
-    scale: GiantScale,
     onCancel: () -> Unit,
 ) {
     val found = state.scanFoundByCategory
@@ -148,36 +140,20 @@ internal fun ScanProgressBody(
     // scan shows how many files are being checked and a progress bar.
     val smartScan = state.scanFocus == ScanFocus.SMART || state.scanFocus == ScanFocus.DEEP
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
-        Robot(RobotPose.SEARCHING, width = (scale.buttonDp * 0.75f).dp)
-        Spacer(Modifier.height(12.dp))
-        if (smartScan && foundBytes > 0L) {
-            PageLabel(stringResource(R.string.home_scan_label), strong = true)
-            GiantNumber(ByteFormatter.format(foundBytes), scale, modifier = Modifier.fillMaxWidth())
-            PageLabel(
-                if (state.scanHashing) {
-                    stringResource(R.string.scan_stage_exact_copies)
-                } else {
-                    stringResource(
-                        R.string.home_scan_now,
-                        pluralStringResource(R.plurals.home_scan_files_count, state.scanProgressFiles, state.scanProgressFiles),
-                    )
-                },
-            )
-        } else {
-            // Never a giant "0 B" (B5): until something is found, the files being checked are the news.
-            Text(
-                if (state.scanHashing) {
-                    stringResource(R.string.scan_stage_exact_copies)
-                } else {
-                    pluralStringResource(R.plurals.scan_files_checking, state.scanProgressFiles, state.scanProgressFiles)
-                },
-                color = Ink,
-                fontSize = 28.sp,
-                lineHeight = 34.sp,
-                fontWeight = AppWeights.Title,
-                textAlign = TextAlign.Center,
-                modifier = Modifier.fillMaxWidth(),
-            )
+        RobotSays(
+            // Never "0 B" (B5): until something is found, the files being checked are the news.
+            title = when {
+                state.scanHashing -> stringResource(R.string.scan_stage_exact_copies)
+                smartScan && foundBytes > 0L -> stringResource(R.string.home_scan_label) + " " + ByteFormatter.format(foundBytes)
+                else -> pluralStringResource(R.plurals.scan_files_checking, state.scanProgressFiles, state.scanProgressFiles)
+            },
+            text = stringResource(R.string.guide_scan_say),
+            pose = RobotPose.SEARCHING,
+            robot = 116.dp,
+            // The count changes many times a second; the robot only moves when the stage does.
+            gesture = state.scanHashing to indexing,
+        )
+        if (!smartScan) {
             Spacer(Modifier.height(16.dp))
             AccentProgressBar(
                 progress = indexingProgress(state.scanProgressFiles, ceiling = 0.9f),
