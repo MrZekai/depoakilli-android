@@ -230,6 +230,7 @@ dependencies {
     // Faz 3B-2: bundled ML Kit models (closed eyes inside similar groups, photo types).
     implementation(libs.mlkit.face.detection)
     implementation(libs.mlkit.image.labeling)
+    // Inside the app on purpose: document protection must work in the very first scan, offline too.
     implementation(libs.mlkit.text.recognition)
     // One one-time product: removing ads.
     implementation(libs.android.billing)

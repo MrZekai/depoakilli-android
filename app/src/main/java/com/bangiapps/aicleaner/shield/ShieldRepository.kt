@@ -66,6 +66,7 @@ class ShieldRepository(private val context: Context) {
         var done = 0
         var unsaved = 0
         var modelMissing = false
+        val counts = java.util.EnumMap<ShieldVerdict, Int>(ShieldVerdict::class.java)
         DocumentReader().use { reader ->
             while (!stopRequested) {
                 val next = next() ?: break
@@ -73,7 +74,10 @@ class ShieldRepository(private val context: Context) {
                 val path = Uri.parse(next.uri).path
                 val file = path?.let(::File)?.takeIf { it.isFile && it.length() == next.sizeBytes }
                 val answer = if (file == null) ShieldAnswer(ShieldVerdict.UNREADABLE) else reader.read(file, next.mimeType)
-                if (answer != null) store.put(ShieldRules.key(next), answer)
+                if (answer != null) {
+                    store.put(ShieldRules.key(next), answer)
+                    counts.merge(answer.verdict, 1, Int::plus)
+                }
                 done++
                 unsaved++
                 if (unsaved >= PUBLISH_EVERY) {
@@ -89,7 +93,7 @@ class ShieldRepository(private val context: Context) {
         }
         store.save()
         // Counts only (no names, no text), so a test run can read them from logcat.
-        android.util.Log.w("CleanerShield", "shield: read=$done model=${!modelMissing}")
+        android.util.Log.w("CleanerShield", "shield: read=$done answers=$counts model=${!modelMissing}")
         _state.update { it.copy(reading = false, done = done, total = done, generation = it.generation + 1, modelMissing = modelMissing) }
     }
 

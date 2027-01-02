@@ -260,8 +260,8 @@ def document_section():
         seen += texts()
         check("Belge kalkanı: fatura ve kurtarma kodu listede, türleri yazıyor",
               "Receipt or invoice" in seen and "Recovery codes" in seen and "Fatura_2026_11.pdf" in seen, screenshot=shot("shield-list"))
-        # The reading model comes from Play services; an emulator may not have it. Reported, not required.
-        log("shield OCR: " + ("the receipt screenshot was recognised" if any("qa_a" in t for t in seen) else "no model on this device, the screenshot stays in 'ask'"))
+        check("Belge kalkanı: ekran görüntüsündeki fiş gerçekten okundu", any("qa_a" in t for t in seen), note=" / ".join(seen)[:200])
+        check("Belge kalkanı: sıradan ekran görüntüsü belge sanılmadı", not any("qa_b" in t for t in seen))
         back()
     to_home()
 

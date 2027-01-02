@@ -17,8 +17,9 @@ import java.util.zip.ZipInputStream
 /**
  * Reads the text of a picture, the first page of a PDF, or a text or office
  * file, on this phone only. The text lives in memory until it is classified.
- * The reading model comes with Google Play services; until Play services has
- * it, [modelMissing] is set and nothing is treated as read.
+ * The reading model is part of the app, so it works in the first scan and
+ * without a connection. Should it fail to start, [modelMissing] is set and
+ * nothing is treated as read.
  */
 class DocumentReader : AutoCloseable {
     private val recognizer: TextRecognizer by lazy {
@@ -31,7 +32,7 @@ class DocumentReader : AutoCloseable {
     /** The model could not run several times in a row: stop, and try again on a later run. */
     val modelMissing: Boolean get() = failures >= MAX_FAILURES
 
-    /** Null when this run should not count (the model is not there yet); the file is read again later. */
+    /** Null when this run should not count (the model did not run); the file is read again later. */
     fun read(file: File, mimeType: String): ShieldAnswer? {
         DocumentRules.fromName(file.name)?.let { return ShieldAnswer(ShieldVerdict.DOCUMENT, it) }
         return try {

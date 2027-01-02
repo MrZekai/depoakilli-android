@@ -556,8 +556,8 @@ for expected in ("const val SIMILAR_COSINE_MIN", "const val DHASH_MAX_DISTANCE",
         errors.append(f"missing similar-photo threshold: {expected}")
 # Faz 3B-2: face and label models come with Google Play services (small app);
 # a failed model call leaves the photo unmeasured instead of "no face".
-if 'android:name="com.google.mlkit.vision.DEPENDENCIES"' not in read("app/src/main/AndroidManifest.xml") or 'android:value="face,ica,ocr"' not in read("app/src/main/AndroidManifest.xml"):
-    errors.append("ML Kit models must be declared for Play services (com.google.mlkit.vision.DEPENDENCIES = face,ica,ocr)")
+if 'android:name="com.google.mlkit.vision.DEPENDENCIES"' not in read("app/src/main/AndroidManifest.xml") or 'android:value="face,ica"' not in read("app/src/main/AndroidManifest.xml"):
+    errors.append("ML Kit models must be declared for Play services (com.google.mlkit.vision.DEPENDENCIES = face,ica)")
 if "play-services-mlkit-face-detection" not in read("gradle/libs.versions.toml") or "play-services-mlkit-image-labeling" not in read("gradle/libs.versions.toml"):
     errors.append("use the Play services ML Kit models, not the bundled ones (~14 MB larger download)")
 if "!eyes.isNaN()" not in read("app/src/main/java/com/bangiapps/aicleaner/photo/SimilarFinder.kt"):
