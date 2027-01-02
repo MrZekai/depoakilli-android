@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Device QA for Smart Cleaner on an emulator (Faz 6 checks).
+Device QA for Phone Cleaner AI Robot on an emulator (Faz 6 checks).
 
 Drives the installed QA APK with adb only (no Gradle dependency, no app code):
 seeds test files, grants the two special accesses, taps through Home,
@@ -18,7 +18,7 @@ import sys
 import time
 import xml.etree.ElementTree as ET
 
-PKG = os.environ.get("QA_PACKAGE", "com.mrzekai.depoakilli.qa")
+PKG = os.environ.get("QA_PACKAGE", "com.bangiapps.aicleaner.qa")
 OUT = os.environ.get("QA_OUT", "device-qa-out")
 os.makedirs(OUT, exist_ok=True)
 
@@ -31,6 +31,10 @@ def adb(*args, check=False, timeout=60):
     if check and p.returncode != 0:
         raise RuntimeError(f"adb {' '.join(args)}: {p.stderr.strip()}")
     return p.stdout
+
+
+def adb_bytes(*args, timeout=60):
+    return subprocess.run(["adb", *args], capture_output=True, timeout=timeout).stdout
 
 
 def sh(cmd, timeout=60):
@@ -216,6 +220,69 @@ def seed_pick(tag, mb):
     sh("content call --uri content://media --method scan_volume --arg external_primary >/dev/null 2>&1")
 
 
+DOCUMENTS = (
+    "/sdcard/Download/Fatura_2026_11.pdf",  # known by its name
+    "/sdcard/Download/notlarim.txt",  # known by the text inside
+    "/sdcard/Pictures/Screenshots/Screenshot_qa_a.png",  # a receipt only the reading model can know
+)
+
+
+def seed_documents():
+    """Old files the app would like to suggest, if it did not know they are documents."""
+    stamp = time.strftime("%Y%m%d%H%M", time.gmtime(time.time() - 220 * DAY))
+    os.makedirs("qa-docs", exist_ok=True)
+    with open("qa-docs/notlarim.txt", "w", encoding="utf-8") as f:
+        f.write("Kurtarma kodları\n1234-5678\n8765-4321\n")
+    for name, lines in (("a", ("MARKET AS", "FIS NO 0042", "KDV 12,40", "TOPLAM 248,90 TL")), ("b", ("good night", "see you tomorrow"))):
+        draw = ",".join(f"drawtext=text='{t}':x=80:y={300 + 160 * i}:fontsize=72:fontcolor=black" for i, t in enumerate(lines))
+        subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-f", "lavfi", "-i", "color=white:size=1080x2000:rate=1",
+                        "-frames:v", "1", "-vf", draw, f"qa-docs/Screenshot_qa_{name}.png"], check=False)
+    sh(f"mkdir -p /sdcard/Pictures/Screenshots; dd if=/dev/urandom of={DOCUMENTS[0]} bs=1048576 count=3 2>/dev/null")
+    adb("push", "qa-docs/notlarim.txt", DOCUMENTS[1])
+    for name in ("a", "b"):
+        if os.path.exists(f"qa-docs/Screenshot_qa_{name}.png"):
+            adb("push", f"qa-docs/Screenshot_qa_{name}.png", f"/sdcard/Pictures/Screenshots/Screenshot_qa_{name}.png")
+    sh(f"touch -m -t {stamp} {' '.join(DOCUMENTS)} /sdcard/Pictures/Screenshots/Screenshot_qa_b.png")
+    sh("content call --uri content://media --method scan_volume --arg external_primary >/dev/null 2>&1")
+
+
+# Home with a plan: whatever the robot asks, it can be put off.
+STEP = r"^(?-i:Yes, move to Trash|Ask later)$"
+HOME = r"^(?-i:Scan phone|Yes, move to Trash|Ask later|Check again|Show the skipped steps)$"
+
+
+def open_findings():
+    """The full list, from the link under the robot's question."""
+    row = scroll_to(r"^See everything I found$", 4)
+    if row:
+        tap(row)
+    return row
+
+
+def document_section():
+    """The document shield: counted on the plan page, listed with their kind, in no cleaning list."""
+    to_home()
+    if not open_findings():
+        check("Belge kalkanı: plan açıldı", False, screenshot=shot("shield-no-plan"))
+        return
+    check("Plan: 'Review' ve 'Keep' bölümleri var", scroll_to(r"^Review$", 8) and scroll_to(r"^Keep$", 14), screenshot=shot("plan-keep"))
+    card = scroll_to(r"^\d+ documents? protected$", 6)
+    log("shield log: " + " | ".join(adb("logcat", "-d", "-v", "brief", "CleanerShield:V", "*:S").splitlines()[-3:]))
+    check("Belge kalkanı: korunan belge kartı", card, note=getattr(card, "label", ""), screenshot=shot("shield-card"))
+    if card:
+        tap(card)
+        wait_for(r"^Receipt or invoice$", 10, dismiss=False)
+        seen = texts()
+        scroll_down()
+        seen += texts()
+        check("Belge kalkanı: fatura ve kurtarma kodu listede, türleri yazıyor",
+              "Receipt or invoice" in seen and "Recovery codes" in seen and "Fatura_2026_11.pdf" in seen, screenshot=shot("shield-list"))
+        check("Belge kalkanı: ekran görüntüsündeki fiş gerçekten okundu", any("qa_a" in t for t in seen), note=" / ".join(seen)[:200])
+        check("Belge kalkanı: sıradan ekran görüntüsü belge sanılmadı", not any("qa_b" in t for t in seen))
+        back()
+    to_home()
+
+
 def seed_swipe_videos(count):
     """Old mid-size videos: the "I'll ask you" tier shown one by one (Y4)."""
     stamp = time.strftime("%Y%m%d%H%M", time.gmtime(time.time() - 220 * DAY))
@@ -226,7 +293,7 @@ def seed_swipe_videos(count):
     sh("content call --uri content://media --method scan_volume --arg external_primary >/dev/null 2>&1")
 
 
-BIG_APP = os.environ.get("QA_BIG_APP", "com.mrzekai.depoakilli.debug")
+BIG_APP = os.environ.get("QA_BIG_APP", "com.bangiapps.aicleaner.debug")
 
 
 def seed_big_app():
@@ -251,14 +318,14 @@ def video_service_foreground():
 
 
 def video_log(tail=25):
-    own = adb("logcat", "-d", "-v", "brief", "SmartCleanerVideo:V", "*:S").splitlines()
+    own = adb("logcat", "-d", "-v", "brief", "CleanerVideo:V", "*:S").splitlines()
     rest = adb("logcat", "-d", "-v", "brief", "TransformerInternal:V", "MediaCodec:E", "CCodec:E", "*:S").splitlines()
     return (" | ".join(own[-tail:])[:2000] + " || " + " | ".join(l[:300] for l in rest[-8:]))[:4000]
 
 
 def video_fgs_on():
     """Task 2.4 switch, read from the source the APK was built from."""
-    path = os.path.join(os.path.dirname(__file__), "..", "..", "app/src/main/java/com/mrzekai/depoakilli/video/VideoRunMode.kt")
+    path = os.path.join(os.path.dirname(__file__), "..", "..", "app/src/main/java/com/bangiapps/aicleaner/video/VideoRunMode.kt")
     return "const val VIDEO_COMPRESSION_FGS = true" in open(path, encoding="utf-8").read()
 
 
@@ -284,7 +351,7 @@ def video_section():
     # As a user who wants to see the progress: notifications allowed.
     sh(f"pm grant {PKG} android.permission.POST_NOTIFICATIONS")
     adb("logcat", "-c")
-    target = f"am start -n {PKG}/com.mrzekai.depoakilli.MainActivity --es watch_target "
+    target = f"am start -n {PKG}/com.bangiapps.aicleaner.MainActivity --es watch_target "
     sh(f"am force-stop {PKG}")
     sh(target + "videos")
     listed = wait_for(r"^1 VIDEO · ", 90, dismiss=False)
@@ -292,7 +359,7 @@ def video_section():
     if not listed:
         log("video log: " + video_log())
         return
-    check("Z5: Pro olmayan için düğme PRO rozetli, 'Try one at no cost' var", find(r"^Try one at no cost$"))
+    check("Z5: 'Try one at no cost' var", find(r"^Try one at no cost$"))
     check("Z5: notlar (orijinal onaya kadar kalır)", scroll_to(r"^Originals stay until you see the result and approve\.$", 3))
 
     # Start, then Stop: nothing changes, the free try stays.
@@ -428,15 +495,93 @@ def to_home():
     if tab and tab.y1 > H * 0.85:
         tap(tab)
     for step in range(4):
-        if find(r"^(?-i:MAKE ROOM|CLEAN UP)$") or find(r"^Up to$"):
+        if find(HOME):
             return True
         back()
         log(f"to_home back {step}: {resumed_activity()[-80:]} :: " + " | ".join(texts())[:160])
     launch()
-    return bool(wait_for(r"^(?-i:MAKE ROOM|CLEAN UP)$", 20))
+    return bool(wait_for(HOME, 20))
 
 
 # ---------------- scenario ----------------
+
+def motion_and_lab():
+    # 12. Everything above ran with Android's animations off. Now with them on:
+    # the robot's films play, the answer sweeps files into the bin, nothing hangs.
+    sh("settings put global window_animation_scale 1; settings put global transition_animation_scale 1; settings put global animator_duration_scale 1")
+    seed_files("c")
+    sh(f"pm clear {PKG}")
+    sh(f"appops set {PKG} MANAGE_EXTERNAL_STORAGE allow")
+    sh(f"appops set {PKG} GET_USAGE_STATS allow")
+    launch()
+    dismiss_ads()
+    n = wait_for(r"^(?-i:Scan phone|Yes, move to Trash)$", 40)
+    shot("motion-hello")
+    if n and n.label == "Scan phone":
+        tap(n)
+        time.sleep(1)
+        shot("motion-scan")
+    yes = wait_for(r"^(?-i:Yes, move to Trash)$", 180)
+    check("Animasyonlar açıkken soru geliyor", yes, screenshot=shot("motion-question-1"))
+    first_look = adb_bytes("exec-out", "screencap", "-p")
+    time.sleep(1.3)
+    second_look = adb_bytes("exec-out", "screencap", "-p")
+    check("Robot gerçekten hareket ediyor (iki kare farklı)", first_look != second_look, screenshot=shot("motion-question-2"))
+    sh(f"dumpsys gfxinfo {PKG} reset >/dev/null")
+    for tab in (r"^Tools$", r"^Trash$", r"^Clean$", r"^Tools$", r"^Clean$"):
+        tap_text(tab, 10)
+        time.sleep(1.2)
+    frames = [l.strip() for l in sh(f"dumpsys gfxinfo {PKG}").splitlines() if re.search(r"Total frames|Janky frames:|50th|90th|95th", l)]
+    log("gfxinfo (emulator, software drawing): " + " | ".join(frames))
+    check("Animasyonlar açıkken sayfalar arası gezinti çalışıyor", find(HOME) or wait_for(HOME, 15), note=" ".join(frames)[:118])
+    tap_text(r"^(?-i:Yes, move to Trash)$", 20)
+    time.sleep(0.5)
+    sheet = find(r"^Yes, clean up$")
+    if sheet:
+        tap(sheet)
+    time.sleep(1.2)
+    shot("motion-sweep-1")
+    time.sleep(0.7)
+    shot("motion-sweep-2")
+    check("Süpürme sahnesi bitince sonuç düğmeleri geliyor", wait_for(r"^Get .+ back now$", 60), screenshot=shot("motion-result"))
+    undo = find(r"^Undo$")
+    if undo:
+        tap(undo)
+        time.sleep(3)
+        check("Animasyonlu akışta 'Undo' dosyaları geri getiriyor", int(sh("ls /sdcard/Download | grep -c qa-c-").strip() or 0) > 0,
+              screenshot=shot("motion-undo"))
+
+    # 13. The Test Lab of the test builds: it saw the taps above, marks a page and saves a report.
+    dismiss_ads()
+    to_home()
+    lab = wait_for(r"^LAB\b", 20, dismiss=False)
+    check("Test Lab düğmesi görünüyor", lab, screenshot=shot("lab-button"))
+    if lab:
+        tap(lab)
+        opened = wait_for(r"^Raporu gönder$", 15, dismiss=False)
+        check("Test Lab paneli açılıyor, özet dolu", opened and find(r"Bu acilis: "), screenshot=shot("lab-panel"))
+        tap_text(r"^Bu ekranı işaretle$", 5)
+        time.sleep(3)
+        sh("rm -f /sdcard/Download/TestLab-*.zip")
+        tap_text(r"kaydet$", 5)
+        time.sleep(4)
+        saved = sh("ls /sdcard/Download | grep TestLab").strip().splitlines()
+        report, pictures = "", 0
+        if saved:
+            import io
+            import zipfile
+            with zipfile.ZipFile(io.BytesIO(adb_bytes("exec-out", "cat", f"/sdcard/Download/{saved[0]}"))) as z:
+                report = z.read("rapor.txt").decode()
+                pictures = sum(1 for n in z.namelist() if n.endswith(".jpg"))
+        check("Test Lab raporu: dokunulan düğme ve tepki süresi yazıyor",
+              re.search(r'DOKUNDU "Yes, move to Trash".* tepki \d+ ms', report), note=f"{len(report)} karakter")
+        check("Test Lab raporu: sayfalar, kare sayıları ve işaretlenen ekranın resmi var",
+              "EKRANLAR" in report and re.search(r"HOME.*: kare \d+", report) and "ISARETLEDIN" in report and pictures >= 1,
+              note=f"resim: {pictures}")
+        check("Test Lab raporunda dosya adı yok", report and "qa-c-" not in report and "qa-a-" not in report)
+        tap_text(r"^Kapat$", 5)
+        check("Panel kapanınca uygulama yerinde", wait_for(HOME, 10))
+
 
 def main():
     global W, H
@@ -451,7 +596,15 @@ def main():
     sh(f"appops set {PKG} MANAGE_EXTERNAL_STORAGE allow")
     sh(f"appops set {PKG} GET_USAGE_STATS ignore")
     sh(f"pm grant {PKG} android.permission.POST_NOTIFICATIONS 2>/dev/null")
+    if os.environ.get("QA_ONLY") == "lab":
+        # The short run: animations on and the Test Lab, nothing else.
+        time.sleep(20)
+        motion_and_lab()
+        crashed = PKG in adb("logcat", "-d", "-b", "crash")
+        check("Uygulama hiç çökmedi (logcat crash)", not crashed)
+        return
     seed_files("a")
+    seed_documents()
     seed_big_app()
 
     time.sleep(20)  # let the emulator settle after boot
@@ -460,15 +613,17 @@ def main():
     dismiss_ads()
 
     # 1. Home → scan.
-    first = wait_for(r"^(?-i:MAKE ROOM|CLEAN UP)$", 40)
+    first = wait_for(r"^(?-i:Scan phone|Yes, move to Trash)$", 40)
     check("Uygulama açıldı, Home göründü", first, screenshot=shot("home-start"))
-    if first and first.label.upper() == "MAKE ROOM":
+    if first and first.label.upper() == "SCAN PHONE":
         tap(first)
-    plan = wait_for(r"^(?-i:CLEAN UP)$", 180)
+    plan = wait_for(r"^(?-i:Yes, move to Trash)$", 180)
     check("Tarama bitti, plan Home'da 'CLEAN UP' var", plan, screenshot=shot("home-plan"))
 
+    document_section()
+
     # 2. Findings without Usage access: one row offering access.
-    if tap_text(r"^See what else I found$", 20):
+    if open_findings():
         dismiss_ads()
         row = scroll_to(r"^See which apps take the most space$")
         check("Erişim yokken uygulamalar bölümü tek satır: 'See which apps take the most space'",
@@ -484,7 +639,7 @@ def main():
             log("after disclosure back: " + " | ".join(texts())[:300])
         to_home()
     else:
-        check("Home'da 'See what else I found' bağlantısı var", False, screenshot=shot("home-no-findings-link"))
+        check("Home'da 'See everything I found' satırı var", False, screenshot=shot("home-no-findings-link"))
 
     # 3. Grant Usage access, come back (onResume refreshes the apps).
     sh(f"appops set {PKG} GET_USAGE_STATS allow")
@@ -493,7 +648,7 @@ def main():
     launch()
     to_home()
     log("after usage access: " + " | ".join(texts())[:600])
-    if tap_text(r"^See what else I found$", 20):
+    if open_findings():
         dismiss_ads()
         title = scroll_to(r"^Apps take the most space$")
         row = scroll_to(r"^Mostly saved data · Open its storage settings$", 4) if title else None
@@ -521,22 +676,53 @@ def main():
     to_home()
     log("before apps line: " + " | ".join(texts())[:600])
 
-    # 3b. Home "Apps hold X more" → findings, scrolled to the apps section.
-    line = wait_for(r"^Apps hold .+ more\. See what you can do\.$", 20)
-    check("Home: 'Apps hold X more' satırı var", line, screenshot=shot("home-apps-line"))
-    if line:
-        tap(line)
-        dismiss_ads()
-        time.sleep(2)
-        check("Satıra basınca bulgular uygulamalar bölümüne kayıyor", wait_for(r"^Apps take the most space$", 15),
-              screenshot=shot("findings-scrolled-to-apps"))
-    to_home()
+    # 3b. The robot leads: one question at a time, and the map below opens what it shows.
+    check("Home: robot tek soru soruyor", find(r"(to Trash\?|Shall we .+\?)$"), note=" | ".join(texts())[:300], screenshot=shot("home-guide"))
+    before = texts()
+    tap_text(r"^Ask later$", 10)
+    time.sleep(1)
+    check("'Ask later' sıradaki soruya geçiyor", texts() != before and find(HOME), screenshot=shot("home-next-step"))
+    sh(f"input swipe {W // 2} {int(H * 0.35)} {W // 2} {int(H * 0.75)} 350")
+    # A kind of files below 2 % of the phone has no box of its own.
+    photos = scroll_to(r"^(Images|Videos)$", 6)
+    check("Home: telefon haritasının satırları var", photos, screenshot=shot("home-map"))
+    if photos:
+        tap(photos)
+        # "Select all" shows only from two files on; the emulator may have a single video.
+        opened = wait_for(r"^(Select all|qa-a-video\.mp4)$", 20, dismiss=False)
+        check("Haritadaki kutu kendi dosyalarını açıyor", opened, screenshot=shot("map-opened"))
+        # One file, deleted from its own page and brought back.
+        video = find(r"^qa-a-video\.mp4$")
+        if video:
+            there = lambda: sh("find /sdcard/ -name qa-a-video.mp4 -not -path '*/Android/*' 2>/dev/null").strip()
+            was = there()
+            tap(video)
+            out = wait_for(r"^(?-i:To Trash|Trash|Move to Trash)$", 15, dismiss=False)
+            check("Dosya sayfasında doğrudan 'çöpe at' var", out, screenshot=shot("file-page"))
+            if out:
+                tap(out)
+                line = wait_for(r"^Undo$", 15, dismiss=False)
+                check("Tek dosya: çöpe gitti, 'Undo' satırı geldi, sonuç sayfası yok",
+                      line and not find(r"^Done$"), screenshot=shot("file-trashed"))
+                if line:
+                    tap(line)
+                    time.sleep(3)
+                    check("Tek dosya: 'Undo' dosyayı aynı yerine koydu", was and there() == was, screenshot=shot("file-back"))
+        back()
+        check("Geri tuşu doğrudan Home'a dönüyor", wait_for(HOME, 10), note=" | ".join(texts())[:160])
+    # A fresh process forgets the skipped step, so the cleanup below starts at the first one.
+    sh(f"am force-stop {PKG}")
+    launch()
+    again = wait_for(HOME, 30)
+    if again and again.label == "Check again":
+        tap(again)
+    wait_for(r"^(?-i:Yes, move to Trash)$", 180)
 
     # 4. Clean up → result button order.
     before_trash_files = sh("ls /sdcard/Download | grep -c qa-a-").strip()
-    tap_text(r"^(?-i:CLEAN UP)$", 20)
+    tap_text(r"^(?-i:Show me first)$", 20)
     confirm = wait_for(r"^Yes, clean up$", 20)
-    check("Temizlik onayı soruluyor ('Yes, clean up')", confirm, screenshot=shot("confirm"))
+    check("'Show me first' dosyaları ve onayı gösteriyor ('Yes, clean up')", confirm, screenshot=shot("confirm"))
     if confirm:
         tap(confirm)
     free_now = wait_for(r"^Get .+ back now$", 90)
@@ -566,7 +752,8 @@ def main():
     # 6. Done → Home shows the black Trash chip; it opens the Trash tab.
     tap_text(r"^Done$", 10)
     dismiss_ads()
-    chip = wait_for(r"^Trash: .+ · Empty now$", 20)
+    wait_for(HOME, 20)
+    chip = scroll_to(r"^Trash: .+ · Empty now$", 6)
     check("Home: siyah 'Trash: X · Empty now' çipi var", chip, screenshot=shot("home-trash-chip"))
     if chip:
         tap(chip)
@@ -581,19 +768,22 @@ def main():
     sh(f"am force-stop {PKG}")
     launch()
     dismiss_ads()
-    n = wait_for(r"^(?-i:MAKE ROOM|CLEAN UP)$", 20)
+    n = wait_for(r"^(?-i:Scan phone|Yes, move to Trash)$", 20)
     if not n:
         # The app may reopen on another tab; go to the Clean tab first.
         tap_text(r"^Clean$", 10)
-        n = wait_for(r"^(?-i:MAKE ROOM|CLEAN UP)$", 20)
-    if n and n.label.upper() == "MAKE ROOM":
+        n = wait_for(r"^(?-i:Scan phone|Yes, move to Trash)$", 20)
+    if n and n.label.upper() == "SCAN PHONE":
         tap(n)
-    # On a saved summary "CLEAN UP" first starts a fresh scan (HomeLogic.SCAN);
-    # the confirmation comes on the plan that scan shows, so tap again then.
+    # "Yes" cleans at once when every file can wait in Trash; if one cannot, the
+    # sheet with the real split asks first.
     for _ in range(3):
-        wait_for(r"^(?-i:CLEAN UP)$", 180)
-        tap_text(r"^(?-i:CLEAN UP)$", 20)
-        if tap_text(r"^Yes, clean up$", 15):
+        wait_for(r"^(?-i:Yes, move to Trash)$", 180)
+        tap_text(r"^(?-i:Yes, move to Trash)$", 20)
+        n = wait_for(r"^(Yes, clean up|Get .+ back now)$", 25)
+        if n and n.label == "Yes, clean up":
+            tap(n)
+        if n:
             break
         log("second cleanup: no confirmation yet: " + " | ".join(texts())[:300])
     free_now = wait_for(r"^Get .+ back now$", 90)
@@ -620,82 +810,52 @@ def main():
     check("Sorulacak dosyalar (video) izinsiz silinmedi",
           "qa-a-video.mp4" in sh("ls /sdcard/Movies") and "qa-b-video.mp4" in sh("ls /sdcard/Movies"))
 
-    # 10. 2.0 Faz 1: no ads; Settings > Smart Cleaner Pro opens the Pro page
-    # (no Play products on the emulator: "Coming soon"), Restore answers, and the
-    # app works in airplane mode.
+    # 10. Ads: the build may ask for the advertising id, and declares the one-time ad removal.
     pkg_dump = sh(f"dumpsys package {PKG}")
-    check("Reklam kimliği izni yok (AD_ID / ACCESS_ADSERVICES_AD_ID)",
-          "permission.AD_ID" not in pkg_dump and "ADSERVICES_AD_ID" not in pkg_dump)
-    check("Ödeme izni var (com.android.vending.BILLING)", "com.android.vending.BILLING" in pkg_dump)
+    check("Reklam kimliği izni var, tek seferlik satın alma izni bildirilmiş",
+          "permission.AD_ID" in pkg_dump and "com.android.vending.BILLING" in pkg_dump)
 
-    def open_settings_pro(tag):
-        to_home()
-        row = None
-        for _ in range(3):  # a just-finished scan can swallow the first tap
-            gear = wait_for(r"^Settings$", 10)
-            if not gear:
-                break
-            tap(gear)
-            row = wait_for(r"^Smart Cleaner Pro$", 8)
-            if row:
-                break
-            log(f"settings tap ({tag}): {resumed_activity()[-60:]} :: " + " | ".join(texts())[:300])
-        check(f"Ayarlar'da 'Smart Cleaner Pro' satırı var ({tag})", row, screenshot=shot(f"settings-pro-row-{tag}"))
-        if row:
-            tap(row)
-        return bool(row)
-
-    def paywall_checks(tag):
-        """Y2: ✕ from the first frame, restore, legal line; Back closes."""
+    def reward_sheet(tag, title):
+        """The sheet says what opens and that the video is an ad; it can be refused."""
+        sheet = wait_for(title, 12, dismiss=False)
         nodes = dump()
-        close = find(r"^Close$", nodes)
-        check(f"Y2 paywall: ✕ ilk anda görünür ({tag})", close, screenshot=shot(f"paywall-{tag}"))
-        check(f"Y2 paywall: 'Restore purchases' sağ üstte ({tag})", find(r"^Restore purchases$", nodes))
-        legal = scroll_to(r"^Cancel anytime in Google Play", 4)
-        check(f"Y2 paywall: iptal/yasal satır okunuyor ({tag})", legal)
-        plans = find(r"^(Coming soon|.+ / year)$")
-        check(f"Y2 paywall: planlar ya da 'Coming soon' ({tag})", plans, note=getattr(plans, "label", ""))
-        return bool(close)
+        check(f"Ödül sayfası: ne kazanılacağı yazıyor ({tag})", sheet, screenshot=shot(f"reward-{tag}"))
+        check(f"Ödül sayfası: 'Not now' ile reddedilebiliyor ({tag})", find(r"^Not now$", nodes))
+        action = wait_for(r"^(Watch the video|Continue)$", 25, dismiss=False)
+        check(f"Ödül sayfası: video ya da 'bu seferlik benden' geliyor ({tag})", action, note=getattr(action, "label", ""))
+        return action
 
-    # 11. Faz 2: honest paywall (Y3), paywall open/close (Y2), daily limit (Y4),
-    # the free first "My pick" and the Pro gate after it (Y7), Home card (Y1).
+    def take_reward(action):
+        """Plays Google's sample video to the end, or takes the reward without one."""
+        tap(action)
+        deadline = time.time() + 90
+        while time.time() < deadline:
+            time.sleep(3)
+            if "AdActivity" not in resumed_activity():
+                return True
+            close = find(r"^(close|close ad|kapat|.*close button)$", dump())
+            if close and time.time() > deadline - 55:
+                tap(close)
+        return "AdActivity" not in resumed_activity()
+
+    # 11. The daily limit and its reward, and "My pick" that never needs a video.
     seed_pick("p0", 300)
     seed_swipe_videos(22)
     sh(f"pm clear {PKG}")
     sh(f"appops set {PKG} MANAGE_EXTERNAL_STORAGE allow")
     sh(f"appops set {PKG} GET_USAGE_STATS allow")
     launch()
-    n = wait_for(r"^(?-i:MAKE ROOM|CLEAN UP)$", 30) or (tap_text(r"^Clean$", 10) and wait_for(r"^(?-i:MAKE ROOM|CLEAN UP)$", 20))
-    if n and n.label.upper() == "MAKE ROOM":
+    n = wait_for(HOME, 30) or (tap_text(r"^Clean$", 10) and wait_for(HOME, 20))
+    if n and n.label.upper() == "SCAN PHONE":
         tap(n)
-    wait_for(r"^(?-i:CLEAN UP)$", 180)
-
-    # Y3: before the free first cleanup is spent, Pro adds nothing here.
-    if open_settings_pro("y3"):
-        honest = wait_for(r"^You don't need Pro right now\.$", 15, dismiss=False)
-        check("Y3: kazanç < 2 GB iken 'You don't need Pro right now.'", honest, screenshot=shot("y3-honest"))
-        see = scroll_to(r"^See plans anyway$", 3)
-        if see:
-            tap(see)
-            if paywall_checks("from-y3"):
-                back()
-                check("Y2: sistem geri tuşu paywall'u kapatıyor", wait_for(r"^You don't need Pro right now\.$", 10, dismiss=False),
-                      screenshot=shot("y2-back-closed"))
-                tap_text(r"^See plans anyway$", 10)
-                close = wait_for(r"^Close$", 10, dismiss=False)
-                if close:
-                    tap(close)
-                check("Y2: ✕ paywall'u kapatıyor", wait_for(r"^You don't need Pro right now\.$", 10, dismiss=False))
-        else:
-            check("Y3: 'See plans anyway' var", False)
-        back()
+    wait_for(STEP, 180)
 
     # Y4: 20 decisions, then the daily-limit sheet.
     to_home()
-    if tap_text(r"^See what else I found$", 20):
+    if open_findings():
         ask = scroll_to(r"^Show one by one$", 6)
         check("Y7: 'I'll ask you' kartında günlük karar satırı",
-              find(r"20 decisions today; unlimited with Pro"), screenshot=shot("y7-ask-card"))
+              find(r"20 decisions today"), screenshot=shot("y7-ask-card"))
         if ask:
             tap(ask)
             decided = 0
@@ -710,16 +870,23 @@ def main():
             nodes = dump()
             check("Y4: 20. kararda günlük sınır sayfası", sheet and find(r"^TODAY 20 / 20 DECISIONS$", nodes),
                   note=f"karar: {decided}", screenshot=shot("y4-limit"))
-            check("Y4: ana düğme işaretlenenleri temizle, ikincil 'Keep going without limits'",
-                  find(r"^Clear .+$", nodes) and find(r"^Keep going without limits$", nodes))
+            check("Y4: ana düğme işaretlenenleri temizle, ikincil 'Get 20 more with a video'",
+                  find(r"^Clear .+$", nodes) and find(r"^Get 20 more with a video$", nodes))
             check("Y4: 21. kart gösterilmiyor (DELETE yok)", not find(r"^DELETE$", nodes))
-            tap_text(r"^I'll continue tomorrow$", 10)
+            more = find(r"^Get 20 more with a video$", nodes)
+            if more:
+                tap(more)
+                action = reward_sheet("decisions", r"^20 more decisions today$")
+                if action:
+                    take_reward(action)
+                    check("Ödülden sonra 21. karar verilebiliyor", wait_for(r"^DELETE$", 20, dismiss=False), screenshot=shot("reward-decisions-after"))
+            back()
         else:
             check("Y7: 'Show one by one' düğmesi var", False, screenshot=shot("y7-no-ask"))
         to_home()
 
     # Y7: the first "My pick" cleanup is free and complete.
-    if tap_text(r"^See what else I found$", 20):
+    if open_findings():
         move = scroll_to(r"^Move .+ to Trash$", 4)
         check("Y7: ilk 'Önerim' temizliği açık ('Move X to Trash')", move, screenshot=shot("y7-first-free"))
         if move:
@@ -727,55 +894,41 @@ def main():
             tap_text(r"^Yes, clean up$", 20) or tap_text(r"^Move .+ to Trash$", 10)
             check("Y7: ilk 'Önerim' temizliği bitti", wait_for(r"^Done$", 90), screenshot=shot("y7-first-done"))
             tap_text(r"^Done$", 10)
-    # New files the app would pick: after the free first cleanup, one tap is Pro.
+    # New files the app would pick: one tap stays open to everyone.
     seed_pick("p1", 1100)
-    seed_pick("p2", 1150)
     to_home()
-    if tap_text(r"^See what else I found$", 20):
+    if open_findings():
         rescan = scroll_to(r"^Scan again$", 14)
         if rescan:
             tap(rescan)
-        wait_for(r"^(Show one by one|Clear with one tap|Move .+ to Trash)$", 180, dismiss=False)
-        locked = scroll_to(r"^Clear with one tap$", 4)
-        nodes = dump()
-        check("Y7: ikinci 'Önerim' Pro'da (PRO rozeti, 'Pick one by one' + 'Clear with one tap')",
-              locked and find(r"^Pick one by one$", nodes) and find(r"^PRO$", nodes), screenshot=shot("y7-locked"))
-        if locked:
-            tap(locked)
-            check("Y7: 'Clear with one tap' paywall'u açıyor", wait_for(r"^Close$", 10, dismiss=False), screenshot=shot("y7-paywall"))
-            back()
+        wait_for(r"^(Show one by one|Move .+ to Trash)$", 180, dismiss=False)
+        check("İkinci 'Önerim' temizliği de videosuz açık", scroll_to(r"^Move .+ to Trash$", 4), screenshot=shot("pick-again"))
         to_home()
 
-    # Y1: Home card with Pro's measured extra (>= 2 GB), "Not now" hides it.
-    # Only the one-tap row (Faz 2): "Clear X with one tap"; with a Pro-only row: "X more with Pro".
-    card_rx = r"^(.+ more with Pro|Clear .+ with one tap)$"
-    card = scroll_to(card_rx, 4)
-    check("Y1: Home'da 'X more with Pro' kartı (kazanç >= 2 GB)", card, screenshot=shot("y1-card"))
-    if card:
-        cta = find(r"^(Try Pro for .+|See Pro)$")
-        if cta:
-            tap(cta)
-            check("Y1: kart düğmesi paywall'u açıyor", wait_for(r"^Close$", 10, dismiss=False))
-            back()
-        not_now = scroll_to(r"^Not now$", 4)
-        if not_now:
-            tap(not_now)
-        time.sleep(1)
-        check("Y1: 'Not now' kartı gizliyor", not find(card_rx), screenshot=shot("y1-hidden"))
+    # The ad-free hour from Settings: the sheet, the reward, the minutes left.
+    def open_settings_row(pattern):
+        to_home()
+        for _ in range(3):  # a just-finished scan can swallow the first tap
+            gear = wait_for(r"^Settings$", 10)
+            if not gear:
+                return None
+            tap(gear)
+            row = wait_for(pattern, 8)
+            if row:
+                return row
+        return None
 
-    # Settings > Pro with a real gain opens the paywall; restore answers there.
-    if open_settings_pro("paywall"):
-        if paywall_checks("from-settings"):
-            restore = find(r"^Restore purchases$")
-            if restore:
-                tap(restore)
-                msg = wait_for(r"(No Pro purchase was found|Google Play billing is not available|Purchases restored|could not be checked)", 25, dismiss=False)
-                check("'Satın alımları geri yükle' bir sonuç mesajı veriyor", msg,
-                      note=getattr(msg, "label", ""), screenshot=shot("pro-restore"))
-            back()
-    check("Ana ekranda reklam yok ('Test Ad' / 'Ad' etiketi yok)",
-          not find(r"^(Test Ad|Ad|Sponsored)$") and "AdActivity" not in resumed_activity(),
-          screenshot=shot("home-no-ads"))
+    row = open_settings_row(r"^No ads for 60 minutes$")
+    check("Ayarlar'da 'No ads for 60 minutes' satırı var", row, screenshot=shot("settings-ad-free"))
+    if row:
+        tap(row)
+        action = reward_sheet("ad-free", r"^No ads for 60 minutes$")
+        if action:
+            take_reward(action)
+            check("Reklamsız süre işliyor ('No ads for N more minutes')",
+                  wait_for(r"^No ads for \d+ more minutes$", 20, dismiss=False), screenshot=shot("ad-free-on"))
+        to_home()
+        check("Reklamsız sürede Home'da reklam yok", not find(r"^(Test Ad|Ad)$"), screenshot=shot("home-ad-free"))
 
     # 12. Faz 3A-1 Storage Watch: off by default (no job, no notice); turned on
     # only by the user; a "no" to notifications keeps the app working; a
@@ -833,10 +986,10 @@ def main():
             log("wm logcat: " + " | ".join(adb("logcat", "-d", "-s", "WM-WorkerWrapper", "WM-SystemJobScheduler", "WM-WorkManagerImpl", "AndroidRuntime").splitlines()[-15:])[:1500])
             check("Nöbetçi açılınca günlük iş kuruldu", jobs_on > jobs_off, note=f"{jobs_off} -> {jobs_on}")
             # A notice's tap: the launch intent carries the target screen.
-            sh(f"am start -n {PKG}/com.mrzekai.depoakilli.MainActivity --es watch_target whatsapp")
+            sh(f"am start -n {PKG}/com.bangiapps.aicleaner.MainActivity --es watch_target whatsapp")
             check("Bildirim dokunuşu (whatsapp) WhatsApp ekranını açıyor",
                   wait_for(r"^WhatsApp Cleaner$", 15, dismiss=False), screenshot=shot("watch-target-whatsapp"))
-            sh(f"am start -n {PKG}/com.mrzekai.depoakilli.MainActivity --es watch_target watch")
+            sh(f"am start -n {PKG}/com.bangiapps.aicleaner.MainActivity --es watch_target watch")
             check("Bildirim dokunuşu (watch) Nöbetçi ekranını açıyor",
                   wait_for(r"^Watch is on$", 15, dismiss=False), screenshot=shot("watch-target-watch"))
             off = scroll_to(r"^Turn off the watch$", 6)
@@ -865,18 +1018,20 @@ def main():
     sh(f"appops set {PKG} MANAGE_EXTERNAL_STORAGE allow")
     sh(f"appops set {PKG} GET_USAGE_STATS allow")
     launch()
-    home_offline = wait_for(r"^(?-i:MAKE ROOM|CLEAN UP)$", 40, dismiss=False)
+    home_offline = wait_for(HOME, 40, dismiss=False)
     if not home_offline:
         tap_text(r"^Clean$", 10)
-        home_offline = wait_for(r"^(?-i:MAKE ROOM|CLEAN UP)$", 20, dismiss=False)
+        home_offline = wait_for(HOME, 20, dismiss=False)
     check("Uçak modunda uygulama açılıyor, Home çalışıyor", home_offline, screenshot=shot("home-airplane"))
-    if home_offline and home_offline.label.upper() == "MAKE ROOM":
+    if home_offline and home_offline.label in ("Scan phone", "Check again"):
         tap(home_offline)
-    check("Uçak modunda tarama bitiyor (plan 'CLEAN UP' geldi)", wait_for(r"^(?-i:CLEAN UP)$", 180, dismiss=False),
+    check("Uçak modunda tarama bitiyor (plan 'CLEAN UP' geldi)", wait_for(STEP, 180, dismiss=False),
           screenshot=shot("scan-airplane"))
-    if open_settings_pro("airplane"):
-        check("Uçak modunda Ayarlar > Pro açılıyor (Y3 ya da paywall)",
-              wait_for(r"^(You don't need Pro right now\.|Close)$", 20, dismiss=False), screenshot=shot("pro-airplane"))
+    # Offline there is no video: the reward is given anyway, nobody is stuck.
+    row = open_settings_row(r"^No ads for 60 minutes$")
+    if row:
+        tap(row)
+        check("Uçak modunda ödül videosuz veriliyor ('Continue')", wait_for(r"^Continue$", 25, dismiss=False), screenshot=shot("reward-airplane"))
         back()
     sh("cmd connectivity airplane-mode disable")
     time.sleep(2)
@@ -886,7 +1041,7 @@ def main():
     sh(f"am force-stop {PKG}")
     launch()
     dismiss_ads()
-    home_big = wait_for(r"^(?-i:MAKE ROOM|CLEAN UP)$", 40)
+    home_big = wait_for(HOME, 40)
     check("Büyük yazı (1.3): Home açılıyor, ana düğme ekranda", home_big and home_big.y2 <= H,
           screenshot=shot("home-font-1.3"))
     sh("settings put system font_scale 1.0")
@@ -898,15 +1053,16 @@ def main():
     check("Arapça (sağdan sola): Home açılıyor", len(texts()) > 3, screenshot=shot("home-arabic"))
     sh(f"cmd locale set-app-locales {PKG} --locales en 2>/dev/null")
 
-    # Faz 4.1/5: Settings links — Privacy and Terms open the 2.0 texts in the
-    # app, and the Manage subscription address opens in Play or a browser.
+    # Faz 4.1/5: Settings links — Privacy and Terms open the current texts in the
+    # app.
     sh(f"am force-stop {PKG}")
     launch()
     to_home()
     gear = wait_for(r"^Settings$", 15)
     if gear:
         tap(gear)
-    for label, expected in (("Privacy Policy", r"no internet permission"), ("Terms of Service", r"Google Play > Subscriptions")):
+    for label, expected in (("Privacy Policy", r"Google AdMob"), ("Terms of Service", r"optional one-time purchase"),
+                            ("Open source licenses", r"Phone Cleaner AI Robot uses the work of others")):
         # Settings > "Privacy & terms" opens a sheet with the pages.
         sheet = scroll_to(r"^Privacy & terms$", 10)
         if sheet:
@@ -915,14 +1071,11 @@ def main():
         if row:
             tap(row)
         page = wait_for(expected, 10, dismiss=False) or scroll_to(expected, 6)
-        check(f"Ayarlar: '{label}' 2.0 metnini açıyor", page, screenshot=shot(f"legal-{label.split()[0].lower()}"))
+        check(f"Ayarlar: '{label}' güncel metni açıyor", page, screenshot=shot(f"legal-{label.split()[0].lower()}"))
         if row:
             back()
             time.sleep(1)
-    manage = "https://play.google.com/store/account/subscriptions?sku=pro&package=com.mrzekai.depoakilli"
-    resolved = sh(f"cmd package resolve-activity --brief -a android.intent.action.VIEW -d '{manage}'")
-    check("Ayarlar: 'Aboneliği yönet' adresini açan bir uygulama var (ölü bağlantı yok)",
-          "No activity found" not in resolved and "/" in resolved.strip().splitlines()[-1], note=resolved.strip()[-160:])
+    motion_and_lab()
 
     # Crash check.
     crashes = adb("logcat", "-d", "-b", "crash")
@@ -934,7 +1087,7 @@ def write_report():
     passed = sum(1 for r in results if r[1])
     failed = len(results) - passed
     lines = [
-        "## Cihaz testi (emülatör) — Smart Cleaner",
+        "## Cihaz testi (emülatör) — Phone Cleaner AI Robot",
         "",
         f"**{'✅ HEPSİ GEÇTİ' if failed == 0 else f'❌ {failed} KONTROL KALDI'}** — {passed}/{len(results)} geçti",
         "",
@@ -943,7 +1096,7 @@ def write_report():
     ]
     for i, (name, ok, note, screenshot) in enumerate(results, 1):
         lines.append(f"| {i} | {name} | {'✅' if ok else '❌'} | {note.replace('|', '/')[:120]} | {screenshot or ''} |")
-    lines += ["", "Ekran görüntüleri: `SmartCleaner-Device-QA` artifact'ında."]
+    lines += ["", "Ekran görüntüleri: `PhoneCleanerAIRobot-Device-QA` artifact'ında."]
     text = "\n".join(lines) + "\n"
     with open(os.path.join(OUT, "report.md"), "w") as f:
         f.write(text)

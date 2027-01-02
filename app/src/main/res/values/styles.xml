@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Theme.DepoAkilli.Base" parent="android:style/Theme.Material.Light.NoActionBar">
+    <style name="Theme.AiCleaner.Base" parent="android:style/Theme.Material.Light.NoActionBar">
         <item name="android:fontFamily">sans</item>
         <item name="android:windowLightStatusBar">false</item>
         <item name="android:windowActionModeOverlay">true</item>
     </style>
 
-    <style name="Theme.DepoAkilli" parent="Theme.DepoAkilli.Base" />
+    <style name="Theme.AiCleaner" parent="Theme.AiCleaner.Base" />
 </resources>

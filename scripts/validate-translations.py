@@ -10,13 +10,21 @@ RES = ROOT / "app/src/main/res"
 SOURCE = [n for n in ET.parse(RES / "values/strings.xml").getroot()
           if n.get("translatable") != "false"]
 FORMAT = re.compile(r"%(?:\d+\$)?[-#+ 0,(]*\d*(?:\.\d+)?[a-zA-Z%]")
-BRANDS = re.compile(r"Smart Cleaner|Smart Clean(?!ing)|SMART CLEANER|SMART CLEAN(?!ING)|WhatsApp Business|WhatsApp|WHATSAPP|Google AdMob|Android/data|Android/obb|Android|APK|\b(?:MB|GB)\b")
+BRANDS = re.compile(r"Phone Cleaner AI Robot|WhatsApp Business|WhatsApp|WHATSAPP|Google AdMob|Android/data|Android/obb|Android|APK|\b(?:MB|GB)\b")
 QUANTITIES = {"de": {"one", "other"}, "fr": {"one", "many", "other"},
               "it": {"one", "many", "other"}, "ru": {"one", "few", "many", "other"},
               "in": {"other"}, "ar": {"zero", "one", "two", "few", "many", "other"}}
 errors = []
 
+# Converted: the unit must still match, but in the form Android itself shows in
+# that language (Formatter prints "Mo" in French and "МБ" in Russian).
+LOCAL_UNITS = {"fr": {"MB": "Mo", "GB": "Go"}, "ru": {"MB": "МБ", "GB": "ГБ"}}
+
 def compare(source, target, label):
+    for unit, local in LOCAL_UNITS.get(label.split("/")[0], {}).items():
+        if re.search(rf"\b{unit}\b", target or ""):
+            errors.append(f"{label}: write {local} instead of {unit}")
+        target = re.sub(rf"\b{local}\b", unit, target or "")
     for name, pattern in (("placeholders", FORMAT), ("brands/units", BRANDS),
                           ("markup", re.compile(r"</?[^>]+>")),
                           ("line escapes", re.compile(r"\\[nrt]"))):
@@ -70,19 +78,21 @@ for locale in ("en", "tr", "es", "pt-BR", "de", "fr", "it", "ru", "id", "ar"):
         counts.append(count)
         if count != int(stated) or count > {"Title": 30, "Short description": 80, "Full description": 4000}[name]:
             errors.append(f"listing-{locale}/{name}: invalid length/count {count}")
-        if name == "Title" and value != "Smart Cleaner: Storage Manager":
+        if re.search(r"\bfree\b|ücretsiz|bedava|gratis|gratuit|gratuito|kostenlos|umsonst|бесплатн|مجان", value, re.I):
+            errors.append(f"listing-{locale}/{name}: no 'free' in the store text")
+        if name == "Title" and value != "Phone Cleaner AI Robot":
             errors.append(f"listing-{locale}: title changed")
     print(f"listing-{locale}: title={counts[0]}, short={counts[1]}, full={counts[2]}")
 
-# Faz 4.3: the 2.0 release note, TR and EN: under 500 characters, no "free"
+# The release note, TR and EN: under 500 characters, no "free"
 # and no price.
 for locale in ("en-US", "tr-TR"):
-    note = (ROOT / f"store-assets/whatsnew-2.0-{locale}.txt").read_text(encoding="utf-8").strip()
+    note = (ROOT / f"store-assets/whatsnew-{locale}.txt").read_text(encoding="utf-8").strip()
     if len(note) >= 500:
-        errors.append(f"whatsnew-2.0-{locale}: {len(note)} characters (limit 500)")
+        errors.append(f"whatsnew-{locale}: {len(note)} characters (limit 500)")
     if re.search(r"\bfree\b|ücretsiz|bedava|gratis|[$€£₺]|\bprice\b|fiyat", note, re.I):
-        errors.append(f"whatsnew-2.0-{locale}: no 'free' and no price")
-    print(f"whatsnew-2.0-{locale}: {len(note)} characters")
+        errors.append(f"whatsnew-{locale}: no 'free' and no price")
+    print(f"whatsnew-{locale}: {len(note)} characters")
 
 if errors:
     raise SystemExit("\n".join(errors))

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Smart Cleaner</string>
+    <string name="app_name">Phone Cleaner AI Robot</string>
     <string name="tab_clean">Limpiar</string>
     <string name="tab_tools">Herramientas</string>
     <string name="home_storage_percent">%1$d%%</string>
@@ -14,7 +14,7 @@
     <string name="cache_access_required">El acceso a la caché está desactivado</string>
     <string name="cache_grant_action">Permitir análisis de caché</string>
     <string name="cache_refresh">Actualizar</string>
-    <string name="cache_own_app">Caché de Smart Cleaner</string>
+    <string name="cache_own_app">Caché de Phone Cleaner AI Robot</string>
     <string name="cache_own_app_subtitle">%1$s se pueden eliminar de forma directa y segura</string>
     <string name="scan_focus_smart">Resultado de limpieza inteligente</string>
     <string name="scan_focus_junk">Limpiador de basura</string>
@@ -48,7 +48,7 @@
         <item quantity="one">Tiempo en Descargas • Antigüedad en días: %1$d</item>
         <item quantity="other">Tiempo en Descargas • Antigüedad en días: %1$d</item>
     </plurals>
-    <string name="reason_exact_duplicate">La huella digital de contenido coincide exactamente</string>
+    <string name="reason_exact_duplicate">Tienes otra copia de este archivo</string>
     <string name="reason_sampled_duplicate">Duplicado probable: mismo tamaño y muestras coincidentes. No verificado por completo — compara antes de eliminar.</string>
     <string name="duplicate_original_kept">Original protegido: %1$s</string>
     <string name="reason_whatsapp_status">Archivo de estado temporal de WhatsApp</string>
@@ -60,11 +60,11 @@
     <string name="back">Atrás</string>
     <string name="cancel">Cancelar</string>
     <string name="whatsapp_access_title">Habilitar acceso de almacenamiento para WhatsApp</string>
-    <string name="whatsapp_access_description">El limpiador de WhatsApp lee el contenido multimedia compartido de WhatsApp y WhatsApp Business directamente dentro de Smart Cleaner después de que Android otorgue el acceso a todos los archivos. No se usa ningún selector de carpetas.</string>
+    <string name="whatsapp_access_description">El limpiador de WhatsApp lee el contenido multimedia compartido de WhatsApp y WhatsApp Business directamente dentro de Phone Cleaner AI Robot después de que Android otorgue el acceso a todos los archivos. No se usa ningún selector de carpetas.</string>
     <string name="whatsapp_choose_folder">Habilitar acceso completo al almacenamiento</string>
-    <string name="whatsapp_access_once">Android muestra la configuración especial de acceso a todos los archivos solo cuando se necesita el permiso. Después de eso, el análisis de WhatsApp permanece dentro de Smart Cleaner.</string>
+    <string name="whatsapp_access_once">Android muestra la configuración especial de acceso a todos los archivos solo cuando se necesita el permiso. Después de eso, el análisis de WhatsApp permanece dentro de Phone Cleaner AI Robot.</string>
     <string name="whatsapp_ready_title">El contenido multimedia de WhatsApp está listo</string>
-    <string name="whatsapp_ready_description">Analiza el contenido multimedia compartido de WhatsApp y WhatsApp Business directamente dentro de Smart Cleaner y revisa cada categoría antes de eliminar.</string>
+    <string name="whatsapp_ready_description">Analiza el contenido multimedia compartido de WhatsApp y WhatsApp Business directamente dentro de Phone Cleaner AI Robot y revisa cada categoría antes de eliminar.</string>
     <string name="whatsapp_scan_action">Analizar archivos de WhatsApp</string>
     <string name="whatsapp_scanning_title">Analizando contenido multimedia de WhatsApp</string>
     <string name="whatsapp_scanning_description">Leyendo el contenido multimedia compartido de WhatsApp directamente, clasificando archivos y preparando vistas previas…</string>
@@ -97,28 +97,29 @@
     <string name="settings_title">Configuración</string>
     <string name="rate_us">Califícanos</string>
     <string name="send_feedback">Enviar comentarios</string>
-    <string name="share_app">Compartir Smart Cleaner</string>
+    <string name="share_app">Compartir Phone Cleaner AI Robot</string>
     <string name="privacy_policy">Política de privacidad</string>
     <string name="terms_of_service">Términos del servicio</string>
     <string name="about_app">Acerca de</string>
-    <string name="legal_contact">Desarrollador: MrZekai\nContacto de privacidad y soporte: %1$s</string>
-    <string name="feedback_subject">Comentarios de Smart Cleaner</string>
+    <string name="open_source_licenses">Licencias de código abierto</string>
+    <string name="legal_contact">Desarrollador: Bangi Apps\nContacto de privacidad y soporte: %1$s</string>
+    <string name="feedback_subject">Comentarios de Phone Cleaner AI Robot</string>
     <string name="feedback_template">Dispositivo: %1$s %2$s\nAndroid: %3$s\n\nComentarios:\n</string>
-    <string name="share_app_message">Smart Cleaner analiza el almacenamiento de forma segura en tu dispositivo: %1$s</string>
-    <string name="about_app_body_v050">Smart Cleaner %1$s\n\nSmart Cleaner es una app de gestión y mantenimiento de almacenamiento. Analiza el almacenamiento compartido en el dispositivo en busca de archivos basura, duplicados exactos, archivos grandes, descargas antiguas, instaladores APK, elementos de revisión de contenido multimedia y contenido multimedia de WhatsApp. El Gestor de caché de apps usa el flujo oficial de limpieza de caché del sistema de Android; Android puede requerir una confirmación del sistema.\n\nPaquete: com.mrzekai.depoakilli</string>
-    <string name="all_files_access_clean_screen">Smart Cleaner necesita el acceso a todos los archivos de Android para analizar el almacenamiento compartido de forma completa sin que tengas que elegir carpetas una por una.</string>
+    <string name="share_app_message">Phone Cleaner AI Robot analiza el almacenamiento de forma segura en tu dispositivo: %1$s</string>
+    <string name="about_app_body_v050">Phone Cleaner AI Robot %1$s\n\nPhone Cleaner AI Robot es una app de gestión y mantenimiento de almacenamiento. Analiza el almacenamiento compartido en el dispositivo en busca de archivos basura, duplicados exactos, archivos grandes, descargas antiguas, instaladores APK, elementos de revisión de contenido multimedia y contenido multimedia de WhatsApp. El Gestor de caché de apps usa el flujo oficial de limpieza de caché del sistema de Android; Android puede requerir una confirmación del sistema.\n\nPaquete: com.bangiapps.aicleaner</string>
+    <string name="all_files_access_clean_screen">Phone Cleaner AI Robot necesita el acceso a todos los archivos de Android para analizar el almacenamiento compartido de forma completa sin que tengas que elegir carpetas una por una.</string>
     <string name="all_files_access_description">Necesario para el motor principal de gestión y mantenimiento de archivos: basura, duplicados, archivos grandes, descargas, APKs y contenido multimedia compartido de WhatsApp.</string>
     <string name="all_files_access_title">Acceso completo de gestión de almacenamiento</string>
     <string name="app_manager_subtitle">Revisa las apps que se pueden abrir, el tamaño de almacenamiento, la caché y las opciones de desinstalación de Android</string>
     <string name="app_manager_title">Gestor de apps</string>
-    <string name="app_manager_usage_description">El acceso de uso permite que Smart Cleaner muestre los totales de almacenamiento de las apps y la información de último uso. No se lee el contenido personal de las apps.</string>
+    <string name="app_manager_usage_description">El acceso de uso permite que Phone Cleaner AI Robot muestre los totales de almacenamiento de las apps y la información de último uso. No se lee el contenido personal de las apps.</string>
     <string name="app_manager_usage_title">Habilitar estadísticas de uso de apps</string>
     <plurals name="apps_found">
         <item quantity="one">Apps encontradas: %1$d</item>
         <item quantity="many">Apps encontradas: %1$d</item>
         <item quantity="other">Apps encontradas: %1$d</item>
     </plurals>
-    <string name="cache_access_explanation_v050">El acceso de uso permite que Smart Cleaner mida la caché de las apps que se pueden abrir y reporte el total de caché del dispositivo sin leer contenido personal de las apps.</string>
+    <string name="cache_access_explanation_v050">El acceso de uso permite que Phone Cleaner AI Robot mida la caché de las apps que se pueden abrir y reporte el total de caché del dispositivo sin leer contenido personal de las apps.</string>
     <string name="category_junk">Archivos basura</string>
     <string name="category_junk_description">Archivos temporales, miniaturas antiguas y restos de descargas incompletas</string>
     <string name="category_large_files">Archivos grandes</string>
@@ -126,7 +127,7 @@
     <string name="duplicates_tool_subtitle_v050">Encuentra duplicados exactos verificados por contenido; siempre se conserva un original</string>
     <string name="large_files_tool_subtitle_v050">Encuentra archivos de más de 100 MB: video, comprimidos, APK, audio, documentos y más</string>
     <string name="message_all_files_granted">El acceso completo de gestión de almacenamiento está listo.</string>
-    <string name="message_all_files_required">Habilita el acceso a todos los archivos para que Smart Cleaner pueda realizar un análisis completo del almacenamiento del dispositivo.</string>
+    <string name="message_all_files_required">Habilita el acceso a todos los archivos para que Phone Cleaner AI Robot pueda realizar un análisis completo del almacenamiento del dispositivo.</string>
     <string name="message_all_files_required_for_cache">La limpieza profunda de caché requiere primero el acceso a todos los archivos de Android.</string>
     <string name="message_cache_system_unavailable">No se pudo confirmar la limpieza de la caché. Selecciona una aplicación de abajo y abre sus ajustes de Android para borrarla.</string>
     <string name="message_whatsapp_not_found">No se encontró ninguna carpeta de contenido multimedia de WhatsApp o WhatsApp Business compatible en el almacenamiento compartido.</string>
@@ -142,7 +143,7 @@
         <item quantity="one">No es la foto original: caché de vista previa • Antigüedad en días: %1$d</item>
         <item quantity="other">No es la foto original: caché de vista previa • Antigüedad en días: %1$d</item>
     </plurals>
-    <string name="safe_ai_cleaning_description_v050">Smart Cleaner analiza el almacenamiento compartido accesible en el dispositivo, aplica reglas de limpieza conservadoras, verifica los duplicados exactos por contenido y deja los archivos creados por el usuario sin seleccionar a menos que la eliminación sea claramente segura.</string>
+    <string name="safe_ai_cleaning_description_v050">Phone Cleaner AI Robot analiza el almacenamiento compartido accesible en el dispositivo, aplica reglas de limpieza conservadoras, verifica los duplicados exactos por contenido y deja los archivos creados por el usuario sin seleccionar a menos que la eliminación sea claramente segura.</string>
     <string name="scan_focus_downloads">Descargas</string>
     <string name="scan_focus_media">Limpiador de contenido multimedia</string>
     <string name="scan_limit_note_v050">Se alcanzó el límite de seguridad de 200 000 archivos indexados. Los resultados son reales, pero el dispositivo contiene más archivos de los que se indexaron en este análisis.</string>
@@ -158,9 +159,9 @@
     <string name="uninstall">Desinstalar</string>
     <string name="whatsapp_category_statuses">Estados</string>
     <string name="whatsapp_category_statuses_description">Contenido multimedia temporal de estados de WhatsApp almacenado en el almacenamiento compartido</string>
-    <string name="whatsapp_cleaner_subtitle_v050">Analiza el contenido multimedia compartido de WhatsApp y WhatsApp Business directamente dentro de Smart Cleaner</string>
+    <string name="whatsapp_cleaner_subtitle_v050">Analiza el contenido multimedia compartido de WhatsApp y WhatsApp Business directamente dentro de Phone Cleaner AI Robot</string>
     <string name="security_center_title">Permisos y privacidad</string>
-    <string name="security_center_subtitle">Gestiona el acceso de Android y consulta exactamente para qué lo usa Smart Cleaner.</string>
+    <string name="security_center_subtitle">Gestiona el acceso de Android y consulta exactamente para qué lo usa Phone Cleaner AI Robot.</string>
     <string name="security_storage_access">Acceso de almacenamiento</string>
     <string name="security_usage_access">Acceso de uso</string>
     <string name="security_storage_access_desc">Se usa para análisis de almacenamiento compartido, limpieza de archivos, descargas, APKs y contenido multimedia de WhatsApp.</string>
@@ -180,12 +181,10 @@
     <string name="smart_audio_play">Reproducir audio</string>
     <string name="smart_audio_pause">Pausar audio</string>
     <string name="smart_generic_preview_title">Detalles del archivo</string>
-    <string name="smart_reason_title">¿Por qué se sugiere esto?</string>
     <string name="message_cleanup_failed">La limpieza no se pudo completar. No se cambió nada más.</string>
     <string name="smart_scan_files_label">Archivos encontrados</string>
     <string name="smart_scan_folders_label">Carpetas revisadas</string>
     <string name="smart_detail_selected_summary">Seleccionados: %1$d/%2$d • %3$s</string>
-    <string name="smart_detail_grid_hint">Toca una tarjeta para previsualizarla. Usa la casilla solo para incluirla o excluirla de la limpieza.</string>
     <string name="smart_detail_select_all">Seleccionar todo</string>
     <string name="smart_detail_unselect_all">Quitar todas las selecciones</string>
     <string name="smart_detail_selected_label">Seleccionado para limpiar</string>
@@ -193,7 +192,6 @@
     <string name="done">Listo</string>
     <string name="smart_selection_remove_hint">Este archivo se eliminará durante la limpieza. Toca para conservarlo.</string>
     <string name="smart_selection_add_hint">Este archivo está protegido actualmente. Toca para incluirlo en la limpieza.</string>
-    <string name="smart_path_unknown">Ubicación no disponible</string>
     <string name="smart_file_type_image">Imagen</string>
     <string name="smart_file_type_video">Video</string>
     <string name="smart_file_type_audio">Audio</string>
@@ -205,7 +203,6 @@
     <string name="smart_video_pause">Pausar video</string>
     <string name="smart_video_preview_error">Este video no se pudo reproducir en este dispositivo.</string>
     <string name="smart_video_no_picture">El códec de este dispositivo no puede renderizar la pista de video.</string>
-    <string name="storage_review_manual_reason">El análisis de almacenamiento es solo revisión manual. Este archivo está protegido a menos que lo selecciones para limpiar.</string>
     <string name="storage_review_scanning">Preparando la categoría completa…</string>
     <plurals name="storage_review_summary">
         <item quantity="one">Archivos: %1$d • %2$s</item>
@@ -231,32 +228,29 @@
     <string name="whatsapp_sort_largest">Más grandes</string>
     <string name="whatsapp_sort_newest">Más nuevos</string>
     <string name="whatsapp_no_files_for_filter">Ningún archivo coincide con este filtro.</string>
-    <string name="whatsapp_preview_title">Vista previa</string>
     <string name="whatsapp_included">Incluido en la limpieza</string>
     <string name="whatsapp_not_included">No incluido</string>
-    <string name="whatsapp_remove_from_cleanup">Toca para proteger este archivo de la limpieza.</string>
-    <string name="whatsapp_add_to_cleanup">Toca para incluir este archivo en la limpieza.</string>
     <string name="whatsapp_audio_preview_error">Este archivo de audio no se pudo reproducir en este dispositivo.</string>
-    <string name="premium_tool_nothing_found">Nada para revisar</string>
-    <string name="premium_tool_nothing_found_detail">No se encontraron archivos coincidentes en el almacenamiento compartido accesible.</string>
-    <string name="premium_sort_largest">Más grandes</string>
-    <string name="premium_sort_newest">Más nuevos</string>
-    <string name="premium_sort_selected">Elegidos</string>
-    <string name="premium_duplicates_subtitle">Las coincidencias exactas de contenido se agrupan para que puedas conservar el original y eliminar solo las copias adicionales.</string>
-    <string name="premium_large_subtitle">Revisa los archivos que más almacenamiento ocupan antes de decidir qué se debe eliminar.</string>
-    <string name="premium_apk_subtitle">Revisa los paquetes instaladores de Android descargados sin afectar las apps instaladas.</string>
-    <string name="premium_media_subtitle">Revisa capturas de pantalla, contenido multimedia grande y fotos o videos duplicados exactos en un solo espacio visual.</string>
-    <string name="premium_junk_subtitle">Revisa archivos temporales y miniaturas fuera de Descargas. Los restos de descargas permanecen en Descargas.</string>
-    <string name="premium_downloads_subtitle">Revisa descargas antiguas y restos de descargas incompletas sin seleccionar automáticamente archivos personales.</string>
-    <string name="premium_deep_subtitle">Revisión amplia en un solo paso de las principales categorías de almacenamiento. Los archivos personales de menor confianza permanecen solo para revisión.</string>
-    <string name="premium_duplicates_original_safe">Los originales nunca se seleccionan.</string>
-    <string name="premium_duplicate_unknown_original">original protegido</string>
-    <string name="premium_apk_installer_note">Eliminar un APK aquí solo elimina el archivo instalador. No desinstala la app ya instalada en tu teléfono.</string>
-    <string name="premium_apk_old">Instaladores antiguos</string>
-    <string name="premium_apk_recent">Instaladores recientes</string>
-    <string name="premium_documents_archives">Documentos y comprimidos</string>
-    <string name="premium_media_review">Otra revisión de contenido multimedia</string>
-    <string name="premium_duplicate_more_groups">Más grupos de duplicados</string>
+    <string name="tool_tool_nothing_found">Nada para revisar</string>
+    <string name="tool_tool_nothing_found_detail">No se encontraron archivos coincidentes en el almacenamiento compartido accesible.</string>
+    <string name="tool_sort_largest">Más grandes</string>
+    <string name="tool_sort_newest">Más nuevos</string>
+    <string name="tool_sort_selected">Elegidos</string>
+    <string name="tool_duplicates_subtitle">Las coincidencias exactas de contenido se agrupan para que puedas conservar el original y eliminar solo las copias adicionales.</string>
+    <string name="tool_large_subtitle">Revisa los archivos que más almacenamiento ocupan antes de decidir qué se debe eliminar.</string>
+    <string name="tool_apk_subtitle">Revisa los paquetes instaladores de Android descargados sin afectar las apps instaladas.</string>
+    <string name="tool_media_subtitle">Revisa capturas de pantalla, contenido multimedia grande y fotos o videos duplicados exactos en un solo espacio visual.</string>
+    <string name="tool_junk_subtitle">Revisa archivos temporales y miniaturas fuera de Descargas. Los restos de descargas permanecen en Descargas.</string>
+    <string name="tool_downloads_subtitle">Revisa descargas antiguas y restos de descargas incompletas sin seleccionar automáticamente archivos personales.</string>
+    <string name="tool_deep_subtitle">Revisión amplia en un solo paso de las principales categorías de almacenamiento. Los archivos personales de menor confianza permanecen solo para revisión.</string>
+    <string name="tool_duplicates_original_safe">Los originales nunca se seleccionan.</string>
+    <string name="tool_duplicate_unknown_original">original protegido</string>
+    <string name="tool_apk_installer_note">Eliminar un APK aquí solo elimina el archivo instalador. No desinstala la app ya instalada en tu teléfono.</string>
+    <string name="tool_apk_old">Instaladores antiguos</string>
+    <string name="tool_apk_recent">Instaladores recientes</string>
+    <string name="tool_documents_archives">Documentos y comprimidos</string>
+    <string name="tool_media_review">Otra revisión de contenido multimedia</string>
+    <string name="tool_duplicate_more_groups">Más grupos de duplicados</string>
     <string name="smart_unused_apps_title">Apps sin usar</string>
     <string name="smart_unused_apps_permission">Se necesita el acceso de uso para identificar apps que no se han usado en mucho tiempo.</string>
     <string name="smart_unused_apps_permission_action">Habilitar acceso de uso</string>
@@ -292,7 +286,7 @@
     <string name="cleanup_result_zero">No se recuperó espacio adicional.</string>
     <string name="cleanup_result_storage_snapshot">Instantánea de espacio libre: %1$s → %2$s</string>
     <string name="disclosure_usage_title">¿Por qué el acceso de uso?</string>
-    <string name="disclosure_usage_body">El acceso de uso es opcional. Permite que Smart Cleaner lea los totales de almacenamiento/caché de apps reportados por Android y las horas de último uso para que puedas revisar apps grandes o sin usar. No lee el contenido privado dentro de esas apps ni elimina en silencio sus datos protegidos.</string>
+    <string name="disclosure_usage_body">El acceso de uso es opcional. Permite que Phone Cleaner AI Robot lea los totales de almacenamiento/caché de apps reportados por Android y las horas de último uso para que puedas revisar apps grandes o sin usar. No lee el contenido privado dentro de esas apps ni elimina en silencio sus datos protegidos.</string>
     <string name="cache_modern_total_label">Caché total de apps</string>
     <plurals name="cache_modern_measured_apps">
         <item quantity="one">Apps medidas: %1$d</item>
@@ -315,7 +309,7 @@
     <string name="cache_modern_individual_warning">Borrar caché es diferente de Borrar almacenamiento / Borrar datos. No borres los datos de la app a menos que quieras restablecerla.</string>
     <string name="cache_modern_open_android">Abrir configuración de la app de Android</string>
     <string name="cache_modern_clean_now">Limpiar ahora</string>
-    <string name="cache_modern_safety_note">Smart Cleaner mide la caché reportada por Android. No elimina en silencio los archivos privados de otra app; la limpieza individual se realiza desde la pantalla oficial de la app de Android.</string>
+    <string name="cache_modern_safety_note">Phone Cleaner AI Robot mide la caché reportada por Android. No elimina en silencio los archivos privados de otra app; la limpieza individual se realiza desde la pantalla oficial de la app de Android.</string>
     <string name="cleanup_result_system_cache_title">Limpieza de caché de Android completada</string>
     <string name="cleanup_result_system_cache_unmeasured">Android completó la limpieza de caché. No se pudo obtener una reducción de bytes confiable en este dispositivo.</string>
     <string name="cleanup_result_app_cache_title">Caché de %1$s limpiada</string>
@@ -327,7 +321,7 @@
     <string name="permissions_privacy_policy_subtitle">Consulta cómo se gestionan los archivos, los permisos y el procesamiento en el dispositivo.</string>
     <string name="storage_change_title">Cambio de almacenamiento</string>
     <string name="storage_change_hero_label">¿QUÉ CAMBIÓ?</string>
-    <string name="storage_change_hero_no_baseline">Crea la primera medición aquí. Smart Cleaner guarda una instantánea real de almacenamiento; no se inventa ningún historial.</string>
+    <string name="storage_change_hero_no_baseline">Crea la primera medición aquí. Phone Cleaner AI Robot guarda una instantánea real de almacenamiento; no se inventa ningún historial.</string>
     <string name="storage_change_hero_baseline">La primera línea base está lista. El próximo análisis mostrará la diferencia.</string>
     <string name="storage_change_hero_more_used">Se está usando %1$s más de almacenamiento del dispositivo</string>
     <string name="storage_change_hero_less_used">Se está usando %1$s menos de almacenamiento del dispositivo</string>
@@ -339,7 +333,7 @@
     <string name="storage_change_difference">Diferencia</string>
     <string name="storage_change_types_title">Cambios de archivos compartidos</string>
     <string name="storage_change_types_empty">No se detectó ningún cambio por tipo de archivo</string>
-    <string name="storage_change_types_empty_subtitle">Los dos análisis reportaron los mismos totales para los tipos de archivo compartidos que Smart Cleaner puede analizar.</string>
+    <string name="storage_change_types_empty_subtitle">Los dos análisis reportaron los mismos totales para los tipos de archivo compartidos que Phone Cleaner AI Robot puede analizar.</string>
     <string name="storage_change_apps_title">Cambios de caché de apps</string>
     <string name="storage_change_current_amount">Total actual: %1$s</string>
     <string name="storage_change_app_cache_current">Caché actual: %1$s</string>
@@ -376,7 +370,7 @@
     <string name="storage_change_analysis_scope">Ejecuta un análisis real del almacenamiento compartido y guarda una nueva instantánea para el cambio de almacenamiento. Esta acción no realiza ninguna limpieza.</string>
     <string name="storage_change_progress">Archivos: %1$d • Carpetas analizadas: %2$d</string>
     <string name="nothing_selected_hint">Selecciona archivos para limpiar</string>
-    <string name="premium_duplicate_copy_of">Copia de %1$s</string>
+    <string name="tool_duplicate_copy_of">Copia de %1$s</string>
     <string name="cache_modern_not_measured">Sin medir: permite el acceso de uso</string>
     <string name="app_info">Info. de la app</string>
     <string name="feedback_dialog_body">Escríbenos a la dirección de abajo. Puedes copiarla o abrir una app de correo.</string>
@@ -481,8 +475,8 @@
     <string name="access_not_granted">No se concedió el acceso. Puedes permitirlo en Ajustes.</string>
     <string name="open_settings">Abrir ajustes</string>
     <plurals name="trash_folder_missing_body">
-        <item quantity="one">Este dispositivo no permite que Smart Cleaner cree su carpeta de Papelera, así que %1$d archivo no se puede guardar para deshacer. ¿Eliminarlo de forma permanente? No se puede deshacer.</item>
-        <item quantity="other">Este dispositivo no permite que Smart Cleaner cree su carpeta de Papelera, así que %1$d archivos no se pueden guardar para deshacer. ¿Eliminarlos de forma permanente? No se puede deshacer.</item>
+        <item quantity="one">Este dispositivo no permite que Phone Cleaner AI Robot cree su carpeta de Papelera, así que %1$d archivo no se puede guardar para deshacer. ¿Eliminarlo de forma permanente? No se puede deshacer.</item>
+        <item quantity="other">Este dispositivo no permite que Phone Cleaner AI Robot cree su carpeta de Papelera, así que %1$d archivos no se pueden guardar para deshacer. ¿Eliminarlos de forma permanente? No se puede deshacer.</item>
     </plurals>
     <string name="plan_group_whatsapp_old_video">Videos antiguos de WhatsApp</string>
     <string name="plan_group_whatsapp_old_image">Fotos antiguas de WhatsApp</string>
@@ -518,21 +512,9 @@
     <string name="exclude_folder_action">No sugerir archivos de esta carpeta</string>
     <string name="message_folder_excluded">No se sugerirán archivos de %1$s.</string>
     <string name="message_excluded_folders_full">Puedes excluir hasta 50 carpetas. Quita una en Ajustes primero.</string>
-    <string name="plan_kept_hidden">Archivos conservados ocultos en este plan: %1$d</string>
-    <string name="home_first_label">Tu teléfono está</string>
-    <string name="home_first_sub">lleno · %1$s libres</string>
-    <string name="home_cta_make_room">LIBERAR ESPACIO</string>
-    <string name="home_cta_hint_find">déjame ver cuánto</string>
-    <string name="home_trust_line">Sin cuenta. Sin suscripción. Nada sale de tu teléfono.</string>
-    <string name="home_plan_label">Hasta</string>
-    <string name="home_plan_sub">que puedes liberar</string>
-    <string name="home_cta_clean">LIMPIAR</string>
-    <string name="home_cta_hint_tap">un toque</string>
-    <string name="home_plan_split">%1$s de basura se limpia ahora mismo. Por los otros %2$s te pregunto.</string>
-    <string name="home_plan_all_now">%1$s de basura se limpia ahora mismo.</string>
+    <string name="home_cta_make_room">Analizar teléfono</string>
+    <string name="home_trust_line">Nada se borra sin tu aprobación. Tus archivos se quedan en este teléfono.</string>
     <string name="home_scan_label">Encontrado hasta ahora</string>
-    <string name="home_scan_now">Revisando %1$s…</string>
-    <string name="home_hard_title">Lo fácil ya está. Esto es lo que ocupa espacio:</string>
     <string name="home_hard_sub">Tu teléfono sigue un %1$d %% lleno.</string>
     <string name="home_tidy_title">Ahora no hay nada que valga la pena borrar.</string>
     <string name="home_check_again">Revisar de nuevo</string>
@@ -548,8 +530,6 @@
     <string name="confirm_permanent_flag">No se puede deshacer</string>
     <string name="confirm_permanent_title">¿Borrar %1$s para siempre?</string>
     <string name="confirm_permanent_action">Borrar para siempre</string>
-    <string name="plan_found_title">más que puedo liberar. Esto encontré:</string>
-    <string name="swipe_title">¿Lo conservas?</string>
     <string name="swipe_undo_last">Deshacer la última</string>
     <string name="swipe_selected_note">%1$s elegidos · confirmas al final</string>
     <string name="swipe_list">Lista</string>
@@ -557,12 +537,10 @@
     <string name="result_space_note">El espacio se libera al vaciar la papelera: sola en 7 días, o ahora.</string>
     <string name="result_done">Listo</string>
     <string name="trash_waiting">esperando en la papelera</string>
-    <string name="trash_note_v2">Este espacio no se libera hasta vaciar la papelera. Los archivos se pueden restaurar durante 7 días.</string>
+    <string name="trash_note_v2">Vacía la papelera para recuperar este espacio. Cada archivo indica cuántos días faltan para borrarse del todo.</string>
     <string name="trash_restore_all">Restaurar todo</string>
     <string name="trash_empty_v2">Vaciar la papelera y liberar %1$s</string>
     <string name="tool_move_to_trash">Mover a la papelera</string>
-    <string name="home_review_rest">Ver qué más encontré</string>
-    <string name="home_hard_photos">Fotos y videos</string>
     <string name="home_hard_apps">Apps</string>
     <string name="result_freed_for_good">%1$s liberados</string>
     <string name="confirm_permanent_body">Estos archivos no pueden ir a la papelera, así que se borrarían de inmediato.</string>
@@ -596,7 +574,7 @@
         <item quantity="one">Revisando %1$d archivo…</item>
         <item quantity="other">Revisando %1$d archivos…</item>
     </plurals>
-    <plurals name="premium_duplicate_copies">
+    <plurals name="tool_duplicate_copies">
         <item quantity="one">%1$d copia · %2$s</item>
         <item quantity="other">%1$d copias · %2$s</item>
     </plurals>
@@ -652,7 +630,6 @@
     <string name="plan_app_big">Abrir ajustes de almacenamiento</string>
     <string name="plan_apps_note">No puedo borrar dentro de otras apps. Te llevo a la pantalla correcta.</string>
     <string name="plan_apps_need_access">Mira qué apps ocupan más espacio</string>
-    <string name="home_apps_line">Las apps ocupan %1$s más. Mira qué puedes hacer.</string>
     <string name="result_free_now_bytes">Liberar %1$s ahora</string>
     <string name="result_freed">liberados</string>
     <string name="result_free_space_change">Espacio libre: %1$s → %2$s</string>
@@ -665,115 +642,14 @@
         <item quantity="one">%1$d copia exacta seleccionada</item>
         <item quantity="other">%1$d copias exactas seleccionadas</item>
     </plurals>
-    <string name="pro_title">Smart Cleaner Pro</string>
-    <string name="pro_loading">Cargando planes…</string>
-    <string name="pro_coming_soon_title">Próximamente</string>
-    <string name="pro_coming_soon_body">Los planes Pro aún no están disponibles. Todo en la app sigue funcionando como antes.</string>
-    <string name="pro_active_title">Pro está activo</string>
-    <string name="pro_pending">Tu compra está pendiente de pago. Pro se activará cuando Google Play la complete.</string>
-    <string name="pro_plan_yearly">%s / año</string>
-    <string name="pro_plan_week">%s / 1 semana</string>
-    <string name="pro_plan_week_detail">Prepago. Termina sola, no se renueva.</string>
-    <string name="pro_plan_lifetime">%s un solo pago</string>
-    <string name="pro_plan_lifetime_detail">Un solo pago. Sin renovación.</string>
-    <string name="pro_buy_yearly">Empieza por %s al año</string>
-    <string name="pro_buy_week">1 semana por %s · no se renueva</string>
-    <string name="pro_buy_lifetime">Pagar %s una vez</string>
-    <string name="pro_restore">Restaurar compras</string>
-    <string name="pro_manage">Gestionar suscripción</string>
-    <string name="pro_message_activated">Pro está activo. ¡Gracias!</string>
-    <string name="pro_message_pending">Compra pendiente. Pro se activará al completarse el pago.</string>
-    <string name="pro_message_restored">Compras restauradas. Pro está activo.</string>
-    <string name="pro_message_nothing_to_restore">No se encontró ninguna compra de Pro en esta cuenta de Google.</string>
-    <string name="pro_message_failed">No se pudo completar la compra. Inténtalo de nuevo.</string>
-    <string name="pro_message_unavailable">La facturación de Google Play no está disponible ahora.</string>
-    <plurals name="pro_buy_trial">
-        <item quantity="one">Prueba %1$d día, luego %2$s/año</item>
-        <item quantity="other">Prueba %1$d días, luego %2$s/año</item>
-    </plurals>
-    <string name="pro_message_restore_failed">No se pudieron comprobar las compras. Inténtalo de nuevo.</string>
-    <string name="pro_badge">PRO</string>
-    <string name="home_plan_sub_ready">puedo liberar. Los primeros %s están listos:</string>
-    <string name="pro_card_title">%s más con Pro</string>
-    <string name="pro_card_title_about">Unos %s más con Pro</string>
-    <string name="pro_value_about">unos %s</string>
-    <string name="pro_card_see">Ver Pro</string>
-    <string name="pro_fill_now">AHORA</string>
-    <string name="pro_fill_with_pro">CON PRO</string>
-    <string name="pro_fill_full">%s lleno</string>
-    <string name="pro_fill_note">Medido en este teléfono.</string>
-    <string name="pro_fill_note_estimate">Medido en este teléfono. El ahorro de video es aproximado.</string>
-    <string name="paywall_close">Cerrar</string>
-    <string name="paywall_title">Libera %s más</string>
-    <string name="paywall_title_one_tap">Libera %s con un toque</string>
-    <string name="paywall_title_unknown">Libera espacio más rápido</string>
-    <string name="paywall_sub">Medido en este teléfono. Tus fotos nunca salen de él.</string>
-    <string name="paywall_chip_undo">Deshacer 7 días</string>
-    <string name="paywall_chip_on_phone">Se queda en tu teléfono</string>
-    <string name="paywall_chip_cancel">Cancela cuando quieras</string>
-    <string name="paywall_plan_yearly">ANUAL</string>
-    <string name="paywall_plan_week">PASE DE 1 SEMANA</string>
-    <string name="paywall_plan_lifetime">DE POR VIDA</string>
-    <string name="pro_plan_yearly_renews">%s al año. Se renueva automáticamente.</string>
-    <string name="paywall_weekly_equivalent">unos %s a la semana</string>
-    <string name="paywall_first_charge">Hoy no se cobra nada. Primer pago el %s.</string>
-    <string name="paywall_legal">Cancela cuando quieras en Google Play &gt; Suscripciones. La limpieza básica funciona sin suscripción.</string>
-    <string name="honest_title">Ahora mismo no necesitas Pro.</string>
-    <string name="honest_body">Pro solo liberaría %s más en este teléfono. No voy a malgastar tu dinero.</string>
-    <string name="honest_body_zero">Ahora Pro no liberaría nada extra en este teléfono; tu primera gran limpieza corre de nuestra cuenta. No voy a malgastar tu dinero.</string>
-    <string name="honest_ok">Aceptar</string>
-    <string name="honest_see_plans">Ver los planes de todos modos</string>
     <string name="limit_header">HOY %1$d / %2$d DECISIONES</string>
     <string name="limit_title">Eso es todo por hoy. Marcaste %s.</string>
     <string name="limit_title_none">Eso es todo por hoy.</string>
     <string name="limit_clear">Liberar %s</string>
-    <string name="limit_pro">Seguir sin límites</string>
     <string name="limit_tomorrow">Sigo mañana</string>
-    <string name="pro_owned_yearly">Plan anual</string>
-    <string name="pro_owned_week">Pase de 1 semana</string>
-    <string name="pro_owned_lifetime">De por vida</string>
-    <string name="pro_owned_not_renewing">Suscripción · no se renueva</string>
-    <string name="pro_month_label">ESTE MES CON PRO</string>
-    <string name="pro_month_cleared">Liberó %s</string>
-    <string name="pro_month_none">Este mes no has liberado nada con Pro.</string>
-    <string name="pro_add_time">Añadir una semana · %s</string>
-    <string name="pro_on_cancel_note">Puedes cancelar cuando quieras en Google Play &gt; Suscripciones. Pro sigue activo hasta el final del periodo.</string>
-    <string name="plan_tier_now_title">Listo para liberar</string>
     <string name="plan_tier_now_body">Restos de apps, APK antiguos, copias exactas.</string>
     <string name="plan_tier_now_action">Limpiar</string>
-    <string name="plan_tier_pick_title">Mi selección</string>
-    <string name="plan_tier_pick_locked">Tu primera gran limpieza corrió de nuestra cuenta. La limpieza con un toque está en Pro; elegir archivos tú mismo siempre está abierto.</string>
-    <string name="plan_tier_pick_by_hand">Elegir uno a uno</string>
-    <string name="plan_tier_pick_one_tap">Limpiar con un toque</string>
     <string name="plan_ask_one_by_one">Mostrar uno a uno</string>
-    <plurals name="pro_gain_pick">
-        <item quantity="one">%d archivo de mi selección, un toque</item>
-        <item quantity="other">%d archivos de mi selección, un toque</item>
-    </plurals>
-    <plurals name="pro_gain_video">
-        <item quantity="one">%d video grande se reduce</item>
-        <item quantity="other">%d videos grandes se reducen</item>
-    </plurals>
-    <plurals name="pro_card_try">
-        <item quantity="one">Prueba Pro %d día</item>
-        <item quantity="other">Prueba Pro %d días</item>
-    </plurals>
-    <plurals name="paywall_photos">
-        <item quantity="one">Espacio para aproximadamente %,d foto.</item>
-        <item quantity="other">Espacio para aproximadamente %,d fotos.</item>
-    </plurals>
-    <plurals name="pro_plan_yearly_trial_renews">
-        <item quantity="one">%1$d día de prueba, luego %2$s al año. Se renueva automáticamente.</item>
-        <item quantity="other">%1$d días de prueba, luego %2$s al año. Se renueva automáticamente.</item>
-    </plurals>
-    <plurals name="limit_body">
-        <item quantity="one">Sin Pro decides sobre %d archivo al día. El contador se reinicia mañana; limpiar a mano en Herramientas siempre está abierto.</item>
-        <item quantity="other">Sin Pro decides sobre %d archivos al día. El contador se reinicia mañana; limpiar a mano en Herramientas siempre está abierto.</item>
-    </plurals>
-    <plurals name="plan_ask_daily">
-        <item quantity="one">%d decisión hoy; ilimitadas con Pro</item>
-        <item quantity="other">%d decisiones hoy; ilimitadas con Pro</item>
-    </plurals>
     <string name="watch_channel_storage">Avisos de almacenamiento lleno</string>
     <string name="watch_channel_weekly">Resumen semanal</string>
     <string name="watch_channel_growth">Crecimiento rápido</string>
@@ -813,7 +689,6 @@
     <string name="watch_week_added">%s acumulados</string>
     <string name="watch_week_freed">Espacio liberado esta semana: %s</string>
     <string name="watch_week_pending">Lo mostraré cuando pase la primera semana.</string>
-    <string name="watch_breakdown_pro">Ver qué se acumuló</string>
     <string name="watch_toggle_threshold">Avísame antes de que se llene</string>
     <string name="watch_toggle_threshold_sub">Al %1$s y al %2$s.</string>
     <string name="watch_toggle_weekly">Resumen semanal</string>
@@ -841,10 +716,6 @@
     <plurals name="watch_week_days">
         <item quantity="one">en %1$d día</item>
         <item quantity="other">en los últimos %1$d días</item>
-    </plurals>
-    <plurals name="watch_pro_sent">
-        <item quantity="one">El vigilante te avisó %1$d vez este mes</item>
-        <item quantity="other">El vigilante te avisó %1$d veces este mes</item>
     </plurals>
 
     <!-- Faz 3A-2 Video shrinking -->
@@ -946,8 +817,6 @@
     <string name="similar_model_missing">El modelo de fotos no pudo iniciarse en este teléfono; no se agrupó nada.</string>
     <string name="similar_open_first">Abrir el primer grupo</string>
     <string name="similar_approve_all">Aprobar todos los grupos</string>
-    <string name="similar_free_note">Los primeros %1$d grupos están abiertos a todos. Nada se mueve sin tu aprobación.</string>
-    <string name="similar_sub_pro">desde el grupo %1$d: Pro</string>
     <string name="similar_sub_alike">se parecen</string>
     <string name="similar_within_seconds">tomadas en %1$d s</string>
     <string name="similar_within_minutes">tomadas en %1$d min</string>
@@ -1003,11 +872,6 @@
         <item quantity="one">Abre antes %d grupo uno a uno</item>
         <item quantity="many">Abre antes %d de grupos uno a uno</item>
         <item quantity="other">Abre antes %d grupos uno a uno</item>
-    </plurals>
-    <plurals name="pro_gain_similar">
-        <item quantity="one">%d foto parecida se va</item>
-        <item quantity="many">%d de fotos parecidas se van</item>
-        <item quantity="other">%d fotos parecidas se van</item>
     </plurals>
     <plurals name="watch_notif_similar_title">
         <item quantity="one">%d foto parecida nueva</item>
@@ -1083,8 +947,6 @@
     <string name="plan_reason_your_call">Decides cada uno.</string>
     <string name="plan_next">Siguiente paso: %1$s</string>
     <string name="plan_reached">Meta alcanzada.</string>
-    <string name="plan_free_footer">El plan está abierto a todos. Sin pasos PRO se liberan como máximo %1$s.</string>
-    <string name="plan_free_enough">También alcanzas tu meta sin PRO.</string>
     <string name="plan_change">Cambiar meta</string>
     <string name="filters_tools">Filtros listos</string>
     <string name="filters_tools_sub">Tipo, origen, fecha, tamaño</string>
@@ -1131,16 +993,6 @@
         <item quantity="other">Mostrar %d archivos</item>
     </plurals>
 
-    <!-- Sales optimization -->
-    <string name="paywall_other_option">Otra opción: un solo pago</string>
-    <string name="offer_label">UNA SOLA VEZ</string>
-    <string name="offer_title">Primer año %1$s. Después %2$s al año.</string>
-    <string name="offer_accept">Pasar a Pro · %1$s</string>
-    <string name="offer_decline">No, gracias</string>
-    <string name="trial_channel">Cuenta</string>
-    <string name="trial_reminder_title">Tu prueba termina mañana</string>
-    <string name="trial_reminder_body">Si no quieres seguir, cancela en Google Play > Suscripciones.</string>
-    <string name="pro_total_cleared">Hasta ahora: %1$s</string>
     <!-- Faz 3C -->
     <string name="plan_nothing_yet">Aún no encontré nada que liberar. Analiza primero tu teléfono.</string>
 
@@ -1150,20 +1002,188 @@
     <!-- Faz 3A-1 -->
     <string name="watch_kind_decreased">%s menos</string>
 
-    <!-- Faz 4 -->
-    <string name="paywall_benefit_pick">Mi selección se limpia con un toque</string>
-    <string name="paywall_benefit_decisions">Sin límite diario de decisiones de fotos</string>
-    <string name="paywall_benefit_watch">Todas las alertas del Vigilante: WhatsApp, videos nuevos, resumen semanal</string>
-    <string name="paywall_benefit_plan">Todos los pasos de tu plan personal</string>
 
-    <!-- Faz 4: in-app legal texts 2.0 -->
-    <string name="privacy_policy_body_v200">Smart Cleaner no tiene permiso de internet y no envía ningún dato fuera de este teléfono. No muestra anuncios ni incluye analíticas ni informes de fallos.\n\nLos análisis, la reducción de videos y el análisis de fotos se hacen en este teléfono. Las fotos similares, las tomas borrosas u oscuras, los ojos cerrados y los tipos de foto se detectan con modelos en el dispositivo. No hay reconocimiento facial ni se guardan datos de rostros. Las fotos nunca salen del teléfono.\n\nEl acceso a todos los archivos se usa para gestionar el almacenamiento: archivos basura, duplicados, archivos grandes, descargas, APK, multimedia de WhatsApp y reducción de videos. El acceso de uso es opcional y solo lee estadísticas de almacenamiento y caché de las apps.\n\nEl Vigilante comprueba el tamaño del almacenamiento en segundo plano una vez al día aproximadamente y solo te avisa si lo activaste. El plan personal cuenta lo que conservas y borras solo en este teléfono; puedes restablecerlo en Lo que aprendí.\n\nGoogle Play procesa las compras; la app nunca recibe datos de pago. Las suscripciones se renuevan hasta que las canceles en Google Play > Suscripciones. Una prueba se cobra al terminar si no la cancelas antes.\n\nLa mayoría de los archivos limpiados esperan 7 días en la Papelera de la app; los archivos borrados de forma permanente no se pueden recuperar. Los ajustes y el historial se quedan en el almacenamiento local de la app hasta que borres sus datos o la desinstales.</string>
-    <string name="terms_of_service_body_v200">Smart Cleaner ofrece análisis del almacenamiento en el dispositivo, gestión de archivos, reducción de videos, revisión de fotos y alertas de almacenamiento. Los resultados son recomendaciones, no copias de seguridad; revisa la selección antes de borrar.\n\nAndroid sigue protegiendo los datos privados de otras apps. Smart Cleaner no afirma acelerar la RAM, enfriar la CPU ni crear mejoras de rendimiento ficticias.\n\nLa mayoría de los archivos limpiados esperan 7 días en la Papelera; los archivos borrados de forma permanente no se pueden recuperar. Un video reducido sustituye al original solo después de que lo apruebes.\n\nPro se vende a través de Google Play. Las suscripciones se renuevan automáticamente hasta que las canceles en Google Play > Suscripciones; el pase semanal y la compra única no se renuevan. Los reembolsos siguen las políticas de Google Play. La limpieza básica funciona sin Pro.</string>
 
-    <!-- pro_pending -->
-    <string name="pro_unverified">No pude verificar Pro. Abre Google Play y vuelve a intentarlo.</string>
 
     <!-- similar_eyes_open -->
     <string name="similar_tap_to_keep">Toca otra foto para quedarte con ella.</string>
     <string name="photo_changed_rescan">Esta foto ha cambiado. Vuelve a buscar.</string>
+
+    <!-- Ads, rewarded videos and legal texts -->
+    <string name="ad_label">Anuncio</string>
+    <string name="ad_privacy_preferences">Privacidad de los anuncios</string>
+    <plurals name="ad_free_left">
+        <item quantity="one">Sin anuncios durante %1$d minuto más</item>
+        <item quantity="many">Sin anuncios durante %1$d minutos más</item>
+        <item quantity="other">Sin anuncios durante %1$d minutos más</item>
+    </plurals>
+    <string name="reward_badge">Se abre con un video corto</string>
+    <string name="reward_watch">Ver el video</string>
+    <string name="reward_loading">Cargando el video…</string>
+    <string name="reward_continue">Continuar</string>
+    <string name="reward_note">El video es un anuncio. Lo consigues cuando termina.</string>
+    <string name="reward_no_video_grace">Ahora no hay ningún video para mostrar, así que esta vez invito yo.</string>
+    <string name="reward_no_video">Ahora no hay ningún video para mostrar. Inténtalo de nuevo un poco más tarde.</string>
+    <string name="reward_decisions_title">%1$d decisiones más hoy</string>
+    <string name="reward_decisions_body">Mira un video corto y sigue. Limpiar en Herramientas y “Mi recomendación” nunca piden uno.</string>
+    <string name="reward_shrink_title">Reduce todos los videos que elegiste</string>
+    <string name="reward_shrink_body">Un video corto inicia una ronda. Tus originales se quedan hasta que apruebes cada copia reducida.</string>
+    <string name="reward_similar_title">Todos los grupos parecidos por 24 horas</string>
+    <string name="reward_similar_body">Un video corto abre todos los grupos, y también “Aprobar todos los grupos”. Nada se mueve sin tu aprobación.</string>
+    <string name="reward_alerts_title">Todas las alertas de almacenamiento por %1$d días</string>
+    <string name="reward_alerts_body">Un video corto activa el resumen semanal y las alertas de WhatsApp, videos grandes nuevos y fotos parecidas.</string>
+    <string name="reward_ad_free_title">Sin anuncios durante %1$d minutos</string>
+    <string name="reward_ad_free_body">Mira un video corto. Después no verás banners ni anuncios a pantalla completa.</string>
+    <string name="limit_note">La cuenta empieza de nuevo mañana. Limpiar a mano en Herramientas siempre está disponible.</string>
+    <string name="limit_more">%1$d más con un video</string>
+    <plurals name="plan_ask_today">
+        <item quantity="one">%d decisión hoy</item>
+        <item quantity="many">%d decisiones hoy</item>
+        <item quantity="other">%d decisiones hoy</item>
+    </plurals>
+    <string name="watch_breakdown_more">Ver qué se acumuló</string>
+    <string name="watch_extras_until">Las alertas extra están activas hasta el %1$s</string>
+    <string name="similar_today_note">%1$d grupos al día, todos con un video corto. Nada se mueve sin tu aprobación.</string>
+    <string name="similar_sub_video">se abre con un video corto</string>
+    <string name="privacy_policy_body_v300">Phone Cleaner AI Robot funciona en este teléfono. Tus fotos, videos, archivos y nombres de archivo nunca salen de él, y no hay ninguna cuenta.\n\nLos análisis, la reducción de videos y el análisis de fotos se hacen en este teléfono. Las fotos similares, las tomas borrosas u oscuras, los ojos cerrados y los tipos de foto se detectan con modelos en el dispositivo. No hay reconocimiento facial ni se guardan datos de rostros.\n\nPara proteger tus documentos, la app lee en este teléfono el texto de capturas de pantalla, archivos PDF y otros documentos. Solo guarda el tipo de documento que encontró, nunca el texto.\n\nQuitar los anuncios es una compra única opcional a través de Google Play. Google gestiona el pago; la app solo sabe si la tienes.\n\nLa app se financia con anuncios de Google AdMob. Para mostrar y medir anuncios y prevenir el fraude, Google puede recopilar el ID de publicidad, la dirección IP con la ubicación aproximada, tu interacción con los anuncios y datos de diagnóstico. Google nunca recibe tus archivos ni los resultados de un análisis. Donde la ley lo exige, primero se te pide consentimiento, y puedes cambiar tu elección en Configuración > Privacidad de los anuncios. Los componentes de Google en el dispositivo también pueden enviar a Google datos de uso y rendimiento sobre sí mismos, nunca tus fotos.\n\nEl acceso a todos los archivos se usa para gestionar el almacenamiento: archivos basura, duplicados, archivos grandes, descargas, APK, multimedia de WhatsApp y reducción de videos. El acceso de uso es opcional y solo lee estadísticas de almacenamiento y caché de las apps.\n\nEl Vigilante comprueba el tamaño del almacenamiento en segundo plano una vez al día aproximadamente y solo te avisa si lo activaste. El plan personal cuenta lo que conservas y borras solo en este teléfono; puedes restablecerlo en Lo que aprendí.\n\nLa mayoría de los archivos limpiados esperan 7 días en la Papelera de la app; los archivos borrados de forma permanente no se pueden recuperar. Los ajustes y el historial se quedan en el almacenamiento local de la app hasta que borres sus datos o la desinstales.</string>
+    <string name="terms_of_service_body_v300">Phone Cleaner AI Robot ofrece análisis del almacenamiento en el dispositivo, gestión de archivos, reducción de videos, revisión de fotos y alertas de almacenamiento. Los resultados son recomendaciones, no copias de seguridad; revisa la selección antes de borrar. A la protección de documentos se le puede escapar algún archivo.\n\nAndroid sigue protegiendo los datos privados de otras apps. Phone Cleaner AI Robot no afirma acelerar la RAM, enfriar la CPU ni crear mejoras de rendimiento ficticias.\n\nLa mayoría de los archivos limpiados esperan 7 días en la Papelera; los archivos borrados de forma permanente no se pueden recuperar. Un video reducido sustituye al original solo después de que lo apruebes.\n\nLa app se financia con anuncios. Quitarlos es una compra única opcional a través de Google Play; se aplican las reglas de reembolso de Google. Algunos extras se abren por un tiempo después de que eliges ver un anuncio en video; la pantalla indica qué obtienes antes de que empiece el video. Las recompensas se quedan en este teléfono, no tienen valor en dinero y no se pueden transferir. La limpieza funciona sin ver ningún video.</string>
+    <!-- Robot: plan reasons, document shield, removing ads -->
+    <string name="home_map_files">Otros archivos</string>
+    <string name="home_map_rest">Apps y sistema</string>
+    <string name="home_map_used">Usado</string>
+    <string name="home_map_free">Libre</string>
+    <string name="plan_sec_clean">Limpiar</string>
+    <string name="plan_sec_review">Revisar</string>
+    <string name="plan_sec_keep">Conservar</string>
+    <string name="plan_sec_clean_body">Lo más probable es que no los necesites. Aun así, tú apruebas primero.</string>
+    <string name="plan_sec_review_body">Pueden ser importantes para ti, así que tú decides.</string>
+    <string name="plan_sec_keep_body">No te sugiero borrarlos.</string>
+    <string name="plan_keep_learned">Sueles conservarlos</string>
+    <string name="why_video">Antiguos y grandes. Los videos son lo que más ocupa.</string>
+    <string name="why_recording">Las grabaciones de pantalla suelen verse una sola vez.</string>
+    <string name="why_screenshot">Son nuevas, o no pude revisar su texto.</string>
+    <string name="why_download">Están en Descargas. No sé si ya terminaste con ellos.</string>
+    <string name="why_media">Tus propias fotos, música o videos en Descargas.</string>
+    <string name="why_chat">Archivos de chat antiguos. Si los borras, no se abrirán en el chat.</string>
+    <string name="why_app_media">Los guardó otra app, que quizá todavía los muestre.</string>
+    <string name="why_copy">Parecen copias. Revísalos primero.</string>
+    <string name="why_raw">También tienes estas fotos como imágenes normales.</string>
+    <string name="why_large">Archivos grandes. No sé para qué los usas.</string>
+    <string name="why_trash">Ya los habías borrado en Galería o Archivos.</string>
+    <string name="why_installer">Instaladores. La app se queda.</string>
+    <string name="why_video_copy">Mismas escenas, misma duración. Esta es la copia más pequeña.</string>
+    <string name="why_pick_screenshot">Tienen más de 30 días. No encontré texto de documentos.</string>
+    <string name="why_pick_download">Sin cambios desde hace 30 días o más.</string>
+    <string name="why_pick_document">Sin cambios en 6 meses. No encontré texto de recibos, bancos ni identidad.</string>
+    <string name="why_pick_sent">Copias de lo que enviaste por WhatsApp.</string>
+    <string name="why_pick_status">Archivos de estados que WhatsApp guardó por poco tiempo.</string>
+    <string name="why_pick_duplicate">Copias exactas. El original se queda.</string>
+    <string name="plan_group_video_copy">Mismo video dos veces</string>
+    <string name="reason_video_copy">Mismas escenas y duración que %1$s. Se queda el más grande.</string>
+    <string name="shield_title">Documentos protegidos</string>
+    <string name="shield_body">Leí el texto de tus archivos en este teléfono. Parecen documentos, así que los dejo fuera de toda sugerencia de limpieza.</string>
+    <string name="shield_kind_receipt">Recibo o factura</string>
+    <string name="shield_kind_bank">Documento bancario</string>
+    <string name="shield_kind_id">Documento de identidad</string>
+    <string name="shield_kind_travel">Boleto o reserva</string>
+    <string name="shield_kind_codes">Códigos de recuperación</string>
+    <string name="shield_kind_official">Documento oficial</string>
+    <string name="shield_kind_locked">PDF protegido</string>
+    <string name="shield_reading">Leyendo el texto de tus archivos: %1$d de %2$d</string>
+    <string name="shield_not_read">No puedo leer todos los archivos. Por los que no pude leer, te pregunto en vez de sugerirlos.</string>
+    <string name="shield_note">Se me puede escapar un documento, así que revisa cada lista antes de aprobar. Los archivos limpiados esperan 7 días en la Papelera.</string>
+    <string name="shield_latin">Solo leo letras latinas. En un teléfono con otro alfabeto, te pregunto por estos archivos.</string>
+    <string name="shield_release">No es un documento</string>
+    <string name="shield_released">Ya no está protegido. Te preguntaré por él.</string>
+    <string name="shield_none">Hasta ahora no encontré documentos.</string>
+    <string name="buy_title">Quita los anuncios para siempre</string>
+    <string name="buy_body">Un solo pago, sin suscripción. Sin anuncios, y cada extra se abre sin video.</string>
+    <string name="buy_action">Quitar anuncios · %1$s</string>
+    <string name="buy_restore">Restaurar compra</string>
+    <string name="buy_owned">Anuncios quitados. ¡Gracias!</string>
+    <string name="buy_pending">Tu pago está pendiente. Los anuncios desaparecen cuando se complete.</string>
+    <string name="buy_unavailable">Google Play no puede abrir la compra ahora mismo.</string>
+    <string name="buy_none">No se encontró ninguna compra en esta cuenta de Google.</string>
+    <plurals name="shield_count">
+        <item quantity="one">%d documento protegido</item>
+        <item quantity="many">%d de documentos protegidos</item>
+        <item quantity="other">%d documentos protegidos</item>
+    </plurals>
+    <plurals name="plan_keep_kept">
+        <item quantity="one">%d archivo que elegiste conservar</item>
+        <item quantity="many">%d de archivos que elegiste conservar</item>
+        <item quantity="other">%d archivos que elegiste conservar</item>
+    </plurals>
+    <string name="guide_intro">Puedo liberar hasta %1$s.</string>
+    <string name="guide_go_on">Genial, sigamos.</string>
+    <string name="guide_safe_title">Archivos que no necesitas</string>
+    <string name="guide_picks_say">Probablemente no necesitas estos: %1$s. Te recomiendo borrarlos.</string>
+    <string name="guide_similar_say">Hiciste varias fotos del mismo momento. Elegí la mejor de cada grupo, y puedes borrar el resto.</string>
+    <string name="guide_review_say">Te los enseño y tú me dices cuáles se quedan.</string>
+    <string name="guide_trash_say">Lo que borras espera en la Papelera y sigue ocupando espacio. Si necesitas el espacio ya, vacíala.</string>
+    <string name="guide_go_show">Muéstramelos</string>
+    <string name="guide_go_trash">Abrir Papelera</string>
+    <string name="guide_all">Ver todo lo que encontré</string>
+    <string name="guide_done_title">Por ahora es suficiente.</string>
+    <string name="guide_done_body">Los pasos que omitiste siguen aquí. Podemos volver a ellos cuando quieras.</string>
+    <string name="guide_done_again">Mostrar los pasos omitidos</string>
+    <string name="guide_map_title">¿Qué llena tu teléfono?</string>
+    <string name="guide_map_hint">Toca una caja y te muestro lo que hay dentro.</string>
+    <string name="guide_saved_say">La última vez encontré hasta %1$s. Déjame revisar otra vez antes de empezar.</string>
+    <string name="guide_first_title">¡Hola! Soy tu robot de limpieza.</string>
+    <string name="guide_first_say">Déjame mirar tu teléfono. Luego te diré paso a paso qué puedes borrar.</string>
+    <string name="guide_tools_say">¿Buscas algo concreto? Elígelo aquí. Si no estás seguro, sigue mis pasos en la pestaña Limpiar.</string>
+    <string name="guide_left">Te quedan %1$s.</string>
+    <string name="guide_scan_say">Por ahora solo miro. No se borra nada hasta que tú lo digas.</string>
+    <string name="guide_list_say">Aquí está todo lo que encontré. Empieza por arriba, es lo que menos necesitas.</string>
+    <string name="advice_keep_habit">Sueles conservar archivos así. Yo lo guardaría.</string>
+    <string name="advice_your_shot">Esto lo grabaste con tu cámara. Si es un recuerdo, guárdalo.</string>
+    <string name="advice_old">No cambia desde hace más de un año. Yo lo borraría.</string>
+    <string name="advice_unsure">No sé si necesitas este. Tú lo sabes mejor.</string>
+    <string name="advice_pick">Los más grandes van arriba. Marca lo que no necesitas. Toca una imagen si tienes dudas.</string>
+    <string name="guide_hard_say">Lo que más ocupa son fotos y videos: %1$s. Miremos primero los más grandes.</string>
+    <string name="ask_safe_body">Copias, instaladores antiguos y archivos temporales, %1$s en total. Puedes recuperarlos durante 7 días.</string>
+    <string name="ask_size">En total, %1$s.</string>
+    <string name="ask_review">%1$s: %2$s. ¿Lo miramos juntos?</string>
+    <string name="ask_apps_body">Ocupan %1$s. Android te vuelve a preguntar antes de quitar una.</string>
+    <string name="ask_trash">En la Papelera hay %1$s. ¿La vaciamos?</string>
+    <string name="ask_yes_trash">Sí, mover a la Papelera</string>
+    <string name="ask_yes_look">Sí, vamos a verlo</string>
+    <string name="ask_show">Enséñamelo primero</string>
+    <string name="ask_later">Pregunta más tarde</string>
+    <string name="ask_step">Pregunta %1$d de %2$d</string>
+    <string name="ask_all">Verlo todo</string>
+    <string name="tools_most">Lo que más espacio ocupa: %1$s, %2$s</string>
+    <string name="tools_shrink_say">Puedo liberar unos %1$s sin borrar nada.</string>
+    <string name="tools_what">¿Qué hacemos?</string>
+    <string name="tools_rest">Más herramientas</string>
+    <string name="result_sweeping">Lo estoy barriendo todo a la Papelera</string>
+    <plurals name="ask_safe">
+        <item quantity="one">Encontré %1$d archivo que no necesitas. ¿Lo muevo a la Papelera?</item>
+        <item quantity="many">Encontré %1$d archivos que no necesitas. ¿Los muevo a la Papelera?</item>
+        <item quantity="other">Encontré %1$d archivos que no necesitas. ¿Los muevo a la Papelera?</item>
+    </plurals>
+    <plurals name="ask_picks">
+        <item quantity="one">Elegí %1$d archivo más. ¿Lo miramos?</item>
+        <item quantity="many">Elegí %1$d archivos más. ¿Los miramos?</item>
+        <item quantity="other">Elegí %1$d archivos más. ¿Los miramos?</item>
+    </plurals>
+    <plurals name="ask_similar">
+        <item quantity="one">%1$d foto se parece a otra. ¿Guardamos solo la mejor?</item>
+        <item quantity="many">%1$d fotos se parecen a otras. ¿Guardamos solo las mejores?</item>
+        <item quantity="other">%1$d fotos se parecen a otras. ¿Guardamos solo las mejores?</item>
+    </plurals>
+    <plurals name="ask_shrink">
+        <item quantity="one">%1$d video ocupa mucho espacio. ¿Lo hacemos más pequeño?</item>
+        <item quantity="many">%1$d videos ocupan mucho espacio. ¿Los hacemos más pequeños?</item>
+        <item quantity="other">%1$d videos ocupan mucho espacio. ¿Los hacemos más pequeños?</item>
+    </plurals>
+    <plurals name="ask_apps">
+        <item quantity="one">No abres %1$d aplicación desde hace mucho. ¿La quitamos?</item>
+        <item quantity="many">No abres %1$d aplicaciones desde hace mucho. ¿Las quitamos?</item>
+        <item quantity="other">No abres %1$d aplicaciones desde hace mucho. ¿Las quitamos?</item>
+    </plurals>
+    <string name="file_ask">¿Tiramos este archivo?</string>
+    <string name="one_gone">Eliminado.</string>
+    <string name="shield_one_kept">Parece un documento, así que lo he conservado.</string>
 </resources>

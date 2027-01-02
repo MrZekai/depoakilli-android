@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Smart Cleaner</string>
+    <string name="app_name">Phone Cleaner AI Robot</string>
     <string name="tab_clean">Clean</string>
     <string name="tab_tools">Tools</string>
     <string name="home_storage_percent">%1$d%%</string>
@@ -13,7 +13,7 @@
     <string name="cache_access_required">Cache access is off</string>
     <string name="cache_grant_action">Allow cache scan</string>
     <string name="cache_refresh">Refresh</string>
-    <string name="cache_own_app">Smart Cleaner cache</string>
+    <string name="cache_own_app">Phone Cleaner AI Robot cache</string>
     <string name="cache_own_app_subtitle">%1$s can be removed directly and safely</string>
     <string name="scan_focus_smart">Smart clean result</string>
     <string name="scan_focus_junk">Junk Cleaner</string>
@@ -39,31 +39,31 @@
     <string name="category_whatsapp_description">Statuses and sent media older than 30 days. WhatsApp Cleaner shows all WhatsApp media.</string>
     <string name="reason_downloaded_installer">Downloaded installer package</string>
     <plurals name="reason_old_screenshot">
-        <item quantity="one">Screenshot • Age in days: %1$d</item>
-        <item quantity="other">Screenshot • Age in days: %1$d</item>
+        <item quantity="one">Screenshot, %1$d day old</item>
+        <item quantity="other">Screenshot, %1$d days old</item>
     </plurals>
     <string name="reason_screenshot_review">Screenshot • review only</string>
     <plurals name="reason_old_download">
-        <item quantity="one">Time in Downloads • Age in days: %1$d</item>
-        <item quantity="other">Time in Downloads • Age in days: %1$d</item>
+        <item quantity="one">Time in Downloads, %1$d day old</item>
+        <item quantity="other">Time in Downloads, %1$d days old</item>
     </plurals>
-    <string name="reason_exact_duplicate">Content fingerprint is an exact match</string>
+    <string name="reason_exact_duplicate">You have another copy of this file</string>
     <string name="reason_sampled_duplicate">Probable duplicate: same size and matching samples. Not fully verified — compare before deleting.</string>
     <string name="duplicate_original_kept">Protected original: %1$s</string>
     <string name="reason_whatsapp_status">Temporary WhatsApp status file</string>
     <plurals name="reason_whatsapp_sent">
-        <item quantity="one">Sent media copy; review before deleting • Age in days: %1$d</item>
-        <item quantity="other">Sent media copy; review before deleting • Age in days: %1$d</item>
+        <item quantity="one">Sent media copy; review before deleting, %1$d day old</item>
+        <item quantity="other">Sent media copy; review before deleting, %1$d days old</item>
     </plurals>
     <string name="unnamed_file">Unnamed file</string>
     <string name="back">Back</string>
     <string name="cancel">Cancel</string>
     <string name="whatsapp_access_title">Enable storage access for WhatsApp</string>
-    <string name="whatsapp_access_description">WhatsApp Cleaner reads WhatsApp and WhatsApp Business shared Media directly inside Smart Cleaner after Android grants All files access. No folder picker is used.</string>
+    <string name="whatsapp_access_description">WhatsApp Cleaner reads WhatsApp and WhatsApp Business shared Media directly inside Phone Cleaner AI Robot after Android grants All files access. No folder picker is used.</string>
     <string name="whatsapp_choose_folder">Enable full storage access</string>
-    <string name="whatsapp_access_once">Android shows the special All files access setting only when permission is needed. After that, WhatsApp scanning stays inside Smart Cleaner.</string>
+    <string name="whatsapp_access_once">Android shows the special All files access setting only when permission is needed. After that, WhatsApp scanning stays inside Phone Cleaner AI Robot.</string>
     <string name="whatsapp_ready_title">WhatsApp Media is ready</string>
-    <string name="whatsapp_ready_description">Scan WhatsApp and WhatsApp Business shared Media directly inside Smart Cleaner and review every category before deletion.</string>
+    <string name="whatsapp_ready_description">Scan WhatsApp and WhatsApp Business shared Media directly inside Phone Cleaner AI Robot and review every category before deletion.</string>
     <string name="whatsapp_scan_action">Scan WhatsApp files</string>
     <string name="whatsapp_scanning_title">Analyzing WhatsApp Media</string>
     <string name="whatsapp_scanning_description">Reading WhatsApp shared Media directly, classifying files and preparing previews…</string>
@@ -94,27 +94,28 @@
     <string name="settings_title">Settings</string>
     <string name="rate_us">Rate us</string>
     <string name="send_feedback">Send feedback</string>
-    <string name="share_app">Share Smart Cleaner</string>
+    <string name="share_app">Share Phone Cleaner AI Robot</string>
     <string name="privacy_policy">Privacy Policy</string>
     <string name="terms_of_service">Terms of Service</string>
     <string name="about_app">About</string>
-    <string name="legal_contact">Developer: MrZekai\nPrivacy and support contact: %1$s</string>
-    <string name="feedback_subject">Smart Cleaner feedback</string>
+    <string name="open_source_licenses">Open source licenses</string>
+    <string name="legal_contact">Developer: Bangi Apps\nPrivacy and support contact: %1$s</string>
+    <string name="feedback_subject">Phone Cleaner AI Robot feedback</string>
     <string name="feedback_template">Device: %1$s %2$s\nAndroid: %3$s\n\nFeedback:\n</string>
-    <string name="share_app_message">Smart Cleaner analyzes storage safely on your device: %1$s</string>
-    <string name="about_app_body_v050">Smart Cleaner %1$s\n\nSmart Cleaner is a storage-management and maintenance app. It scans shared storage on-device for junk, exact duplicates, large files, old downloads, APK installers, media review items and WhatsApp media. App Cache Manager uses Android’s official system cache-cleaning flow; Android may require a system confirmation.\n\nPackage: com.mrzekai.depoakilli</string>
-    <string name="all_files_access_clean_screen">Smart Cleaner needs Android All files access to scan shared storage comprehensively without making you pick folders one by one.</string>
+    <string name="share_app_message">Phone Cleaner AI Robot analyzes storage safely on your device: %1$s</string>
+    <string name="about_app_body_v050">Phone Cleaner AI Robot %1$s\n\nPhone Cleaner AI Robot is a storage-management and maintenance app. It scans shared storage on-device for junk, exact duplicates, large files, old downloads, APK installers, media review items and WhatsApp media. App Cache Manager uses Android’s official system cache-cleaning flow; Android may require a system confirmation.\n\nPackage: com.bangiapps.aicleaner</string>
+    <string name="all_files_access_clean_screen">Phone Cleaner AI Robot needs Android All files access to scan shared storage comprehensively without making you pick folders one by one.</string>
     <string name="all_files_access_description">Required for the core file-management and maintenance engine: junk, duplicates, large files, downloads, APKs and WhatsApp shared media.</string>
     <string name="all_files_access_title">Full storage management access</string>
     <string name="app_manager_subtitle">Review launchable apps, storage size, cache and Android uninstall options</string>
     <string name="app_manager_title">App Manager</string>
-    <string name="app_manager_usage_description">Usage Access lets Smart Cleaner show app storage totals and last-used information. Personal app content is not read.</string>
+    <string name="app_manager_usage_description">Usage Access lets Phone Cleaner AI Robot show app storage totals and last-used information. Personal app content is not read.</string>
     <string name="app_manager_usage_title">Enable app usage statistics</string>
     <plurals name="apps_found">
         <item quantity="one">%1$d app found</item>
         <item quantity="other">%1$d apps found</item>
     </plurals>
-    <string name="cache_access_explanation_v050">Usage Access lets Smart Cleaner measure cache across launchable apps and report the device cache total without reading personal app content.</string>
+    <string name="cache_access_explanation_v050">Usage Access lets Phone Cleaner AI Robot measure cache across launchable apps and report the device cache total without reading personal app content.</string>
     <string name="category_junk">Junk files</string>
     <string name="category_junk_description">Old temporary, thumbnail and incomplete download artifacts</string>
     <string name="category_large_files">Large files</string>
@@ -122,23 +123,23 @@
     <string name="duplicates_tool_subtitle_v050">Find exact duplicates verified by content; one original is always kept</string>
     <string name="large_files_tool_subtitle_v050">Find files over 100 MB — video, archive, APK, audio, documents and more</string>
     <string name="message_all_files_granted">Full storage management access is ready.</string>
-    <string name="message_all_files_required">Enable All files access so Smart Cleaner can perform a full device storage scan.</string>
+    <string name="message_all_files_required">Enable All files access so Phone Cleaner AI Robot can perform a full device storage scan.</string>
     <string name="message_all_files_required_for_cache">Deep cache cleanup requires Android All files access first.</string>
     <string name="message_cache_system_unavailable">Cache clearing could not be confirmed. Select an app below and open its Android settings to clear its cache.</string>
     <string name="message_whatsapp_not_found">No supported WhatsApp or WhatsApp Business Media folder was found in shared storage.</string>
     <plurals name="reason_large_file">
-        <item quantity="one">Large file • Age in days: %1$d</item>
-        <item quantity="other">Large file • Age in days: %1$d</item>
+        <item quantity="one">Large file, %1$d day old</item>
+        <item quantity="other">Large file, %1$d days old</item>
     </plurals>
     <plurals name="reason_temporary_file">
-        <item quantity="one">Leftover temporary file • Age in days: %1$d</item>
-        <item quantity="other">Leftover temporary file • Age in days: %1$d</item>
+        <item quantity="one">Leftover temporary file, %1$d day old</item>
+        <item quantity="other">Leftover temporary file, %1$d days old</item>
     </plurals>
     <plurals name="reason_thumbnail_cache">
-        <item quantity="one">Not the original photo: preview cache • Age in days: %1$d</item>
-        <item quantity="other">Not the original photo: preview cache • Age in days: %1$d</item>
+        <item quantity="one">Not the original photo: preview cache, %1$d day old</item>
+        <item quantity="other">Not the original photo: preview cache, %1$d days old</item>
     </plurals>
-    <string name="safe_ai_cleaning_description_v050">Smart Cleaner analyzes accessible shared storage on-device, applies conservative cleanup rules, verifies exact duplicates by content and leaves user-created files unselected unless deletion is clearly safe.</string>
+    <string name="safe_ai_cleaning_description_v050">Phone Cleaner AI Robot analyzes accessible shared storage on-device, applies conservative cleanup rules, verifies exact duplicates by content and leaves user-created files unselected unless deletion is clearly safe.</string>
     <string name="scan_focus_downloads">Downloads</string>
     <string name="scan_focus_media">Media Cleaner</string>
     <string name="scan_limit_note_v050">The safety ceiling of 200,000 indexed files was reached. Results are real but the device contains more files than this pass indexed.</string>
@@ -154,9 +155,9 @@
     <string name="uninstall">Uninstall</string>
     <string name="whatsapp_category_statuses">Statuses</string>
     <string name="whatsapp_category_statuses_description">Temporary WhatsApp status media stored in shared storage</string>
-    <string name="whatsapp_cleaner_subtitle_v050">Scan WhatsApp and WhatsApp Business shared Media directly inside Smart Cleaner</string>
+    <string name="whatsapp_cleaner_subtitle_v050">Scan WhatsApp and WhatsApp Business shared Media directly inside Phone Cleaner AI Robot</string>
     <string name="security_center_title">Permissions &amp; privacy</string>
-    <string name="security_center_subtitle">Manage Android access and see exactly what Smart Cleaner uses it for.</string>
+    <string name="security_center_subtitle">Manage Android access and see exactly what Phone Cleaner AI Robot uses it for.</string>
     <string name="security_storage_access">Storage access</string>
     <string name="security_usage_access">Usage Access</string>
     <string name="security_storage_access_desc">Used for shared-storage scans, file cleanup, downloads, APKs and WhatsApp media.</string>
@@ -178,7 +179,6 @@
     <string name="smart_generic_preview_title">File details</string>
 
 
-    <string name="smart_reason_title">Why is this suggested?</string>
 
     <string name="message_cleanup_failed">Cleanup could not be completed. Nothing else was changed.</string>
 
@@ -186,7 +186,6 @@
     <string name="smart_scan_files_label">Files found</string>
     <string name="smart_scan_folders_label">Folders checked</string>
     <string name="smart_detail_selected_summary">%1$d of %2$d selected • %3$s</string>
-    <string name="smart_detail_grid_hint">Tap a card to preview it. Use the checkbox only to include or exclude it from cleanup.</string>
     <string name="smart_detail_select_all">Select all</string>
     <string name="smart_detail_unselect_all">Clear all selections</string>
     <string name="smart_detail_selected_label">Selected for cleanup</string>
@@ -194,7 +193,6 @@
     <string name="done">Done</string>
     <string name="smart_selection_remove_hint">This file will be deleted during cleanup. Tap to keep it.</string>
     <string name="smart_selection_add_hint">This file is currently protected. Tap to include it in cleanup.</string>
-    <string name="smart_path_unknown">Location unavailable</string>
     <string name="smart_file_type_image">Image</string>
     <string name="smart_file_type_video">Video</string>
     <string name="smart_file_type_audio">Audio</string>
@@ -207,7 +205,6 @@
     <string name="smart_video_preview_error">This video could not be played on this device.</string>
     <string name="smart_video_no_picture">This device codec cannot render the video track.</string>
 
-    <string name="storage_review_manual_reason">Storage Analysis is manual review only. This file is protected unless you select it for cleanup.</string>
     <string name="storage_review_scanning">Preparing the full category…</string>
     <plurals name="storage_review_summary">
         <item quantity="one">%1$d file • %2$s</item>
@@ -234,35 +231,32 @@
     <string name="whatsapp_sort_largest">Largest</string>
     <string name="whatsapp_sort_newest">Newest</string>
     <string name="whatsapp_no_files_for_filter">No files match this filter.</string>
-    <string name="whatsapp_preview_title">Preview</string>
     <string name="whatsapp_included">Included in cleanup</string>
     <string name="whatsapp_not_included">Not included</string>
-    <string name="whatsapp_remove_from_cleanup">Tap to protect this file from cleanup.</string>
-    <string name="whatsapp_add_to_cleanup">Tap to include this file in cleanup.</string>
     <string name="whatsapp_audio_preview_error">This audio file could not be played on this device.</string>
 
 
-    <string name="premium_tool_nothing_found">Nothing to review</string>
-    <string name="premium_tool_nothing_found_detail">No matching files were found in accessible shared storage.</string>
-    <string name="premium_sort_largest">Largest</string>
-    <string name="premium_sort_newest">Newest</string>
-    <string name="premium_sort_selected">Selected</string>
-    <string name="premium_duplicates_subtitle">Exact-content matches are grouped so you can keep the original and remove only extra copies.</string>
-    <string name="premium_large_subtitle">Review the files using the most storage before deciding what should be removed.</string>
-    <string name="premium_apk_subtitle">Review downloaded Android installer packages without affecting installed apps.</string>
-    <string name="premium_media_subtitle">Review screenshots, large media and exact duplicate photos or videos in one visual workspace.</string>
-    <string name="premium_junk_subtitle">Review temporary files and thumbnail artifacts outside Downloads. Download leftovers stay in Downloads.</string>
-    <string name="premium_downloads_subtitle">Review older downloads and incomplete download artifacts without auto-selecting personal files.</string>
-    <string name="premium_deep_subtitle">Broad one-pass review across the main storage categories. Lower-confidence personal files stay review-only.</string>
-    <string name="premium_duplicates_original_safe">Originals are never selected.</string>
-    <string name="premium_duplicate_unknown_original">protected original</string>
-    <string name="premium_apk_installer_note">Deleting an APK here removes only the installer file. It does not uninstall the app already installed on your phone.</string>
-    <string name="premium_apk_old">Older installers</string>
-    <string name="premium_apk_recent">Recent installers</string>
-    <string name="premium_documents_archives">Documents &amp; archives</string>
-    <string name="premium_media_review">Other media review</string>
+    <string name="tool_tool_nothing_found">Nothing to review</string>
+    <string name="tool_tool_nothing_found_detail">No matching files were found in accessible shared storage.</string>
+    <string name="tool_sort_largest">Largest</string>
+    <string name="tool_sort_newest">Newest</string>
+    <string name="tool_sort_selected">Selected</string>
+    <string name="tool_duplicates_subtitle">Exact-content matches are grouped so you can keep the original and remove only extra copies.</string>
+    <string name="tool_large_subtitle">Review the files using the most storage before deciding what should be removed.</string>
+    <string name="tool_apk_subtitle">Review downloaded Android installer packages without affecting installed apps.</string>
+    <string name="tool_media_subtitle">Review screenshots, large media and exact duplicate photos or videos in one visual workspace.</string>
+    <string name="tool_junk_subtitle">Review temporary files and thumbnail artifacts outside Downloads. Download leftovers stay in Downloads.</string>
+    <string name="tool_downloads_subtitle">Review older downloads and incomplete download artifacts without auto-selecting personal files.</string>
+    <string name="tool_deep_subtitle">Broad one-pass review across the main storage categories. Lower-confidence personal files stay review-only.</string>
+    <string name="tool_duplicates_original_safe">Originals are never selected.</string>
+    <string name="tool_duplicate_unknown_original">protected original</string>
+    <string name="tool_apk_installer_note">Deleting an APK here removes only the installer file. It does not uninstall the app already installed on your phone.</string>
+    <string name="tool_apk_old">Older installers</string>
+    <string name="tool_apk_recent">Recent installers</string>
+    <string name="tool_documents_archives">Documents &amp; archives</string>
+    <string name="tool_media_review">Other media review</string>
 
-    <string name="premium_duplicate_more_groups">More duplicate groups</string>
+    <string name="tool_duplicate_more_groups">More duplicate groups</string>
 
     <string name="smart_unused_apps_title">Unused apps</string>
     <string name="smart_unused_apps_permission">Usage Access is needed to identify apps that have not been used for a long time.</string>
@@ -299,7 +293,7 @@
     <string name="cleanup_result_storage_snapshot">Free-space snapshot: %1$s → %2$s</string>
 
     <string name="disclosure_usage_title">Why Usage Access?</string>
-    <string name="disclosure_usage_body">Usage Access is optional. It lets Smart Cleaner read Android-reported app storage/cache totals and last-used times so you can review large or unused apps. It does not read the private content inside those apps and does not silently delete their protected data.</string>
+    <string name="disclosure_usage_body">Usage Access is optional. It lets Phone Cleaner AI Robot read Android-reported app storage/cache totals and last-used times so you can review large or unused apps. It does not read the private content inside those apps and does not silently delete their protected data.</string>
 
 
     <string name="cache_modern_total_label">Total app cache</string>
@@ -323,7 +317,7 @@
     <string name="cache_modern_individual_warning">Clear cache is different from Clear storage / Clear data. Do not clear app data unless you intend to reset that app.</string>
     <string name="cache_modern_open_android">Open Android app settings</string>
     <string name="cache_modern_clean_now">Clean now</string>
-    <string name="cache_modern_safety_note">Smart Cleaner measures cache reported by Android. It does not silently delete another app’s private files; individual cleanup is completed from Android’s official app screen.</string>
+    <string name="cache_modern_safety_note">Phone Cleaner AI Robot measures cache reported by Android. It does not silently delete another app’s private files; individual cleanup is completed from Android’s official app screen.</string>
 
     <string name="cleanup_result_system_cache_title">Android cache cleanup completed</string>
     <string name="cleanup_result_system_cache_unmeasured">Android completed the cache cleanup. A reliable byte reduction was not available on this device.</string>
@@ -337,7 +331,7 @@
     <string name="permissions_privacy_policy_subtitle">See how files, permissions and on-device processing are handled.</string>
     <string name="storage_change_title">Storage change</string>
     <string name="storage_change_hero_label">WHAT CHANGED?</string>
-    <string name="storage_change_hero_no_baseline">Create the first measurement here. Smart Cleaner saves a real storage snapshot; no history is invented.</string>
+    <string name="storage_change_hero_no_baseline">Create the first measurement here. Phone Cleaner AI Robot saves a real storage snapshot; no history is invented.</string>
     <string name="storage_change_hero_baseline">First baseline is ready. The next analysis will show the difference.</string>
     <string name="storage_change_hero_more_used">%1$s more device storage is being used</string>
     <string name="storage_change_hero_less_used">%1$s less device storage is being used</string>
@@ -349,7 +343,7 @@
     <string name="storage_change_difference">Difference</string>
     <string name="storage_change_types_title">Shared-file changes</string>
     <string name="storage_change_types_empty">No file-type change detected</string>
-    <string name="storage_change_types_empty_subtitle">The two analyses reported the same totals for the shared file types Smart Cleaner can scan.</string>
+    <string name="storage_change_types_empty_subtitle">The two analyses reported the same totals for the shared file types Phone Cleaner AI Robot can scan.</string>
     <string name="storage_change_apps_title">App-cache changes</string>
     <string name="storage_change_current_amount">Current total: %1$s</string>
     <string name="storage_change_app_cache_current">Current cache: %1$s</string>
@@ -385,7 +379,7 @@
     <string name="storage_change_analysis_scope">Runs a real shared-storage analysis and saves a new snapshot for Storage Change. No cleanup is performed by this action.</string>
     <string name="storage_change_progress">Files: %1$d • Folders scanned: %2$d</string>
     <string name="nothing_selected_hint">Select files to clean</string>
-    <string name="premium_duplicate_copy_of">Copy of %1$s</string>
+    <string name="tool_duplicate_copy_of">Copy of %1$s</string>
     <string name="cache_modern_not_measured">Not measured – allow Usage Access</string>
     <string name="app_info">App info</string>
     <string name="feedback_dialog_body">Write to us at the address below. You can copy it or open an email app.</string>
@@ -415,16 +409,16 @@
     <string name="reason_apk_old_version">A newer installer for this app is also on your device</string>
     <string name="reason_whatsapp_video">Large WhatsApp video</string>
     <plurals name="reason_partial_download">
-        <item quantity="one">Unfinished download • Age in days: %1$d</item>
-        <item quantity="other">Unfinished download • Age in days: %1$d</item>
+        <item quantity="one">Unfinished download, %1$d day old</item>
+        <item quantity="other">Unfinished download, %1$d days old</item>
     </plurals>
     <plurals name="reason_screen_recording">
-        <item quantity="one">Screen recording • Age in days: %1$d</item>
-        <item quantity="other">Screen recording • Age in days: %1$d</item>
+        <item quantity="one">Screen recording, %1$d day old</item>
+        <item quantity="other">Screen recording, %1$d days old</item>
     </plurals>
     <plurals name="reason_whatsapp_voice">
-        <item quantity="one">Voice note • Age in days: %1$d</item>
-        <item quantity="other">Voice note • Age in days: %1$d</item>
+        <item quantity="one">Voice note, %1$d day old</item>
+        <item quantity="other">Voice note, %1$d days old</item>
     </plurals>
     <string name="plan_section_system">System steps</string>
     <string name="plan_small_items">Small items</string>
@@ -490,8 +484,8 @@
     <string name="access_not_granted">Access wasn’t granted. You can allow it in Settings.</string>
     <string name="open_settings">Open settings</string>
     <plurals name="trash_folder_missing_body">
-        <item quantity="one">This device doesn’t let Smart Cleaner create its Trash folder, so %1$d file can’t be kept for undo. Delete it permanently instead? This can’t be undone.</item>
-        <item quantity="other">This device doesn’t let Smart Cleaner create its Trash folder, so %1$d files can’t be kept for undo. Delete them permanently instead? This can’t be undone.</item>
+        <item quantity="one">This device doesn’t let Phone Cleaner AI Robot create its Trash folder, so %1$d file can’t be kept for undo. Delete it permanently instead? This can’t be undone.</item>
+        <item quantity="other">This device doesn’t let Phone Cleaner AI Robot create its Trash folder, so %1$d files can’t be kept for undo. Delete them permanently instead? This can’t be undone.</item>
     </plurals>
     <string name="plan_group_whatsapp_old_video">Older WhatsApp videos</string>
     <string name="plan_group_whatsapp_old_image">Older WhatsApp photos</string>
@@ -527,21 +521,9 @@
     <string name="exclude_folder_action">Don’t suggest files from this folder</string>
     <string name="message_folder_excluded">Files from %1$s won’t be suggested.</string>
     <string name="message_excluded_folders_full">You can exclude up to 50 folders. Remove one in Settings first.</string>
-    <string name="plan_kept_hidden">Kept files hidden from this plan: %1$d</string>
-    <string name="home_first_label">Your phone is</string>
-    <string name="home_first_sub">full · %1$s free</string>
-    <string name="home_cta_make_room">MAKE ROOM</string>
-    <string name="home_cta_hint_find">let me find how much</string>
-    <string name="home_trust_line">No account. No subscription. Nothing leaves your phone.</string>
-    <string name="home_plan_label">Up to</string>
-    <string name="home_plan_sub">you can free</string>
-    <string name="home_cta_clean">CLEAN UP</string>
-    <string name="home_cta_hint_tap">one tap</string>
-    <string name="home_plan_split">%1$s of junk gets cleaned right away. I’ll ask you about the other %2$s.</string>
-    <string name="home_plan_all_now">%1$s of junk gets cleaned right away.</string>
+    <string name="home_cta_make_room">Scan phone</string>
+    <string name="home_trust_line">Nothing is deleted until you approve. Your files stay on this phone.</string>
     <string name="home_scan_label">Found so far</string>
-    <string name="home_scan_now">Checking %1$s…</string>
-    <string name="home_hard_title">The easy part is done. Here’s what’s taking space:</string>
     <string name="home_hard_sub">Your phone is still %1$d%% full.</string>
     <string name="home_tidy_title">Nothing worth deleting right now.</string>
     <string name="home_check_again">Check again</string>
@@ -557,8 +539,6 @@
     <string name="confirm_permanent_flag">This can’t be undone</string>
     <string name="confirm_permanent_title">Delete %1$s for good?</string>
     <string name="confirm_permanent_action">Delete permanently</string>
-    <string name="plan_found_title">more I can free. Here’s what I found:</string>
-    <string name="swipe_title">Keep this one?</string>
     <string name="swipe_undo_last">Undo last choice</string>
     <string name="swipe_selected_note">%1$s selected · you confirm at the end</string>
     <string name="swipe_list">List</string>
@@ -566,12 +546,10 @@
     <string name="result_space_note">The space is freed when Trash is emptied: on its own in 7 days, or now.</string>
     <string name="result_done">Done</string>
     <string name="trash_waiting">waiting in Trash</string>
-    <string name="trash_note_v2">This space isn’t freed until Trash is emptied. Files can be restored for 7 days.</string>
+    <string name="trash_note_v2">Empty Trash to get this space back. Each file shows how many days are left before it goes for good.</string>
     <string name="trash_restore_all">Restore all</string>
     <string name="trash_empty_v2">Empty Trash and get %1$s back</string>
     <string name="tool_move_to_trash">Move to Trash</string>
-    <string name="home_review_rest">See what else I found</string>
-    <string name="home_hard_photos">Photos &amp; videos</string>
     <string name="home_hard_apps">Apps</string>
     <string name="result_freed_for_good">%1$s freed</string>
     <string name="confirm_permanent_body">These files can’t go to Trash, so they would be deleted right away.</string>
@@ -605,7 +583,7 @@
         <item quantity="one">Checking %1$d file…</item>
         <item quantity="other">Checking %1$d files…</item>
     </plurals>
-    <plurals name="premium_duplicate_copies">
+    <plurals name="tool_duplicate_copies">
         <item quantity="one">%1$d copy · %2$s</item>
         <item quantity="other">%1$d copies · %2$s</item>
     </plurals>
@@ -661,7 +639,6 @@
     <string name="plan_app_big">Open its storage settings</string>
     <string name="plan_apps_note">I can\'t delete inside other apps. I\'ll take you to the right screen.</string>
     <string name="plan_apps_need_access">See which apps take the most space</string>
-    <string name="home_apps_line">Apps hold %1$s more. See what you can do.</string>
     <string name="result_free_now_bytes">Get %1$s back now</string>
     <string name="result_freed">freed</string>
     <string name="result_free_space_change">Free space: %1$s → %2$s</string>
@@ -674,115 +651,14 @@
         <item quantity="one">%1$d exact copy selected</item>
         <item quantity="other">%1$d exact copies selected</item>
     </plurals>
-    <string name="pro_title">Smart Cleaner Pro</string>
-    <string name="pro_loading">Loading plans…</string>
-    <string name="pro_coming_soon_title">Coming soon</string>
-    <string name="pro_coming_soon_body">Pro plans are not available yet. Everything in the app keeps working as before.</string>
-    <string name="pro_active_title">Pro is on</string>
-    <string name="pro_pending">Your purchase is waiting for payment. Pro turns on when Google Play completes it.</string>
-    <string name="pro_plan_yearly">%s / year</string>
-    <string name="pro_plan_week">%s / 1 week</string>
-    <string name="pro_plan_week_detail">Prepaid. Ends on its own, doesn\'t renew.</string>
-    <string name="pro_plan_lifetime">%s one time</string>
-    <string name="pro_plan_lifetime_detail">One payment. No renewal.</string>
-    <string name="pro_buy_yearly">Start at %s a year</string>
-    <string name="pro_buy_week">1 week for %s · does not renew</string>
-    <string name="pro_buy_lifetime">Pay %s once</string>
-    <string name="pro_restore">Restore purchases</string>
-    <string name="pro_manage">Manage subscription</string>
-    <string name="pro_message_activated">Pro is on. Thank you!</string>
-    <string name="pro_message_pending">Purchase pending. Pro turns on when payment completes.</string>
-    <string name="pro_message_restored">Purchases restored. Pro is on.</string>
-    <string name="pro_message_nothing_to_restore">No Pro purchase was found on this Google account.</string>
-    <string name="pro_message_failed">The purchase could not be completed. Please try again.</string>
-    <string name="pro_message_unavailable">Google Play billing is not available right now.</string>
-    <plurals name="pro_buy_trial">
-        <item quantity="one">Try %1$d day, then %2$s/year</item>
-        <item quantity="other">Try %1$d days, then %2$s/year</item>
-    </plurals>
-    <string name="pro_message_restore_failed">Purchases could not be checked. Please try again.</string>
-    <string name="pro_badge">PRO</string>
-    <string name="home_plan_sub_ready">I can clear. The first %s is ready:</string>
-    <string name="pro_card_title">%s more with Pro</string>
-    <string name="pro_card_title_about">About %s more with Pro</string>
-    <string name="pro_value_about">about %s</string>
-    <string name="pro_card_see">See Pro</string>
-    <string name="pro_fill_now">NOW</string>
-    <string name="pro_fill_with_pro">WITH PRO</string>
-    <string name="pro_fill_full">%s full</string>
-    <string name="pro_fill_note">Measured on this phone.</string>
-    <string name="pro_fill_note_estimate">Measured on this phone. The video gain is approximate.</string>
-    <string name="paywall_close">Close</string>
-    <string name="paywall_title">%s more to clear</string>
-    <string name="paywall_title_one_tap">Clear %s with one tap</string>
-    <string name="paywall_title_unknown">Clear space faster</string>
-    <string name="paywall_sub">Measured on this phone. Your photos never leave it.</string>
-    <string name="paywall_chip_undo">Undo for 7 days</string>
-    <string name="paywall_chip_on_phone">Stays on your phone</string>
-    <string name="paywall_chip_cancel">Cancel anytime</string>
-    <string name="paywall_plan_yearly">YEARLY</string>
-    <string name="paywall_plan_week">1-WEEK PASS</string>
-    <string name="paywall_plan_lifetime">LIFETIME</string>
-    <string name="pro_plan_yearly_renews">%s per year. Renews automatically.</string>
-    <string name="paywall_weekly_equivalent">about %s a week</string>
-    <string name="paywall_first_charge">No charge today. First payment on %s.</string>
-    <string name="paywall_legal">Cancel anytime in Google Play &gt; Subscriptions. Basic cleaning works without a subscription.</string>
-    <string name="honest_title">You don\'t need Pro right now.</string>
-    <string name="honest_body">Pro would clear only %s more on this phone. I won\'t waste your money.</string>
-    <string name="honest_body_zero">Right now Pro would clear nothing extra on this phone; your first big cleanup is on us. I won\'t waste your money.</string>
-    <string name="honest_ok">OK</string>
-    <string name="honest_see_plans">See plans anyway</string>
     <string name="limit_header">TODAY %1$d / %2$d DECISIONS</string>
     <string name="limit_title">That\'s it for today. You marked %s.</string>
     <string name="limit_title_none">That\'s it for today.</string>
     <string name="limit_clear">Clear %s</string>
-    <string name="limit_pro">Keep going without limits</string>
     <string name="limit_tomorrow">I\'ll continue tomorrow</string>
-    <string name="pro_owned_yearly">Yearly plan</string>
-    <string name="pro_owned_week">1-week pass</string>
-    <string name="pro_owned_lifetime">Lifetime</string>
-    <string name="pro_owned_not_renewing">Subscription · not renewing</string>
-    <string name="pro_month_label">THIS MONTH WITH PRO</string>
-    <string name="pro_month_cleared">Cleared %s</string>
-    <string name="pro_month_none">You haven\'t cleared anything with Pro this month.</string>
-    <string name="pro_add_time">Add a week · %s</string>
-    <string name="pro_on_cancel_note">You can cancel anytime in Google Play &gt; Subscriptions. Pro stays on until the end of the period.</string>
-    <string name="plan_tier_now_title">Ready to clear</string>
     <string name="plan_tier_now_body">App leftovers, old APKs, exact copies.</string>
     <string name="plan_tier_now_action">Clean up</string>
-    <string name="plan_tier_pick_title">My pick</string>
-    <string name="plan_tier_pick_locked">Your first big cleanup was on us. One-tap cleanup is in Pro; picking files yourself is always open.</string>
-    <string name="plan_tier_pick_by_hand">Pick one by one</string>
-    <string name="plan_tier_pick_one_tap">Clear with one tap</string>
     <string name="plan_ask_one_by_one">Show one by one</string>
-    <plurals name="pro_gain_pick">
-        <item quantity="one">%d file of my picks, one tap</item>
-        <item quantity="other">%d files of my picks, one tap</item>
-    </plurals>
-    <plurals name="pro_gain_video">
-        <item quantity="one">%d big video shrinks</item>
-        <item quantity="other">%d big videos shrink</item>
-    </plurals>
-    <plurals name="pro_card_try">
-        <item quantity="one">Try Pro for %d day</item>
-        <item quantity="other">Try Pro for %d days</item>
-    </plurals>
-    <plurals name="paywall_photos">
-        <item quantity="one">About %,d photo\'s worth of space.</item>
-        <item quantity="other">About %,d photos\' worth of space.</item>
-    </plurals>
-    <plurals name="pro_plan_yearly_trial_renews">
-        <item quantity="one">%1$d-day trial, then %2$s per year. Renews automatically.</item>
-        <item quantity="other">%1$d-day trial, then %2$s per year. Renews automatically.</item>
-    </plurals>
-    <plurals name="limit_body">
-        <item quantity="one">Without Pro you decide on %d file a day. The count starts over tomorrow; cleaning by hand in Tools is always open.</item>
-        <item quantity="other">Without Pro you decide on %d files a day. The count starts over tomorrow; cleaning by hand in Tools is always open.</item>
-    </plurals>
-    <plurals name="plan_ask_daily">
-        <item quantity="one">%d decision today; unlimited with Pro</item>
-        <item quantity="other">%d decisions today; unlimited with Pro</item>
-    </plurals>
     <string name="watch_channel_storage">Storage full alerts</string>
     <string name="watch_channel_weekly">Weekly summary</string>
     <string name="watch_channel_growth">Fast growth</string>
@@ -822,7 +698,6 @@
     <string name="watch_week_added">%s added</string>
     <string name="watch_week_freed">Space freed this week: %s</string>
     <string name="watch_week_pending">I\'ll show this once the first week is in.</string>
-    <string name="watch_breakdown_pro">See what piled up</string>
     <string name="watch_toggle_threshold">Warn me before it fills</string>
     <string name="watch_toggle_threshold_sub">When %1$s and %2$s full.</string>
     <string name="watch_toggle_weekly">Weekly summary</string>
@@ -850,10 +725,6 @@
     <plurals name="watch_week_days">
         <item quantity="one">in the last %1$d day</item>
         <item quantity="other">in the last %1$d days</item>
-    </plurals>
-    <plurals name="watch_pro_sent">
-        <item quantity="one">The watch told you %1$d time this month</item>
-        <item quantity="other">The watch told you %1$d times this month</item>
     </plurals>
 
     <!-- Faz 3A-2 Video shrinking -->
@@ -955,8 +826,6 @@
     <string name="similar_model_missing">The photo model could not start on this phone, so nothing was grouped.</string>
     <string name="similar_open_first">Open the first group</string>
     <string name="similar_approve_all">Approve all groups</string>
-    <string name="similar_free_note">The first %1$d groups are open to everyone. Nothing moves until you approve.</string>
-    <string name="similar_sub_pro">from group %1$d on: Pro</string>
     <string name="similar_sub_alike">look alike</string>
     <string name="similar_within_seconds">taken within %1$d s</string>
     <string name="similar_within_minutes">taken within %1$d min</string>
@@ -1005,10 +874,6 @@
         <item quantity="one">Open %d group one by one first</item>
         <item quantity="other">Open %d groups one by one first</item>
     </plurals>
-    <plurals name="pro_gain_similar">
-        <item quantity="one">%d similar frame goes</item>
-        <item quantity="other">%d similar frames go</item>
-    </plurals>
     <plurals name="watch_notif_similar_title">
         <item quantity="one">%d new similar photo</item>
         <item quantity="other">%d new similar photos</item>
@@ -1056,7 +921,7 @@
 
     <!-- Faz 3C Personal Plan -->
     <string name="plan_title">Personal plan</string>
-    <string name="plan_tools_sub">The least painful order to your goal</string>
+    <string name="plan_tools_sub">Tell me how much space you need, I’ll set the order</string>
     <string name="plan_question">How much space do you need?</string>
     <string name="plan_now">Now %1$s full, %2$s free. I’ll set the least painful order.</string>
     <string name="plan_below">Get below %1$s</string>
@@ -1080,8 +945,6 @@
     <string name="plan_reason_your_call">You decide each one.</string>
     <string name="plan_next">Next step: %1$s</string>
     <string name="plan_reached">Goal reached.</string>
-    <string name="plan_free_footer">The plan is open to everyone. Without PRO steps at most %1$s opens.</string>
-    <string name="plan_free_enough">You reach your goal without PRO too.</string>
     <string name="plan_change">Change goal</string>
     <string name="filters_tools">Ready-made filters</string>
     <string name="filters_tools_sub">Type, source, date, size</string>
@@ -1126,16 +989,6 @@
         <item quantity="other">Show %d files</item>
     </plurals>
 
-    <!-- Sales optimization -->
-    <string name="paywall_other_option">Other option: one payment</string>
-    <string name="offer_label">ONE TIME</string>
-    <string name="offer_title">First year %1$s. Then %2$s a year.</string>
-    <string name="offer_accept">Get Pro · %1$s</string>
-    <string name="offer_decline">No, thanks</string>
-    <string name="trial_channel">Account</string>
-    <string name="trial_reminder_title">Your trial ends tomorrow</string>
-    <string name="trial_reminder_body">If you don’t want to continue, cancel in Google Play > Subscriptions.</string>
-    <string name="pro_total_cleared">So far: %1$s</string>
     <!-- Faz 3C -->
     <string name="plan_nothing_yet">I haven’t found anything to clear yet. Scan your phone first.</string>
 
@@ -1145,20 +998,179 @@
     <!-- Faz 3A-1 -->
     <string name="watch_kind_decreased">%s less</string>
 
-    <!-- Faz 4 -->
-    <string name="paywall_benefit_pick">My picks cleared with one tap</string>
-    <string name="paywall_benefit_decisions">No daily limit on photo decisions</string>
-    <string name="paywall_benefit_watch">Every Watch alert: WhatsApp, new videos, weekly summary</string>
-    <string name="paywall_benefit_plan">Every step of your personal plan</string>
 
-    <!-- Faz 4: in-app legal texts 2.0 -->
-    <string name="privacy_policy_body_v200">Smart Cleaner has no internet permission and sends no data off this phone. It shows no ads and has no analytics or crash reporting.\n\nScans, video shrinking and photo analysis happen on this phone. Similar photos, blurry or dark shots, closed eyes and photo types are found with on-device models. There is no face recognition and no face data is kept. Photos never leave the phone.\n\nAll files access is used for storage management: junk, duplicates, large files, downloads, APKs, WhatsApp media and video shrinking. Usage Access is optional and only reads app storage and cache statistics.\n\nStorage Watch checks storage sizes in the background about once a day and notifies you only if you turned it on. The personal plan counts your keep and delete choices on this phone only; you can reset them in What I learned.\n\nPurchases are processed by Google Play; the app never receives payment details. Subscriptions renew until you cancel in Google Play > Subscriptions. A trial is charged when it ends unless you cancel before.\n\nMost cleaned files wait 7 days in the app’s Trash; files deleted permanently cannot be restored. Settings and history stay in local app storage until you clear app data or uninstall the app.</string>
-    <string name="terms_of_service_body_v200">Smart Cleaner provides on-device storage analysis, file management, video shrinking, photo review and storage alerts. Results are recommendations, not backups; review selections before deleting.\n\nAndroid still protects other apps’ private data. Smart Cleaner does not claim to boost RAM, cool the CPU or create fictional performance gains.\n\nMost cleaned files wait 7 days in Trash; files deleted permanently cannot be restored. A shrunk video replaces the original only after you approve it.\n\nPro is sold through Google Play. Subscriptions renew automatically until you cancel in Google Play > Subscriptions; the week pass and the one-time purchase do not renew. Refunds follow Google Play’s policies. Basic cleaning works without Pro.</string>
 
-    <!-- pro_pending -->
-    <string name="pro_unverified">I couldn’t verify Pro. Open Google Play and try again.</string>
 
     <!-- similar_eyes_open -->
     <string name="similar_tap_to_keep">Tap another frame to keep it instead.</string>
     <string name="photo_changed_rescan">This photo has changed. Scan again.</string>
+
+    <!-- Ads, rewarded videos and legal texts -->
+    <string name="ad_label">Ad</string>
+    <string name="ad_privacy_preferences">Ad privacy choices</string>
+    <plurals name="ad_free_left">
+        <item quantity="one">No ads for %1$d more minute</item>
+        <item quantity="other">No ads for %1$d more minutes</item>
+    </plurals>
+    <string name="reward_badge">Opens with a short video</string>
+    <string name="reward_watch">Watch the video</string>
+    <string name="reward_loading">Loading the video…</string>
+    <string name="reward_continue">Continue</string>
+    <string name="reward_note">The video is an ad. You get this when it finishes.</string>
+    <string name="reward_no_video_grace">There’s no video to show right now, so this one is on me.</string>
+    <string name="reward_no_video">There’s no video to show right now. Please try again a little later.</string>
+    <string name="reward_decisions_title">%1$d more decisions today</string>
+    <string name="reward_decisions_body">Watch one short video and keep going. Cleaning in Tools and “My pick” never need one.</string>
+    <string name="reward_shrink_title">Shrink all the videos you picked</string>
+    <string name="reward_shrink_body">One short video starts one round. Your originals stay until you approve each smaller copy.</string>
+    <string name="reward_similar_title">Every similar group for 24 hours</string>
+    <string name="reward_similar_body">One short video opens all groups, and “Approve all groups” too. Nothing moves until you approve.</string>
+    <string name="reward_alerts_title">All storage alerts for %1$d days</string>
+    <string name="reward_alerts_body">One short video turns on the weekly summary and the alerts for WhatsApp, new big videos and similar photos.</string>
+    <string name="reward_ad_free_title">No ads for %1$d minutes</string>
+    <string name="reward_ad_free_body">Watch one short video. Banners and full-screen ads then stay away.</string>
+    <string name="limit_note">The count starts over tomorrow. Cleaning by hand in Tools is always open.</string>
+    <string name="limit_more">Get %1$d more with a video</string>
+    <plurals name="plan_ask_today">
+        <item quantity="one">%d decision today</item>
+        <item quantity="other">%d decisions today</item>
+    </plurals>
+    <string name="watch_breakdown_more">See what piled up</string>
+    <string name="watch_extras_until">Extra alerts are on until %1$s</string>
+    <string name="similar_today_note">%1$d groups a day, all of them with a short video. Nothing moves until you approve.</string>
+    <string name="similar_sub_video">opens with a short video</string>
+    <string name="privacy_policy_body_v300">Phone Cleaner AI Robot works on this phone. Your photos, videos, files and file names never leave it, and there is no account.\n\nScans, video shrinking and photo analysis happen on this phone. Similar photos, blurry or dark shots, closed eyes and photo types are found with on-device models. There is no face recognition and no face data is kept.\n\nTo protect your documents, the app reads the text in screenshots, PDF files and other documents on this phone. It keeps only the kind of document it found, never the text.\n\nRemoving ads is an optional one-time purchase through Google Play. Google handles the payment; the app only learns whether you own it.\n\nThe app is supported by ads from Google AdMob. To show and measure ads and prevent fraud, Google may collect the advertising ID, IP address with approximate location, how you interact with ads, and diagnostic data. Google never gets your files or the results of a scan. Where the law requires it you are asked for consent first, and you can change your choice in Settings > Ad privacy choices. Google’s on-device components may also send Google usage and performance data about themselves, never your photos.\n\nAll files access is used for storage management: junk, duplicates, large files, downloads, APKs, WhatsApp media and video shrinking. Usage Access is optional and only reads app storage and cache statistics.\n\nStorage Watch checks storage sizes in the background about once a day and notifies you only if you turned it on. The personal plan counts your keep and delete choices on this phone only; you can reset them in What I learned.\n\nMost cleaned files wait 7 days in the app’s Trash; files deleted permanently cannot be restored. Settings and history stay in local app storage until you clear app data or uninstall the app.</string>
+    <string name="terms_of_service_body_v300">Phone Cleaner AI Robot provides on-device storage analysis, file management, video shrinking, photo review and storage alerts. Results are recommendations, not backups; review selections before deleting. Document protection can miss a file.\n\nAndroid still protects other apps’ private data. Phone Cleaner AI Robot does not claim to boost RAM, cool the CPU or create fictional performance gains.\n\nMost cleaned files wait 7 days in Trash; files deleted permanently cannot be restored. A shrunk video replaces the original only after you approve it.\n\nThe app is supported by ads. Removing them is an optional one-time purchase through Google Play; Google’s refund rules apply. Some extras open for a while after you choose to watch a video ad; the screen says what you get before the video starts. Rewards stay on this phone, have no cash value and cannot be transferred. Cleaning works without watching any video.</string>
+    <!-- Robot: plan reasons, document shield, removing ads -->
+    <string name="home_map_files">Other files</string>
+    <string name="home_map_rest">Apps and system</string>
+    <string name="home_map_used">Used</string>
+    <string name="home_map_free">Free</string>
+    <string name="plan_sec_clean">Clean</string>
+    <string name="plan_sec_review">Review</string>
+    <string name="plan_sec_keep">Keep</string>
+    <string name="plan_sec_clean_body">You very likely don’t need these. You still approve first.</string>
+    <string name="plan_sec_review_body">These may matter to you, so you decide.</string>
+    <string name="plan_sec_keep_body">I don’t suggest deleting these.</string>
+    <string name="plan_keep_learned">You usually keep these</string>
+    <string name="why_video">Old and big. Videos take the most space.</string>
+    <string name="why_recording">Screen recordings are usually watched once.</string>
+    <string name="why_screenshot">New ones, or ones whose text I couldn’t check.</string>
+    <string name="why_download">Saved in Downloads. I’m not sure you’re done with them.</string>
+    <string name="why_media">Your own photos, music or videos in Downloads.</string>
+    <string name="why_chat">Old chat files. Once deleted, they won’t open in the chat.</string>
+    <string name="why_app_media">Saved by another app, which may still show them.</string>
+    <string name="why_copy">They look like copies. Check them first.</string>
+    <string name="why_raw">You also have these photos as normal pictures.</string>
+    <string name="why_large">Big files. I can’t tell what you use them for.</string>
+    <string name="why_trash">You already deleted these in Gallery or Files.</string>
+    <string name="why_installer">Installers. The app itself stays.</string>
+    <string name="why_video_copy">Same scenes, same length. This is the smaller copy.</string>
+    <string name="why_pick_screenshot">Older than 30 days. I found no document text in them.</string>
+    <string name="why_pick_download">Not changed for 30 days or more.</string>
+    <string name="why_pick_document">Not changed for 6 months. I found no receipt, bank or ID text.</string>
+    <string name="why_pick_sent">Copies of what you sent on WhatsApp.</string>
+    <string name="why_pick_status">Status files WhatsApp saved for a short time.</string>
+    <string name="why_pick_duplicate">Exact copies. The original stays.</string>
+    <string name="plan_group_video_copy">Same video twice</string>
+    <string name="reason_video_copy">Same scenes and length as %1$s. The bigger one stays.</string>
+    <string name="shield_title">Protected documents</string>
+    <string name="shield_body">I read the text in your files on this phone. These look like documents, so I keep them out of every cleaning suggestion.</string>
+    <string name="shield_kind_receipt">Receipt or invoice</string>
+    <string name="shield_kind_bank">Bank document</string>
+    <string name="shield_kind_id">ID document</string>
+    <string name="shield_kind_travel">Ticket or booking</string>
+    <string name="shield_kind_codes">Recovery codes</string>
+    <string name="shield_kind_official">Official paper</string>
+    <string name="shield_kind_locked">Locked PDF</string>
+    <string name="shield_reading">Reading the text in your files: %1$d of %2$d</string>
+    <string name="shield_not_read">I can’t read every file. Anything I couldn’t read, I ask you about instead of suggesting.</string>
+    <string name="shield_note">I can miss a document, so look at each list before you approve. Files you clean wait 7 days in Trash.</string>
+    <string name="shield_latin">I read Latin letters only. On a phone that uses another alphabet, I ask you about these files.</string>
+    <string name="shield_release">It’s not a document</string>
+    <string name="shield_released">Not protected anymore. I’ll ask you about it.</string>
+    <string name="shield_none">No documents found so far.</string>
+    <string name="buy_title">Remove ads for good</string>
+    <string name="buy_body">One payment, no subscription. No ads, and every extra opens without a video.</string>
+    <string name="buy_action">Remove ads · %1$s</string>
+    <string name="buy_restore">Restore purchase</string>
+    <string name="buy_owned">Ads are removed. Thank you!</string>
+    <string name="buy_pending">Your payment is waiting. Ads go away when it completes.</string>
+    <string name="buy_unavailable">Google Play can’t open the purchase right now.</string>
+    <string name="buy_none">No purchase found on this Google account.</string>
+    <plurals name="shield_count">
+        <item quantity="one">%d document protected</item>
+        <item quantity="other">%d documents protected</item>
+    </plurals>
+    <plurals name="plan_keep_kept">
+        <item quantity="one">%d file you chose to keep</item>
+        <item quantity="other">%d files you chose to keep</item>
+    </plurals>
+    <string name="guide_intro">We can free up to %1$s.</string>
+    <string name="guide_go_on">Good, let’s go on.</string>
+    <string name="guide_safe_title">Files you don’t need</string>
+    <string name="guide_picks_say">You very likely don’t need these: %1$s. I suggest deleting them.</string>
+    <string name="guide_similar_say">You took several shots of the same moment. I picked the best one in each group, you can delete the rest.</string>
+    <string name="guide_review_say">I’ll show them to you, and you tell me what stays.</string>
+    <string name="guide_trash_say">Deleted files wait in Trash and still take space. Empty it if you need the space now.</string>
+    <string name="guide_go_show">Show me</string>
+    <string name="guide_go_trash">Open Trash</string>
+    <string name="guide_all">See everything I found</string>
+    <string name="guide_done_title">That’s enough for now.</string>
+    <string name="guide_done_body">The steps you skipped are still here. We can go back to them whenever you like.</string>
+    <string name="guide_done_again">Show the skipped steps</string>
+    <string name="guide_map_title">What fills your phone?</string>
+    <string name="guide_map_hint">Tap a box and I’ll show you what’s inside.</string>
+    <string name="guide_saved_say">Last time I found up to %1$s. Let me look again before we start.</string>
+    <string name="guide_first_title">Hi! I’m your cleaning robot.</string>
+    <string name="guide_first_say">Let me look at your phone. Then I’ll tell you step by step what you can delete.</string>
+    <string name="guide_tools_say">Looking for something specific? Pick it here. If you’re not sure, follow my steps on the Clean page.</string>
+    <string name="guide_left">%1$s left.</string>
+    <string name="guide_scan_say">I’m only looking for now. Nothing is deleted until you say so.</string>
+    <string name="guide_list_say">Everything I found is here. Start at the top, that’s what you need least.</string>
+    <string name="advice_keep_habit">You usually keep files like this. I’d keep it.</string>
+    <string name="advice_your_shot">You shot this with your camera. If you’re not sure, keep it.</string>
+    <string name="advice_old">It hasn’t changed for over a year. I’d delete it.</string>
+    <string name="advice_unsure">I can’t tell if you need this one. You know best.</string>
+    <string name="advice_pick">The biggest are on top. Tick what you don’t need. Tap a picture if you’re not sure.</string>
+    <string name="guide_hard_say">Photos and videos take the most space: %1$s. Let’s look at the biggest ones first.</string>
+    <string name="ask_safe_body">Copies, old installers and temporary files, %1$s in total. You can get them back for 7 days.</string>
+    <string name="ask_size">%1$s in total.</string>
+    <string name="ask_review">%1$s: %2$s. Shall we look together?</string>
+    <string name="ask_apps_body">They take up %1$s. Android asks you once more before it removes one.</string>
+    <string name="ask_trash">%1$s is waiting in Trash. Shall we empty it?</string>
+    <string name="ask_yes_trash">Yes, move to Trash</string>
+    <string name="ask_yes_look">Yes, let’s look</string>
+    <string name="ask_show">Show me first</string>
+    <string name="ask_later">Ask later</string>
+    <string name="ask_step">Question %1$d of %2$d</string>
+    <string name="ask_all">See it all</string>
+    <string name="tools_most">%1$s take the most space: %2$s</string>
+    <string name="tools_shrink_say">I can free about %1$s without deleting anything.</string>
+    <string name="tools_what">What shall we do?</string>
+    <string name="tools_rest">More tools</string>
+    <string name="result_sweeping">Sweeping it all into Trash</string>
+    <plurals name="ask_safe">
+        <item quantity="one">I found %1$d file you don’t need. Move it to Trash?</item>
+        <item quantity="other">I found %1$d files you don’t need. Move them to Trash?</item>
+    </plurals>
+    <plurals name="ask_picks">
+        <item quantity="one">I picked %1$d more file. Shall we look?</item>
+        <item quantity="other">I picked %1$d more files. Shall we look?</item>
+    </plurals>
+    <plurals name="ask_similar">
+        <item quantity="one">%1$d photo looks like another one. Keep only the best?</item>
+        <item quantity="other">%1$d photos look like others. Keep only the best ones?</item>
+    </plurals>
+    <plurals name="ask_shrink">
+        <item quantity="one">%1$d video takes a lot of space. Shall we make it smaller?</item>
+        <item quantity="other">%1$d videos take a lot of space. Shall we make them smaller?</item>
+    </plurals>
+    <plurals name="ask_apps">
+        <item quantity="one">You haven’t opened %1$d app for a long time. Remove it?</item>
+        <item quantity="other">You haven’t opened %1$d apps for a long time. Remove them?</item>
+    </plurals>
+    <string name="file_ask">Shall we throw this one out?</string>
+    <string name="one_gone">Deleted.</string>
+    <string name="shield_one_kept">This looks like a document, so I kept it.</string>
 </resources>

@@ -1,0 +1,3 @@
+# SHA-256 of the Play upload certificate (public; made 31 Dec 2026).
+# The release and closed-test gates accept no other certificate.
+0409dfa485c9e653c03c2f1cb270ef782316c3f96986bd2753cc0ec496fd7b89

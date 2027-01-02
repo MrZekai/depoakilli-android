@@ -2,18 +2,14 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- Faz 3C: the app needs no internet. Play Billing 9.1.0 declares only
-         com.android.vending.BILLING and talks to the Play Store app on the
-         device; the cloud Assistant was cancelled. ML Kit (models from Google
-         Play services), MediaPipe and Play Billing bring Google's usage-log
-         uploader (datatransport) that declares INTERNET: removed here, and its
-         only sender (the CCT backend) is unregistered below, so it never tries
-         the network (Fable review). -->
-    <uses-permission android:name="android.permission.INTERNET" tools:node="remove" />
+    <!-- Only Google Mobile Ads and its consent form use the network. The app has no
+         server; files, photos, names and scan results never leave the phone. -->
+    <uses-permission android:name="android.permission.INTERNET" />
 
-    <!-- WorkManager (daily Trash purge) declares a foreground service. Smart
-         Cleaner never runs a long-running Worker/foreground service, so remove
-         that generic foreground-service surface from the merged manifest. -->
+    <!-- WorkManager puts the Trash purge and the Storage Watch job back after a
+         restart. Declared here because the merge with the ad SDK drops it. -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
     <!-- Faz 3A-2: shrinking videos runs in a foreground service the user starts
          with a tap; mediaProcessing on Android 15+, dataSync on Android 11–14. -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
@@ -36,7 +32,7 @@
     </queries>
 
     <application
-        android:name=".DepoAkilliApplication"
+        android:name=".CleanerApplication"
         android:allowBackup="false"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
@@ -45,12 +41,10 @@
         android:localeConfig="@xml/locales_config"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
-        android:theme="@style/Theme.DepoAkilli">
+        android:theme="@style/Theme.AiCleaner">
 
-        <!-- Fable review: no uploader for Google's usage logs. Without a registered
-             backend, datatransport drops its log batches instead of opening a
-             connection (which, without INTERNET, could throw). Its scheduler
-             components stay: they are only used to run that cleanup. -->
+        <!-- No uploader for the usage logs of the bundled MediaPipe and ML Kit clients:
+             without a registered backend, datatransport drops its batches. -->
         <service
             android:name="com.google.android.datatransport.runtime.backends.TransportBackendDiscovery"
             tools:node="merge">
@@ -64,6 +58,11 @@
             android:name="com.google.mlkit.vision.DEPENDENCIES"
             android:value="face,ica" />
 
+        <meta-data
+            android:name="com.google.android.gms.ads.APPLICATION_ID"
+            android:value="${ADMOB_APP_ID}" />
+
+        <!-- WorkManager declares a foreground service this app never uses. -->
         <service
             android:name="androidx.work.impl.foreground.SystemForegroundService"
             tools:node="remove" />
