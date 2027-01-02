@@ -14,8 +14,6 @@ class RewardStore(context: Context) {
 
     fun grant(gate: RewardGate) = write { it.granted(gate, System.currentTimeMillis(), today()) }
 
-    fun countVideo() = write { it.copy(videos = it.videos.plus(today())) }
-
     fun countGrace() = write { it.copy(grace = it.grace.plus(today())) }
 
     fun countDecision() = write { it.copy(decisions = it.decisions.plus(today())) }
@@ -46,7 +44,6 @@ class RewardStore(context: Context) {
             .putLong("similar_until", next.similarUntil)
             .putLong("watch_until", next.watchUntil)
             .putCounter("grace", next.grace)
-            .putCounter("videos", next.videos)
             .putBoolean("cleaned_once", next.cleanedOnce)
             .apply()
     }
@@ -60,7 +57,6 @@ class RewardStore(context: Context) {
         similarUntil = prefs.getLong("similar_until", 0L),
         watchUntil = prefs.getLong("watch_until", 0L),
         grace = counter("grace"),
-        videos = counter("videos"),
         cleanedOnce = prefs.getBoolean("cleaned_once", false),
     )
 

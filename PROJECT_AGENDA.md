@@ -16,13 +16,13 @@ Son güncelleme: 2 Ocak 2027
 - 31 Aralık 2026 (sahip): iş bu depoda sürer, yeni imza anahtarı.
 - 1 Ocak 2027 (sahip): "Broomy AI" adı geri alındı; ad aranan kelimelerle başlar ve AI ile biter (tercih: Smart Cleaner AI). AI süs değil, uygulamanın baş oyuncusu olacak. Ödüllü reklam gelirin öznesi, geçiş reklamı kalır, isteyen reklamsız sürüme geçebilir. Ad, AI özellikleri ve reklamsız model için önce ChatGPT, DeepSeek ve Gemini'ye sorulur.
 - 2 Ocak 2027 (sahip): ad "Phone Cleaner AI Robot", robot, yeni renkler ve kodlama onaylandı. Mağaza yayını ve birleştirme onayı ayrıca alınacak.
+- 2 Ocak 2027 (sahip): reklam düzeni kısılmaz. Açılış reklamı günde en çok 4, geçiş günde 4 ve 3 dk ara, ödüllü video sınırsız.
 - 1 Ocak 2027 (sahip): kişisel ad hiçbir yerde geçmez, yalnız "Bangi Apps".
 - Temizlik hiçbir zaman reklama bağlı değildir.
 - Ön seçili hiçbir dosya geri dönüşsüz silinmez (tek istisna: galerinin yeniden ürettiği önizlemeler).
 
 ## Onay bekleyenler
-1. Reklam sıklığı: kodda şu an seyrek düzen var (açılış reklamı kapalı, geçiş günde 2 ve 10 dk ara, ödüllü günde 3). Önceki düzene dönüş sahibin kararına bırakıldı.
-2. Play Console'da `ad_free_forever` ürünü (tek seferlik, önerilen fiyat 7,99 USD) ve ad için EUIPO, WIPO, TÜRKPATENT taraması: DOĞRULANMALI.
+1. Play Console'da `ad_free_forever` ürünü (tek seferlik, önerilen fiyat 7,99 USD) ve ad için EUIPO, WIPO, TÜRKPATENT taraması: DOĞRULANMALI.
 3. Mağaza metninin girişi ve afiş başlığı (aşağıda P0-2).
 
 ## P0: yayın, güvenlik, politika

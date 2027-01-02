@@ -51,7 +51,7 @@ class AppOpenAdController(
     /** True while the loading cover is up (cold start wait or ad on screen). */
     val coverVisible: StateFlow<Boolean> = _coverVisible.asStateFlow()
 
-    private val enabled: Boolean get() = AdPolicy.APP_OPEN_ENABLED && adUnitId.isNotBlank()
+    private val enabled: Boolean get() = adUnitId.isNotBlank()
 
     fun setAdsAllowed(allowed: Boolean) {
         adsAllowed = allowed && enabled

@@ -1114,7 +1114,6 @@
     <string name="shield_release">Bu belge değil</string>
     <string name="shield_released">Artık korunmuyor. Bunu sana soracağım.</string>
     <string name="shield_none">Şu ana kadar belge bulmadım.</string>
-    <string name="reward_daily_done">Bugünlük son videoydu. Yarın devam edebilirsin.</string>
     <string name="buy_title">Reklamları tamamen kaldır</string>
     <string name="buy_body">Tek ödeme, abonelik yok. Reklam çıkmaz, bütün ekler video izlemeden açılır.</string>
     <string name="buy_action">Reklamları kaldır · %1$s</string>

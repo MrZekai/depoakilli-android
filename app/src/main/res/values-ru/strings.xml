@@ -1240,7 +1240,6 @@
     <string name="shield_release">Это не документ</string>
     <string name="shield_released">Защита снята. Я спрошу вас о нём.</string>
     <string name="shield_none">Пока документов не найдено.</string>
-    <string name="reward_daily_done">Это было последнее видео на сегодня. Продолжить можно завтра.</string>
     <string name="buy_title">Убрать рекламу навсегда</string>
     <string name="buy_body">Один платёж, без подписки. Никакой рекламы, а все бонусы открываются без видео.</string>
     <string name="buy_action">Убрать рекламу · %1$s</string>

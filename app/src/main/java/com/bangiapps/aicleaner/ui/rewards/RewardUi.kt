@@ -86,8 +86,6 @@ internal fun RewardSheet(
     gate: RewardGate,
     videoReady: Boolean,
     graceLeft: Boolean,
-    /** False once today's videos are used up. */
-    videosLeft: Boolean,
     onRemoveAds: () -> Unit,
     onWatch: () -> Unit,
     onWithoutVideo: () -> Unit,
@@ -113,7 +111,6 @@ internal fun RewardSheet(
             SheetTitle(title)
             SheetBody(body)
             when {
-                !videosLeft -> SheetBody(stringResource(R.string.reward_daily_done), soft = true)
                 videoReady -> {
                     SheetBody(stringResource(R.string.reward_note), soft = true)
                     PillButton(

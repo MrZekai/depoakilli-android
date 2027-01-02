@@ -1384,7 +1384,6 @@
     <string name="shield_release">ليس مستندًا</string>
     <string name="shield_released">لم يعد محميًا. سأسألك عنه.</string>
     <string name="shield_none">لم أجد مستندات حتى الآن.</string>
-    <string name="reward_daily_done">كان هذا آخر فيديو اليوم. يمكنك المتابعة غدًا.</string>
     <string name="buy_title">إزالة الإعلانات نهائيًا</string>
     <string name="buy_body">دفعة واحدة بلا اشتراك. بلا إعلانات، وتُفتح كل الإضافات دون فيديو.</string>
     <string name="buy_action">إزالة الإعلانات · %1$s</string>

@@ -27,18 +27,17 @@ twice a day.
 
 | Place | Format | Rule |
 | --- | --- | --- |
-| App start | App open | **off in the first version** (`AdPolicy.APP_OPEN_ENABLED = false`) |
+| App start, and return after 30 s away | App open | over the app's own loading cover, waits at most 3 s, at least 2 h apart, at most 4 a day; never after a system screen the app opened, never while a video is being shrunk |
 | Home, Tools, Trash, findings, analyzer, storage change | Anchored banner | only after storage access is granted; 24 dp from every action; hidden while scanning, cleaning and on sheets |
 | Findings, apps, app cache | Small native after the 3rd row | lists of 4 / 6 rows or more |
 | Cleanup result | Native, or a 300×250 banner | last on the page, 24 dp below the buttons, fixed height |
-| "Done" on a finished cleanup's result | Interstitial | at least 10 min apart, at most 2 a day, none on a day a rewarded video was watched, never in the first session before a cleanup, never with the Play review sheet, none once ads are removed |
+| "Done" on a finished cleanup's result | Interstitial | at least 3 min apart, at most 4 a day, never in the first session before a cleanup, never with the Play review sheet |
 
 No ads on permission pages, confirmation sheets, settings, legal pages, the
 one-by-one review, similar photos and video shrinking. Any two full-screen ads
 are at least 60 s apart.
 
-## Limits on rewarded videos and the purchase
+## Removing ads
 
-- At most 3 rewarded videos a day (`RewardRules.VIDEOS_PER_DAY`; debug builds allow 20 so tests can open every gate).
-- Never in front of deleting, restoring or document protection.
 - `ad_free_forever` (one-time, Play Console product): removes every ad and opens every extra without a video. Planned price 7.99 USD, set in Play Console, never written in the app.
+- No ad or video ever stands in front of deleting, restoring or document protection.

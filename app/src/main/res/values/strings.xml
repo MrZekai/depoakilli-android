@@ -1114,7 +1114,6 @@
     <string name="shield_release">It’s not a document</string>
     <string name="shield_released">Not protected anymore. I’ll ask you about it.</string>
     <string name="shield_none">No documents found so far.</string>
-    <string name="reward_daily_done">That was the last video for today. You can go on tomorrow.</string>
     <string name="buy_title">Remove ads for good</string>
     <string name="buy_body">One payment, no subscription. No ads, and every extra opens without a video.</string>
     <string name="buy_action">Remove ads · %1$s</string>

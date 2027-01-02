@@ -1096,7 +1096,6 @@
     <string name="shield_release">Kein Dokument</string>
     <string name="shield_released">Nicht mehr geschützt. Ich frage dich dazu.</string>
     <string name="shield_none">Bisher keine Dokumente gefunden.</string>
-    <string name="reward_daily_done">Das war das letzte Video für heute. Morgen geht es weiter.</string>
     <string name="buy_title">Werbung dauerhaft entfernen</string>
     <string name="buy_body">Eine Zahlung, kein Abo. Keine Werbung, und jedes Extra öffnet sich ohne Video.</string>
     <string name="buy_action">Werbung entfernen · %1$s</string>

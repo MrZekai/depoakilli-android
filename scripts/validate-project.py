@@ -372,7 +372,7 @@ consent_src = read("app/src/main/java/com/bangiapps/aicleaner/ads/ConsentManager
 if "consentInformation.canRequestAds()" not in consent_src or "loadAndShowConsentFormIfRequired" not in consent_src:
     errors.append("ads must wait for the consent form where the law asks for it")
 ad_policy = read("app/src/main/java/com/bangiapps/aicleaner/ads/AdPolicy.kt")
-for expected in ("APP_OPEN_ENABLED = false", "if (s.rewardedDay == s.day) return false", "INTERSTITIAL_MAX_PER_DAY = 2", "INTERSTITIAL_MIN_INTERVAL_SEC = 600L", "FULLSCREEN_GAP_SEC = 60L", "if (s.cleanupsCompleted == 0 && s.launchCount <= 1) return false"):
+for expected in ("INTERSTITIAL_MAX_PER_DAY = 4", "INTERSTITIAL_MIN_INTERVAL_SEC = 180L", "FULLSCREEN_GAP_SEC = 60L", "if (s.cleanupsCompleted == 0 && s.launchCount <= 1) return false"):
     if expected not in ad_policy:
         errors.append(f"missing ad limit: {expected}")
 # The document shield: a file it has not cleared is never suggested, documents are

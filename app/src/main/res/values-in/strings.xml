@@ -1024,7 +1024,6 @@
     <string name="shield_release">Ini bukan dokumen</string>
     <string name="shield_released">Tidak dilindungi lagi. Akan kutanyakan padamu.</string>
     <string name="shield_none">Sejauh ini belum ada dokumen.</string>
-    <string name="reward_daily_done">Itu video terakhir hari ini. Kamu bisa lanjut besok.</string>
     <string name="buy_title">Hapus iklan selamanya</string>
     <string name="buy_body">Sekali bayar, tanpa langganan. Tanpa iklan, dan semua ekstra terbuka tanpa video.</string>
     <string name="buy_action">Hapus iklan · %1$s</string>

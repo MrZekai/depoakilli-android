@@ -1120,7 +1120,6 @@
     <string name="shield_release">Não é um documento</string>
     <string name="shield_released">Não está mais protegido. Vou perguntar a você sobre ele.</string>
     <string name="shield_none">Nenhum documento encontrado até agora.</string>
-    <string name="reward_daily_done">Esse foi o último vídeo de hoje. Você pode continuar amanhã.</string>
     <string name="buy_title">Remova os anúncios de vez</string>
     <string name="buy_body">Um só pagamento, sem assinatura. Sem anúncios, e cada extra abre sem vídeo.</string>
     <string name="buy_action">Remover anúncios · %1$s</string>

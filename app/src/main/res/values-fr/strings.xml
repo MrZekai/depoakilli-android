@@ -1168,7 +1168,6 @@
     <string name="shield_release">Ce n’est pas un document</string>
     <string name="shield_released">Plus protégé. Je te demanderai quoi en faire.</string>
     <string name="shield_none">Aucun document trouvé pour l’instant.</string>
-    <string name="reward_daily_done">C’était la dernière vidéo du jour. Tu pourras continuer demain.</string>
     <string name="buy_title">Retirer les pubs définitivement</string>
     <string name="buy_body">Un seul paiement, sans abonnement. Aucune pub, et chaque bonus s’ouvre sans vidéo.</string>
     <string name="buy_action">Retirer les pubs · %1$s</string>

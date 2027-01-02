@@ -238,7 +238,6 @@ class MainActivity : ComponentActivity() {
                             gate = request.gate,
                             videoReady = videoReady,
                             graceLeft = rewardState.graceLeft(RewardStore.today()),
-                            videosLeft = rewardState.videosLeft(RewardStore.today()),
                             onRemoveAds = {
                                 rewardRequest = null
                                 openPurchase()
@@ -356,8 +355,6 @@ class MainActivity : ComponentActivity() {
             onUserEarnedReward = {
                 earned = true
                 storeReward(request.gate)
-                app.rewards.countVideo()
-                adFrequency.update { AdPolicy.recordRewarded(it, System.currentTimeMillis()) }
             },
             onFinished = {
                 app.fullScreenAdActive.value = false
