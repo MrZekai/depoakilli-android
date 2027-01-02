@@ -29,6 +29,7 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -152,10 +153,12 @@ fun CleanerApp(
     LaunchedEffect(state.planScannedAtElapsed, state.cleanupResult == null, state.hasAllFilesAccess) {
         if (state.hasAllFilesAccess && com.bangiapps.aicleaner.rewards.FeatureSwitches.VIDEO_COMPRESSION_AVAILABLE) shrinkApp?.videoShrink?.refresh()
     }
-    val shieldState = shrinkApp?.shield?.state?.collectAsStateWithLifecycle()?.value ?: com.bangiapps.aicleaner.shield.ShieldState()
+    // Progress of the quiet work is read only where it is shown; reading it here redrew the whole app with every file.
+    val noShield = remember { mutableStateOf(com.bangiapps.aicleaner.shield.ShieldState()) }
+    val shieldState = shrinkApp?.shield?.state?.collectAsStateWithLifecycle() ?: noShield
     // Faz 3B-1: similar photos, looked at only while the app is in front (no service).
-    val similarState = shrinkApp?.similarPhotos?.state?.collectAsStateWithLifecycle()?.value
-    val similarResult = (similarState as? com.bangiapps.aicleaner.photo.SimilarState.Ready)?.result
+    val similarState = shrinkApp?.similarPhotos?.state?.collectAsStateWithLifecycle()
+    val similarResult by remember(similarState) { derivedStateOf { (similarState?.value as? com.bangiapps.aicleaner.photo.SimilarState.Ready)?.result } }
     LaunchedEffect(state.planScannedAtElapsed, state.summary.scannedFileCount > 0, state.hasAllFilesAccess) {
         if (state.hasAllFilesAccess && com.bangiapps.aicleaner.rewards.FeatureSwitches.SIMILAR_PHOTOS_AVAILABLE &&
             shrinkApp?.similarPhotos?.state?.value is com.bangiapps.aicleaner.photo.SimilarState.Idle && state.summary.scannedFileCount > 0
@@ -247,6 +250,29 @@ fun CleanerApp(
             viewModel.consumeMessage()
         }
     }
+    // One file deleted from its own page: no result page, one line with the way back.
+    val oneInTrash = stringResource(R.string.similar_trash_note)
+    val oneGone = stringResource(R.string.one_gone)
+    val oneChanged = stringResource(R.string.photo_changed_rescan)
+    val oneFailed = stringResource(R.string.message_cleanup_failed)
+    val oneUndo = stringResource(R.string.result_undo)
+    LaunchedEffect(state.trashedOne) {
+        val one = state.trashedOne ?: return@LaunchedEffect
+        com.bangiapps.aicleaner.lab.TestLab.event("tek dosya: cope ${one.trashedBytes} bayt, silinen ${one.deletedBytes} bayt, basarisiz ${one.failedCount}")
+        val undo = one.trashEntryIds.isNotEmpty()
+        val answer = snackbarHostState.showSnackbar(
+            message = when {
+                undo -> oneInTrash
+                one.deletedCount > 0 -> oneGone
+                one.changedCount > 0 -> oneChanged
+                else -> oneFailed
+            },
+            actionLabel = oneUndo.takeIf { undo },
+            duration = androidx.compose.material3.SnackbarDuration.Long,
+        )
+        if (answer == androidx.compose.material3.SnackbarResult.ActionPerformed) viewModel.undoOne(one)
+        viewModel.trashedOneShown()
+    }
 
     fun requestAllFilesWithDisclosure() {
         accessDisclosure = AccessDisclosure.ALL_FILES
@@ -291,7 +317,8 @@ fun CleanerApp(
         when (step.kind) {
             com.bangiapps.aicleaner.guide.GuideStep.Kind.SAFE -> Unit
             com.bangiapps.aicleaner.guide.GuideStep.Kind.PICKS -> {
-                openFindings()
+                detailScreen = null
+                selectedTabIndex = AppTab.HOME.ordinal
                 openSuggestionRequested = true
             }
             com.bangiapps.aicleaner.guide.GuideStep.Kind.SIMILAR -> detailScreen = DetailScreen.SIMILAR
@@ -495,11 +522,12 @@ fun CleanerApp(
     androidx.compose.runtime.CompositionLocalProvider(
         com.bangiapps.aicleaner.ui.smart.LocalVideoShrinkEntry provides videoEntry,
         com.bangiapps.aicleaner.ui.smart.LocalSimilarEntry provides similarEntry,
-        com.bangiapps.aicleaner.ui.shield.LocalShieldEntry provides com.bangiapps.aicleaner.ui.shield.ShieldEntry(
-            state = shieldState,
-            items = state.summary.protectedItems,
-            onOpen = { detailScreen = DetailScreen.PROTECTED },
-        ),
+        com.bangiapps.aicleaner.ui.shield.LocalShieldEntry provides remember(shieldState, state.summary.protectedItems) {
+            com.bangiapps.aicleaner.ui.shield.ShieldEntry(shieldState, state.summary.protectedItems) { detailScreen = DetailScreen.PROTECTED }
+        },
+        com.bangiapps.aicleaner.ui.smart.LocalTrashOne provides remember(viewModel) {
+            com.bangiapps.aicleaner.ui.smart.TrashOne(viewModel::trashOne, viewModel::trashOne, viewModel::trashOne)
+        },
         LocalAdsVisible provides rewards.adsVisible,
     ) {
     Box(modifier = Modifier.fillMaxSize()) {
@@ -668,8 +696,6 @@ fun CleanerApp(
                         onDeepCheck = onDeepDuplicateCheck,
                         onOpenAppInfo = onOpenAppInfo,
                         onCloseSwipe = ::navigateBackInApp,
-                        autoOpenSuggestion = openSuggestionRequested,
-                        onSuggestionOpened = { openSuggestionRequested = false },
                         scrollToApps = scrollToAppsRequested,
                         onScrolledToApps = { scrollToAppsRequested = false },
                         onMoreDecisions = moreDecisions,
@@ -893,7 +919,7 @@ fun CleanerApp(
 
                     DetailScreen.PROTECTED -> com.bangiapps.aicleaner.ui.shield.ProtectedScreen(
                         items = state.summary.protectedItems,
-                        state = shieldState,
+                        state = shieldState.value,
                         latinOnlyPhone = shrinkApp?.shield?.nothingFoundCounts() ?: true,
                         onRelease = viewModel::releaseDocument,
                     )
@@ -944,6 +970,13 @@ fun CleanerApp(
                                 skipped = skippedSteps,
                                 onSkipped = { skippedSteps = it },
                                 onMapPart = ::openMapPart,
+                                onCleanPicks = { ids ->
+                                    // The app's own pick: bulk = true keeps camera files and look-alikes out (D1).
+                                    viewModel.setItemsSelected(ids, true, true)
+                                    onPrepareCleanup(ids)
+                                },
+                                askPicks = openSuggestionRequested,
+                                onPicksAsked = { openSuggestionRequested = false },
                                 onOpenTrash = { selectedTabIndex = AppTab.TRASH.ordinal },
                                 hardActions = HomeHardActions(
                                     onOpenMedia = { launchScan(ScanFocus.MEDIA) },
@@ -1133,7 +1166,8 @@ fun CleanerApp(
                 onOpenSuggested = {
                     dismissResultAndReturn()
                     legalReturnScreen = null
-                    detailScreen = DetailScreen.CLEAN_RESULTS
+                    detailScreen = null
+                    selectedTabIndex = AppTab.HOME.ordinal
                     openSuggestionRequested = true
                 },
                 onReviewNext = {

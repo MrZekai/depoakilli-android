@@ -214,7 +214,6 @@
     <string name="smart_audio_play">تشغيل الصوت</string>
     <string name="smart_audio_pause">إيقاف الصوت مؤقتًا</string>
     <string name="smart_generic_preview_title">تفاصيل الملف</string>
-    <string name="smart_reason_title">لماذا تم اقتراح هذا؟</string>
     <string name="message_cleanup_failed">لا يمكن إكمال عملية التنظيف. ولم يتغير شيء آخر.</string>
     <string name="smart_scan_files_label">تم العثور على الملفات</string>
     <string name="smart_scan_folders_label">تم فحص المجلدات</string>
@@ -226,7 +225,6 @@
     <string name="done">تم</string>
     <string name="smart_selection_remove_hint">سيتم حذف هذا الملف أثناء عملية التنظيف. انقر للاحتفاظ بها.</string>
     <string name="smart_selection_add_hint">هذا الملف محمي حاليًا. انقر لإدراجه في عملية التنظيف.</string>
-    <string name="smart_path_unknown">الموقع غير متاح</string>
     <string name="smart_file_type_image">صورة</string>
     <string name="smart_file_type_video">فيديو</string>
     <string name="smart_file_type_audio">الصوت</string>
@@ -238,7 +236,6 @@
     <string name="smart_video_pause">إيقاف الفيديو مؤقتًا</string>
     <string name="smart_video_preview_error">لا يمكن تشغيل هذا الفيديو على هذا الجهاز.</string>
     <string name="smart_video_no_picture">لا يمكن لبرنامج ترميز الجهاز هذا عرض مسار الفيديو.</string>
-    <string name="storage_review_manual_reason">تحليل التخزين هو مراجعة يدوية فقط. هذا الملف محمي إلا إذا قمت بتحديده للتنظيف.</string>
     <string name="storage_review_scanning">جارٍ تحضير الفئة الكاملة…</string>
     <plurals name="storage_review_summary">
         <item quantity="zero">عدد الملفات: %1$d • %2$s</item>
@@ -267,11 +264,8 @@
     <string name="whatsapp_sort_largest">الأكبر</string>
     <string name="whatsapp_sort_newest">الأحدث</string>
     <string name="whatsapp_no_files_for_filter">لا توجد ملفات تتطابق مع هذا الفلتر.</string>
-    <string name="whatsapp_preview_title">معاينة</string>
     <string name="whatsapp_included">المدرجة في التنظيف</string>
     <string name="whatsapp_not_included">غير متضمنة</string>
-    <string name="whatsapp_remove_from_cleanup">انقر لحماية هذا الملف من التنظيف.</string>
-    <string name="whatsapp_add_to_cleanup">انقر لتضمين هذا الملف في عملية التنظيف.</string>
     <string name="whatsapp_audio_preview_error">لا يمكن تشغيل هذا الملف الصوتي على هذا الجهاز.</string>
     <string name="tool_tool_nothing_found">لا شيء للمراجعة</string>
     <string name="tool_tool_nothing_found_detail">لم يتم العثور على ملفات مطابقة في مساحة التخزين المشتركة التي يمكن الوصول إليها.</string>
@@ -1443,12 +1437,12 @@
         <item quantity="other">%1$d ملف لا تحتاجه. أنقله إلى المهملات؟</item>
     </plurals>
     <plurals name="ask_picks">
-        <item quantity="zero">اخترت %1$d ملفات إضافية يمكنك التخلص منها. نلقي نظرة؟</item>
-        <item quantity="one">اخترت %1$d ملفًا إضافيًا يمكنك التخلص منه. نلقي نظرة؟</item>
-        <item quantity="two">اخترت %1$d ملفان إضافيان يمكنك التخلص منهما. نلقي نظرة؟</item>
-        <item quantity="few">اخترت %1$d ملفات إضافية يمكنك التخلص منها. نلقي نظرة؟</item>
-        <item quantity="many">اخترت %1$d ملفًا إضافيًا يمكنك التخلص منه. نلقي نظرة؟</item>
-        <item quantity="other">اخترت %1$d ملفات إضافية يمكنك التخلص منها. نلقي نظرة؟</item>
+        <item quantity="zero">اخترت %1$d ملفات إضافية. نلقي نظرة؟</item>
+        <item quantity="one">اخترت %1$d ملفًا إضافيًا. نلقي نظرة؟</item>
+        <item quantity="two">اخترت %1$d ملفان إضافيان. نلقي نظرة؟</item>
+        <item quantity="few">اخترت %1$d ملفات إضافية. نلقي نظرة؟</item>
+        <item quantity="many">اخترت %1$d ملفًا إضافيًا. نلقي نظرة؟</item>
+        <item quantity="other">اخترت %1$d ملفات إضافية. نلقي نظرة؟</item>
     </plurals>
     <plurals name="ask_similar">
         <item quantity="zero">%1$d صور تشبه غيرها. نحتفظ بالأفضل فقط؟</item>
@@ -1474,4 +1468,7 @@
         <item quantity="many">%1$d تطبيقًا لم تفتحه منذ وقت طويل. أزيله؟</item>
         <item quantity="other">%1$d تطبيقات لم تفتحها منذ وقت طويل. أزيلها؟</item>
     </plurals>
+    <string name="file_ask">هل نتخلص من هذا الملف؟</string>
+    <string name="one_gone">تم الحذف.</string>
+    <string name="shield_one_kept">يبدو هذا كمستند، لذلك احتفظت به.</string>
 </resources>

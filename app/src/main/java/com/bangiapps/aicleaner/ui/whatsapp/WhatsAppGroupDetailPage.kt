@@ -1,6 +1,5 @@
 package com.bangiapps.aicleaner.ui.whatsapp
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -13,7 +12,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
@@ -22,15 +20,12 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material.icons.outlined.AccessTime
 import androidx.compose.material.icons.outlined.GridView
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CheckboxDefaults
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -42,17 +37,12 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.ui.window.Dialog
-import androidx.compose.ui.window.DialogProperties
 import com.bangiapps.aicleaner.R
 import com.bangiapps.aicleaner.model.ByteFormatter
 import com.bangiapps.aicleaner.model.WhatsAppLibrarySummary
@@ -60,9 +50,6 @@ import com.bangiapps.aicleaner.model.WhatsAppMediaCategory
 import com.bangiapps.aicleaner.model.WhatsAppMediaItem
 import com.bangiapps.aicleaner.ui.*
 import com.bangiapps.aicleaner.ui.common.SelectionBar
-import com.bangiapps.aicleaner.ui.common.bidiWrap
-import com.bangiapps.aicleaner.ui.media.MediaPreviewContent
-import com.bangiapps.aicleaner.ui.media.MediaPreviewFile
 import com.bangiapps.aicleaner.ui.theme.Accent
 import com.bangiapps.aicleaner.ui.theme.Ink
 import com.bangiapps.aicleaner.ui.theme.InkSoft
@@ -241,113 +228,24 @@ internal fun WhatsAppCleanupFooter(
     )
 }
 
+/** The page of one WhatsApp file. */
 @Composable
-internal fun WhatsAppPreviewDialog(
-    item: WhatsAppMediaItem,
-    selected: Boolean,
-    onToggleSelection: () -> Unit,
-    onDismiss: () -> Unit,
-) {
-    Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
-        Surface(modifier = Modifier.fillMaxSize(), color = WaBackground) {
-            Column(Modifier.fillMaxSize()) {
-                Row(
-                    modifier = Modifier.fillMaxWidth().statusBarsPadding().padding(horizontal = 12.dp, vertical = 10.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    IconButton(onClick = onDismiss) {
-                        Icon(Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.back), tint = Ink)
-                    }
-                    Column(Modifier.weight(1f)) {
-                        Text(stringResource(R.string.whatsapp_preview_title), color = InkSoft, fontWeight = FontWeight.Bold, fontSize = 12.sp)
-                        Text(item.name, color = Ink, fontWeight = FontWeight.Black, maxLines = 1, overflow = TextOverflow.Ellipsis, fontSize = 18.sp)
-                    }
-                }
-
-                Box(
-                    modifier = Modifier
-                        .weight(1f)
-                        .fillMaxWidth()
-                        .padding(horizontal = 14.dp)
-                        .clip(RoundedCornerShape(22.dp))
-                        .background(WaCard),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    MediaPreviewContent(
-                        MediaPreviewFile(
-                            uri = item.uri,
-                            name = item.name,
-                            mimeType = item.mimeType,
-                            sizeBytes = item.sizeBytes,
-                            voiceNote = item.category == WhatsAppMediaCategory.VOICE_NOTES,
-                        ),
-                        accent = Accent,
-                    )
-                }
-
-                Card(
-                    modifier = Modifier.fillMaxWidth().padding(14.dp),
-                    colors = CardDefaults.cardColors(containerColor = WaCard),
-                    shape = RoundedCornerShape(22.dp),
-                ) {
-                    Column(Modifier.fillMaxWidth().padding(14.dp), verticalArrangement = Arrangement.spacedBy(9.dp)) {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            Surface(color = groupAccent(uiGroupOf(item)).copy(alpha = .15f), shape = RoundedCornerShape(14.dp)) {
-                                Icon(whatsAppFileIcon(item), contentDescription = null, tint = groupAccent(uiGroupOf(item)), modifier = Modifier.padding(10.dp).size(25.dp))
-                            }
-                            Spacer(Modifier.width(10.dp))
-                            Column(Modifier.weight(1f)) {
-                                Text(item.name, color = OnCard, fontWeight = FontWeight.Black, maxLines = 2, overflow = TextOverflow.Ellipsis)
-                                Text(bidiWrap(compactPath(item.relativePath)), color = WaTextSecondary, style = MaterialTheme.typography.bodySmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                            }
-                            Column(horizontalAlignment = Alignment.End) {
-                                Text(ByteFormatter.format(item.sizeBytes), color = groupAccent(uiGroupOf(item)), fontWeight = FontWeight.Black)
-                                Text(localDate(item.modifiedAtMillis), color = WaTextSecondary, fontSize = 12.sp)
-                            }
-                        }
-
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .clip(RoundedCornerShape(16.dp))
-                                .background(WaCardSecondary)
-                                .border(
-                                    1.dp,
-                                    if (selected) Accent else com.bangiapps.aicleaner.ui.theme.CardRule,
-                                    RoundedCornerShape(16.dp),
-                                )
-                                .clickable(onClick = onToggleSelection)
-                                .padding(horizontal = 10.dp, vertical = 9.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            Checkbox(
-                                checked = selected,
-                                onCheckedChange = { onToggleSelection() },
-                                colors = CheckboxDefaults.colors(
-                                    checkedColor = Accent,
-                                    uncheckedColor = WaTextSecondary,
-                                    checkmarkColor = OnAccent,
-                                ),
-                            )
-                            Spacer(Modifier.width(8.dp))
-                            Column(Modifier.weight(1f)) {
-                                Text(
-                                    stringResource(if (selected) R.string.whatsapp_included else R.string.whatsapp_not_included),
-                                    color = OnCard,
-                                    fontWeight = FontWeight.Black,
-                                )
-                                Text(
-                                    stringResource(if (selected) R.string.whatsapp_remove_from_cleanup else R.string.whatsapp_add_to_cleanup),
-                                    color = WaTextSecondary,
-                                    style = MaterialTheme.typography.bodySmall,
-                                )
-                            }
-                        }
-                    }
-                }
-            }
-        }
-    }
+internal fun WhatsAppPreviewDialog(item: WhatsAppMediaItem, onDismiss: () -> Unit) {
+    val trash = com.bangiapps.aicleaner.ui.smart.LocalTrashOne.current
+    com.bangiapps.aicleaner.ui.smart.FilePreviewDialog(
+        file = com.bangiapps.aicleaner.ui.SmartPreviewFile(
+            uri = item.uri,
+            name = item.name,
+            sizeBytes = item.sizeBytes,
+            mimeType = item.mimeType,
+            modifiedAtMillis = item.modifiedAtMillis,
+            relativePath = item.relativePath,
+        ),
+        says = stringResource(R.string.plan_preview_whatsapp),
+        onDismiss = onDismiss,
+        onTrash = trash?.let { { it.whatsApp(item) } },
+        voiceNote = item.category == WhatsAppMediaCategory.VOICE_NOTES,
+    )
 }
 
 /** Sent / received split and the chat warning shown inside the delete confirmation (T2.4). */

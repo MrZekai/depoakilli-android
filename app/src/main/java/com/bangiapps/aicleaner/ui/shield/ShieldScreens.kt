@@ -25,7 +25,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.State
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -64,7 +66,10 @@ import com.bangiapps.aicleaner.ui.theme.OnCardSoft
 import com.bangiapps.aicleaner.ui.theme.Turquoise
 
 /** What the plan page shows about the shield; provided by CleanerApp. */
-internal data class ShieldEntry(val state: ShieldState, val items: List<CleanableItem>, val onOpen: () -> Unit)
+internal class ShieldEntry(private val live: State<ShieldState>, val items: List<CleanableItem>, val onOpen: () -> Unit) {
+    /** Read where it is shown: the count moves every second and must not redraw the whole app. */
+    val state: ShieldState get() = live.value
+}
 
 internal val LocalShieldEntry = compositionLocalOf<ShieldEntry?> { null }
 
@@ -154,7 +159,7 @@ internal fun ProtectedScreen(
                     Robot(RobotPose.GUARDING, width = 104.dp)
                 }
             }
-            item(key = "shield-reading") { ShieldReadingLine(ShieldEntry(state, items) {}) }
+            item(key = "shield-reading") { ShieldReadingLine(ShieldEntry(rememberUpdatedState(state), items) {}) }
             items(items, key = { it.id }) { item ->
                 SurfaceCard(contentPadding = PaddingValues(12.dp)) {
                     Row(

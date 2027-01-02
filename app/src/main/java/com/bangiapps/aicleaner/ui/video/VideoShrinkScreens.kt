@@ -1,10 +1,14 @@
 package com.bangiapps.aicleaner.ui.video
 
 import android.net.Uri
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.snap
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -19,6 +23,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -33,28 +38,37 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.GraphicsLayerScope
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.min
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.lifecycle.Lifecycle
@@ -76,8 +90,17 @@ import com.bangiapps.aicleaner.ui.common.PillButton
 import com.bangiapps.aicleaner.ui.common.PillStyle
 import com.bangiapps.aicleaner.ui.common.SurfaceCard
 import com.bangiapps.aicleaner.ui.common.rememberGiantScale
+import com.bangiapps.aicleaner.ui.guide.RobotSays
+import com.bangiapps.aicleaner.ui.guide.Stage
+import com.bangiapps.aicleaner.ui.guide.StageLayout
 import com.bangiapps.aicleaner.ui.media.rememberThumbnail
+import com.bangiapps.aicleaner.ui.motion.Confetti
+import com.bangiapps.aicleaner.ui.motion.motionOn
+import com.bangiapps.aicleaner.ui.motion.runningBytes
 import com.bangiapps.aicleaner.ui.rewards.RewardBadge
+import com.bangiapps.aicleaner.ui.robot.Robot
+import com.bangiapps.aicleaner.ui.robot.RobotPose
+import com.bangiapps.aicleaner.ui.smart.enterOnce
 import com.bangiapps.aicleaner.ui.theme.Accent
 import com.bangiapps.aicleaner.ui.theme.AppWeights
 import com.bangiapps.aicleaner.ui.theme.CardBg
@@ -87,6 +110,7 @@ import com.bangiapps.aicleaner.ui.theme.Ink
 import com.bangiapps.aicleaner.ui.theme.InkSoft
 import com.bangiapps.aicleaner.ui.theme.OnCard
 import com.bangiapps.aicleaner.ui.theme.OnCardSoft
+import com.bangiapps.aicleaner.ui.theme.Turquoise
 import com.bangiapps.aicleaner.video.Candidate
 import com.bangiapps.aicleaner.video.DeviceBlock
 import com.bangiapps.aicleaner.video.InAppShrink
@@ -224,6 +248,8 @@ private fun CandidatesScreen(
     var notice by remember { mutableStateOf<String?>(null) }
     val chosen = candidates.filter { it.meta.path in selected }
     val noRoomText = stringResource(R.string.video_no_room, ByteFormatter.format(VideoQueue.RESERVE_BYTES))
+    // The figure lives above the list, so scrolling does not run it again.
+    val saving by runningBytes(chosen.sumOf(Candidate::estimatedSavingBytes))
     val lowBatteryText = stringResource(R.string.video_low_battery)
     val hotText = stringResource(R.string.video_too_hot)
 
@@ -292,17 +318,15 @@ private fun CandidatesScreen(
             }
             else -> {
                 item(key = "head") {
-                    val saving = chosen.sumOf(Candidate::estimatedSavingBytes)
-                    Column {
-                        Text(stringResource(R.string.video_head_label), color = Ink, fontSize = 17.sp, fontWeight = AppWeights.Title)
-                        GiantNumber(ByteFormatter.format(saving), rememberGiantScale(), modifier = Modifier.fillMaxWidth())
-                        Text(
-                            pluralStringResource(R.plurals.video_head_body, chosen.size, chosen.size),
-                            color = Ink,
-                            fontSize = 16.sp,
-                            lineHeight = 21.sp,
-                            fontWeight = AppWeights.Strong,
+                    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        RobotSays(
+                            title = stringResource(R.string.video_head_label),
+                            text = pluralStringResource(R.plurals.video_head_body, chosen.size, chosen.size),
+                            pose = RobotPose.ASKING,
+                            // Ticking a video changes the words; the robot does not start over.
+                            gesture = "head",
                         )
+                        GiantNumber(ByteFormatter.format(saving), rememberGiantScale(), modifier = Modifier.fillMaxWidth())
                     }
                 }
                 item(key = "list") {
@@ -335,13 +359,17 @@ private fun CandidatesScreen(
                         }
                         candidates.forEachIndexed { index, candidate ->
                             if (index > 0) CardDivider()
-                            CandidateRow(
-                                candidate = candidate,
-                                checked = candidate.meta.path in selected,
-                                onChecked = { on ->
-                                    if (on) selected.add(candidate.meta.path) else selected.remove(candidate.meta.path)
-                                },
-                            )
+                            key(candidate.meta.path) {
+                                Box(Modifier.enterOnce(index)) {
+                                    CandidateRow(
+                                        candidate = candidate,
+                                        checked = candidate.meta.path in selected,
+                                        onChecked = { on ->
+                                            if (on) selected.add(candidate.meta.path) else selected.remove(candidate.meta.path)
+                                        },
+                                    )
+                                }
+                            }
                         }
                     }
                 }
@@ -438,14 +466,14 @@ private fun CandidateRow(candidate: Candidate, checked: Boolean, onChecked: (Boo
 }
 
 @Composable
-private fun VideoThumb(path: String, modifier: Modifier) {
+private fun VideoThumb(path: String, modifier: Modifier, playSign: Boolean = true) {
     val uri = remember(path) { Uri.fromFile(File(path)).toString() }
     val bitmap by rememberThumbnail(uri, "video/mp4")
     Box(modifier.clip(RoundedCornerShape(10.dp)).background(CardChip), contentAlignment = Alignment.Center) {
         bitmap?.let {
             androidx.compose.foundation.Image(it, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
         }
-        Icon(Icons.Outlined.PlayArrow, contentDescription = null, tint = OnCard, modifier = Modifier.size(22.dp))
+        if (playSign) Icon(Icons.Outlined.PlayArrow, contentDescription = null, tint = OnCard, modifier = Modifier.size(22.dp))
     }
 }
 
@@ -474,62 +502,128 @@ private fun ShrinkProgressScreen() {
             }
         }
     }
-    SurfaceCard(modifier = Modifier.fillMaxSize(), contentPadding = PaddingValues(24.dp)) {
-        Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
-            Text(stringResource(R.string.video_progress_label), color = Accent, fontSize = 13.sp, fontWeight = AppWeights.Giant)
-            Spacer(Modifier.height(12.dp))
-            Row(verticalAlignment = Alignment.Bottom) {
-                Text("${job.index + 1}", color = OnCard, fontSize = 88.sp, lineHeight = 92.sp, fontWeight = AppWeights.Giant)
-                Text(" / ${job.total}", color = OnCardSoft, fontSize = 88.sp, lineHeight = 92.sp, fontWeight = AppWeights.Giant)
-            }
-            AccentProgressBar(progress = job.overallProgress, trackColor = CardLine, modifier = Modifier.fillMaxWidth().padding(vertical = 14.dp))
-            Text(
-                stringResource(R.string.video_progress_so_far, ByteFormatter.format(job.savedSoFar)),
-                color = OnCard,
-                fontSize = 18.sp,
-                fontWeight = AppWeights.Title,
-            )
-            job.remainingMs?.let { remaining ->
-                Text(
-                    stringResource(R.string.video_progress_remaining, durationLabel(remaining)),
-                    color = OnCardSoft,
-                    fontSize = 14.sp,
-                )
-            }
-            if (current != null) {
-                Spacer(Modifier.height(16.dp))
-                Column(
-                    Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(CardChip).padding(16.dp),
-                ) {
+    // The robot works on top, what is known about the round stands below it.
+    BoxWithConstraints(Modifier.fillMaxSize()) {
+        val page = maxHeight - 24.dp
+        Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 12.dp)) {
+            StageLayout(
+                page = page,
+                stage = {
+                    Stage(RobotPose.SWEEPING, gesture = job.index) {
+                        if (current != null) PressedVideo(current.meta.path, job.progress / 100f, Modifier.align(Alignment.CenterEnd))
+                    }
+                },
+            ) {
+                SurfaceCard(contentPadding = PaddingValues(20.dp)) {
+                    Text(stringResource(R.string.video_progress_label), color = Accent, fontSize = 13.sp, fontWeight = AppWeights.Giant)
+                    Row(verticalAlignment = Alignment.Bottom) {
+                        Text("${job.index + 1}", color = OnCard, fontSize = 48.sp, lineHeight = 54.sp, fontWeight = AppWeights.Giant)
+                        Text(" / ${job.total}", color = OnCardSoft, fontSize = 48.sp, lineHeight = 54.sp, fontWeight = AppWeights.Giant)
+                    }
+                    AccentProgressBar(progress = job.overallProgress, trackColor = CardLine, modifier = Modifier.fillMaxWidth().padding(vertical = 10.dp))
+                    if (job.savedSoFar > 0L) {
+                        Text(
+                            stringResource(R.string.video_progress_so_far, ByteFormatter.format(job.savedSoFar)),
+                            color = OnCard,
+                            fontSize = 18.sp,
+                            lineHeight = 23.sp,
+                            fontWeight = AppWeights.Title,
+                        )
+                    }
+                    job.remainingMs?.let { remaining ->
+                        Text(
+                            stringResource(R.string.video_progress_remaining, durationLabel(remaining)),
+                            color = OnCardSoft,
+                            fontSize = 14.sp,
+                        )
+                    }
+                    if (current != null) {
+                        Spacer(Modifier.height(12.dp))
+                        Column(
+                            Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(CardChip).padding(14.dp),
+                        ) {
+                            Text(
+                                videoTitle(current.meta.modifiedMillis, current.meta.relativeFolder),
+                                color = OnCard,
+                                fontSize = 16.sp,
+                                fontWeight = AppWeights.Title,
+                                maxLines = 1,
+                            )
+                            Text(
+                                resolutionLabel(current.meta.shortSide) + " · " + durationLabel(current.meta.durationMs) + " · " +
+                                    java.text.NumberFormat.getPercentInstance(LocalConfiguration.current.locales[0]).format(job.progress / 100.0),
+                                color = OnCardSoft,
+                                fontSize = 13.sp,
+                            )
+                        }
+                    }
+                    Spacer(Modifier.height(12.dp))
+                    Text(stringResource(if (inApp) R.string.video_progress_note_screen else R.string.video_progress_note), color = OnCardSoft, fontSize = 14.sp, lineHeight = 20.sp)
+                    Spacer(Modifier.height(16.dp))
+                    PillButton(text = stringResource(R.string.video_stop), onClick = { VideoCompressionService.stop(context) }, style = PillStyle.OUTLINE)
                     Text(
-                        videoTitle(current.meta.modifiedMillis, current.meta.relativeFolder),
-                        color = OnCard,
-                        fontSize = 16.sp,
-                        fontWeight = AppWeights.Title,
-                        maxLines = 1,
-                    )
-                    Text(
-                        resolutionLabel(current.meta.shortSide) + " · " + durationLabel(current.meta.durationMs) + " · " +
-                            java.text.NumberFormat.getPercentInstance(LocalConfiguration.current.locales[0]).format(job.progress / 100.0),
+                        stringResource(R.string.video_stop_note),
                         color = OnCardSoft,
-                        fontSize = 13.sp,
+                        fontSize = 12.sp,
+                        lineHeight = 16.sp,
+                        textAlign = TextAlign.Center,
+                        modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
                     )
                 }
             }
-            Spacer(Modifier.height(16.dp))
-            Text(stringResource(if (inApp) R.string.video_progress_note_screen else R.string.video_progress_note), color = OnCardSoft, fontSize = 14.sp, lineHeight = 20.sp)
-            Spacer(Modifier.weight(1f).height(24.dp))
-            PillButton(text = stringResource(R.string.video_stop), onClick = { VideoCompressionService.stop(context) }, style = PillStyle.OUTLINE)
-            Text(
-                stringResource(R.string.video_stop_note),
-                color = OnCardSoft,
-                fontSize = 12.sp,
-                lineHeight = 16.sp,
-                textAlign = TextAlign.Center,
-                modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
-            )
         }
     }
+}
+
+/** The smallest the picture of the video gets, when its shrinking is done. */
+private const val PRESSED_SCALE = .55f
+
+/**
+ * The video being shrunk, pressed from both sides: it gets smaller as the real
+ * [progress] grows. Only the drawing changes; with animations off it jumps.
+ */
+@Composable
+private fun PressedVideo(path: String, progress: Float, modifier: Modifier = Modifier) {
+    val moving = motionOn()
+    val shown = animateFloatAsState(progress.coerceIn(0f, 1f), if (moving) tween(900) else snap(), label = "pressed")
+    BoxWithConstraints(modifier.fillMaxSize(), contentAlignment = Alignment.CenterEnd) {
+        val side = min(min(maxHeight, maxWidth), 310.dp)
+        val wide = side * .34f
+        val tall = wide * 1.36f
+        val bar = 12.dp
+        val gap = 5.dp
+        // Both bars are alike, so the picture is the same in a right-to-left language.
+        Row(
+            Modifier.padding(end = (maxWidth - side) / 2),
+            horizontalArrangement = Arrangement.spacedBy(gap),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
+            PressBar(bar, tall * .56f) { travel(wide.toPx(), shown.value) * if (rtl) -1f else 1f }
+            VideoThumb(
+                path,
+                Modifier.size(wide, tall).graphicsLayer {
+                    scaleX = 1f - (1f - PRESSED_SCALE) * shown.value
+                    scaleY = scaleX
+                },
+                playSign = false,
+            )
+            PressBar(bar, tall * .56f) { -travel(wide.toPx(), shown.value) * if (rtl) -1f else 1f }
+        }
+    }
+}
+
+/** How far one edge of the picture has moved inwards. */
+private fun travel(width: Float, progress: Float): Float = width * (1f - PRESSED_SCALE) * progress / 2f
+
+@Composable
+private fun PressBar(width: Dp, height: Dp, shift: GraphicsLayerScope.() -> Float) {
+    Box(
+        Modifier
+            .size(width, height)
+            .graphicsLayer { translationX = shift() }
+            .background(Turquoise, CircleShape),
+    )
 }
 
 // ------------------------------------------------------------------ Z7
@@ -669,25 +763,34 @@ private fun CompareScreen(
 
 @Composable
 private fun CompareSide(label: String, bytes: Long, path: String, accent: Color, modifier: Modifier, onPlayed: () -> Unit) {
+    var started by remember(path) { mutableStateOf(false) }
     var playing by remember(path) { mutableStateOf(false) }
+    val action = if (playing) stringResource(R.string.smart_video_pause) else stringResource(R.string.video_play, label)
     Column(modifier) {
         Box(
             Modifier.fillMaxWidth().aspectRatio(0.8f).clip(RoundedCornerShape(16.dp)).background(CardChip),
             contentAlignment = Alignment.Center,
         ) {
-            if (playing) {
-                InlinePlayer(path, onPlayed)
+            if (started) {
+                InlinePlayer(path, playing, onStopped = { playing = false }, onPlayed = onPlayed)
             } else {
                 VideoThumb(path, Modifier.fillMaxSize())
-                Box(
-                    Modifier
-                        .size(52.dp)
-                        .clip(RoundedCornerShape(26.dp))
-                        .background(CardBg)
-                        .clickable(role = Role.Button) { playing = true },
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Icon(Icons.Outlined.PlayArrow, contentDescription = stringResource(R.string.video_play, label), tint = OnCard)
+            }
+            // The whole picture starts and pauses the video.
+            Box(
+                Modifier
+                    .fillMaxSize()
+                    .clickable(role = Role.Button) {
+                        started = true
+                        playing = !playing
+                    }
+                    .semantics { contentDescription = action },
+                contentAlignment = Alignment.Center,
+            ) {
+                if (!playing) {
+                    Box(Modifier.size(52.dp).background(CardBg, CircleShape), contentAlignment = Alignment.Center) {
+                        Icon(Icons.Outlined.PlayArrow, contentDescription = null, tint = OnCard)
+                    }
                 }
             }
         }
@@ -696,20 +799,35 @@ private fun CompareSide(label: String, bytes: Long, path: String, accent: Color,
     }
 }
 
+/** The video in place, without controls of its own: [playing] is decided by the taps. */
 @Composable
-private fun InlinePlayer(path: String, onPlayed: () -> Unit) {
+private fun InlinePlayer(path: String, playing: Boolean, onStopped: () -> Unit, onPlayed: () -> Unit) {
     val context = LocalContext.current
     val player = remember(path) {
         ExoPlayer.Builder(context).build().apply {
             setMediaItem(MediaItem.fromUri(Uri.fromFile(File(path))))
             prepare()
-            playWhenReady = true
         }
+    }
+    val stopped by rememberUpdatedState(onStopped)
+    LaunchedEffect(player, playing) {
+        // A video that ran to its end starts over.
+        if (playing && player.playbackState == Player.STATE_ENDED) player.seekTo(0)
+        player.playWhenReady = playing
     }
     DisposableEffect(player) {
         val listener = object : Player.Listener {
             override fun onIsPlayingChanged(isPlaying: Boolean) {
                 if (isPlaying) onPlayed()
+            }
+
+            // The end, a phone call or a broken file: the play sign comes back.
+            override fun onPlaybackStateChanged(playbackState: Int) {
+                if (playbackState == Player.STATE_ENDED) stopped()
+            }
+
+            override fun onPlayWhenReadyChanged(playWhenReady: Boolean, reason: Int) {
+                if (!playWhenReady) stopped()
             }
         }
         player.addListener(listener)
@@ -719,7 +837,12 @@ private fun InlinePlayer(path: String, onPlayed: () -> Unit) {
         }
     }
     AndroidView(
-        factory = { PlayerView(it).apply { this.player = player } },
+        factory = {
+            PlayerView(it).apply {
+                useController = false
+                this.player = player
+            }
+        },
         modifier = Modifier.fillMaxSize(),
     )
 }
@@ -760,15 +883,23 @@ private fun ShrinkResultScreen(
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp, vertical = 12.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
-        GiantNumber(ByteFormatter.format(approvedBytes), rememberGiantScale(), modifier = Modifier.fillMaxWidth())
-        Text(
-            stringResource(R.string.video_result_title),
-            color = Ink,
-            fontSize = 20.sp,
-            lineHeight = 25.sp,
-            fontWeight = AppWeights.Giant,
-            modifier = Modifier.semantics { heading() },
-        )
+        // The cheering stays up here: nothing falls over the end of the page.
+        Box(Modifier.fillMaxWidth()) {
+            Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
+                Robot(RobotPose.DONE, width = 132.dp, gesture = approvedCount)
+                GiantNumber(ByteFormatter.format(approvedBytes), rememberGiantScale(), modifier = Modifier.fillMaxWidth())
+                Text(
+                    stringResource(R.string.video_result_title),
+                    color = Ink,
+                    fontSize = 20.sp,
+                    lineHeight = 25.sp,
+                    fontWeight = AppWeights.Giant,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier.semantics { heading() },
+                )
+            }
+            if (approvedCount > 0) Confetti(Modifier.matchParentSize())
+        }
         SurfaceCard(contentPadding = PaddingValues(18.dp)) {
             Text(stringResource(R.string.video_result_what), color = Accent, fontSize = 13.sp, fontWeight = AppWeights.Giant)
             FactRow(pluralStringResource(R.plurals.video_result_shrunk, approvedCount, approvedCount), ByteFormatter.format(approvedBytes))

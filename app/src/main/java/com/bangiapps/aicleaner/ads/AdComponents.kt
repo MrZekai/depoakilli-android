@@ -6,6 +6,7 @@ import android.os.Handler
 import android.os.Looper
 import android.os.SystemClock
 import android.util.Log
+import android.view.ViewGroup
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -24,6 +25,7 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.bangiapps.aicleaner.BuildConfig
 import com.bangiapps.aicleaner.diagnostics.AppDiagnostics
 import com.google.android.gms.ads.AdError
+import com.google.android.gms.ads.AdListener
 import com.google.android.gms.ads.AdRequest
 import com.google.android.gms.ads.AdSize
 import com.google.android.gms.ads.AdView
@@ -33,52 +35,105 @@ import com.google.android.gms.ads.interstitial.InterstitialAd
 import com.google.android.gms.ads.interstitial.InterstitialAdLoadCallback
 import java.util.concurrent.atomic.AtomicBoolean
 
+/**
+ * The app's one banner. It used to be built anew on every page, and a request
+ * right after another often came back empty, so the place stayed white. Now the
+ * same view moves along with the user; off the screen it is paused.
+ */
+class BannerHolder(private val context: Context) {
+    private var view: AdView? = null
+    private var width = 0
+    private val main = Handler(Looper.getMainLooper())
+    private var shown = false
+
+    fun view(widthDp: Int, size: AdSize): AdView {
+        view?.takeIf { width == widthDp }?.let { return it }
+        destroy()
+        width = widthDp
+        return AdView(context).apply {
+            adUnitId = BuildConfig.ADMOB_BANNER_ID
+            setAdSize(size)
+            adListener = object : AdListener() {
+                override fun onAdFailedToLoad(error: LoadAdError) {
+                    Log.w("AdDiag", "BANNER/LOAD_FAIL code=${error.code}")
+                    retry()
+                }
+            }
+            loadAd(AdRequest.Builder().build())
+            view = this
+        }
+    }
+
+    /** An empty place asks again after a minute, and only while it is on the screen. */
+    private fun retry() {
+        main.removeCallbacksAndMessages(null)
+        main.postDelayed({ if (shown) view?.loadAd(AdRequest.Builder().build()) else retry() }, RETRY_MILLIS)
+    }
+
+    fun onShown() {
+        shown = true
+        view?.resume()
+    }
+
+    fun onHidden() {
+        shown = false
+        view?.pause()
+    }
+
+    fun destroy() {
+        main.removeCallbacksAndMessages(null)
+        view?.destroy()
+        view = null
+    }
+
+    private companion object {
+        const val RETRY_MILLIS = 60_000L
+    }
+}
+
+@Composable
+fun rememberBannerHolder(): BannerHolder {
+    val context = LocalContext.current
+    val holder = remember(context) { BannerHolder(context) }
+    DisposableEffect(holder) { onDispose { holder.destroy() } }
+    return holder
+}
+
 @Composable
 fun BannerAd(
+    holder: BannerHolder,
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
-    val configuration = LocalConfiguration.current
     val lifecycleOwner = LocalLifecycleOwner.current
-    val widthDp = configuration.screenWidthDp.coerceAtLeast(320)
+    val widthDp = LocalConfiguration.current.screenWidthDp.coerceAtLeast(320)
     val adSize = remember(context, widthDp) {
         AdSize.getCurrentOrientationAnchoredAdaptiveBannerAdSize(context, widthDp)
     }
-
     Box(
         modifier = modifier.fillMaxWidth().height(adSize.height.dp),
         contentAlignment = Alignment.Center,
     ) {
-        run {
-            val adView = remember(context, BuildConfig.ADMOB_BANNER_ID, widthDp) {
-                AdView(context).apply {
-                    adUnitId = BuildConfig.ADMOB_BANNER_ID
-                    setAdSize(adSize)
-                    loadAd(AdRequest.Builder().build())
+        AndroidView(
+            factory = {
+                // The view may still hang in the place it had on the page before.
+                holder.view(widthDp, adSize).also { view -> (view.parent as? ViewGroup)?.removeView(view) }
+            },
+            modifier = Modifier.fillMaxWidth(),
+        )
+        DisposableEffect(holder, lifecycleOwner) {
+            val observer = LifecycleEventObserver { _, event ->
+                when (event) {
+                    Lifecycle.Event.ON_RESUME -> holder.onShown()
+                    Lifecycle.Event.ON_PAUSE -> holder.onHidden()
+                    else -> Unit
                 }
             }
-            DisposableEffect(adView, lifecycleOwner) {
-                val observer = LifecycleEventObserver { _, event ->
-                    when (event) {
-                        Lifecycle.Event.ON_RESUME -> adView.resume()
-                        Lifecycle.Event.ON_PAUSE -> adView.pause()
-                        Lifecycle.Event.ON_DESTROY -> adView.destroy()
-                        else -> Unit
-                    }
-                }
-                lifecycleOwner.lifecycle.addObserver(observer)
-                if (lifecycleOwner.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) {
-                    adView.resume()
-                }
-                onDispose {
-                    lifecycleOwner.lifecycle.removeObserver(observer)
-                    adView.destroy()
-                }
+            lifecycleOwner.lifecycle.addObserver(observer)
+            onDispose {
+                lifecycleOwner.lifecycle.removeObserver(observer)
+                holder.onHidden()
             }
-            AndroidView(
-                factory = { adView },
-                modifier = Modifier.fillMaxWidth(),
-            )
         }
     }
 }

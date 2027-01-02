@@ -127,6 +127,8 @@ data class CleanerUiState(
     /** Folders the user does not want suggestions from (V11). */
     val excludedFolders: List<ExcludedFolder> = emptyList(),
     val message: String? = null,
+    /** What happened to the one file deleted from its own page; shown as a line with "Undo". */
+    val trashedOne: CleanupResult? = null,
 ) {
     val trashBytes: Long get() = trashEntries.sumOf(TrashEntry::sizeBytes)
 }

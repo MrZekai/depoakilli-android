@@ -181,7 +181,6 @@
     <string name="smart_audio_play">Reproduzir áudio</string>
     <string name="smart_audio_pause">Pausar áudio</string>
     <string name="smart_generic_preview_title">Detalhes do arquivo</string>
-    <string name="smart_reason_title">Por que isso é sugerido?</string>
     <string name="message_cleanup_failed">Não foi possível concluir a limpeza. Nada mais foi alterado.</string>
     <string name="smart_scan_files_label">Arquivos encontrados</string>
     <string name="smart_scan_folders_label">Pastas verificadas</string>
@@ -193,7 +192,6 @@
     <string name="done">Concluído</string>
     <string name="smart_selection_remove_hint">Este arquivo será excluído durante a limpeza. Toque para mantê-lo.</string>
     <string name="smart_selection_add_hint">Este arquivo está protegido no momento. Toque para incluí-lo na limpeza.</string>
-    <string name="smart_path_unknown">Localização indisponível</string>
     <string name="smart_file_type_image">Imagem</string>
     <string name="smart_file_type_video">Vídeo</string>
     <string name="smart_file_type_audio">Áudio</string>
@@ -205,7 +203,6 @@
     <string name="smart_video_pause">Pausar vídeo</string>
     <string name="smart_video_preview_error">Não foi possível reproduzir este vídeo neste dispositivo.</string>
     <string name="smart_video_no_picture">O codec deste dispositivo não consegue renderizar a faixa de vídeo.</string>
-    <string name="storage_review_manual_reason">A Análise de armazenamento é apenas para revisão manual. Este arquivo está protegido, a menos que você o selecione para limpeza.</string>
     <string name="storage_review_scanning">Preparando a categoria completa…</string>
     <plurals name="storage_review_summary">
         <item quantity="one">Arquivos: %1$d • %2$s</item>
@@ -231,11 +228,8 @@
     <string name="whatsapp_sort_largest">Maiores</string>
     <string name="whatsapp_sort_newest">Mais novos</string>
     <string name="whatsapp_no_files_for_filter">Nenhum arquivo corresponde a este filtro.</string>
-    <string name="whatsapp_preview_title">Pré-visualização</string>
     <string name="whatsapp_included">Incluído na limpeza</string>
     <string name="whatsapp_not_included">Não incluído</string>
-    <string name="whatsapp_remove_from_cleanup">Toque para proteger este arquivo da limpeza.</string>
-    <string name="whatsapp_add_to_cleanup">Toque para incluir este arquivo na limpeza.</string>
     <string name="whatsapp_audio_preview_error">Não foi possível reproduzir este arquivo de áudio neste dispositivo.</string>
     <string name="tool_tool_nothing_found">Nada para revisar</string>
     <string name="tool_tool_nothing_found_detail">Nenhum arquivo correspondente foi encontrado no armazenamento compartilhado acessível.</string>
@@ -1170,9 +1164,9 @@
         <item quantity="other">Encontrei %1$d arquivos que você não precisa. Mover para a Lixeira?</item>
     </plurals>
     <plurals name="ask_picks">
-        <item quantity="one">Escolhi mais %1$d arquivo que você pode dispensar. Vamos dar uma olhada?</item>
-        <item quantity="many">Escolhi mais %1$d arquivos que você pode dispensar. Vamos dar uma olhada?</item>
-        <item quantity="other">Escolhi mais %1$d arquivos que você pode dispensar. Vamos dar uma olhada?</item>
+        <item quantity="one">Escolhi mais %1$d arquivo. Vamos dar uma olhada?</item>
+        <item quantity="many">Escolhi mais %1$d arquivos. Vamos dar uma olhada?</item>
+        <item quantity="other">Escolhi mais %1$d arquivos. Vamos dar uma olhada?</item>
     </plurals>
     <plurals name="ask_similar">
         <item quantity="one">%1$d foto parece com outra. Manter só a melhor?</item>
@@ -1189,4 +1183,7 @@
         <item quantity="many">Você não abre %1$d aplicativos há muito tempo. Remover?</item>
         <item quantity="other">Você não abre %1$d aplicativos há muito tempo. Remover?</item>
     </plurals>
+    <string name="file_ask">Vamos jogar este fora?</string>
+    <string name="one_gone">Excluído.</string>
+    <string name="shield_one_kept">Parece um documento, então eu o mantive.</string>
 </resources>

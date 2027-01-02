@@ -16,6 +16,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.bangiapps.aicleaner.ads.BannerAd
+import com.bangiapps.aicleaner.ads.rememberBannerHolder
 import com.bangiapps.aicleaner.ui.theme.Accent
 import com.bangiapps.aicleaner.ui.theme.AppWeights
 import com.bangiapps.aicleaner.ui.theme.CardBg
@@ -37,6 +38,7 @@ internal fun AppBottomBar(
     selectedTabIndex: Int,
     onSelectTab: (Int) -> Unit,
 ) {
+    val banner = rememberBannerHolder()
     if (!detailScreenOpen) {
         // Faz 5: black bottom menu; the selected tab is a dark pill with Accent.
         Column {
@@ -47,7 +49,7 @@ internal fun AppBottomBar(
                     .background(CardBg)
                     .navigationBarsPadding(),
             ) {
-                if (bannerAllowed) BannerAd()
+                if (bannerAllowed) BannerAd(banner)
                 NavigationBar(containerColor = CardBg, contentColor = OnCard, tonalElevation = 0.dp) {
                     AppTab.entries.forEachIndexed { index, tab ->
                         val title = stringResource(tab.titleRes)
@@ -76,7 +78,7 @@ internal fun AppBottomBar(
         ) {
             if (bannerAllowed) {
                 Spacer(Modifier.height(24.dp))
-                BannerAd()
+                BannerAd(banner)
             }
         }
     }

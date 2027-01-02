@@ -39,21 +39,21 @@
     <string name="category_whatsapp_description">Statuses and sent media older than 30 days. WhatsApp Cleaner shows all WhatsApp media.</string>
     <string name="reason_downloaded_installer">Downloaded installer package</string>
     <plurals name="reason_old_screenshot">
-        <item quantity="one">Screenshot • Age in days: %1$d</item>
-        <item quantity="other">Screenshot • Age in days: %1$d</item>
+        <item quantity="one">Screenshot, %1$d day old</item>
+        <item quantity="other">Screenshot, %1$d days old</item>
     </plurals>
     <string name="reason_screenshot_review">Screenshot • review only</string>
     <plurals name="reason_old_download">
-        <item quantity="one">Time in Downloads • Age in days: %1$d</item>
-        <item quantity="other">Time in Downloads • Age in days: %1$d</item>
+        <item quantity="one">Time in Downloads, %1$d day old</item>
+        <item quantity="other">Time in Downloads, %1$d days old</item>
     </plurals>
     <string name="reason_exact_duplicate">You have another copy of this file</string>
     <string name="reason_sampled_duplicate">Probable duplicate: same size and matching samples. Not fully verified — compare before deleting.</string>
     <string name="duplicate_original_kept">Protected original: %1$s</string>
     <string name="reason_whatsapp_status">Temporary WhatsApp status file</string>
     <plurals name="reason_whatsapp_sent">
-        <item quantity="one">Sent media copy; review before deleting • Age in days: %1$d</item>
-        <item quantity="other">Sent media copy; review before deleting • Age in days: %1$d</item>
+        <item quantity="one">Sent media copy; review before deleting, %1$d day old</item>
+        <item quantity="other">Sent media copy; review before deleting, %1$d days old</item>
     </plurals>
     <string name="unnamed_file">Unnamed file</string>
     <string name="back">Back</string>
@@ -128,16 +128,16 @@
     <string name="message_cache_system_unavailable">Cache clearing could not be confirmed. Select an app below and open its Android settings to clear its cache.</string>
     <string name="message_whatsapp_not_found">No supported WhatsApp or WhatsApp Business Media folder was found in shared storage.</string>
     <plurals name="reason_large_file">
-        <item quantity="one">Large file • Age in days: %1$d</item>
-        <item quantity="other">Large file • Age in days: %1$d</item>
+        <item quantity="one">Large file, %1$d day old</item>
+        <item quantity="other">Large file, %1$d days old</item>
     </plurals>
     <plurals name="reason_temporary_file">
-        <item quantity="one">Leftover temporary file • Age in days: %1$d</item>
-        <item quantity="other">Leftover temporary file • Age in days: %1$d</item>
+        <item quantity="one">Leftover temporary file, %1$d day old</item>
+        <item quantity="other">Leftover temporary file, %1$d days old</item>
     </plurals>
     <plurals name="reason_thumbnail_cache">
-        <item quantity="one">Not the original photo: preview cache • Age in days: %1$d</item>
-        <item quantity="other">Not the original photo: preview cache • Age in days: %1$d</item>
+        <item quantity="one">Not the original photo: preview cache, %1$d day old</item>
+        <item quantity="other">Not the original photo: preview cache, %1$d days old</item>
     </plurals>
     <string name="safe_ai_cleaning_description_v050">Phone Cleaner AI Robot analyzes accessible shared storage on-device, applies conservative cleanup rules, verifies exact duplicates by content and leaves user-created files unselected unless deletion is clearly safe.</string>
     <string name="scan_focus_downloads">Downloads</string>
@@ -179,7 +179,6 @@
     <string name="smart_generic_preview_title">File details</string>
 
 
-    <string name="smart_reason_title">Why is this suggested?</string>
 
     <string name="message_cleanup_failed">Cleanup could not be completed. Nothing else was changed.</string>
 
@@ -194,7 +193,6 @@
     <string name="done">Done</string>
     <string name="smart_selection_remove_hint">This file will be deleted during cleanup. Tap to keep it.</string>
     <string name="smart_selection_add_hint">This file is currently protected. Tap to include it in cleanup.</string>
-    <string name="smart_path_unknown">Location unavailable</string>
     <string name="smart_file_type_image">Image</string>
     <string name="smart_file_type_video">Video</string>
     <string name="smart_file_type_audio">Audio</string>
@@ -207,7 +205,6 @@
     <string name="smart_video_preview_error">This video could not be played on this device.</string>
     <string name="smart_video_no_picture">This device codec cannot render the video track.</string>
 
-    <string name="storage_review_manual_reason">Storage Analysis is manual review only. This file is protected unless you select it for cleanup.</string>
     <string name="storage_review_scanning">Preparing the full category…</string>
     <plurals name="storage_review_summary">
         <item quantity="one">%1$d file • %2$s</item>
@@ -234,11 +231,8 @@
     <string name="whatsapp_sort_largest">Largest</string>
     <string name="whatsapp_sort_newest">Newest</string>
     <string name="whatsapp_no_files_for_filter">No files match this filter.</string>
-    <string name="whatsapp_preview_title">Preview</string>
     <string name="whatsapp_included">Included in cleanup</string>
     <string name="whatsapp_not_included">Not included</string>
-    <string name="whatsapp_remove_from_cleanup">Tap to protect this file from cleanup.</string>
-    <string name="whatsapp_add_to_cleanup">Tap to include this file in cleanup.</string>
     <string name="whatsapp_audio_preview_error">This audio file could not be played on this device.</string>
 
 
@@ -415,16 +409,16 @@
     <string name="reason_apk_old_version">A newer installer for this app is also on your device</string>
     <string name="reason_whatsapp_video">Large WhatsApp video</string>
     <plurals name="reason_partial_download">
-        <item quantity="one">Unfinished download • Age in days: %1$d</item>
-        <item quantity="other">Unfinished download • Age in days: %1$d</item>
+        <item quantity="one">Unfinished download, %1$d day old</item>
+        <item quantity="other">Unfinished download, %1$d days old</item>
     </plurals>
     <plurals name="reason_screen_recording">
-        <item quantity="one">Screen recording • Age in days: %1$d</item>
-        <item quantity="other">Screen recording • Age in days: %1$d</item>
+        <item quantity="one">Screen recording, %1$d day old</item>
+        <item quantity="other">Screen recording, %1$d days old</item>
     </plurals>
     <plurals name="reason_whatsapp_voice">
-        <item quantity="one">Voice note • Age in days: %1$d</item>
-        <item quantity="other">Voice note • Age in days: %1$d</item>
+        <item quantity="one">Voice note, %1$d day old</item>
+        <item quantity="other">Voice note, %1$d days old</item>
     </plurals>
     <string name="plan_section_system">System steps</string>
     <string name="plan_small_items">Small items</string>
@@ -1161,8 +1155,8 @@
         <item quantity="other">I found %1$d files you don’t need. Move them to Trash?</item>
     </plurals>
     <plurals name="ask_picks">
-        <item quantity="one">I picked %1$d more file you can let go. Shall we look?</item>
-        <item quantity="other">I picked %1$d more files you can let go. Shall we look?</item>
+        <item quantity="one">I picked %1$d more file. Shall we look?</item>
+        <item quantity="other">I picked %1$d more files. Shall we look?</item>
     </plurals>
     <plurals name="ask_similar">
         <item quantity="one">%1$d photo looks like another one. Keep only the best?</item>
@@ -1176,4 +1170,7 @@
         <item quantity="one">You haven’t opened %1$d app for a long time. Remove it?</item>
         <item quantity="other">You haven’t opened %1$d apps for a long time. Remove them?</item>
     </plurals>
+    <string name="file_ask">Shall we throw this one out?</string>
+    <string name="one_gone">Deleted.</string>
+    <string name="shield_one_kept">This looks like a document, so I kept it.</string>
 </resources>

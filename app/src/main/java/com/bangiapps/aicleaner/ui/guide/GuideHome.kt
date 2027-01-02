@@ -1,5 +1,10 @@
 package com.bangiapps.aicleaner.ui.guide
 
+import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -47,6 +52,8 @@ internal fun GuideQuestion(
     onShow: (GuideStep) -> Unit,
     onLater: (GuideStep) -> Unit,
     onSeeAll: () -> Unit,
+    /** The question before this one; null at the first. */
+    onBack: (() -> Unit)? = null,
 ) {
     val step = steps.first()
     // "Later" gets a nod before the next question comes.
@@ -59,20 +66,40 @@ internal fun GuideQuestion(
             nodding = null
         }
     }
+    val later = { if (nodding == null) nodding = step }
+    val back = rememberUpdatedState(onBack)
+    val next = rememberUpdatedState(later)
+    val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
     Question(
+        id = step.key,
+        // The dots look like pages, so a sideways swipe turns them: on to the next question or back to the last.
+        modifier = Modifier.pointerInput(rtl) {
+            var moved = 0f
+            detectHorizontalDragGestures(
+                onDragStart = { moved = 0f },
+                onDragEnd = {
+                    val forward = if (rtl) moved else -moved
+                    if (forward > TURN.toPx()) next.value() else if (forward < -TURN.toPx()) back.value?.invoke()
+                },
+            ) { change, amount ->
+                change.consume()
+                moved += amount
+            }
+        },
         page = page,
         pose = if (nodding != null) RobotPose.NODDING else if (busy) RobotPose.SWEEPING else RobotPose.ASKING,
         title = step.question(),
         body = step.because(plan),
         main = Answer(stringResource(if (step.kind == GuideStep.Kind.SAFE) R.string.ask_yes_trash else if (step.kind == GuideStep.Kind.TRASH) R.string.guide_go_trash else R.string.ask_yes_look)) { onYes(step) },
         left = if (step.kind == GuideStep.Kind.SAFE) Answer(stringResource(R.string.ask_show)) { onShow(step) } else Answer(stringResource(R.string.ask_all), onSeeAll),
-        right = Answer(stringResource(R.string.ask_later)) { if (nodding == null) nodding = step },
+        right = Answer(stringResource(R.string.ask_later)) { later() },
         place = place,
         busy = busy,
     )
 }
 
 private const val NOD_MILLIS = 520L
+private val TURN = 56.dp
 
 /** Every step was put off: the robot stops asking and offers to start over. */
 @Composable

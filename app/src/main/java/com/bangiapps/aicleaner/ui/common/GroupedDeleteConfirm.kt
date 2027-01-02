@@ -206,7 +206,8 @@ private fun ConfirmGroupRow(
                         color = OnCard,
                         fontWeight = AppWeights.Title,
                         fontSize = 16.sp,
-                        maxLines = 1,
+                        lineHeight = 20.sp,
+                        maxLines = 3,
                         overflow = TextOverflow.Ellipsis,
                     )
                     Text(
@@ -286,7 +287,6 @@ private fun ConfirmGroupFiles(
         FilePreviewDialog(
             file = item.toSmartPreview(),
             selected = isIncluded(item),
-            reason = assessmentReason(item.assessment),
             onToggleSelection = { onToggle(item) },
             onDismiss = { previewId = null },
         )

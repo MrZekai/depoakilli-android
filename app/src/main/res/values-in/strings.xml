@@ -169,7 +169,6 @@
     <string name="smart_audio_play">Putar audio</string>
     <string name="smart_audio_pause">Jeda audio</string>
     <string name="smart_generic_preview_title">Detail berkas</string>
-    <string name="smart_reason_title">Mengapa hal ini disarankan?</string>
     <string name="message_cleanup_failed">Pembersihan tidak dapat diselesaikan. Tidak ada hal lain yang diubah.</string>
     <string name="smart_scan_files_label">File ditemukan</string>
     <string name="smart_scan_folders_label">Folder diperiksa</string>
@@ -181,7 +180,6 @@
     <string name="done">Selesai</string>
     <string name="smart_selection_remove_hint">File ini akan dihapus selama pembersihan. Ketuk untuk menyimpannya.</string>
     <string name="smart_selection_add_hint">File ini saat ini dilindungi. Ketuk untuk memasukkannya ke dalam pembersihan.</string>
-    <string name="smart_path_unknown">Lokasi tidak tersedia</string>
     <string name="smart_file_type_image">Gambar</string>
     <string name="smart_file_type_video">Video</string>
     <string name="smart_file_type_audio">Audio</string>
@@ -193,7 +191,6 @@
     <string name="smart_video_pause">Jeda video</string>
     <string name="smart_video_preview_error">Video ini tidak dapat diputar di perangkat ini.</string>
     <string name="smart_video_no_picture">Codec perangkat ini tidak dapat merender trek video.</string>
-    <string name="storage_review_manual_reason">Analisis Penyimpanan hanya untuk tinjauan manual. File ini dilindungi kecuali kamu memilihnya untuk dibersihkan.</string>
     <string name="storage_review_scanning">Mempersiapkan kategori lengkap…</string>
     <plurals name="storage_review_summary">
         <item quantity="other">File %1$d • %2$s</item>
@@ -217,11 +214,8 @@
     <string name="whatsapp_sort_largest">Terbesar</string>
     <string name="whatsapp_sort_newest">Terbaru</string>
     <string name="whatsapp_no_files_for_filter">Tidak ada file yang cocok dengan filter ini.</string>
-    <string name="whatsapp_preview_title">Pratinjau</string>
     <string name="whatsapp_included">Termasuk dalam pembersihan</string>
     <string name="whatsapp_not_included">Tidak termasuk</string>
-    <string name="whatsapp_remove_from_cleanup">Ketuk untuk melindungi file ini dari pembersihan.</string>
-    <string name="whatsapp_add_to_cleanup">Ketuk untuk menyertakan file ini dalam pembersihan.</string>
     <string name="whatsapp_audio_preview_error">File audio ini tidak dapat diputar di perangkat ini.</string>
     <string name="tool_tool_nothing_found">Tidak ada yang perlu ditinjau</string>
     <string name="tool_tool_nothing_found_detail">Tidak ditemukan file yang cocok di penyimpanan bersama yang dapat diakses.</string>
@@ -1068,7 +1062,7 @@
         <item quantity="other">Aku menemukan %1$d file yang tidak kamu perlukan. Pindahkan ke Sampah?</item>
     </plurals>
     <plurals name="ask_picks">
-        <item quantity="other">Aku memilih %1$d file lagi yang bisa kamu lepas. Kita lihat?</item>
+        <item quantity="other">Aku memilih %1$d file lagi. Kita lihat?</item>
     </plurals>
     <plurals name="ask_similar">
         <item quantity="other">%1$d foto mirip dengan foto lain. Simpan hanya yang terbaik?</item>
@@ -1079,4 +1073,7 @@
     <plurals name="ask_apps">
         <item quantity="other">Kamu sudah lama tidak membuka %1$d aplikasi. Hapus saja?</item>
     </plurals>
+    <string name="file_ask">Kita buang file ini?</string>
+    <string name="one_gone">Dihapus.</string>
+    <string name="shield_one_kept">Ini tampak seperti dokumen, jadi aku simpan.</string>
 </resources>

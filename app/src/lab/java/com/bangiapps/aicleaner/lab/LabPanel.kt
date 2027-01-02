@@ -79,10 +79,17 @@ internal fun addLabButton(window: Window, host: ComponentActivity, recorder: Rec
         setContent { LabButton(recorder, onOpen = { recorder.openPanel(window) }, onDrag = { dx, dy -> drag(dx, dy) }) }
     }
     val place = FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.TOP or Gravity.END)
-    place.topMargin = (104 * scale).toInt()
-    place.marginEnd = (6 * scale).toInt()
+    // Beside the page title, where the app has nothing to tap.
+    place.topMargin = (30 * scale).toInt()
+    place.marginEnd = (64 * scale).toInt()
+    view.translationX = movedX
+    view.translationY = movedY
     window.addContentView(view, place)
 }
+
+/** Where the user dragged it; the same on every page. */
+private var movedX = 0f
+private var movedY = 0f
 
 /** Stays on the page and above the banner at its end. */
 private fun View.drag(dx: Float, dy: Float) {
@@ -90,23 +97,25 @@ private fun View.drag(dx: Float, dy: Float) {
     translationX = (translationX + dx).coerceIn(-left.toFloat(), (page.width - right).toFloat().coerceAtLeast(0f))
     val floor = page.height - bottom - 170 * resources.displayMetrics.density
     translationY = (translationY + dy).coerceIn(-(top - 30 * resources.displayMetrics.density), floor.coerceAtLeast(0f))
+    movedX = translationX
+    movedY = translationY
 }
 
 @Composable
 private fun LabButton(recorder: Recorder, onOpen: () -> Unit, onDrag: (Float, Float) -> Unit) {
     val live = recorder.live
     Text(
-        listOfNotNull("LAB", live.fps?.let { "$it FPS" }, live.problems.takeIf { it > 0 }?.let { "$it sorun" }).joinToString(" · "),
+        listOfNotNull("LAB", live.fps?.toString()).joinToString(" · "),
         color = Mint,
-        fontSize = 12.sp,
+        fontSize = 11.sp,
         fontWeight = AppWeights.Title,
         modifier = Modifier
             .pointerInput(Unit) { detectDragGestures { change, amount -> change.consume(); onDrag(amount.x, amount.y) } }
             .clip(CircleShape)
-            .background(Ink.copy(alpha = .88f))
+            .background(Ink.copy(alpha = .6f))
             .clickable(onClick = onOpen)
             .semantics { contentDescription = "Test Lab" }
-            .padding(horizontal = 12.dp, vertical = 9.dp),
+            .padding(horizontal = 9.dp, vertical = 6.dp),
     )
     if (live.panelOpen) LabPanel(recorder, onClose = { live.panelOpen = false })
 }

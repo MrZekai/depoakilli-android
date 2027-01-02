@@ -119,13 +119,14 @@ internal fun StorageMap(
     val biggest = parts.firstOrNull { it.key != MapPart.Key.FREE }
     val percent = NumberFormat.getPercentInstance(LocalConfiguration.current.locales[0])
     Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        parts.chunked(2).forEachIndexed { row, pair ->
+        val (boxes, free) = parts.partition { it.key != MapPart.Key.FREE }
+        boxes.chunked(2).forEachIndexed { row, pair ->
             Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 pair.forEachIndexed { column, part ->
                     MapBox(
                         part = part,
                         share = percent.format(part.bytes.toDouble() / storage.totalBytes),
-                        fill = if (part.key == MapPart.Key.FREE || biggest == null) 0f else FULL_FILL * part.bytes / biggest.bytes,
+                        fill = if (biggest == null) 0f else FULL_FILL * part.bytes / biggest.bytes,
                         color = if (part == biggest) Mint else CardRule,
                         order = row * 2 + column,
                         onClick = onPart?.takeIf { part.key.opens }?.let { { it(part.key) } },
@@ -133,6 +134,17 @@ internal fun StorageMap(
                     )
                 }
             }
+        }
+        // Nothing to open behind it, so it does not look like something to tap.
+        free.forEach { part ->
+            Text(
+                stringResource(part.key.titleRes) + ": " + ByteFormatter.format(part.bytes) + " · " + percent.format(part.bytes.toDouble() / storage.totalBytes),
+                color = InkSoft,
+                fontSize = 15.sp,
+                lineHeight = 20.sp,
+                fontWeight = AppWeights.Strong,
+                modifier = Modifier.padding(horizontal = 4.dp),
+            )
         }
     }
 }

@@ -1,6 +1,7 @@
 package com.bangiapps.aicleaner.ui.smart
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -27,6 +28,12 @@ import androidx.compose.material.icons.outlined.Videocam
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -53,6 +60,7 @@ import com.bangiapps.aicleaner.ui.common.PillButton
 import com.bangiapps.aicleaner.ui.common.PillStyle
 import com.bangiapps.aicleaner.ui.common.SurfaceCard
 import com.bangiapps.aicleaner.ui.common.bidiWrap
+import com.bangiapps.aicleaner.ui.motion.enter
 import com.bangiapps.aicleaner.ui.shield.LocalShieldEntry
 import com.bangiapps.aicleaner.ui.shield.ShieldCard
 import com.bangiapps.aicleaner.ui.shield.ShieldReadingLine
@@ -62,6 +70,21 @@ import com.bangiapps.aicleaner.ui.theme.Ink
 import com.bangiapps.aicleaner.ui.theme.InkSoft
 import com.bangiapps.aicleaner.ui.theme.OnCard
 import com.bangiapps.aicleaner.ui.theme.OnCardSoft
+
+/** How many of a page's parts come in one after the other. */
+private const val ENTERING = 6
+
+/**
+ * [enter] for the first few parts of a list, and only the first time: scrolling
+ * back to a part does not bring it in again.
+ */
+@Composable
+internal fun Modifier.enterOnce(order: Int): Modifier {
+    var seen by rememberSaveable { mutableStateOf(false) }
+    val first = remember { !seen }
+    LaunchedEffect(Unit) { seen = true }
+    return if (first && order < ENTERING) enter(order) else this
+}
 
 /** Stable key of a plan row; the merged small row has no group. */
 internal fun PlanGroup.rowKey(): String = group?.name ?: if (smallReview) "SMALL_REVIEW" else "SMALL_ITEMS"
@@ -248,18 +271,20 @@ internal fun LazyListScope.cleanupPlanItems(
     // Y7 tier 1: always open, no limit.
     if (showSafeCard) {
         item(key = "plan-tier-now") {
-            ReadyNowCard(bytes = figures.safeBytes, onClean = tiers.onCleanSafe)
+            Box(Modifier.enterOnce(0)) { ReadyNowCard(bytes = figures.safeBytes, onClean = tiers.onCleanSafe) }
         }
     }
     // C2 tier 2: one card, one button, one confirmation; everything to Trash.
     if (figures.showsSuggestion) {
         item(key = "plan-suggest") {
-            SuggestionCard(
-                plan = plan,
-                bytes = figures.suggestedBytes,
-                onConfirm = onConfirmSuggested,
-                onSee = onSeeSuggested,
-            )
+            Box(Modifier.enterOnce(1)) {
+                SuggestionCard(
+                    plan = plan,
+                    bytes = figures.suggestedBytes,
+                    onConfirm = onConfirmSuggested,
+                    onSee = onSeeSuggested,
+                )
+            }
         }
     }
     item(key = "plan-section-review") {
@@ -269,21 +294,25 @@ internal fun LazyListScope.cleanupPlanItems(
     }
     // Faz 3A-2 Y7: "About X without deleting" when big videos can be shrunk.
     item(key = "plan-video-shrink") {
-        LocalVideoShrinkEntry.current?.let { entry -> VideoShrinkCard(entry) }
+        LocalVideoShrinkEntry.current?.let { entry -> Box(Modifier.enterOnce(2)) { VideoShrinkCard(entry) } }
     }
     item(key = "plan-similar") {
-        LocalSimilarEntry.current?.let { entry -> SimilarCard(entry) }
+        LocalSimilarEntry.current?.let { entry -> Box(Modifier.enterOnce(3)) { SimilarCard(entry) } }
     }
     if (rows.isNotEmpty()) {
         item(key = "plan-ask-card") {
-            AskCard(
-                plan = plan,
-                fileCount = plan.askRows.sumOf { it.items.size },
-                decisionsToday = tiers.decisionsToday,
-                onShowOneByOne = { openFindingsRow(rows.first()) },
-            )
+            Box(Modifier.enterOnce(4)) {
+                AskCard(
+                    plan = plan,
+                    fileCount = plan.askRows.sumOf { it.items.size },
+                    decisionsToday = tiers.decisionsToday,
+                    onShowOneByOne = { openFindingsRow(rows.first()) },
+                )
+            }
         }
     }
+    // The rows follow the cards above them in the order of arrival.
+    val rowOrder = (if (showSafeCard) 1 else 0) + (if (figures.showsSuggestion) 1 else 0) + 1
     rows.forEachIndexed { index, row ->
         item(key = "review-" + when (row) {
             is FindingsRow.Group -> row.row.rowKey()
@@ -295,6 +324,7 @@ internal fun LazyListScope.cleanupPlanItems(
                     // B3/C5: camera files are chosen one by one; say so briefly ("156 videos · from Camera").
                     val oneByOne = row.row.oneByOneCount
                     BigRow(
+                        modifier = Modifier.enterOnce(rowOrder + index),
                         icon = planGroupIcon(row.row.group),
                         title = row.row.title(),
                         detail = if (oneByOne > 0) {
@@ -313,6 +343,7 @@ internal fun LazyListScope.cleanupPlanItems(
                     )
                 }
                 is FindingsRow.UnusedApps -> BigRow(
+                    modifier = Modifier.enterOnce(rowOrder + index),
                     icon = Icons.Outlined.Apps,
                     title = pluralStringResource(R.plurals.plan_unused_apps, row.count, row.count),
                     value = ByteFormatter.format(row.bytes),
@@ -564,7 +595,7 @@ internal data class PlanTiers(
 @Composable
 private fun ReadyNowCard(bytes: Long, onClean: () -> Unit) {
     SurfaceCard(modifier = Modifier.padding(top = 6.dp), contentPadding = PaddingValues(18.dp)) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             Text(stringResource(R.string.guide_safe_title), color = OnCard, fontSize = 18.sp, fontWeight = AppWeights.Title, modifier = Modifier.weight(1f))
             Text(ByteFormatter.format(bytes), color = Accent, fontSize = 18.sp, fontWeight = AppWeights.Giant)
         }
@@ -586,7 +617,7 @@ private fun AskCard(plan: CleanupPlan, fileCount: Int, decisionsToday: Int, onSh
         .take(2)
         .map { it.title() }
     SurfaceCard(modifier = Modifier.padding(top = 6.dp), contentPadding = PaddingValues(18.dp)) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             Text(stringResource(R.string.plan_ask_title), color = OnCard, fontSize = 18.sp, fontWeight = AppWeights.Title, modifier = Modifier.weight(1f))
             Text(
                 pluralStringResource(R.plurals.home_scan_files_count, fileCount, fileCount),

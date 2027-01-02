@@ -355,6 +355,54 @@ class CleanerViewModel internal constructor(
             _state.update { it.copy(message = getApplication<Application>().getString(R.string.message_select_item)) }
             return
         }
+        runCleanup(selected, one = false, onCleanupCompleted)
+    }
+
+    /** "Trash" on the page of one file: that tap is the answer, no tick and no result page. */
+    fun trashOne(item: CleanableItem) {
+        if (_state.value.cleanupInProgress) return
+        val allowed = unprotected(listOf(item))
+        if (allowed.isEmpty()) {
+            _state.update { it.copy(message = getApplication<Application>().getString(R.string.shield_one_kept)) }
+            return
+        }
+        val inPlan = _state.value.planSummary?.items?.any { it.uri == item.uri } == true
+        putBack = { state ->
+            state.copy(
+                summary = state.summary.copy(items = state.summary.items + item),
+                planSummary = state.planSummary?.let { if (inPlan) it.copy(items = it.items + item) else it },
+            )
+        }
+        runCleanup(allowed, one = true) { if (it) markCleaned() }
+    }
+
+    fun trashOne(item: com.bangiapps.aicleaner.model.StorageReviewItem) {
+        if (_state.value.cleanupInProgress) return
+        putBack = { state -> state.copy(storageReview = state.storageReview.copy(items = state.storageReview.items + item)) }
+        runStorageReviewDeletion(listOf(item), forcePermanent = false, one = true) { if (it) markCleaned() }
+    }
+
+    fun trashOne(item: com.bangiapps.aicleaner.model.WhatsAppMediaItem) {
+        if (_state.value.cleanupInProgress) return
+        putBack = { state -> state.copy(whatsAppSummary = state.whatsAppSummary.copy(items = state.whatsAppSummary.items + item)) }
+        runWhatsAppDeletion(listOf(item), forcePermanent = false, one = true) { if (it) markCleaned() }
+    }
+
+    /** Brings the file of the last [trashOne] back, on the phone and in its list. */
+    fun undoOne(result: CleanupResult) {
+        val back = putBack
+        putBack = null
+        restoreTrash(result.trashEntryIds) { restored ->
+            if (restored.restoredIds.isNotEmpty() && back != null) _state.update(back)
+            refreshDeviceState(force = true)
+        }
+    }
+
+    private var putBack: ((CleanerUiState) -> CleanerUiState)? = null
+
+    fun trashedOneShown() = _state.update { it.copy(trashedOne = null) }
+
+    private fun runCleanup(selected: List<CleanableItem>, one: Boolean, onCleanupCompleted: (Boolean) -> Unit) {
         AppDiagnostics.breadcrumb(
             "cleanup_confirmed",
             mapOf(
@@ -384,6 +432,7 @@ class CleanerViewModel internal constructor(
                     trashedBytes = direct.trashedBytes,
                     trashEntryIds = direct.trashEntryIds,
                     changedCount = direct.changedCount,
+                    one = one,
                 )
                 refreshTrash()
                 offerTrashFallback(TrashFallback.Source.PLAN, direct.trashUnavailableIds, direct.trashFolderMissing)
@@ -408,6 +457,7 @@ class CleanerViewModel internal constructor(
         trashedBytes: Long = 0L,
         trashEntryIds: List<String> = emptyList(),
         changedCount: Int = 0,
+        one: Boolean = false,
     ) {
         val storageAfter = ioStorageSnapshot()
         val memoryAfter = ioMemorySnapshot()
@@ -431,6 +481,7 @@ class CleanerViewModel internal constructor(
                 memoryAfter = memoryAfter,
                 ownCacheAfter = ownCacheAfter,
                 result = measuredResult,
+                one = one,
             )
         }
         persistDashboardSnapshot()

@@ -17,7 +17,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import com.bangiapps.aicleaner.R
 import com.bangiapps.aicleaner.model.AppPlan
 import com.bangiapps.aicleaner.model.CleanCategory
 import com.bangiapps.aicleaner.model.CleanableItem
@@ -121,8 +120,6 @@ internal fun SmartCleanResultsScreen(
     onOpenAppInfo: (String) -> Unit = {},
     onExcludeFolder: (volumeRoot: String, relativePath: String) -> Unit = { _, _ -> },
     onCloseSwipe: () -> Unit = {},
-    autoOpenSuggestion: Boolean = false,
-    onSuggestionOpened: () -> Unit = {},
     onVerifyAndSelect: (Set<String>) -> Unit = {},
     scrollToApps: Boolean = false,
     onScrolledToApps: () -> Unit = {},
@@ -202,8 +199,6 @@ internal fun SmartCleanResultsScreen(
                 state.installedApps,
                 state.hasUsageAccess,
             ) { state.planFigures() },
-            autoOpenSuggestion = autoOpenSuggestion,
-            onSuggestionOpened = onSuggestionOpened,
             onVerifyAndSelect = onVerifyAndSelect,
             verifySelectPercent = state.verifySelectPercent,
             verifyFeedback = state.verifyFeedback,
@@ -252,8 +247,6 @@ internal fun SmartResultsContent(
     onOpenAppInfo: (String) -> Unit,
     onExcludeFolder: (volumeRoot: String, relativePath: String) -> Unit,
     sharedFigures: PlanFigures? = null,
-    autoOpenSuggestion: Boolean = false,
-    onSuggestionOpened: () -> Unit = {},
     onVerifyAndSelect: (Set<String>) -> Unit = {},
     verifySelectPercent: Int? = null,
     verifyFeedback: String? = null,
@@ -304,11 +297,8 @@ internal fun SmartResultsContent(
         )
         previewItemId?.let { itemId ->
             summary.items.firstOrNull { it.id == itemId }?.let { item ->
-                FilePreviewDialog(
-                    file = item.toSmartPreview(),
-                    selected = item.selected,
-                    reason = assessmentReason(item.assessment),
-                    onToggleSelection = { onToggleItem(item.id) },
+                ItemPreviewDialog(
+                    item = item,
                     onDismiss = { previewItemId = null },
                     onExcludeFolder = if (item.assessment.group.auto || !canExcludeFolder(item.relativePath)) {
                         null
@@ -338,13 +328,13 @@ internal fun SmartResultsContent(
             onCleanSelected = onCleanStorage,
             modifier = modifier,
         )
+        val trashOne = LocalTrashOne.current
         previewStorageItemId?.let { itemId ->
             storageReview.items.firstOrNull { it.id == itemId }?.let { item ->
                 FilePreviewDialog(
                     file = item.file.toSmartPreview(),
-                    selected = item.selected,
-                    reason = stringResource(R.string.storage_review_manual_reason),
-                    onToggleSelection = { onToggleStorageReviewItem(item.id) },
+                    advice = com.bangiapps.aicleaner.guide.FileAdvice.ofPath(item.file.relativePath),
+                    onTrash = trashOne?.let { { it.review(item) } },
                     onDismiss = { previewStorageItemId = null },
                     onExcludeFolder = if (canExcludeFolder(item.file.relativePath)) {
                         {
@@ -368,12 +358,6 @@ internal fun SmartResultsContent(
     // C2: "My pick" asks once through the shared confirmation, list visible on request.
     var suggestConfirm by rememberSaveable { mutableStateOf(false) }
     var suggestShowList by rememberSaveable { mutableStateOf(false) }
-    LaunchedEffect(autoOpenSuggestion) {
-        if (autoOpenSuggestion) {
-            if (figures.showsSuggestion) suggestConfirm = true
-            onSuggestionOpened()
-        }
-    }
     if (suggestConfirm) {
         val suggested = plan.suggestedItems
         DeleteConfirmDialog(
@@ -489,11 +473,8 @@ internal fun SmartResultsContent(
 
     previewItemId?.let { itemId ->
         summary.items.firstOrNull { it.id == itemId }?.let { item ->
-            FilePreviewDialog(
-                file = item.toSmartPreview(),
-                selected = item.selected,
-                reason = assessmentReason(item.assessment),
-                onToggleSelection = { onToggleItem(item.id) },
+            ItemPreviewDialog(
+                item = item,
                 onDismiss = { previewItemId = null },
                 onExcludeFolder = if (item.assessment.group.auto || !canExcludeFolder(item.relativePath)) {
                     null

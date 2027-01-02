@@ -78,16 +78,18 @@ internal fun Question(
     busy: Boolean = false,
     searching: Boolean = false,
     extra: (@Composable () -> Unit)? = null,
+    /** Names the question. While it stays, a new count in [title] changes the number and nothing else. */
+    id: Any = title,
 ) {
     StageLayout(
         page = page,
         modifier = modifier,
-        stage = { Stage(pose, gesture = title, searching = searching) },
+        stage = { Stage(pose, gesture = id, searching = searching) },
     ) {
         if (place != null && place.total > 1) PlaceDots(place)
         // A new question comes in piece by piece; the robot itself stays.
-        key(title) {
-            SpokenTitle(title, Modifier.fillMaxWidth(), sizeSp = titleSize(title))
+        key(id) {
+            SpokenTitle(title, Modifier.fillMaxWidth(), sizeSp = titleSize(title), id = id)
             if (body != null) {
                 Text(
                     body,

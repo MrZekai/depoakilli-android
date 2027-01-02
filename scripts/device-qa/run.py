@@ -691,6 +691,23 @@ def main():
         # "Select all" shows only from two files on; the emulator may have a single video.
         opened = wait_for(r"^(Select all|qa-a-video\.mp4)$", 20, dismiss=False)
         check("Haritadaki kutu kendi dosyalarını açıyor", opened, screenshot=shot("map-opened"))
+        # One file, deleted from its own page and brought back.
+        video = find(r"^qa-a-video\.mp4$")
+        if video:
+            there = lambda: sh("find /sdcard -name qa-a-video.mp4 -not -path '*/Android/*' 2>/dev/null").strip()
+            was = there()
+            tap(video)
+            out = wait_for(r"^(?-i:To Trash|Trash|Move to Trash)$", 15, dismiss=False)
+            check("Dosya sayfasında doğrudan 'çöpe at' var", out, screenshot=shot("file-page"))
+            if out:
+                tap(out)
+                line = wait_for(r"^Undo$", 15, dismiss=False)
+                check("Tek dosya: çöpe gitti, 'Undo' satırı geldi, sonuç sayfası yok",
+                      line and not find(r"^Done$"), screenshot=shot("file-trashed"))
+                if line:
+                    tap(line)
+                    time.sleep(3)
+                    check("Tek dosya: 'Undo' dosyayı aynı yerine koydu", was and there() == was, screenshot=shot("file-back"))
         back()
         check("Geri tuşu doğrudan Home'a dönüyor", wait_for(HOME, 10), note=" | ".join(texts())[:160])
     # A fresh process forgets the skipped step, so the cleanup below starts at the first one.

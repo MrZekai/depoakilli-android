@@ -19,6 +19,7 @@ Son güncelleme: 2 Ocak 2027
 - 2 Ocak 2027 (sahip): reklam düzeni kısılmaz. Açılış reklamı günde en çok 4, geçiş günde 4 ve 3 dk ara, ödüllü video sınırsız.
 - 2 Ocak 2027 (sahip): "Robot sorar, sen karar verirsin" tasarımı, animasyonlar ve yeni Araçlar sayfası onaylandı. Uygulama akışı: tek ekranda tek soru; "Evet" onaydır (dosyaların hepsi Çöp’e gidebiliyorsa), değilse ayrıntılı onay sayfası önce gelir.
 - 2 Ocak 2027 (sahip): test APK’sına Test Lab eklendi (dokunuş, tepki, akıcılık, donma, çökme, işaretlenen ekran). Yalnız `debug` ve `qa`; Play sürümüne girmez.
+- 2 Ocak 2027 (sahip, ilk telefon raporu): açılan her dosya kendi sayfasından tek dokunuşla Çöp’e atılabilir (7 gün, "Geri al"); Çöp’te tutulmayan türlerde önce kalıcı silme sayfası sorar. Robotun seçtikleri ana ekranda sorunun üstünde açılır, "İptal" soruya döner. İç sayfalarda robot ve hareket.
 - 1 Ocak 2027 (sahip): kişisel ad hiçbir yerde geçmez, yalnız "Bangi Apps".
 - Temizlik hiçbir zaman reklama bağlı değildir.
 - Ön seçili hiçbir dosya geri dönüşsüz silinmez (tek istisna: galerinin yeniden ürettiği önizlemeler).

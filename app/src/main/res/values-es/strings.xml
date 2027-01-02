@@ -181,7 +181,6 @@
     <string name="smart_audio_play">Reproducir audio</string>
     <string name="smart_audio_pause">Pausar audio</string>
     <string name="smart_generic_preview_title">Detalles del archivo</string>
-    <string name="smart_reason_title">¿Por qué se sugiere esto?</string>
     <string name="message_cleanup_failed">La limpieza no se pudo completar. No se cambió nada más.</string>
     <string name="smart_scan_files_label">Archivos encontrados</string>
     <string name="smart_scan_folders_label">Carpetas revisadas</string>
@@ -193,7 +192,6 @@
     <string name="done">Listo</string>
     <string name="smart_selection_remove_hint">Este archivo se eliminará durante la limpieza. Toca para conservarlo.</string>
     <string name="smart_selection_add_hint">Este archivo está protegido actualmente. Toca para incluirlo en la limpieza.</string>
-    <string name="smart_path_unknown">Ubicación no disponible</string>
     <string name="smart_file_type_image">Imagen</string>
     <string name="smart_file_type_video">Video</string>
     <string name="smart_file_type_audio">Audio</string>
@@ -205,7 +203,6 @@
     <string name="smart_video_pause">Pausar video</string>
     <string name="smart_video_preview_error">Este video no se pudo reproducir en este dispositivo.</string>
     <string name="smart_video_no_picture">El códec de este dispositivo no puede renderizar la pista de video.</string>
-    <string name="storage_review_manual_reason">El análisis de almacenamiento es solo revisión manual. Este archivo está protegido a menos que lo selecciones para limpiar.</string>
     <string name="storage_review_scanning">Preparando la categoría completa…</string>
     <plurals name="storage_review_summary">
         <item quantity="one">Archivos: %1$d • %2$s</item>
@@ -231,11 +228,8 @@
     <string name="whatsapp_sort_largest">Más grandes</string>
     <string name="whatsapp_sort_newest">Más nuevos</string>
     <string name="whatsapp_no_files_for_filter">Ningún archivo coincide con este filtro.</string>
-    <string name="whatsapp_preview_title">Vista previa</string>
     <string name="whatsapp_included">Incluido en la limpieza</string>
     <string name="whatsapp_not_included">No incluido</string>
-    <string name="whatsapp_remove_from_cleanup">Toca para proteger este archivo de la limpieza.</string>
-    <string name="whatsapp_add_to_cleanup">Toca para incluir este archivo en la limpieza.</string>
     <string name="whatsapp_audio_preview_error">Este archivo de audio no se pudo reproducir en este dispositivo.</string>
     <string name="tool_tool_nothing_found">Nada para revisar</string>
     <string name="tool_tool_nothing_found_detail">No se encontraron archivos coincidentes en el almacenamiento compartido accesible.</string>
@@ -1170,9 +1164,9 @@
         <item quantity="other">Encontré %1$d archivos que no necesitas. ¿Los muevo a la Papelera?</item>
     </plurals>
     <plurals name="ask_picks">
-        <item quantity="one">Elegí %1$d archivo más que puedes soltar. ¿Lo miramos?</item>
-        <item quantity="many">Elegí %1$d archivos más que puedes soltar. ¿Los miramos?</item>
-        <item quantity="other">Elegí %1$d archivos más que puedes soltar. ¿Los miramos?</item>
+        <item quantity="one">Elegí %1$d archivo más. ¿Lo miramos?</item>
+        <item quantity="many">Elegí %1$d archivos más. ¿Los miramos?</item>
+        <item quantity="other">Elegí %1$d archivos más. ¿Los miramos?</item>
     </plurals>
     <plurals name="ask_similar">
         <item quantity="one">%1$d foto se parece a otra. ¿Guardamos solo la mejor?</item>
@@ -1189,4 +1183,7 @@
         <item quantity="many">No abres %1$d aplicaciones desde hace mucho. ¿Las quitamos?</item>
         <item quantity="other">No abres %1$d aplicaciones desde hace mucho. ¿Las quitamos?</item>
     </plurals>
+    <string name="file_ask">¿Tiramos este archivo?</string>
+    <string name="one_gone">Eliminado.</string>
+    <string name="shield_one_kept">Parece un documento, así que lo he conservado.</string>
 </resources>

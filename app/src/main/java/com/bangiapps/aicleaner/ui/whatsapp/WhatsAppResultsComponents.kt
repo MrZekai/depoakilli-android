@@ -127,8 +127,6 @@ internal fun WhatsAppResultsScreen(
     if (previewItem != null) {
         WhatsAppPreviewDialog(
             item = previewItem,
-            selected = previewItem.selected,
-            onToggleSelection = { onToggleItem(previewItem.id) },
             onDismiss = { previewItemId = null },
         )
     }

@@ -150,12 +150,7 @@ internal fun CleanerToolResults(
     BackHandler(enabled = activeDetail != null) { detailKey = null }
 
     if (previewItem != null) {
-        CleanerToolPreviewDialog(
-            item = previewItem,
-            accent = config.accent,
-            onToggleSelection = { onToggleItem(previewItem.id) },
-            onDismiss = { previewId = null },
-        )
+        com.bangiapps.aicleaner.ui.smart.ItemPreviewDialog(item = previewItem, onDismiss = { previewId = null })
     }
 
     if (showCleanupConfirmation) {

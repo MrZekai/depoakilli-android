@@ -17,8 +17,10 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material.icons.outlined.Android
 import androidx.compose.material.icons.outlined.Chat
+import androidx.compose.material.icons.outlined.Check
 import androidx.compose.material.icons.outlined.CleaningServices
 import androidx.compose.material.icons.outlined.ContentCopy
+import androidx.compose.material.icons.outlined.Delete
 import androidx.compose.material.icons.outlined.DeleteSweep
 import androidx.compose.material.icons.outlined.Description
 import androidx.compose.material.icons.outlined.Folder
@@ -26,8 +28,6 @@ import androidx.compose.material.icons.outlined.InsertDriveFile
 import androidx.compose.material.icons.outlined.MusicNote
 import androidx.compose.material.icons.outlined.PhotoLibrary
 import androidx.compose.material.icons.outlined.VideoFile
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CheckboxDefaults
 import androidx.compose.material3.Icon
@@ -37,7 +37,12 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -51,18 +56,34 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.bangiapps.aicleaner.R
+import com.bangiapps.aicleaner.guide.FileAdvice
 import com.bangiapps.aicleaner.model.ByteFormatter
 import com.bangiapps.aicleaner.model.CleanCategory
+import com.bangiapps.aicleaner.model.CleanableItem
+import com.bangiapps.aicleaner.model.DeleteMode
 import com.bangiapps.aicleaner.model.StorageFileType
+import com.bangiapps.aicleaner.model.StorageReviewItem
+import com.bangiapps.aicleaner.model.WhatsAppMediaItem
 import com.bangiapps.aicleaner.ui.*
 import com.bangiapps.aicleaner.ui.common.LinkButton
+import com.bangiapps.aicleaner.ui.common.PermanentDeleteSheet
 import com.bangiapps.aicleaner.ui.common.bidiWrap
+import com.bangiapps.aicleaner.ui.guide.RobotSays
+import com.bangiapps.aicleaner.ui.guide.pose
+import com.bangiapps.aicleaner.ui.guide.textRes
+import com.bangiapps.aicleaner.ui.guide.wouldKeep
 import com.bangiapps.aicleaner.ui.media.MediaPreviewContent
+import com.bangiapps.aicleaner.ui.motion.SwipeAway
+import com.bangiapps.aicleaner.ui.motion.SwipeStamp
+import com.bangiapps.aicleaner.ui.review.SwipeChoiceButton
 import com.bangiapps.aicleaner.ui.theme.Accent
+import com.bangiapps.aicleaner.ui.theme.AppWeights
 import com.bangiapps.aicleaner.ui.theme.CardBg
 import com.bangiapps.aicleaner.ui.theme.CardChip
 import com.bangiapps.aicleaner.ui.theme.CardRule
 import com.bangiapps.aicleaner.ui.theme.Ink
+import com.bangiapps.aicleaner.ui.theme.InkSoft
+import com.bangiapps.aicleaner.ui.theme.Mint
 import com.bangiapps.aicleaner.ui.theme.OnAccent
 import com.bangiapps.aicleaner.ui.theme.OnCard
 import com.bangiapps.aicleaner.ui.theme.OnCardSoft
@@ -88,178 +109,213 @@ internal fun DialogHeader(title: String, onBack: () -> Unit) {
     }
 }
 
+/** Puts one file into Trash straight from its own page; provided by CleanerApp. */
+internal class TrashOne(
+    val item: (CleanableItem) -> Unit,
+    val review: (StorageReviewItem) -> Unit,
+    val whatsApp: (WhatsAppMediaItem) -> Unit,
+)
+
+internal val LocalTrashOne = staticCompositionLocalOf<TrashOne?> { null }
+
+/** The page of a file the scan found: the robot's word on it and the two answers. */
+@Composable
+internal fun ItemPreviewDialog(item: CleanableItem, onDismiss: () -> Unit, onExcludeFolder: (() -> Unit)? = null) {
+    val trash = LocalTrashOne.current
+    val found = item.assessment.group.auto || item.protectedDuplicateName != null
+    FilePreviewDialog(
+        file = item.toSmartPreview(),
+        says = when {
+            item.protectedDuplicateName != null -> stringResource(R.string.duplicate_original_kept, item.protectedDuplicateName)
+            found -> assessmentReason(item.assessment)
+            else -> null
+        },
+        advice = if (found) FileAdvice.DELETE_OLD else remember(item.id) { FileAdvice.of(item, System.currentTimeMillis()) },
+        onDismiss = onDismiss,
+        onTrash = trash?.let { { it.item(item) } },
+        permanent = item.assessment.group.deleteMode == DeleteMode.PERMANENT,
+        onExcludeFolder = onExcludeFolder,
+    )
+}
+
+/**
+ * One file, large, with what to do about it. With [onTrash] the picture can be
+ * thrown left (Trash) or right (keep), like the cards of the one-by-one review;
+ * with [onToggleSelection] (files already on their way out) it only offers the tick.
+ */
 @Composable
 internal fun FilePreviewDialog(
     file: SmartPreviewFile,
-    selected: Boolean?,
-    reason: String?,
-    onToggleSelection: (() -> Unit)?,
     onDismiss: () -> Unit,
+    says: String? = null,
+    advice: FileAdvice = FileAdvice.UNSURE,
+    onTrash: (() -> Unit)? = null,
+    /** This kind is not kept in Trash: a sheet asks once more. */
+    permanent: Boolean = false,
+    selected: Boolean = false,
+    onToggleSelection: (() -> Unit)? = null,
     onExcludeFolder: (() -> Unit)? = null,
+    voiceNote: Boolean = false,
 ) {
+    var leaving by remember(file.uri) { mutableStateOf<Boolean?>(null) }
+    var returned by remember(file.uri) { mutableIntStateOf(0) }
+    var askPermanent by remember(file.uri) { mutableStateOf(false) }
+    fun answer(delete: Boolean) {
+        when {
+            !delete -> onDismiss()
+            permanent -> askPermanent = true
+            else -> {
+                onDismiss()
+                onTrash?.invoke()
+            }
+        }
+    }
     Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
-        Surface(
-            modifier = Modifier.fillMaxSize(),
-            color = SmartBackground,
-        ) {
-            Column(Modifier.fillMaxSize()) {
-                DialogHeader(title = file.name, onBack = onDismiss)
+        FilePage(file, says, advice, onTrash != null, leaving, returned, ::answer, { if (leaving == null) leaving = it }, selected, onToggleSelection, onExcludeFolder, voiceNote, onDismiss)
+    }
+    if (askPermanent) {
+        PermanentDeleteSheet(
+            bytes = file.sizeBytes,
+            body = stringResource(R.string.confirm_permanent_body),
+            onDismiss = {
+                askPermanent = false
+                leaving = null
+                returned++
+            },
+            onDeletePermanently = {
+                askPermanent = false
+                onDismiss()
+                onTrash?.invoke()
+            },
+        )
+    }
+}
 
+/** What [FilePreviewDialog] shows; drawn without the dialog in previews. */
+@Composable
+internal fun FilePage(
+    file: SmartPreviewFile,
+    says: String?,
+    advice: FileAdvice,
+    canTrash: Boolean,
+    leaving: Boolean?,
+    returned: Int,
+    onAnswer: (Boolean) -> Unit,
+    onLeave: (Boolean) -> Unit,
+    selected: Boolean,
+    onToggleSelection: (() -> Unit)?,
+    onExcludeFolder: (() -> Unit)?,
+    voiceNote: Boolean,
+    onBack: () -> Unit,
+) {
+    Surface(modifier = Modifier.fillMaxSize(), color = SmartBackground) {
+        Column(Modifier.fillMaxSize()) {
+            DialogHeader(title = file.name, onBack = onBack)
+            val picture: @Composable (Modifier) -> Unit = { modifier ->
                 Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .weight(1f)
-                        .padding(horizontal = 14.dp)
-                        .clip(RoundedCornerShape(22.dp))
-                        .background(CardBg),
+                    modifier.fillMaxWidth().clip(RoundedCornerShape(28.dp)).background(CardBg),
                     contentAlignment = Alignment.Center,
-                ) {
-                    MediaPreviewContent(file.toMediaPreview())
-                }
-
-                Card(
-                    modifier = Modifier.fillMaxWidth().padding(14.dp),
-                    shape = RoundedCornerShape(22.dp),
-                    colors = CardDefaults.cardColors(containerColor = SmartCard),
-                ) {
-                    Column(
-                        modifier = Modifier.fillMaxWidth().padding(14.dp),
-                        verticalArrangement = Arrangement.spacedBy(8.dp),
-                    ) {
-                        Text(
-                            file.name,
-                            color = OnCard,
-                            fontWeight = FontWeight.Black,
-                            maxLines = 2,
-                            overflow = TextOverflow.Ellipsis,
-                            fontSize = 17.sp,
-                        )
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.spacedBy(8.dp),
-                        ) {
-                            PreviewInfoPill(
-                                text = ByteFormatter.format(file.sizeBytes),
-                                accent = SmartCyan,
-                                modifier = Modifier.weight(1f),
-                            )
-                            PreviewInfoPill(
-                                text = previewKindLabel(file),
-                                accent = Accent,
-                                modifier = Modifier.weight(1f),
-                            )
-                        }
-                        Text(
-                            file.relativePath.ifBlank { stringResource(R.string.smart_path_unknown) }.let(::bidiWrap),
-                            color = OnCardSoft,
-                            style = MaterialTheme.typography.bodySmall,
-                            maxLines = 2,
-                            overflow = TextOverflow.Ellipsis,
-                        )
-
-                        if (!reason.isNullOrBlank()) {
-                            Surface(
-                                color = CardChip,
-                                shape = RoundedCornerShape(14.dp),
-                                border = androidx.compose.foundation.BorderStroke(1.dp, SmartCyan.copy(alpha = .26f)),
-                            ) {
-                                Column(
-                                    modifier = Modifier.fillMaxWidth().padding(horizontal = 11.dp, vertical = 9.dp),
-                                    verticalArrangement = Arrangement.spacedBy(3.dp),
-                                ) {
-                                    Text(
-                                        stringResource(R.string.smart_reason_title),
-                                        color = SmartCyan,
-                                        fontWeight = FontWeight.Black,
-                                        fontSize = 12.sp,
-                                    )
-                                    Text(
-                                        reason,
-                                        color = OnCard,
-                                        style = MaterialTheme.typography.bodySmall,
-                                    )
-                                }
+                ) { MediaPreviewContent(file.toMediaPreview().copy(voiceNote = voiceNote)) }
+            }
+            Box(Modifier.weight(1f).fillMaxWidth().padding(horizontal = 14.dp)) {
+                if (!canTrash) {
+                    picture(Modifier.fillMaxSize())
+                } else {
+                    key(file.uri) {
+                        SwipeAway(leaving = leaving, onAnswer = onAnswer, modifier = Modifier.fillMaxSize(), returned = returned) { amount ->
+                            Box(Modifier.weight(1f).fillMaxWidth()) {
+                                picture(Modifier.fillMaxSize())
+                                SwipeStamp(stringResource(R.string.swipe_delete), Alignment.TopEnd, CardChip) { -amount() }
+                                SwipeStamp(stringResource(R.string.swipe_keep), Alignment.TopStart, Mint) { amount() }
                             }
-                        }
-
-                        if (selected != null && onToggleSelection != null) {
-                            val selectionColor = CardChip
-                            Row(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .clip(RoundedCornerShape(18.dp))
-                                    .background(selectionColor)
-                                    .border(
-                                        width = 1.dp,
-                                        color = if (selected) Accent else CardRule,
-                                        shape = RoundedCornerShape(18.dp),
-                                    )
-                                    .clickable(onClick = onToggleSelection)
-                                    .padding(horizontal = 10.dp, vertical = 10.dp),
-                                verticalAlignment = Alignment.CenterVertically,
-                            ) {
-                                Checkbox(
-                                    checked = selected,
-                                    onCheckedChange = { onToggleSelection() },
-                                    colors = CheckboxDefaults.colors(
-                                        checkedColor = SmartGreen,
-                                        uncheckedColor = OnCardSoft,
-                                        checkmarkColor = OnAccent,
-                                    ),
-                                )
-                                Spacer(Modifier.width(8.dp))
-                                Column(Modifier.weight(1f)) {
-                                    Text(
-                                        stringResource(if (selected) R.string.smart_included_in_cleanup else R.string.smart_not_included_in_cleanup),
-                                        color = OnCard,
-                                        fontWeight = FontWeight.Black,
-                                    )
-                                    Text(
-                                        stringResource(if (selected) R.string.smart_selection_remove_hint else R.string.smart_selection_add_hint),
-                                        color = OnCardSoft,
-                                        style = MaterialTheme.typography.bodySmall,
-                                    )
-                                }
-                            }
-                        }
-
-                        // V11: "this is my archive" for the file's folder.
-                        if (onExcludeFolder != null) {
-                            LinkButton(
-                                stringResource(R.string.exclude_folder_action),
-                                onClick = onExcludeFolder,
-                                color = Accent,
-                                modifier = Modifier.fillMaxWidth(),
-                            )
                         }
                     }
+                }
+            }
+            Column(
+                Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 10.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                Text(
+                    listOf(
+                        ByteFormatter.format(file.sizeBytes),
+                        java.text.DateFormat.getDateInstance(java.text.DateFormat.MEDIUM).format(java.util.Date(file.modifiedAtMillis)),
+                        compactRelativePath(file.relativePath),
+                    ).joinToString(" · "),
+                    color = InkSoft,
+                    fontSize = 14.sp,
+                    lineHeight = 19.sp,
+                    fontWeight = AppWeights.Strong,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                )
+                if (canTrash) {
+                    RobotSays(
+                        title = stringResource(R.string.file_ask),
+                        text = says ?: stringResource(advice.textRes),
+                        pose = advice.pose(answered = leaving != null),
+                        robot = 76.dp,
+                        gesture = file.uri,
+                    )
+                    Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                        SwipeChoiceButton(
+                            text = stringResource(R.string.review_trash),
+                            icon = Icons.Outlined.Delete,
+                            strong = !advice.wouldKeep,
+                            onClick = { onLeave(true) },
+                            modifier = Modifier.weight(1f),
+                        )
+                        SwipeChoiceButton(
+                            text = stringResource(R.string.review_keep),
+                            icon = Icons.Outlined.Check,
+                            strong = advice.wouldKeep,
+                            onClick = { onLeave(false) },
+                            modifier = Modifier.weight(1f),
+                        )
+                    }
+                } else if (onToggleSelection != null) {
+                    SelectionRow(selected, onToggleSelection)
+                }
+                // V11: "this is my archive" for the file's folder.
+                if (onExcludeFolder != null) {
+                    LinkButton(stringResource(R.string.exclude_folder_action), onClick = onExcludeFolder, color = Accent, modifier = Modifier.fillMaxWidth())
                 }
             }
         }
     }
 }
 
+/** Included in this cleanup or not. */
 @Composable
-internal fun PreviewInfoPill(
-    text: String,
-    accent: Color,
-    modifier: Modifier = Modifier,
-) {
-    Surface(
-        modifier = modifier,
-        color = accent.copy(alpha = .14f),
-        shape = RoundedCornerShape(12.dp),
-        border = androidx.compose.foundation.BorderStroke(1.dp, accent.copy(alpha = .36f)),
+private fun SelectionRow(selected: Boolean, onToggle: () -> Unit) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(18.dp))
+            .background(CardChip)
+            .border(1.dp, if (selected) Accent else CardRule, RoundedCornerShape(18.dp))
+            .clickable(onClick = onToggle)
+            .padding(horizontal = 10.dp, vertical = 10.dp),
+        verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(
-            text,
-            color = OnCard,
-            fontSize = 12.sp,
-            fontWeight = FontWeight.Bold,
-            modifier = Modifier.padding(horizontal = 9.dp, vertical = 7.dp),
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
+        Checkbox(
+            checked = selected,
+            onCheckedChange = { onToggle() },
+            colors = CheckboxDefaults.colors(checkedColor = Accent, uncheckedColor = OnCardSoft, checkmarkColor = OnAccent),
         )
+        Spacer(Modifier.width(8.dp))
+        Column(Modifier.weight(1f)) {
+            Text(
+                stringResource(if (selected) R.string.smart_included_in_cleanup else R.string.smart_not_included_in_cleanup),
+                color = OnCard,
+                fontWeight = AppWeights.Title,
+            )
+            Text(
+                stringResource(if (selected) R.string.smart_selection_remove_hint else R.string.smart_selection_add_hint),
+                color = OnCardSoft,
+                style = MaterialTheme.typography.bodySmall,
+            )
+        }
     }
 }
 

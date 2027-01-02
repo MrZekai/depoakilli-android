@@ -32,5 +32,8 @@ enum class FileAdvice {
             item.modifiedAtMillis > 0L && nowMillis - item.modifiedAtMillis >= OLD_DAYS * 86_400_000L -> DELETE_OLD
             else -> UNSURE
         }
+
+        /** A file the scan said nothing about: only where it lies is known. */
+        fun ofPath(relativePath: String): FileAdvice = if (StoragePathRules.isCameraPath(relativePath)) YOUR_SHOT else UNSURE
     }
 }

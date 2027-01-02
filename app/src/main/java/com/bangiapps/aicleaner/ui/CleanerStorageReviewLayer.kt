@@ -282,6 +282,7 @@ abstract class CleanerStorageReviewLayer(
     internal fun runStorageReviewDeletion(
         selected: List<StorageReviewItem>,
         forcePermanent: Boolean,
+        one: Boolean = false,
         onCleanupCompleted: (Boolean) -> Unit,
     ) {
         _state.update {
@@ -304,6 +305,7 @@ abstract class CleanerStorageReviewLayer(
                         trashedBytes = result.trashedBytes,
                         trashEntryIds = result.trashEntryIds,
                         changedCount = result.changedCount,
+                        one = one,
                     )
                     refreshTrash()
                     offerTrashFallback(TrashFallback.Source.STORAGE_REVIEW, result.trashUnavailableIds, result.trashFolderMissing)
@@ -330,6 +332,7 @@ abstract class CleanerStorageReviewLayer(
         trashedBytes: Long = 0L,
         trashEntryIds: List<String> = emptyList(),
         changedCount: Int = 0,
+        one: Boolean = false,
     ) {
         val storageAfter = ioStorageSnapshot()
         val memoryAfter = ioMemorySnapshot()
@@ -415,7 +418,8 @@ abstract class CleanerStorageReviewLayer(
                 storage = storageAfter,
                 memory = memoryAfter,
                 cleanupInProgress = false,
-                cleanupResult = measuredResult,
+                cleanupResult = measuredResult.takeUnless { one },
+                trashedOne = measuredResult.takeIf { one },
                 message = null,
             )
         }

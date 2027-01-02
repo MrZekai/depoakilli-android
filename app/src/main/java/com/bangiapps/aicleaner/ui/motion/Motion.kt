@@ -102,15 +102,25 @@ fun Modifier.press(source: MutableInteractionSource): Modifier = composed {
 /** What the robot says, word by word. Screen readers get the whole sentence at once. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun SpokenTitle(text: String, modifier: Modifier = Modifier, sizeSp: Int = 28, color: Color = Ink, center: Boolean = true) {
+fun SpokenTitle(
+    text: String,
+    modifier: Modifier = Modifier,
+    sizeSp: Int = 28,
+    color: Color = Ink,
+    center: Boolean = true,
+    /** The sentence is spoken again only when this changes; a new number in it just stands there. */
+    id: Any = text,
+) {
     val style = LocalTextStyle.current.merge(TextStyle(color = color, fontSize = sizeSp.sp, lineHeight = (sizeSp * 1.17f).sp, fontWeight = AppWeights.Giant))
     val moving = motionOn()
-    val clock = remember(text) { Animatable(if (moving) 0f else Float.MAX_VALUE) }
-    val words = remember(text) { text.split(' ').filter { it.isNotEmpty() } }
+    val clock = remember(id) { Animatable(if (moving) 0f else Float.MAX_VALUE) }
+    val words = remember(text) { spokenWords(text) }
     if (moving) {
-        LaunchedEffect(text) {
+        LaunchedEffect(id) {
+            if (clock.value == Float.MAX_VALUE) return@LaunchedEffect
             val end = WORD_START + words.size * WORD_STEP + WORD_MILLIS
             clock.animateTo(end, tween(end.toInt(), easing = LinearEasing))
+            clock.snapTo(Float.MAX_VALUE)
         }
     }
     FlowRow(
@@ -137,6 +147,14 @@ fun SpokenTitle(text: String, modifier: Modifier = Modifier, sizeSp: Int = 28, c
     }
 }
 
+/** The words in the order they come. A short last word stays with the one before it, never alone on a line. */
+internal fun spokenWords(text: String): List<String> {
+    val words = text.split(' ').filter { it.isNotEmpty() }
+    if (words.size < 3 || words.last().length > SHORT_WORD) return words
+    return words.dropLast(2) + (words[words.size - 2] + "\u00A0" + words.last())
+}
+
+private const val SHORT_WORD = 5
 private const val WORD_START = 140f
 private const val WORD_STEP = 42f
 private const val WORD_MILLIS = 320f

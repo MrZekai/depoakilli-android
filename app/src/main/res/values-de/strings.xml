@@ -178,7 +178,6 @@
     <string name="smart_audio_play">Audio abspielen</string>
     <string name="smart_audio_pause">Audio anhalten</string>
     <string name="smart_generic_preview_title">Dateidetails</string>
-    <string name="smart_reason_title">Warum wird dies vorgeschlagen?</string>
     <string name="message_cleanup_failed">Die Bereinigung konnte nicht abgeschlossen werden. Sonst wurde nichts geändert.</string>
     <string name="smart_scan_files_label">Dateien gefunden</string>
     <string name="smart_scan_folders_label">Ordner überprüft</string>
@@ -190,7 +189,6 @@
     <string name="done">Fertig</string>
     <string name="smart_selection_remove_hint">Diese Datei wird bei der Bereinigung gelöscht. Tippe, um sie zu behalten.</string>
     <string name="smart_selection_add_hint">Diese Datei ist derzeit geschützt. Tippe, um sie in die Bereinigung aufzunehmen.</string>
-    <string name="smart_path_unknown">Standort nicht verfügbar</string>
     <string name="smart_file_type_image">Bild</string>
     <string name="smart_file_type_video">Video</string>
     <string name="smart_file_type_audio">Audio</string>
@@ -202,7 +200,6 @@
     <string name="smart_video_pause">Video anhalten</string>
     <string name="smart_video_preview_error">Dieses Video konnte auf diesem Gerät nicht abgespielt werden.</string>
     <string name="smart_video_no_picture">Dieser Gerätecodec kann die Videospur nicht rendern.</string>
-    <string name="storage_review_manual_reason">Die Speicheranalyse dient nur der manuellen Prüfung. Diese Datei ist geschützt, solange du sie nicht zur Bereinigung auswählst.</string>
     <string name="storage_review_scanning">Die vollständige Kategorie wird vorbereitet…</string>
     <plurals name="storage_review_summary">
         <item quantity="one">%1$d-Datei • %2$s</item>
@@ -227,11 +224,8 @@
     <string name="whatsapp_sort_largest">Größte</string>
     <string name="whatsapp_sort_newest">Neueste</string>
     <string name="whatsapp_no_files_for_filter">Keine Dateien entsprechen diesem Filter.</string>
-    <string name="whatsapp_preview_title">Vorschau</string>
     <string name="whatsapp_included">In der Reinigung enthalten</string>
     <string name="whatsapp_not_included">Nicht enthalten</string>
-    <string name="whatsapp_remove_from_cleanup">Tippe, um diese Datei vor der Bereinigung zu schützen.</string>
-    <string name="whatsapp_add_to_cleanup">Tippe, um diese Datei in die Bereinigung aufzunehmen.</string>
     <string name="whatsapp_audio_preview_error">Diese Audiodatei konnte auf diesem Gerät nicht abgespielt werden.</string>
     <string name="tool_tool_nothing_found">Nichts zu überprüfen</string>
     <string name="tool_tool_nothing_found_detail">Im zugänglichen freigegebenen Speicher wurden keine passenden Dateien gefunden.</string>
@@ -1143,8 +1137,8 @@
         <item quantity="other">Ich habe %1$d Dateien gefunden, die du nicht brauchst. In den Papierkorb verschieben?</item>
     </plurals>
     <plurals name="ask_picks">
-        <item quantity="one">Ich habe %1$d weitere Datei ausgesucht, die du loslassen kannst. Schauen wir nach?</item>
-        <item quantity="other">Ich habe %1$d weitere Dateien ausgesucht, die du loslassen kannst. Schauen wir nach?</item>
+        <item quantity="one">Ich habe %1$d weitere Datei ausgesucht. Schauen wir nach?</item>
+        <item quantity="other">Ich habe %1$d weitere Dateien ausgesucht. Schauen wir nach?</item>
     </plurals>
     <plurals name="ask_similar">
         <item quantity="one">%1$d Foto sieht einem anderen ähnlich. Nur das beste behalten?</item>
@@ -1158,4 +1152,7 @@
         <item quantity="one">Du hast %1$d App lange nicht geöffnet. Entfernen?</item>
         <item quantity="other">Du hast %1$d Apps lange nicht geöffnet. Entfernen?</item>
     </plurals>
+    <string name="file_ask">Werfen wir das weg?</string>
+    <string name="one_gone">Gelöscht.</string>
+    <string name="shield_one_kept">Das sieht nach einem Dokument aus, deshalb habe ich es behalten.</string>
 </resources>

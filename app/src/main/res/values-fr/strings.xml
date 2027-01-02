@@ -187,7 +187,6 @@
     <string name="smart_audio_play">Lire l’audio</string>
     <string name="smart_audio_pause">Mettre le son en pause</string>
     <string name="smart_generic_preview_title">Détails du fichier</string>
-    <string name="smart_reason_title">Pourquoi est-ce suggéré ?</string>
     <string name="message_cleanup_failed">Le nettoyage n\'a pas pu être terminé. Rien d\'autre n\'a été changé.</string>
     <string name="smart_scan_files_label">Fichiers trouvés</string>
     <string name="smart_scan_folders_label">Dossiers vérifiés</string>
@@ -199,7 +198,6 @@
     <string name="done">Terminé</string>
     <string name="smart_selection_remove_hint">Ce fichier sera supprimé lors du nettoyage. Appuie pour le conserver.</string>
     <string name="smart_selection_add_hint">Ce fichier est actuellement protégé. Appuie pour l’inclure dans le nettoyage.</string>
-    <string name="smart_path_unknown">Emplacement indisponible</string>
     <string name="smart_file_type_image">Image</string>
     <string name="smart_file_type_video">Vidéo</string>
     <string name="smart_file_type_audio">Audio</string>
@@ -211,7 +209,6 @@
     <string name="smart_video_pause">Mettre la vidéo en pause</string>
     <string name="smart_video_preview_error">Cette vidéo n\'a pas pu être lue sur cet appareil.</string>
     <string name="smart_video_no_picture">Ce codec de périphérique ne peut pas restituer la piste vidéo.</string>
-    <string name="storage_review_manual_reason">L’analyse du stockage sert uniquement à une vérification manuelle. Ce fichier est protégé sauf si tu le sélectionnes pour le nettoyage.</string>
     <string name="storage_review_scanning">Préparation de la catégorie complète…</string>
     <plurals name="storage_review_summary">
         <item quantity="one">Fichier %1$d • %2$s</item>
@@ -237,11 +234,8 @@
     <string name="whatsapp_sort_largest">Plus gros</string>
     <string name="whatsapp_sort_newest">Récents</string>
     <string name="whatsapp_no_files_for_filter">Aucun fichier ne correspond à ce filtre.</string>
-    <string name="whatsapp_preview_title">Aperçu</string>
     <string name="whatsapp_included">Inclus dans le nettoyage</string>
     <string name="whatsapp_not_included">Non inclus</string>
-    <string name="whatsapp_remove_from_cleanup">Appuie pour protéger ce fichier du nettoyage.</string>
-    <string name="whatsapp_add_to_cleanup">Appuie pour inclure ce fichier dans le nettoyage.</string>
     <string name="whatsapp_audio_preview_error">Ce fichier audio n\'a pas pu être lu sur cet appareil.</string>
     <string name="tool_tool_nothing_found">Rien à revoir</string>
     <string name="tool_tool_nothing_found_detail">Aucun fichier correspondant n\'a été trouvé dans le stockage partagé accessible.</string>
@@ -1218,9 +1212,9 @@
         <item quantity="other">J’ai trouvé %1$d fichiers dont tu n’as pas besoin. Les mettre à la Corbeille ?</item>
     </plurals>
     <plurals name="ask_picks">
-        <item quantity="one">J’ai choisi %1$d fichier de plus que tu peux laisser partir. On regarde ?</item>
-        <item quantity="many">J’ai choisi %1$d fichiers de plus que tu peux laisser partir. On regarde ?</item>
-        <item quantity="other">J’ai choisi %1$d fichiers de plus que tu peux laisser partir. On regarde ?</item>
+        <item quantity="one">J’ai choisi %1$d fichier de plus. On regarde ?</item>
+        <item quantity="many">J’ai choisi %1$d fichiers de plus. On regarde ?</item>
+        <item quantity="other">J’ai choisi %1$d fichiers de plus. On regarde ?</item>
     </plurals>
     <plurals name="ask_similar">
         <item quantity="one">%1$d photo ressemble à une autre. Garder seulement la meilleure ?</item>
@@ -1237,4 +1231,7 @@
         <item quantity="many">Tu n’as pas ouvert %1$d applications depuis longtemps. Les supprimer ?</item>
         <item quantity="other">Tu n’as pas ouvert %1$d applications depuis longtemps. Les supprimer ?</item>
     </plurals>
+    <string name="file_ask">On jette ce fichier ?</string>
+    <string name="one_gone">Supprimé.</string>
+    <string name="shield_one_kept">Cela ressemble à un document, je l’ai donc gardé.</string>
 </resources>

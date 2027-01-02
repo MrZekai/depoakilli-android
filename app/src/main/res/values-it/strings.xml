@@ -187,7 +187,6 @@
     <string name="smart_audio_play">Riproduci l\'audio</string>
     <string name="smart_audio_pause">Metti in pausa l\'audio</string>
     <string name="smart_generic_preview_title">Dettagli del file</string>
-    <string name="smart_reason_title">Perché viene suggerito questo?</string>
     <string name="message_cleanup_failed">Impossibile completare la pulizia. Nient\'altro è stato cambiato.</string>
     <string name="smart_scan_files_label">File trovati</string>
     <string name="smart_scan_folders_label">Cartelle controllate</string>
@@ -199,7 +198,6 @@
     <string name="done">Fatto</string>
     <string name="smart_selection_remove_hint">Questo file verrà eliminato durante la pulizia. Tocca per mantenerlo.</string>
     <string name="smart_selection_add_hint">Questo file è attualmente protetto. Tocca per includerlo nella pulizia.</string>
-    <string name="smart_path_unknown">Posizione non disponibile</string>
     <string name="smart_file_type_image">Immagine</string>
     <string name="smart_file_type_video">Video</string>
     <string name="smart_file_type_audio">Audio</string>
@@ -211,7 +209,6 @@
     <string name="smart_video_pause">Metti in pausa il video</string>
     <string name="smart_video_preview_error">Impossibile riprodurre questo video su questo dispositivo.</string>
     <string name="smart_video_no_picture">Questo codec del dispositivo non può eseguire il rendering della traccia video.</string>
-    <string name="storage_review_manual_reason">L\'analisi dell\'archiviazione è solo una revisione manuale. Questo file è protetto a meno che non lo selezioni per la pulizia.</string>
     <string name="storage_review_scanning">Preparazione dell\'intera categoria…</string>
     <plurals name="storage_review_summary">
         <item quantity="one">Scheda %1$d • %2$s</item>
@@ -237,11 +234,8 @@
     <string name="whatsapp_sort_largest">Più grandi</string>
     <string name="whatsapp_sort_newest">Più recenti</string>
     <string name="whatsapp_no_files_for_filter">Nessun file corrisponde a questo filtro.</string>
-    <string name="whatsapp_preview_title">Anteprima</string>
     <string name="whatsapp_included">Incluso nella pulizia</string>
     <string name="whatsapp_not_included">Non incluso</string>
-    <string name="whatsapp_remove_from_cleanup">Tocca per proteggere questo file dalla pulizia.</string>
-    <string name="whatsapp_add_to_cleanup">Tocca per includere questo file nella pulizia.</string>
     <string name="whatsapp_audio_preview_error">Impossibile riprodurre questo file audio su questo dispositivo.</string>
     <string name="tool_tool_nothing_found">Niente da rivedere</string>
     <string name="tool_tool_nothing_found_detail">Nessun file corrispondente trovato nell\'archivio condiviso accessibile.</string>
@@ -1218,9 +1212,9 @@
         <item quantity="other">Ho trovato %1$d file che non ti servono. Li sposto nel Cestino?</item>
     </plurals>
     <plurals name="ask_picks">
-        <item quantity="one">Ho scelto %1$d file in più che puoi lasciare andare. Diamo un’occhiata?</item>
-        <item quantity="many">Ho scelto %1$d file in più che puoi lasciare andare. Diamo un’occhiata?</item>
-        <item quantity="other">Ho scelto %1$d file in più che puoi lasciare andare. Diamo un’occhiata?</item>
+        <item quantity="one">Ho scelto %1$d file in più. Diamo un’occhiata?</item>
+        <item quantity="many">Ho scelto %1$d file in più. Diamo un’occhiata?</item>
+        <item quantity="other">Ho scelto %1$d file in più. Diamo un’occhiata?</item>
     </plurals>
     <plurals name="ask_similar">
         <item quantity="one">%1$d foto assomiglia a un’altra. Tengo solo la migliore?</item>
@@ -1237,4 +1231,7 @@
         <item quantity="many">Non apri %1$d app da molto tempo. Le tolgo?</item>
         <item quantity="other">Non apri %1$d app da molto tempo. Le tolgo?</item>
     </plurals>
+    <string name="file_ask">Buttiamo questo file?</string>
+    <string name="one_gone">Eliminato.</string>
+    <string name="shield_one_kept">Sembra un documento, quindi l’ho tenuto.</string>
 </resources>

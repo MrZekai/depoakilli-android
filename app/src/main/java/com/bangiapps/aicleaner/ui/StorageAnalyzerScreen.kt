@@ -1,5 +1,9 @@
 package com.bangiapps.aicleaner.ui
 
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -38,14 +42,25 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.bangiapps.aicleaner.R
@@ -53,18 +68,22 @@ import com.bangiapps.aicleaner.model.ByteFormatter
 import com.bangiapps.aicleaner.model.IndexedFile
 import com.bangiapps.aicleaner.model.StorageFileType
 import com.bangiapps.aicleaner.model.StorageTypeStat
+import com.bangiapps.aicleaner.ui.motion.motionOn
 import com.bangiapps.aicleaner.ui.theme.Accent
 import com.bangiapps.aicleaner.ui.theme.CardBg
 import com.bangiapps.aicleaner.ui.theme.CardChip
+import com.bangiapps.aicleaner.ui.theme.CardLine
 import com.bangiapps.aicleaner.ui.theme.Ink
 import com.bangiapps.aicleaner.ui.theme.InkSoft
+import com.bangiapps.aicleaner.ui.theme.Mint
 import com.bangiapps.aicleaner.ui.theme.Notice
 import com.bangiapps.aicleaner.ui.theme.OnCard
 import com.bangiapps.aicleaner.ui.theme.OnCardSoft
 import com.bangiapps.aicleaner.ui.theme.PageBg
+import com.bangiapps.aicleaner.ui.theme.Turquoise
 import kotlin.math.roundToInt
 
-// Faz 5: Accent page and black cards; the per-type chart colours below stay.
+// Faz 5: Accent page and black cards; the per-type chart colours are at the end of the file.
 private val AnalyzerBackground = PageBg
 private val AnalyzerCard = CardBg
 private val AnalyzerCardAlt = CardChip
@@ -526,7 +545,7 @@ private fun AnalyzerTypeCard(
     previews: List<IndexedFile>,
     onReview: () -> Unit,
 ) {
-    val accent = analyzerAccent(stat.type)
+    val colors = analyzerTone(stat.type)
     val percent = if (totalIndexedBytes > 0L) {
         ((stat.totalBytes.toDouble() / totalIndexedBytes.toDouble()) * 100.0)
             .coerceIn(0.0, 100.0)
@@ -549,13 +568,13 @@ private fun AnalyzerTypeCard(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Surface(
-                    color = accent.copy(alpha = .14f),
+                    color = colors.tone.copy(alpha = .14f),
                     shape = RoundedCornerShape(14.dp),
                 ) {
                     Icon(
                         analyzerIcon(stat.type),
                         contentDescription = null,
-                        tint = accent,
+                        tint = colors.ink,
                         modifier = Modifier
                             .padding(10.dp)
                             .size(25.dp),
@@ -587,11 +606,17 @@ private fun AnalyzerTypeCard(
 
                 Text(
                     text = ByteFormatter.format(stat.totalBytes),
-                    color = accent,
+                    modifier = Modifier.padding(start = 8.dp),
+                    color = colors.ink,
                     fontWeight = FontWeight.Black,
                     maxLines = 1,
                 )
             }
+
+            ShareBar(
+                share = if (totalIndexedBytes > 0L) (stat.totalBytes.toFloat() / totalIndexedBytes).coerceIn(0f, 1f) else 0f,
+                color = colors.tone,
+            )
 
             if (previews.isNotEmpty()) {
                 Surface(
@@ -606,7 +631,7 @@ private fun AnalyzerTypeCard(
                     ) {
                         Text(
                             text = stringResource(R.string.storage_analyzer_largest_examples),
-                            color = accent,
+                            color = colors.ink,
                             fontSize = 12.sp,
                             fontWeight = FontWeight.Bold,
                         )
@@ -643,7 +668,7 @@ private fun AnalyzerTypeCard(
             ) {
                 Text(
                     text = stringResource(R.string.storage_analyzer_review_action),
-                    color = accent,
+                    color = colors.ink,
                     fontWeight = FontWeight.Black,
                 )
             }
@@ -661,12 +686,40 @@ private fun analyzerIcon(type: StorageFileType): ImageVector = when (type) {
     StorageFileType.OTHER -> Icons.Outlined.InsertDriveFile
 }
 
-private fun analyzerAccent(type: StorageFileType): Color = when (type) {
-    StorageFileType.IMAGES -> Color(0xFF20C8FF)
-    StorageFileType.VIDEOS -> Color(0xFF9A63FF)
-    StorageFileType.AUDIO -> Color(0xFF22D0A0)
-    StorageFileType.DOCUMENTS -> Color(0xFFFFB548)
-    StorageFileType.ARCHIVES -> Color(0xFFFF875B)
-    StorageFileType.APK -> Color(0xFF65D95A)
-    StorageFileType.OTHER -> Color(0xFF8CA1C6)
+/** Chart colours: tones of the brand only. [tone] paints icons and bars; [ink] is the same family dark enough to read on white. */
+private class AnalyzerTone(val tone: Color, val ink: Color = tone)
+
+private val DeepBlue = lerp(Accent, Ink, .55f)
+private val DeepTurquoise = lerp(Turquoise, Ink, .5f)
+private val Periwinkle = lerp(CardLine, Accent, .4f)
+
+private fun analyzerTone(type: StorageFileType): AnalyzerTone = when (type) {
+    StorageFileType.IMAGES -> AnalyzerTone(Accent)
+    StorageFileType.VIDEOS -> AnalyzerTone(Ink)
+    StorageFileType.AUDIO -> AnalyzerTone(Turquoise, DeepTurquoise)
+    StorageFileType.DOCUMENTS -> AnalyzerTone(DeepBlue)
+    StorageFileType.ARCHIVES -> AnalyzerTone(DeepTurquoise)
+    StorageFileType.APK -> AnalyzerTone(Periwinkle, DeepBlue)
+    StorageFileType.OTHER -> AnalyzerTone(lerp(Mint, InkSoft, .45f), InkSoft)
+}
+
+/** This type's part of all files; it grows once, the first time the card is seen. */
+@Composable
+private fun ShareBar(share: Float, color: Color) {
+    var seen by rememberSaveable { mutableStateOf(false) }
+    val moving = motionOn()
+    val grown = remember { Animatable(if (seen || !moving) 1f else 0f) }
+    LaunchedEffect(Unit) {
+        seen = true
+        grown.animateTo(1f, tween(700, easing = FastOutSlowInEasing))
+    }
+    Canvas(Modifier.fillMaxWidth().height(8.dp)) {
+        val round = CornerRadius(size.height / 2f)
+        drawRoundRect(CardChip, cornerRadius = round)
+        if (share <= 0f) return@Canvas
+        // A small share still shows as a dot.
+        val width = (size.width * share * grown.value).coerceAtLeast(size.height)
+        val left = if (layoutDirection == LayoutDirection.Rtl) size.width - width else 0f
+        drawRoundRect(color, Offset(left, 0f), Size(width, size.height), round)
+    }
 }

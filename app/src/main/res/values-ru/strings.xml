@@ -196,7 +196,6 @@
     <string name="smart_audio_play">Воспроизвести аудио</string>
     <string name="smart_audio_pause">Пауза</string>
     <string name="smart_generic_preview_title">Детали файла</string>
-    <string name="smart_reason_title">Почему это предлагается?</string>
     <string name="message_cleanup_failed">Не удалось завершить очистку. Больше ничего не изменилось.</string>
     <string name="smart_scan_files_label">Найдено файлов</string>
     <string name="smart_scan_folders_label">Проверено папок</string>
@@ -208,7 +207,6 @@
     <string name="done">Готово</string>
     <string name="smart_selection_remove_hint">Этот файл будет удален во время очистки. Нажмите, чтобы сохранить его.</string>
     <string name="smart_selection_add_hint">Этот файл в настоящее время защищен. Нажмите, чтобы включить его в очистку.</string>
-    <string name="smart_path_unknown">Местоположение недоступно</string>
     <string name="smart_file_type_image">Изображение</string>
     <string name="smart_file_type_video">Видео</string>
     <string name="smart_file_type_audio">Аудио</string>
@@ -220,7 +218,6 @@
     <string name="smart_video_pause">Пауза видео</string>
     <string name="smart_video_preview_error">Это видео не удалось воспроизвести на этом устройстве.</string>
     <string name="smart_video_no_picture">Этот кодек устройства не может визуализировать видеодорожку.</string>
-    <string name="storage_review_manual_reason">Анализ хранилища предназначен только для проверки вручную. Этот файл защищен, если вы не выберете его для очистки.</string>
     <string name="storage_review_scanning">Готовим полную категорию…</string>
     <plurals name="storage_review_summary">
         <item quantity="one">Файлов: %1$d • %2$s</item>
@@ -247,11 +244,8 @@
     <string name="whatsapp_sort_largest">Крупные</string>
     <string name="whatsapp_sort_newest">Новые</string>
     <string name="whatsapp_no_files_for_filter">Нет файлов, соответствующих этому фильтру.</string>
-    <string name="whatsapp_preview_title">Предварительный просмотр</string>
     <string name="whatsapp_included">Входит в очистку</string>
     <string name="whatsapp_not_included">Не включено</string>
-    <string name="whatsapp_remove_from_cleanup">Нажмите, чтобы защитить этот файл от очистки.</string>
-    <string name="whatsapp_add_to_cleanup">Нажмите, чтобы включить этот файл в очистку.</string>
     <string name="whatsapp_audio_preview_error">Этот аудиофайл не удалось воспроизвести на этом устройстве.</string>
     <string name="tool_tool_nothing_found">Нечего проверять</string>
     <string name="tool_tool_nothing_found_detail">В доступном общем хранилище не найдено соответствующих файлов.</string>
@@ -1293,10 +1287,10 @@
         <item quantity="other">Нашлось %1$d ненужных файла. Переложить их в корзину?</item>
     </plurals>
     <plurals name="ask_picks">
-        <item quantity="one">Ещё выбрано %1$d файл, который можно убрать. Посмотрим?</item>
-        <item quantity="few">Ещё выбрано %1$d файла, которые можно убрать. Посмотрим?</item>
-        <item quantity="many">Ещё выбрано %1$d файлов, которые можно убрать. Посмотрим?</item>
-        <item quantity="other">Ещё выбрано %1$d файла, которые можно убрать. Посмотрим?</item>
+        <item quantity="one">Ещё выбрано %1$d файл. Посмотрим?</item>
+        <item quantity="few">Ещё выбрано %1$d файла. Посмотрим?</item>
+        <item quantity="many">Ещё выбрано %1$d файлов. Посмотрим?</item>
+        <item quantity="other">Ещё выбрано %1$d файла. Посмотрим?</item>
     </plurals>
     <plurals name="ask_similar">
         <item quantity="one">%1$d фото похоже на другое. Оставить только лучшее?</item>
@@ -1316,4 +1310,7 @@
         <item quantity="many">Давно не запускали %1$d приложений. Удалить их?</item>
         <item quantity="other">Давно не запускали %1$d приложения. Удалить их?</item>
     </plurals>
+    <string name="file_ask">Выбросим этот файл?</string>
+    <string name="one_gone">Удалено.</string>
+    <string name="shield_one_kept">Это похоже на документ, поэтому я его оставил.</string>
 </resources>

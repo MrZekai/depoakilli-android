@@ -64,7 +64,7 @@ class ShieldRepository(private val context: Context) {
 
     private fun run() {
         var done = 0
-        var unsaved = 0
+        var published = android.os.SystemClock.elapsedRealtime()
         var modelMissing = false
         val counts = java.util.EnumMap<ShieldVerdict, Int>(ShieldVerdict::class.java)
         DocumentReader().use { reader ->
@@ -80,13 +80,12 @@ class ShieldRepository(private val context: Context) {
                     counts.merge(answer.verdict, 1, Int::plus)
                 }
                 done++
-                unsaved++
-                if (unsaved >= PUBLISH_EVERY) {
-                    unsaved = 0
+                // Every publish recounts the plan and redraws what is on screen. What was just read is
+                // safe meanwhile: a delete asks the store itself, not the list.
+                val now = android.os.SystemClock.elapsedRealtime()
+                if (now - published >= PUBLISH_MILLIS) {
+                    published = now
                     store.save()
-                    _state.update { it.copy(generation = it.generation + 1) }
-                } else if (answer?.verdict == ShieldVerdict.DOCUMENT) {
-                    // A document leaves the lists at once, not with the next batch.
                     _state.update { it.copy(generation = it.generation + 1) }
                 }
                 if (reader.modelMissing) {
@@ -124,7 +123,7 @@ class ShieldRepository(private val context: Context) {
     }
 
     private companion object {
-        const val PUBLISH_EVERY = 60
+        const val PUBLISH_MILLIS = 30_000L
         const val SHOW_EVERY = 10
     }
 }

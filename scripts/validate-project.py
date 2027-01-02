@@ -1307,7 +1307,8 @@ for expected in (
     "WhatsAppGroupSection",
     "WhatsAppPreviewDialog",
     "DeleteConfirmDialog(",
-    "MediaPreviewContent(",
+    # One page for a single file everywhere (direct delete); it holds MediaPreviewContent, checked above.
+    "FilePreviewDialog(",
 
 ):
     if expected not in whatsapp_ui:
@@ -1317,7 +1318,7 @@ premium_tools = read("app/src/main/java/com/bangiapps/aicleaner/ui/CleanerToolSc
 for expected in (
     "CleanerToolScreen",
     "DeleteConfirmDialog(",
-    "MediaPreviewContent(",
+    "ItemPreviewDialog(",
 ):
     if expected not in premium_tools:
         errors.append(f"missing premium cleaner review invariant: {expected}")

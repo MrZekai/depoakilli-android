@@ -18,6 +18,7 @@ import androidx.compose.material.icons.outlined.Folder
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -94,6 +95,11 @@ internal fun CleanTab(
     onSkipped: (List<String>) -> Unit = {},
     /** Opens the page of a step; [GuideStep.Kind.SAFE] is confirmed right here. */
     onGuide: (GuideStep) -> Unit = {},
+    /** Files the robot picked and the user agreed to. */
+    onCleanPicks: (Set<String>) -> Unit = {},
+    /** Another page asked for the robot's picks: open them over the question. */
+    askPicks: Boolean = false,
+    onPicksAsked: () -> Unit = {},
     /** A block of the storage map was tapped. */
     onMapPart: (MapPart.Key) -> Unit = {},
     /** Faz 3A-1 Z1: "Watch on · last check …" under the giant button. */
@@ -134,6 +140,13 @@ internal fun CleanTab(
         usedPercent = usedPercent,
     )
     var confirmSafe by rememberSaveable { mutableStateOf(false) }
+    var confirmPicks by rememberSaveable { mutableStateOf(false) }
+    LaunchedEffect(askPicks) {
+        if (askPicks) {
+            confirmPicks = plan.suggestedItems.isNotEmpty()
+            onPicksAsked()
+        }
+    }
 
     /**
      * "Yes" to a question that names the files, their size and Trash is the
@@ -179,9 +192,17 @@ internal fun CleanTab(
                                 steps = openSteps,
                                 place = QuestionPlace(steps.size - openSteps.size, steps.size),
                                 busy = state.cleanupInProgress,
-                                onYes = { step -> if (step.kind == GuideStep.Kind.SAFE) yesToSafe() else onGuide(step) },
+                                onYes = { step ->
+                                    when (step.kind) {
+                                        GuideStep.Kind.SAFE -> yesToSafe()
+                                        // Right here on top of the question: Cancel leaves the user where he was.
+                                        GuideStep.Kind.PICKS -> confirmPicks = true
+                                        else -> onGuide(step)
+                                    }
+                                },
                                 onShow = { step -> if (step.kind == GuideStep.Kind.SAFE) confirmSafe = true else onGuide(step) },
                                 onLater = { step -> onSkipped(skipped + step.key) },
+                                onBack = if (skipped.isEmpty()) null else { { onSkipped(skipped.dropLast(1)) } },
                                 onSeeAll = onOpenFindings,
                             )
                         }
@@ -214,6 +235,18 @@ internal fun CleanTab(
                 }
             }
         }
+    }
+
+    if (confirmPicks && mode == HomeMode.PLAN && plan.suggestedItems.isNotEmpty()) {
+        DeleteConfirmDialog(
+            items = plan.suggestedItems,
+            inProgress = state.cleanupInProgress,
+            onDismiss = { confirmPicks = false },
+            onConfirm = { ids ->
+                confirmPicks = false
+                onCleanPicks(ids)
+            },
+        )
     }
 
     if (confirmSafe && mode == HomeMode.PLAN) {

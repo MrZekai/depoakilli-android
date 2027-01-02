@@ -24,7 +24,7 @@
     <string name="message_select_item">Temizlenecek en az bir öğe seç.</string>
     <string name="message_cache_already_empty">Uygulama önbelleği zaten boş.</string>
     <string name="message_whatsapp_scan_failed">WhatsApp taraması tamamlanamadı. Medya klasörünü yeniden bağlayıp tekrar deneyin.</string>
-    <string name="message_screen_unavailable">Bu ekran cihazınızda açılamadı.</string>
+    <string name="message_screen_unavailable">Bu ekran cihazında açılamadı.</string>
     <string name="category_duplicates">Kopyalar</string>
     <string name="category_duplicates_description">Aynı içeriğin gereksiz kopyaları</string>
     <string name="category_screenshots">Ekran görüntüleri</string>
@@ -39,21 +39,21 @@
     <string name="category_whatsapp_description">Durumlar ve 30 günden eski gönderilen medya. Tüm WhatsApp medyası WhatsApp Temizleyici’de.</string>
     <string name="reason_downloaded_installer">İndirilen kurulum paketi</string>
     <plurals name="reason_old_screenshot">
-        <item quantity="one">Ekran görüntüsü • Yaş (gün): %1$d</item>
-        <item quantity="other">Ekran görüntüsü • Yaş (gün): %1$d</item>
+        <item quantity="one">Ekran görüntüsü, %1$d günlük</item>
+        <item quantity="other">Ekran görüntüsü, %1$d günlük</item>
     </plurals>
     <string name="reason_screenshot_review">Ekran görüntüsü • yalnızca inceleme</string>
     <plurals name="reason_old_download">
-        <item quantity="one">İndirilenlerde geçen süre • Yaş (gün): %1$d</item>
-        <item quantity="other">İndirilenlerde geçen süre • Yaş (gün): %1$d</item>
+        <item quantity="one">İndirilenlerde geçen süre, %1$d günlük</item>
+        <item quantity="other">İndirilenlerde geçen süre, %1$d günlük</item>
     </plurals>
     <string name="reason_exact_duplicate">Bu dosyanın aynısı var</string>
     <string name="reason_sampled_duplicate">Muhtemel kopya: boyut ve örnekler eşleşiyor. Tam doğrulanmadı — silmeden önce karşılaştır.</string>
     <string name="duplicate_original_kept">Korunan orijinal: %1$s</string>
     <string name="reason_whatsapp_status">Geçici WhatsApp durum dosyası</string>
     <plurals name="reason_whatsapp_sent">
-        <item quantity="one">Gönderilen medya kopyası; silmeden önce inceleyin • Yaş (gün): %1$d</item>
-        <item quantity="other">Gönderilen medya kopyası; silmeden önce inceleyin • Yaş (gün): %1$d</item>
+        <item quantity="one">Gönderilen medya kopyası; silmeden önce bak, %1$d günlük</item>
+        <item quantity="other">Gönderilen medya kopyası; silmeden önce bak, %1$d günlük</item>
     </plurals>
     <string name="unnamed_file">Adsız dosya</string>
     <string name="back">Geri</string>
@@ -125,24 +125,24 @@
     <string name="message_all_files_granted">Tam depolama yönetimi erişimi hazır.</string>
     <string name="message_all_files_required">Phone Cleaner AI Robot’un kapsamlı cihaz depolama taraması yapabilmesi için Tüm dosyalara erişimi etkinleştir.</string>
     <string name="message_all_files_required_for_cache">Derin önbellek temizliği için önce Android Tüm dosyalara erişim izni gerekir.</string>
-    <string name="message_cache_system_unavailable">Önbelleğin temizlendiği doğrulanamadı. Aşağıdan bir uygulama seçip Android ayarlarından önbelleğini temizleyin.</string>
+    <string name="message_cache_system_unavailable">Önbelleğin temizlendiği doğrulanamadı. Aşağıdan bir uygulama seçip Android ayarlarından önbelleğini temizle.</string>
     <string name="message_whatsapp_not_found">Paylaşılan depolamada desteklenen WhatsApp veya WhatsApp Business Medya klasörü bulunamadı.</string>
     <plurals name="reason_large_file">
-        <item quantity="one">Büyük dosya • Yaş (gün): %1$d</item>
-        <item quantity="other">Büyük dosya • Yaş (gün): %1$d</item>
+        <item quantity="one">Büyük dosya, %1$d günlük</item>
+        <item quantity="other">Büyük dosya, %1$d günlük</item>
     </plurals>
     <plurals name="reason_temporary_file">
-        <item quantity="one">Kalan geçici dosya • Yaş (gün): %1$d</item>
-        <item quantity="other">Kalan geçici dosya • Yaş (gün): %1$d</item>
+        <item quantity="one">Kalan geçici dosya, %1$d günlük</item>
+        <item quantity="other">Kalan geçici dosya, %1$d günlük</item>
     </plurals>
     <plurals name="reason_thumbnail_cache">
-        <item quantity="one">Orijinal fotoğraf değil: önizleme önbelleği • Yaş (gün): %1$d</item>
-        <item quantity="other">Orijinal fotoğraf değil: önizleme önbelleği • Yaş (gün): %1$d</item>
+        <item quantity="one">Orijinal fotoğraf değil: önizleme önbelleği, %1$d günlük</item>
+        <item quantity="other">Orijinal fotoğraf değil: önizleme önbelleği, %1$d günlük</item>
     </plurals>
     <string name="safe_ai_cleaning_description_v050">Phone Cleaner AI Robot erişilebilir depolamayı cihaz içinde analiz eder, temkinli temizlik kuralları uygular, birebir kopyaları içerikle doğrular ve silinmesi açıkça güvenli olmayan kullanıcı dosyalarını önceden seçmez.</string>
     <string name="scan_focus_downloads">İndirilenler</string>
     <string name="scan_focus_media">Medya Temizleyici</string>
-    <string name="scan_limit_note_v050">200.000 dosyalık güvenlik tavanına ulaşıldı. Sonuçlar gerçektir ancak cihaz bu geçişte indekslenenden daha fazla dosya içeriyor.</string>
+    <string name="scan_limit_note_v050">200.000 dosyalık güvenlik tavanına ulaşıldı. Sonuçlar gerçektir ancak cihaz bu taramada sayılandan daha fazla dosya içeriyor.</string>
     <string name="storage_analyzer_subtitle">Hiçbir şeyi silmek için seçmeden erişilebilir paylaşılan dosyaları türlerine göre analiz et</string>
     <string name="storage_analyzer_title">Depolama Analizi</string>
     <string name="storage_type_apk">APK kurulumları</string>
@@ -179,7 +179,6 @@
     <string name="smart_generic_preview_title">Dosya ayrıntıları</string>
 
 
-    <string name="smart_reason_title">Neden önerildi?</string>
 
     <string name="message_cleanup_failed">Temizlik tamamlanamadı. Başka bir değişiklik yapılmadı.</string>
 
@@ -194,7 +193,6 @@
     <string name="done">Tamam</string>
     <string name="smart_selection_remove_hint">Bu dosya temizlikte silinecek. Korumak için dokun.</string>
     <string name="smart_selection_add_hint">Bu dosya şu anda korunuyor. Temizliğe eklemek için dokun.</string>
-    <string name="smart_path_unknown">Konum bilgisi yok</string>
     <string name="smart_file_type_image">Görsel</string>
     <string name="smart_file_type_video">Video</string>
     <string name="smart_file_type_audio">Ses</string>
@@ -207,14 +205,13 @@
     <string name="smart_video_preview_error">Bu video bu cihazda oynatılamadı.</string>
     <string name="smart_video_no_picture">Video görüntüsü bu cihazdaki codec tarafından desteklenmiyor.</string>
 
-    <string name="storage_review_manual_reason">Depolama Analizi yalnızca manuel incelemedir. Sen temizliğe seçmediğin sürece bu dosya korunur.</string>
     <string name="storage_review_scanning">Kategorinin tamamı hazırlanıyor…</string>
     <plurals name="storage_review_summary">
         <item quantity="one">%1$d dosya • %2$s</item>
         <item quantity="other">%1$d dosya • %2$s</item>
     </plurals>
     <string name="storage_review_no_auto_select">Burada hiçbir şey otomatik seçilmez. Önizlemek için dosyaya, silmek istediğinde yalnızca seçim kutusuna dokun.</string>
-    <string name="storage_review_scan_progress">Dizine eklenen dosya: %1$d • Klasör: %2$d</string>
+    <string name="storage_review_scan_progress">Taranan dosya: %1$d • Klasör: %2$d</string>
     <string name="storage_review_selected_summary">Seçili: %1$d • %2$s</string>
     <string name="storage_review_loading_hint">Bu depolama kategorisinin tam ve seçilebilir görünümü hazırlanıyor…</string>
     <string name="storage_review_limit_note">Çok büyük kategori güvenlik gösterim sınırına ulaştı. Bir miktar temizlikten sonra analizi yeniden çalıştırabilirsin.</string>
@@ -234,11 +231,8 @@
     <string name="whatsapp_sort_largest">En büyük</string>
     <string name="whatsapp_sort_newest">En yeni</string>
     <string name="whatsapp_no_files_for_filter">Bu filtreye uyan dosya yok.</string>
-    <string name="whatsapp_preview_title">Önizleme</string>
     <string name="whatsapp_included">Temizliğe dahil</string>
     <string name="whatsapp_not_included">Temizliğe dahil değil</string>
-    <string name="whatsapp_remove_from_cleanup">Bu dosyayı korumak için dokunun.</string>
-    <string name="whatsapp_add_to_cleanup">Bu dosyayı temizliğe eklemek için dokunun.</string>
     <string name="whatsapp_audio_preview_error">Bu ses dosyası bu cihazda oynatılamadı.</string>
 
 
@@ -370,11 +364,11 @@
     <string name="storage_analyzer_scanning_subtitle">Erişilebilir paylaşılan dosyalar türlerine ayrılıyor…</string>
     <string name="storage_analyzer_empty_subtitle">Görsel, video, ses, belge, arşiv, APK ve diğer erişilebilir dosyaların alan kullanımını gör.</string>
     <string name="storage_analyzer_indexed_label">Taranan dosyalar</string>
-    <string name="storage_analyzer_indexed_summary">Dizine eklenen dosya: %1$d • Boş alan: %2$s</string>
+    <string name="storage_analyzer_indexed_summary">Taranan dosya: %1$d • Boş alan: %2$s</string>
     <string name="storage_analyzer_types_title">Dosya türleri</string>
     <plurals name="storage_analyzer_type_summary">
-        <item quantity="one">%1$d dosya • %2$s • indekslenen verinin %%%3$d kadarı</item>
-        <item quantity="other">%1$d dosya • %2$s • indekslenen verinin %%%3$d kadarı</item>
+        <item quantity="one">%1$d dosya • %2$s • taranan alanın yüzde %3$d kadarı</item>
+        <item quantity="other">%1$d dosya • %2$s • taranan alanın yüzde %3$d kadarı</item>
     </plurals>
     <string name="storage_analyzer_largest_examples">En büyük örnekler</string>
     <string name="storage_analyzer_no_files">Bu analiz için erişilebilir dosya bulunamadı.</string>
@@ -407,24 +401,24 @@
     <string name="plan_group_download_file">Eski indirmeler</string>
     <string name="plan_group_download_document">Eski indirilen belgeler ve fotoğraflar</string>
     <string name="plan_group_large_other">Büyük dosyalar</string>
-    <string name="plan_group_whatsapp_sent">WhatsApp\'ta gönderdiğiniz medya</string>
+    <string name="plan_group_whatsapp_sent">WhatsApp\'ta gönderdiğin medya</string>
     <string name="plan_group_whatsapp_video">Büyük WhatsApp videoları</string>
     <string name="plan_group_whatsapp_voice">Eski WhatsApp sesli mesajları</string>
     <string name="plan_group_whatsapp_status">Eski WhatsApp durumları</string>
     <string name="reason_apk_installed">Bu uygulama bu sürüm veya daha yenisiyle zaten yüklü</string>
-    <string name="reason_apk_old_version">Bu uygulamanın daha yeni bir kurulum dosyası da cihazınızda</string>
+    <string name="reason_apk_old_version">Bu uygulamanın daha yeni bir kurulum dosyası da cihazında</string>
     <string name="reason_whatsapp_video">Büyük WhatsApp videosu</string>
     <plurals name="reason_partial_download">
-        <item quantity="one">Yarım kalmış indirme • Yaş (gün): %1$d</item>
-        <item quantity="other">Yarım kalmış indirme • Yaş (gün): %1$d</item>
+        <item quantity="one">Yarım kalmış indirme, %1$d günlük</item>
+        <item quantity="other">Yarım kalmış indirme, %1$d günlük</item>
     </plurals>
     <plurals name="reason_screen_recording">
-        <item quantity="one">Ekran kaydı • Yaş (gün): %1$d</item>
-        <item quantity="other">Ekran kaydı • Yaş (gün): %1$d</item>
+        <item quantity="one">Ekran kaydı, %1$d günlük</item>
+        <item quantity="other">Ekran kaydı, %1$d günlük</item>
     </plurals>
     <plurals name="reason_whatsapp_voice">
-        <item quantity="one">Sesli mesaj • Yaş (gün): %1$d</item>
-        <item quantity="other">Sesli mesaj • Yaş (gün): %1$d</item>
+        <item quantity="one">Sesli mesaj, %1$d günlük</item>
+        <item quantity="other">Sesli mesaj, %1$d günlük</item>
     </plurals>
     <string name="plan_section_system">Sistem adımları</string>
     <string name="plan_small_items">Küçük öğeler</string>
@@ -487,7 +481,7 @@
         <item quantity="other">%1$d dosya çöpe taşınamadı; depolama dolu olabilir. Bunun yerine kalıcı olarak silinsin mi? Bu geri alınamaz.</item>
     </plurals>
     <string name="cache_none_found">Uygulama önbelleği bulunamadı</string>
-    <string name="access_not_granted">Erişim verilmedi. Ayarlar\'dan izin verebilirsiniz.</string>
+    <string name="access_not_granted">Erişim verilmedi. Ayarlar\'dan izin verebilirsin.</string>
     <string name="open_settings">Ayarları aç</string>
     <plurals name="trash_folder_missing_body">
         <item quantity="one">Bu cihaz Phone Cleaner AI Robot’un Çöp klasörünü oluşturmasına izin vermiyor, bu yüzden %1$d dosya geri alma için saklanamıyor. Bunun yerine kalıcı olarak silinsin mi? Bu işlem geri alınamaz.</item>
@@ -888,7 +882,7 @@
     <!-- Faz 3B-2 Bad shots and photo types -->
     <string name="review_position">%1$d / %2$d fotoğraf</string>
     <string name="review_keep">Kalsın</string>
-    <string name="review_trash">Çöp’e</string>
+    <string name="review_trash">Çöpe at</string>
     <string name="review_keep_if_meant">Bilerek çektiysen tut.</string>
     <string name="review_keep_if_needed">Hâlâ gerekiyorsa tut.</string>
     <string name="review_important">Önemli belge olabilir.</string>
@@ -1161,8 +1155,8 @@
         <item quantity="other">%1$d gereksiz dosya buldum. Çöpe atayım mı?</item>
     </plurals>
     <plurals name="ask_picks">
-        <item quantity="one">Silebileceğin %1$d dosya daha seçtim. Bakalım mı?</item>
-        <item quantity="other">Silebileceğin %1$d dosya daha seçtim. Bakalım mı?</item>
+        <item quantity="one">%1$d dosya daha seçtim. Bakalım mı?</item>
+        <item quantity="other">%1$d dosya daha seçtim. Bakalım mı?</item>
     </plurals>
     <plurals name="ask_similar">
         <item quantity="one">%1$d fotoğraf birbirine benziyor. En iyileri kalsın mı?</item>
@@ -1176,4 +1170,7 @@
         <item quantity="one">%1$d uygulamayı uzun süredir açmadın. Kaldıralım mı?</item>
         <item quantity="other">%1$d uygulamayı uzun süredir açmadın. Kaldıralım mı?</item>
     </plurals>
+    <string name="file_ask">Bunu çöpe atalım mı?</string>
+    <string name="one_gone">Silindi.</string>
+    <string name="shield_one_kept">Bu bir belgeye benziyor, o yüzden atmadım.</string>
 </resources>

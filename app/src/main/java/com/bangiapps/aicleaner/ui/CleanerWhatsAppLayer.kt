@@ -134,6 +134,7 @@ abstract class CleanerWhatsAppLayer(
     internal fun runWhatsAppDeletion(
         selected: List<WhatsAppMediaItem>,
         forcePermanent: Boolean,
+        one: Boolean = false,
         onCompleted: (Boolean) -> Unit,
     ) {
         _state.update {
@@ -175,7 +176,8 @@ abstract class CleanerWhatsAppLayer(
                             },
                             storage = storageAfter,
                             cleanupInProgress = false,
-                            cleanupResult = measuredResult,
+                            cleanupResult = measuredResult.takeUnless { one },
+                            trashedOne = measuredResult.takeIf { one },
                             message = null,
                         )
                     }

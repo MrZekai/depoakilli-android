@@ -32,6 +32,7 @@ internal object CleanerStateReducers {
         memoryAfter: MemorySnapshot,
         ownCacheAfter: Long,
         result: CleanupResult,
+        one: Boolean = false,
     ): CleanerUiState {
         val deletedItems = items.filter { it.id in deletedIds }
         val deletedByCategory = deletedItems
@@ -60,7 +61,8 @@ internal object CleanerStateReducers {
             memory = memoryAfter,
             ownCacheBytes = ownCacheAfter,
             cleanupInProgress = false,
-            cleanupResult = result,
+            cleanupResult = result.takeUnless { one },
+            trashedOne = result.takeIf { one },
             message = null,
         )
     }
