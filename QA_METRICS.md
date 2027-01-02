@@ -2,6 +2,9 @@
 
 Ajanda: [PROJECT_AGENDA.md](PROJECT_AGENDA.md) · Elle test listesi: [docs/DEVICE_QA_CHECKLIST.md](docs/DEVICE_QA_CHECKLIST.md)
 
+## Son ölçüm: 2 Ocak 2027, `82b2f58` (test-294)
+CI yeşil (birim testleri, lint, doğrulayıcılar). Sanal telefon: 101/106. Kalan 5: dördü Test Lab düğmesinin durum çubuğunun altında kalması (düzeltildi), biri testin dosyayı yanlış yolda araması (düzeltildi). Tek dosya silme ve "Geri al" satırı geçti.
+
 ## Gerçek telefon raporu: 2 Ocak 2027, test-293 (Android 13, 60 Hz)
 Sahibin Test Lab raporu: 80 dokunuş, 17’si boş yere; 1 donma (464 ms, açılış), çökme yok. Tepki ortancası 44 ms, en kötü 436 ms.
 Akıcılık: Ana ekran 37, bulgu listesi 43, tek tek inceleme 35 FPS; Araçlar, Videolar, Ayarlar, tarama 58–61 FPS.

@@ -694,7 +694,7 @@ def main():
         # One file, deleted from its own page and brought back.
         video = find(r"^qa-a-video\.mp4$")
         if video:
-            there = lambda: sh("find /sdcard -name qa-a-video.mp4 -not -path '*/Android/*' 2>/dev/null").strip()
+            there = lambda: sh("find /sdcard/ -name qa-a-video.mp4 -not -path '*/Android/*' 2>/dev/null").strip()
             was = there()
             tap(video)
             out = wait_for(r"^(?-i:To Trash|Trash|Move to Trash)$", 15, dismiss=False)

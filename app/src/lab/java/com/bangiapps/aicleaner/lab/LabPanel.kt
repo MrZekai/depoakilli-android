@@ -80,11 +80,19 @@ internal fun addLabButton(window: Window, host: ComponentActivity, recorder: Rec
     }
     val place = FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.TOP or Gravity.END)
     // Beside the page title, where the app has nothing to tap.
-    place.topMargin = (30 * scale).toInt()
+    place.topMargin = (48 * scale).toInt()
     place.marginEnd = (64 * scale).toInt()
     view.translationX = movedX
     view.translationY = movedY
     window.addContentView(view, place)
+    // Below the status bar, which takes every tap on it; its height differs from phone to phone.
+    view.post {
+        val bar = view.rootWindowInsets?.getInsets(android.view.WindowInsets.Type.statusBars())?.top ?: return@post
+        val at = IntArray(2)
+        (view.parent as? View)?.getLocationInWindow(at)
+        place.topMargin = (bar - at[1]).coerceAtLeast(0) + (18 * scale).toInt()
+        view.layoutParams = place
+    }
 }
 
 /** Where the user dragged it; the same on every page. */
