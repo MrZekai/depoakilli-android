@@ -2,7 +2,18 @@
 
 Ajanda: [PROJECT_AGENDA.md](PROJECT_AGENDA.md) · Elle test listesi: [docs/DEVICE_QA_CHECKLIST.md](docs/DEVICE_QA_CHECKLIST.md)
 
-## Son ölçüm: 2 Ocak 2027, `50c696e`
+## Son ölçüm: 2 Ocak 2027, `29988d1` (test-292)
+
+| Ölçüm | Sonuç |
+|---|---|
+| `full-checks`, `verify` | geçti |
+| `device-qa` (API 34 emülatör) | 96/97. Kalan kontrol testin kendisindeydi: haritadaki kutu doğru sayfayı açtı, test tek dosyada hiç görünmeyen "Select all" yazısını aradı; düzeltildi |
+| Animasyonlar açıkken akış | soru, sekmeler arası gezinti, süpürme, sonuç, geri alma geçti; robotun hareketi iki kareyle doğrulandı |
+| Kare süresi | emülatörde ortanca 89 ms (ekran kartı yok, yazılımla çiziyor); gerçek telefonda ölçülmedi |
+| QA APK boyutu (bütün işlemci türleri) | 110.644.290 bayt (test-290: 103.958.791) |
+| Gerçek telefon | doğrulanmadı |
+
+## Önceki ölçüm: 2 Ocak 2027, `50c696e`
 
 | Ölçüm | Sonuç |
 |---|---|

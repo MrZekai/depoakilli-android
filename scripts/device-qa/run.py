@@ -603,7 +603,8 @@ def main():
     check("Home: telefon haritasının satırları var", photos, screenshot=shot("home-map"))
     if photos:
         tap(photos)
-        opened = wait_for(r"^Select all$", 20, dismiss=False)
+        # "Select all" shows only from two files on; the emulator may have a single video.
+        opened = wait_for(r"^(Select all|qa-a-video\.mp4)$", 20, dismiss=False)
         check("Haritadaki kutu kendi dosyalarını açıyor", opened, screenshot=shot("map-opened"))
         back()
         check("Geri tuşu doğrudan Home'a dönüyor", wait_for(HOME, 10), note=" | ".join(texts())[:160])
