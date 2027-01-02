@@ -48,6 +48,7 @@ class CleanerApplication : Application() {
 
     override fun onCreate() {
         super.onCreate()
+        com.bangiapps.aicleaner.lab.TestLab.install(this)
         ByteFormatter.install(this)
         AppDiagnostics.initialize(this)
         // Audit 2.0 item 6: copies cut off by a killed process or a phone turned off, before any new work.

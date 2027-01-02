@@ -223,6 +223,23 @@ fun CleanerApp(
             openedFromGuide = false
         }
     }
+    // Test builds note which page is open and how long the work takes (empty in Play builds).
+    val labPage = listOfNotNull(
+        detailScreen?.name ?: AppTab.entries[selectedTabIndex].name,
+        state.storageReview.type?.name?.takeIf { detailScreen == DetailScreen.CLEAN_RESULTS },
+        state.swipeReviewGroup?.name?.takeIf { detailScreen == DetailScreen.CLEAN_RESULTS },
+        state.smartCategoryReview?.name?.takeIf { detailScreen == DetailScreen.CLEAN_RESULTS },
+        "tarama".takeIf { state.scanning },
+        "sonuc".takeIf { state.cleanupResult != null },
+    ).joinToString("/")
+    LaunchedEffect(labPage) { com.bangiapps.aicleaner.lab.TestLab.screen(labPage) }
+    LaunchedEffect(state.scanning) {
+        com.bangiapps.aicleaner.lab.TestLab.event(if (state.scanning) "tarama basladi: ${state.scanFocus}" else "tarama yok, bakilan dosya ${state.scanProgressFiles}")
+    }
+    LaunchedEffect(state.cleanupInProgress) { if (state.cleanupInProgress) com.bangiapps.aicleaner.lab.TestLab.event("temizlik basladi") }
+    LaunchedEffect(state.cleanupResult) {
+        state.cleanupResult?.let { com.bangiapps.aicleaner.lab.TestLab.event("temizlik bitti: cope ${it.trashedBytes} bayt, silinen ${it.deletedBytes} bayt, basarisiz ${it.failedCount}") }
+    }
     val snackbarHostState = remember { SnackbarHostState() }
     LaunchedEffect(state.message) {
         state.message?.let {

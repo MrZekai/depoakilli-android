@@ -1981,6 +1981,16 @@ if "--merged" in sys.argv:
         _check_manifest_permissions("merged " + merged_path.relative_to(ROOT).as_posix(), merged_path, merged=True)
         print("checked merged manifest:", merged_path.relative_to(ROOT).as_posix())
 
+# The Test Lab records taps and pictures of pages: test builds only, never in what goes to Play.
+lab_gradle = read("app/build.gradle.kts")
+if 'listOf("debug", "qa").forEach { getByName(it).java.srcDir("src/lab/java") }' not in lab_gradle or (
+    'listOf("release", "closedTest").forEach { getByName(it).java.srcDir("src/nolab/java") }' not in lab_gradle
+):
+    errors.append("the Test Lab must be compiled into debug and qa only")
+lab_stub = [p.name for p in (ROOT / "app/src/nolab").rglob("*.kt")]
+if lab_stub != ["TestLab.kt"] or "= Unit" not in read("app/src/nolab/java/com/bangiapps/aicleaner/lab/TestLab.kt"):
+    errors.append("Play builds must get the empty Test Lab stand-in")
+
 if errors:
     print("Project validation failed:", file=sys.stderr)
     for error in errors:

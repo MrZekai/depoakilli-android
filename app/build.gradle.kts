@@ -62,6 +62,7 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables.useSupportLibrary = true
         buildConfigField("String", "SUPPORT_EMAIL", quotedBuildConfig(supportEmail))
+        buildConfigField("String", "LAB_BUILD", quotedBuildConfig(providers.environmentVariable("GITHUB_RUN_NUMBER").getOrElse("yerel")))
     }
 
     // App language can be changed from Android's app-language settings. Keep
@@ -126,6 +127,8 @@ android {
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro",
+                // Readable names in the Test Lab's freeze and crash notes.
+                "lab-rules.pro",
             )
             signingConfig = signingConfigs.getByName("debug")
             matchingFallbacks += listOf("release")
@@ -161,6 +164,13 @@ android {
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
+    }
+
+    // The Test Lab (taps, frames, freezes) exists in test builds only; what goes to
+    // Play compiles an empty stand-in. scripts/validate-project.py checks both.
+    sourceSets {
+        listOf("debug", "qa").forEach { getByName(it).java.srcDir("src/lab/java") }
+        listOf("release", "closedTest").forEach { getByName(it).java.srcDir("src/nolab/java") }
     }
 
     buildFeatures {

@@ -1018,6 +1018,37 @@ def main():
         check("Animasyonlu akışta 'Undo' dosyaları geri getiriyor", int(sh("ls /sdcard/Download | grep -c qa-c-").strip() or 0) > 0,
               screenshot=shot("motion-undo"))
 
+    # 13. The Test Lab of the test builds: it saw the taps above, marks a page and saves a report.
+    dismiss_ads()
+    to_home()
+    lab = wait_for(r"^Test Lab$", 10, dismiss=False)
+    check("Test Lab düğmesi görünüyor", lab, screenshot=shot("lab-button"))
+    if lab:
+        tap(lab)
+        opened = wait_for(r"^Raporu gönder$", 15, dismiss=False)
+        check("Test Lab paneli açılıyor, özet dolu", opened and find(r"Bu acilis: "), screenshot=shot("lab-panel"))
+        tap_text(r"^Bu ekranı işaretle$", 5)
+        time.sleep(3)
+        sh("rm -f /sdcard/Download/TestLab-*.zip")
+        tap_text(r"kaydet$", 5)
+        time.sleep(4)
+        saved = sh("ls /sdcard/Download | grep TestLab").strip().splitlines()
+        report, pictures = "", 0
+        if saved:
+            import io
+            import zipfile
+            with zipfile.ZipFile(io.BytesIO(adb_bytes("exec-out", "cat", f"/sdcard/Download/{saved[0]}"))) as z:
+                report = z.read("rapor.txt").decode()
+                pictures = sum(1 for n in z.namelist() if n.endswith(".jpg"))
+        check("Test Lab raporu: dokunulan düğme ve tepki süresi yazıyor",
+              re.search(r'DOKUNDU "Yes, move to Trash".* tepki \d+ ms', report), note=f"{len(report)} karakter")
+        check("Test Lab raporu: sayfalar, kare sayıları ve işaretlenen ekranın resmi var",
+              "EKRANLAR" in report and re.search(r"HOME.*: kare \d+", report) and "ISARETLEDIN" in report and pictures >= 1,
+              note=f"resim: {pictures}")
+        check("Test Lab raporunda dosya adı yok", report and "qa-c-" not in report and "qa-a-" not in report)
+        tap_text(r"^Kapat$", 5)
+        check("Panel kapanınca uygulama yerinde", wait_for(HOME, 10))
+
     # Crash check.
     crashes = adb("logcat", "-d", "-b", "crash")
     crashed = PKG in crashes
