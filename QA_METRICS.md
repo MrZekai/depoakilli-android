@@ -2,7 +2,19 @@
 
 Ajanda: [PROJECT_AGENDA.md](PROJECT_AGENDA.md) · Elle test listesi: [docs/DEVICE_QA_CHECKLIST.md](docs/DEVICE_QA_CHECKLIST.md)
 
-## Son ölçüm: 31 Aralık 2026, `cee9615`
+## Son ölçüm: 2 Ocak 2027, `50c696e`
+
+| Ölçüm | Sonuç |
+|---|---|
+| `full-checks`, `verify` | geçti |
+| `device-qa` (API 34 emülatör) | 89/89 + depo testi geçti |
+| Belge kalkanı (emülatör) | fatura adından, kurtarma kodu metninden, fiş ekran görüntüsü okunarak tanındı; sıradan ekran görüntüsü belge sanılmadı |
+| Gerçek fişlerde yakalama oranı | ölçülmedi, gerçek telefonda doğrulanmadı |
+| Yeni ekranların görünümü | yalnız emülatör denetimi; gözle bakılmadı |
+| Satın alma | denenmedi, Play ürünü yok |
+| `release-aab` | çalıştırılmadı |
+
+## Önceki ölçüm: 31 Aralık 2026, `cee9615`
 
 | Ölçüm | Önce (`561cf0f`) | Sonra (`cee9615`) |
 |---|---|---|
