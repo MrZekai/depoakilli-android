@@ -2,7 +2,17 @@
 
 Ajanda: [PROJECT_AGENDA.md](PROJECT_AGENDA.md) · Elle test listesi: [docs/DEVICE_QA_CHECKLIST.md](docs/DEVICE_QA_CHECKLIST.md)
 
-## Son ölçüm: 2 Ocak 2027, `29988d1` (test-292)
+## Son ölçüm: 2 Ocak 2027, `1d81289` (Test Lab)
+
+| Ölçüm | Sonuç |
+|---|---|
+| `full-checks`, `verify` | geçti |
+| `device-qa` tam tur | 97 kontrol geçti; biri kaldı: test, Test Lab düğmesini yanlış adla aradı |
+| `device-qa` kısa tur (`only=lab`, `a7954c5`) | hepsi geçti: düğme, panel, rapor, tepki süresi, işaretlenen ekranın resmi, dosya adı gizleme |
+| Play sürümü | Test Lab yok (`src/nolab`), `validate-project.py` denetliyor |
+| Gerçek telefon | doğrulanmadı |
+
+## Önceki ölçüm: 2 Ocak 2027, `29988d1` (test-292)
 
 | Ölçüm | Sonuç |
 |---|---|
