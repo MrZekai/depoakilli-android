@@ -505,6 +505,84 @@ def to_home():
 
 # ---------------- scenario ----------------
 
+def motion_and_lab():
+    # 12. Everything above ran with Android's animations off. Now with them on:
+    # the robot's films play, the answer sweeps files into the bin, nothing hangs.
+    sh("settings put global window_animation_scale 1; settings put global transition_animation_scale 1; settings put global animator_duration_scale 1")
+    seed_files("c")
+    sh(f"pm clear {PKG}")
+    sh(f"appops set {PKG} MANAGE_EXTERNAL_STORAGE allow")
+    sh(f"appops set {PKG} GET_USAGE_STATS allow")
+    launch()
+    dismiss_ads()
+    n = wait_for(r"^(?-i:Scan phone|Yes, move to Trash)$", 40)
+    shot("motion-hello")
+    if n and n.label == "Scan phone":
+        tap(n)
+        time.sleep(1)
+        shot("motion-scan")
+    yes = wait_for(r"^(?-i:Yes, move to Trash)$", 180)
+    check("Animasyonlar açıkken soru geliyor", yes, screenshot=shot("motion-question-1"))
+    first_look = adb_bytes("exec-out", "screencap", "-p")
+    time.sleep(1.3)
+    second_look = adb_bytes("exec-out", "screencap", "-p")
+    check("Robot gerçekten hareket ediyor (iki kare farklı)", first_look != second_look, screenshot=shot("motion-question-2"))
+    sh(f"dumpsys gfxinfo {PKG} reset >/dev/null")
+    for tab in (r"^Tools$", r"^Trash$", r"^Clean$", r"^Tools$", r"^Clean$"):
+        tap_text(tab, 10)
+        time.sleep(1.2)
+    frames = [l.strip() for l in sh(f"dumpsys gfxinfo {PKG}").splitlines() if re.search(r"Total frames|Janky frames:|50th|90th|95th", l)]
+    log("gfxinfo (emulator, software drawing): " + " | ".join(frames))
+    check("Animasyonlar açıkken sayfalar arası gezinti çalışıyor", find(HOME) or wait_for(HOME, 15), note=" ".join(frames)[:118])
+    tap_text(r"^(?-i:Yes, move to Trash)$", 20)
+    time.sleep(0.5)
+    sheet = find(r"^Yes, clean up$")
+    if sheet:
+        tap(sheet)
+    time.sleep(1.2)
+    shot("motion-sweep-1")
+    time.sleep(0.7)
+    shot("motion-sweep-2")
+    check("Süpürme sahnesi bitince sonuç düğmeleri geliyor", wait_for(r"^Get .+ back now$", 60), screenshot=shot("motion-result"))
+    undo = find(r"^Undo$")
+    if undo:
+        tap(undo)
+        time.sleep(3)
+        check("Animasyonlu akışta 'Undo' dosyaları geri getiriyor", int(sh("ls /sdcard/Download | grep -c qa-c-").strip() or 0) > 0,
+              screenshot=shot("motion-undo"))
+
+    # 13. The Test Lab of the test builds: it saw the taps above, marks a page and saves a report.
+    dismiss_ads()
+    to_home()
+    lab = wait_for(r"^LAB\b", 20, dismiss=False)
+    check("Test Lab düğmesi görünüyor", lab, screenshot=shot("lab-button"))
+    if lab:
+        tap(lab)
+        opened = wait_for(r"^Raporu gönder$", 15, dismiss=False)
+        check("Test Lab paneli açılıyor, özet dolu", opened and find(r"Bu acilis: "), screenshot=shot("lab-panel"))
+        tap_text(r"^Bu ekranı işaretle$", 5)
+        time.sleep(3)
+        sh("rm -f /sdcard/Download/TestLab-*.zip")
+        tap_text(r"kaydet$", 5)
+        time.sleep(4)
+        saved = sh("ls /sdcard/Download | grep TestLab").strip().splitlines()
+        report, pictures = "", 0
+        if saved:
+            import io
+            import zipfile
+            with zipfile.ZipFile(io.BytesIO(adb_bytes("exec-out", "cat", f"/sdcard/Download/{saved[0]}"))) as z:
+                report = z.read("rapor.txt").decode()
+                pictures = sum(1 for n in z.namelist() if n.endswith(".jpg"))
+        check("Test Lab raporu: dokunulan düğme ve tepki süresi yazıyor",
+              re.search(r'DOKUNDU "Yes, move to Trash".* tepki \d+ ms', report), note=f"{len(report)} karakter")
+        check("Test Lab raporu: sayfalar, kare sayıları ve işaretlenen ekranın resmi var",
+              "EKRANLAR" in report and re.search(r"HOME.*: kare \d+", report) and "ISARETLEDIN" in report and pictures >= 1,
+              note=f"resim: {pictures}")
+        check("Test Lab raporunda dosya adı yok", report and "qa-c-" not in report and "qa-a-" not in report)
+        tap_text(r"^Kapat$", 5)
+        check("Panel kapanınca uygulama yerinde", wait_for(HOME, 10))
+
+
 def main():
     global W, H
     adb("wait-for-device", timeout=300)
@@ -518,6 +596,13 @@ def main():
     sh(f"appops set {PKG} MANAGE_EXTERNAL_STORAGE allow")
     sh(f"appops set {PKG} GET_USAGE_STATS ignore")
     sh(f"pm grant {PKG} android.permission.POST_NOTIFICATIONS 2>/dev/null")
+    if os.environ.get("QA_ONLY") == "lab":
+        # The short run: animations on and the Test Lab, nothing else.
+        time.sleep(20)
+        motion_and_lab()
+        crashed = PKG in adb("logcat", "-d", "-b", "crash")
+        check("Uygulama hiç çökmedi (logcat crash)", not crashed)
+        return
     seed_files("a")
     seed_documents()
     seed_big_app()
@@ -973,81 +1058,7 @@ def main():
         if row:
             back()
             time.sleep(1)
-    # 12. Everything above ran with Android's animations off. Now with them on:
-    # the robot's films play, the answer sweeps files into the bin, nothing hangs.
-    sh("settings put global window_animation_scale 1; settings put global transition_animation_scale 1; settings put global animator_duration_scale 1")
-    seed_files("c")
-    sh(f"pm clear {PKG}")
-    sh(f"appops set {PKG} MANAGE_EXTERNAL_STORAGE allow")
-    sh(f"appops set {PKG} GET_USAGE_STATS allow")
-    launch()
-    dismiss_ads()
-    n = wait_for(r"^(?-i:Scan phone|Yes, move to Trash)$", 40)
-    shot("motion-hello")
-    if n and n.label == "Scan phone":
-        tap(n)
-        time.sleep(1)
-        shot("motion-scan")
-    yes = wait_for(r"^(?-i:Yes, move to Trash)$", 180)
-    check("Animasyonlar açıkken soru geliyor", yes, screenshot=shot("motion-question-1"))
-    first_look = adb_bytes("exec-out", "screencap", "-p")
-    time.sleep(1.3)
-    second_look = adb_bytes("exec-out", "screencap", "-p")
-    check("Robot gerçekten hareket ediyor (iki kare farklı)", first_look != second_look, screenshot=shot("motion-question-2"))
-    sh(f"dumpsys gfxinfo {PKG} reset >/dev/null")
-    for tab in (r"^Tools$", r"^Trash$", r"^Clean$", r"^Tools$", r"^Clean$"):
-        tap_text(tab, 10)
-        time.sleep(1.2)
-    frames = [l.strip() for l in sh(f"dumpsys gfxinfo {PKG}").splitlines() if re.search(r"Total frames|Janky frames:|50th|90th|95th", l)]
-    log("gfxinfo (emulator, software drawing): " + " | ".join(frames))
-    check("Animasyonlar açıkken sayfalar arası gezinti çalışıyor", find(HOME) or wait_for(HOME, 15), note=" ".join(frames)[:118])
-    tap_text(r"^(?-i:Yes, move to Trash)$", 20)
-    time.sleep(0.5)
-    sheet = find(r"^Yes, clean up$")
-    if sheet:
-        tap(sheet)
-    time.sleep(1.2)
-    shot("motion-sweep-1")
-    time.sleep(0.7)
-    shot("motion-sweep-2")
-    check("Süpürme sahnesi bitince sonuç düğmeleri geliyor", wait_for(r"^Get .+ back now$", 60), screenshot=shot("motion-result"))
-    undo = find(r"^Undo$")
-    if undo:
-        tap(undo)
-        time.sleep(3)
-        check("Animasyonlu akışta 'Undo' dosyaları geri getiriyor", int(sh("ls /sdcard/Download | grep -c qa-c-").strip() or 0) > 0,
-              screenshot=shot("motion-undo"))
-
-    # 13. The Test Lab of the test builds: it saw the taps above, marks a page and saves a report.
-    dismiss_ads()
-    to_home()
-    lab = wait_for(r"^Test Lab$", 10, dismiss=False)
-    check("Test Lab düğmesi görünüyor", lab, screenshot=shot("lab-button"))
-    if lab:
-        tap(lab)
-        opened = wait_for(r"^Raporu gönder$", 15, dismiss=False)
-        check("Test Lab paneli açılıyor, özet dolu", opened and find(r"Bu acilis: "), screenshot=shot("lab-panel"))
-        tap_text(r"^Bu ekranı işaretle$", 5)
-        time.sleep(3)
-        sh("rm -f /sdcard/Download/TestLab-*.zip")
-        tap_text(r"kaydet$", 5)
-        time.sleep(4)
-        saved = sh("ls /sdcard/Download | grep TestLab").strip().splitlines()
-        report, pictures = "", 0
-        if saved:
-            import io
-            import zipfile
-            with zipfile.ZipFile(io.BytesIO(adb_bytes("exec-out", "cat", f"/sdcard/Download/{saved[0]}"))) as z:
-                report = z.read("rapor.txt").decode()
-                pictures = sum(1 for n in z.namelist() if n.endswith(".jpg"))
-        check("Test Lab raporu: dokunulan düğme ve tepki süresi yazıyor",
-              re.search(r'DOKUNDU "Yes, move to Trash".* tepki \d+ ms', report), note=f"{len(report)} karakter")
-        check("Test Lab raporu: sayfalar, kare sayıları ve işaretlenen ekranın resmi var",
-              "EKRANLAR" in report and re.search(r"HOME.*: kare \d+", report) and "ISARETLEDIN" in report and pictures >= 1,
-              note=f"resim: {pictures}")
-        check("Test Lab raporunda dosya adı yok", report and "qa-c-" not in report and "qa-a-" not in report)
-        tap_text(r"^Kapat$", 5)
-        check("Panel kapanınca uygulama yerinde", wait_for(HOME, 10))
+    motion_and_lab()
 
     # Crash check.
     crashes = adb("logcat", "-d", "-b", "crash")
