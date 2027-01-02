@@ -1117,23 +1117,12 @@
     <string name="guide_intro">En fazla %1$s yer açabiliriz.</string>
     <string name="guide_go_on">Güzel, devam edelim.</string>
     <string name="guide_safe_title">Gereksiz dosyalar</string>
-    <string name="guide_safe_say">Buradan başlayalım. Bunlar kopyalar, eski kurulum dosyaları ve geçici dosyalar. Hepsini silmeni öneririm.</string>
-    <string name="guide_picks_title">Senin için seçtiklerim</string>
     <string name="guide_picks_say">Bunlara büyük ihtimalle ihtiyacın yok: %1$s. Silmeni öneririm.</string>
     <string name="guide_similar_say">Aynı anı birkaç kez çekmişsin. Her grubun en iyisini seçtim, kalanları silebilirsin.</string>
     <string name="guide_review_say">Ben göstereyim, hangisi kalsın sen söyle.</string>
-    <string name="guide_shrink_title">Büyük videolar</string>
-    <string name="guide_shrink_say">Bunları silmeden küçültebilirim. Önce sonucu görürsün.</string>
-    <string name="guide_apps_say">Bu uygulamaları uzun süredir açmadın. İstemediklerini kaldıralım.</string>
     <string name="guide_trash_say">Sildiklerin Çöp’te bekliyor ve hâlâ yer kaplıyor. Yer hemen lazımsa çöpü boşalt.</string>
-    <string name="guide_advice_delete">Önerim: sil</string>
-    <string name="guide_advice_choose">Sen seç</string>
-    <string name="guide_advice_shrink">Küçült</string>
-    <string name="guide_advice_empty">Boşalt</string>
-    <string name="guide_go_picks">Bak ve sil</string>
     <string name="guide_go_show">Bana göster</string>
     <string name="guide_go_trash">Çöpü aç</string>
-    <string name="guide_skip">Şimdilik geç</string>
     <string name="guide_all">Bulduğum her şeyi gör</string>
     <string name="guide_done_title">Şimdilik burada duralım.</string>
     <string name="guide_done_body">Geçtiğin adımlar duruyor. İstediğin zaman döneriz.</string>
@@ -1144,11 +1133,6 @@
     <string name="guide_first_title">Merhaba! Ben temizlik robotun.</string>
     <string name="guide_first_say">Telefonuna bir bakayım. Sonra neyi silebileceğini adım adım söylerim.</string>
     <string name="guide_tools_say">Aradığın belli bir şey mi var? Buradan seç. Emin değilsen Temizlik sayfasında adımlarımı izle.</string>
-    <plurals name="guide_next">
-        <item quantity="one">Sırada %1$d adım var</item>
-        <item quantity="other">Sırada %1$d adım var</item>
-    </plurals>
-    <string name="guide_used">Telefonun %1$s dolu</string>
     <string name="guide_left">%1$s boş yerin var.</string>
     <string name="guide_scan_say">Şimdilik sadece bakıyorum. Sen onaylamadan hiçbir şey silinmez.</string>
     <string name="guide_list_say">Bulduğum her şey burada. En üstten başla, en az lazım olanlar orada.</string>
@@ -1157,7 +1141,41 @@
     <string name="advice_old">Bir yıldan uzun süredir değişmedi. Bence sil.</string>
     <string name="advice_unsure">Buna ihtiyacın var mı, bilemiyorum. Sen daha iyi bilirsin.</string>
     <string name="advice_pick">En büyükler üstte. İstemediklerini işaretle, emin olmadığına dokunup bak.</string>
-    <string name="guide_trash_hint">Çöpe gidenleri 7 gün geri alabilirsin. Yer, çöp boşalınca açılır.</string>
-    <string name="guide_saving">%1$s, yaklaşık kazanç</string>
     <string name="guide_hard_say">En çok yeri fotoğraf ve videolar tutuyor: %1$s. Önce en büyüklerine bakalım.</string>
+    <string name="ask_safe_body">Kopyalar, eski kurulum dosyaları ve geçici dosyalar, toplam %1$s. 7 gün içinde geri alabilirsin.</string>
+    <string name="ask_size">Toplam %1$s.</string>
+    <string name="ask_review">%1$s: %2$s. Birlikte bakalım mı?</string>
+    <string name="ask_apps_body">%1$s yer tutuyorlar. Kaldırmadan önce Android sana bir kez daha sorar.</string>
+    <string name="ask_trash">Çöpte %1$s bekliyor. Boşaltalım mı?</string>
+    <string name="ask_yes_trash">Evet, çöpe at</string>
+    <string name="ask_yes_look">Evet, bakalım</string>
+    <string name="ask_show">Önce göster</string>
+    <string name="ask_later">Sonra sor</string>
+    <string name="ask_step">%2$d sorudan %1$d.</string>
+    <string name="ask_all">Hepsini gör</string>
+    <string name="tools_most">En çok yer: %1$s, %2$s</string>
+    <string name="tools_shrink_say">Hiçbir şey silmeden yaklaşık %1$s yer açabilirim.</string>
+    <string name="tools_what">Ne yapalım?</string>
+    <string name="tools_rest">Diğer araçlar</string>
+    <string name="result_sweeping">Hepsini çöpe süpürüyorum</string>
+    <plurals name="ask_safe">
+        <item quantity="one">%1$d gereksiz dosya buldum. Çöpe atayım mı?</item>
+        <item quantity="other">%1$d gereksiz dosya buldum. Çöpe atayım mı?</item>
+    </plurals>
+    <plurals name="ask_picks">
+        <item quantity="one">Silebileceğin %1$d dosya daha seçtim. Bakalım mı?</item>
+        <item quantity="other">Silebileceğin %1$d dosya daha seçtim. Bakalım mı?</item>
+    </plurals>
+    <plurals name="ask_similar">
+        <item quantity="one">%1$d fotoğraf birbirine benziyor. En iyileri kalsın mı?</item>
+        <item quantity="other">%1$d fotoğraf birbirine benziyor. En iyileri kalsın mı?</item>
+    </plurals>
+    <plurals name="ask_shrink">
+        <item quantity="one">%1$d video çok yer tutuyor. Küçültelim mi?</item>
+        <item quantity="other">%1$d video çok yer tutuyor. Küçültelim mi?</item>
+    </plurals>
+    <plurals name="ask_apps">
+        <item quantity="one">%1$d uygulamayı uzun süredir açmadın. Kaldıralım mı?</item>
+        <item quantity="other">%1$d uygulamayı uzun süredir açmadın. Kaldıralım mı?</item>
+    </plurals>
 </resources>

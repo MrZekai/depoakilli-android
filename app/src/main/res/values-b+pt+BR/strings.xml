@@ -1125,23 +1125,12 @@
     <string name="guide_intro">Posso liberar até %1$s.</string>
     <string name="guide_go_on">Vamos lá</string>
     <string name="guide_safe_title">Arquivos que você não precisa</string>
-    <string name="guide_safe_say">Comece por aqui. São cópias, instaladores antigos e arquivos temporários. Sugiro apagar todos.</string>
-    <string name="guide_picks_title">Minhas escolhas para você</string>
     <string name="guide_picks_say">Você provavelmente não precisa destes: %1$s. Sugiro apagá-los.</string>
     <string name="guide_similar_say">Você tirou várias fotos do mesmo momento. Escolhi a melhor de cada grupo, e você pode apagar o resto.</string>
     <string name="guide_review_say">Eu mostro, e você me diz o que fica.</string>
-    <string name="guide_shrink_title">Vídeos grandes</string>
-    <string name="guide_shrink_say">Posso diminuí-los sem apagar. Você vê o resultado antes.</string>
-    <string name="guide_apps_say">Você não abre estes apps há muito tempo. Remova os que não quiser.</string>
     <string name="guide_trash_say">Arquivos apagados ficam na Lixeira e continuam ocupando espaço. Esvazie se precisar do espaço agora.</string>
-    <string name="guide_advice_delete">Eu apagaria</string>
-    <string name="guide_advice_choose">Você escolhe</string>
-    <string name="guide_advice_shrink">Diminuir</string>
-    <string name="guide_advice_empty">Esvaziar</string>
-    <string name="guide_go_picks">Revisar e apagar</string>
     <string name="guide_go_show">Me mostra</string>
     <string name="guide_go_trash">Abrir Lixeira</string>
-    <string name="guide_skip">Pular por enquanto</string>
     <string name="guide_all">Ver tudo o que encontrei</string>
     <string name="guide_done_title">Por enquanto é só isso.</string>
     <string name="guide_done_body">Os passos que você pulou continuam aqui. Podemos voltar a eles quando quiser.</string>
@@ -1152,12 +1141,6 @@
     <string name="guide_first_title">Oi! Eu sou seu robô de limpeza.</string>
     <string name="guide_first_say">Deixa eu dar uma olhada no seu celular. Depois digo, passo a passo, o que você pode apagar.</string>
     <string name="guide_tools_say">Procurando algo específico? Escolha aqui. Se não tiver certeza, siga meus passos na aba Limpar.</string>
-    <plurals name="guide_next">
-        <item quantity="one">Mais %1$d passo</item>
-        <item quantity="many">Mais %1$d passos</item>
-        <item quantity="other">Mais %1$d passos</item>
-    </plurals>
-    <string name="guide_used">Seu celular está %1$s cheio</string>
     <string name="guide_left">Restam %1$s.</string>
     <string name="guide_scan_say">Por enquanto só estou olhando. Nada é apagado sem você aprovar.</string>
     <string name="guide_list_say">Tudo o que encontrei está aqui. Comece por cima, é o que você menos precisa.</string>
@@ -1166,7 +1149,46 @@
     <string name="advice_old">Não muda há mais de um ano. Eu apagaria.</string>
     <string name="advice_unsure">Não sei se você precisa deste. Você sabe melhor.</string>
     <string name="advice_pick">Os maiores ficam em cima. Marque o que não precisa. Toque na imagem se tiver dúvida.</string>
-    <string name="guide_trash_hint">Dá para recuperar da lixeira por 7 dias. O espaço só abre quando ela é esvaziada.</string>
-    <string name="guide_saving">%1$s, economia aproximada</string>
     <string name="guide_hard_say">Fotos e vídeos ocupam mais espaço: %1$s. Vamos ver os maiores primeiro.</string>
+    <string name="ask_safe_body">Cópias, instaladores antigos e arquivos temporários, %1$s no total. Você pode recuperá-los em 7 dias.</string>
+    <string name="ask_size">Total de %1$s.</string>
+    <string name="ask_review">%1$s: %2$s. Vamos dar uma olhada juntos?</string>
+    <string name="ask_apps_body">Eles ocupam %1$s. O Android pergunta de novo antes de remover um.</string>
+    <string name="ask_trash">Há %1$s na Lixeira. Vamos esvaziá-la?</string>
+    <string name="ask_yes_trash">Sim, mover para a Lixeira</string>
+    <string name="ask_yes_look">Sim, vamos ver</string>
+    <string name="ask_show">Mostra primeiro</string>
+    <string name="ask_later">Perguntar depois</string>
+    <string name="ask_step">Pergunta %1$d de %2$d</string>
+    <string name="ask_all">Ver tudo</string>
+    <string name="tools_most">Mais espaço: %1$s, %2$s</string>
+    <string name="tools_shrink_say">Posso liberar cerca de %1$s sem apagar nada.</string>
+    <string name="tools_what">O que vamos fazer?</string>
+    <string name="tools_rest">Mais ferramentas</string>
+    <string name="result_sweeping">Varrendo tudo para a Lixeira</string>
+    <plurals name="ask_safe">
+        <item quantity="one">Encontrei %1$d arquivo que você não precisa. Mover para a Lixeira?</item>
+        <item quantity="many">Encontrei %1$d arquivos que você não precisa. Mover para a Lixeira?</item>
+        <item quantity="other">Encontrei %1$d arquivos que você não precisa. Mover para a Lixeira?</item>
+    </plurals>
+    <plurals name="ask_picks">
+        <item quantity="one">Escolhi mais %1$d arquivo que você pode dispensar. Vamos dar uma olhada?</item>
+        <item quantity="many">Escolhi mais %1$d arquivos que você pode dispensar. Vamos dar uma olhada?</item>
+        <item quantity="other">Escolhi mais %1$d arquivos que você pode dispensar. Vamos dar uma olhada?</item>
+    </plurals>
+    <plurals name="ask_similar">
+        <item quantity="one">%1$d foto parece com outra. Manter só a melhor?</item>
+        <item quantity="many">%1$d fotos parecem com outras. Manter só as melhores?</item>
+        <item quantity="other">%1$d fotos parecem com outras. Manter só as melhores?</item>
+    </plurals>
+    <plurals name="ask_shrink">
+        <item quantity="one">%1$d vídeo ocupa muito espaço. Vamos deixá-lo menor?</item>
+        <item quantity="many">%1$d vídeos ocupam muito espaço. Vamos deixá-los menores?</item>
+        <item quantity="other">%1$d vídeos ocupam muito espaço. Vamos deixá-los menores?</item>
+    </plurals>
+    <plurals name="ask_apps">
+        <item quantity="one">Você não abre %1$d aplicativo há muito tempo. Remover?</item>
+        <item quantity="many">Você não abre %1$d aplicativos há muito tempo. Remover?</item>
+        <item quantity="other">Você não abre %1$d aplicativos há muito tempo. Remover?</item>
+    </plurals>
 </resources>

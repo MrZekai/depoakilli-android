@@ -31,7 +31,7 @@ sealed interface VideoFinderState {
 class VideoShrinkRepository(context: Context, val pending: PendingOutputStore) {
     private val appContext = context.applicationContext
     private val finder = VideoCandidateFinder(appContext)
-    private val scope = CoroutineScope(SupervisorJob() + com.bangiapps.aicleaner.work.QuietWork.dispatcher)
+    private val scope = CoroutineScope(SupervisorJob() + com.bangiapps.aicleaner.work.QuietWork.videoDispatcher)
     private var looking: Job? = null
 
     private val _state = MutableStateFlow<VideoFinderState>(VideoFinderState.Idle)

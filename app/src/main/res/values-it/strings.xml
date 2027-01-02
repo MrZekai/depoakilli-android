@@ -1173,23 +1173,12 @@
     <string name="guide_intro">Posso liberare fino a %1$s.</string>
     <string name="guide_go_on">Andiamo</string>
     <string name="guide_safe_title">File inutili</string>
-    <string name="guide_safe_say">Inizia da qui. Sono copie, vecchi installer e file temporanei. Ti consiglio di eliminarli tutti.</string>
-    <string name="guide_picks_title">I miei consigli per te</string>
     <string name="guide_picks_say">Probabilmente non ti servono: %1$s. Ti consiglio di eliminarli.</string>
     <string name="guide_similar_say">Hai scattato più foto dello stesso momento. Ho scelto la migliore di ogni gruppo, puoi eliminare le altre.</string>
     <string name="guide_review_say">Te li mostro io, e tu dimmi cosa tenere.</string>
-    <string name="guide_shrink_title">Video grandi</string>
-    <string name="guide_shrink_say">Posso ridurli senza eliminarli. Prima vedi il risultato.</string>
-    <string name="guide_apps_say">Non apri queste app da tanto tempo. Rimuovi quelle che non ti servono.</string>
     <string name="guide_trash_say">I file eliminati restano nel Cestino e occupano ancora spazio. Svuotalo se ti serve spazio adesso.</string>
-    <string name="guide_advice_delete">Eliminerei</string>
-    <string name="guide_advice_choose">Scegli tu</string>
-    <string name="guide_advice_shrink">Riduci</string>
-    <string name="guide_advice_empty">Svuota</string>
-    <string name="guide_go_picks">Vedi ed elimina</string>
     <string name="guide_go_show">Mostrameli</string>
     <string name="guide_go_trash">Apri Cestino</string>
-    <string name="guide_skip">Salta per ora</string>
     <string name="guide_all">Vedi tutto quello che ho trovato</string>
     <string name="guide_done_title">Per ora basta così.</string>
     <string name="guide_done_body">I passaggi che hai saltato sono ancora qui. Possiamo tornarci quando vuoi.</string>
@@ -1200,12 +1189,6 @@
     <string name="guide_first_title">Ciao! Sono il tuo robot per le pulizie.</string>
     <string name="guide_first_say">Do un’occhiata al tuo telefono. Poi ti dico passo passo cosa puoi eliminare.</string>
     <string name="guide_tools_say">Cerchi qualcosa di preciso? Scegli qui. Se non sei sicuro, segui i miei passaggi nella scheda Pulisci.</string>
-    <plurals name="guide_next">
-        <item quantity="one">Resta %1$d passaggio</item>
-        <item quantity="many">Restano %1$d passaggi</item>
-        <item quantity="other">Restano %1$d passaggi</item>
-    </plurals>
-    <string name="guide_used">Il tuo telefono è pieno al %1$s</string>
     <string name="guide_left">Ti restano %1$s.</string>
     <string name="guide_scan_say">Per ora guardo e basta. Non si elimina niente senza il tuo ok.</string>
     <string name="guide_list_say">Ecco tutto quello che ho trovato. Parti dall’alto, è ciò che ti serve meno.</string>
@@ -1214,7 +1197,46 @@
     <string name="advice_old">Non cambia da più di un anno. Io lo eliminerei.</string>
     <string name="advice_unsure">Non so se questo ti serve. Lo sai meglio tu.</string>
     <string name="advice_pick">I più grandi sono in alto. Spunta ciò che non ti serve. Tocca un’immagine se hai dubbi.</string>
-    <string name="guide_trash_hint">Puoi recuperare dal cestino per 7 giorni. Lo spazio si libera quando viene svuotato.</string>
-    <string name="guide_saving">%1$s, risparmio stimato</string>
     <string name="guide_hard_say">Foto e video occupano di più: %1$s. Guardiamo prima i più grandi.</string>
+    <string name="ask_safe_body">Copie, vecchi installatori e file temporanei, %1$s in totale. Puoi recuperarli entro 7 giorni.</string>
+    <string name="ask_size">In totale %1$s.</string>
+    <string name="ask_review">%1$s: %2$s. Diamo un’occhiata insieme?</string>
+    <string name="ask_apps_body">Occupano %1$s. Android ti chiede ancora una volta prima di rimuoverne una.</string>
+    <string name="ask_trash">Nel Cestino ci sono %1$s. Lo svuotiamo?</string>
+    <string name="ask_yes_trash">Sì, sposta nel Cestino</string>
+    <string name="ask_yes_look">Sì, diamo un’occhiata</string>
+    <string name="ask_show">Mostrami prima</string>
+    <string name="ask_later">Chiedi più tardi</string>
+    <string name="ask_step">Domanda %1$d di %2$d</string>
+    <string name="ask_all">Vedi tutto</string>
+    <string name="tools_most">Più spazio: %1$s, %2$s</string>
+    <string name="tools_shrink_say">Posso liberare circa %1$s senza cancellare nulla.</string>
+    <string name="tools_what">Cosa facciamo?</string>
+    <string name="tools_rest">Altri strumenti</string>
+    <string name="result_sweeping">Sto spazzando tutto nel Cestino</string>
+    <plurals name="ask_safe">
+        <item quantity="one">Ho trovato %1$d file che non ti serve. Lo sposto nel Cestino?</item>
+        <item quantity="many">Ho trovato %1$d file che non ti servono. Li sposto nel Cestino?</item>
+        <item quantity="other">Ho trovato %1$d file che non ti servono. Li sposto nel Cestino?</item>
+    </plurals>
+    <plurals name="ask_picks">
+        <item quantity="one">Ho scelto %1$d file in più che puoi lasciare andare. Diamo un’occhiata?</item>
+        <item quantity="many">Ho scelto %1$d file in più che puoi lasciare andare. Diamo un’occhiata?</item>
+        <item quantity="other">Ho scelto %1$d file in più che puoi lasciare andare. Diamo un’occhiata?</item>
+    </plurals>
+    <plurals name="ask_similar">
+        <item quantity="one">%1$d foto assomiglia a un’altra. Tengo solo la migliore?</item>
+        <item quantity="many">%1$d foto assomigliano ad altre. Tengo solo le migliori?</item>
+        <item quantity="other">%1$d foto assomigliano ad altre. Tengo solo le migliori?</item>
+    </plurals>
+    <plurals name="ask_shrink">
+        <item quantity="one">%1$d video occupa molto spazio. Lo rimpiccioliamo?</item>
+        <item quantity="many">%1$d video occupano molto spazio. Li rimpiccioliamo?</item>
+        <item quantity="other">%1$d video occupano molto spazio. Li rimpiccioliamo?</item>
+    </plurals>
+    <plurals name="ask_apps">
+        <item quantity="one">Non apri %1$d app da molto tempo. La tolgo?</item>
+        <item quantity="many">Non apri %1$d app da molto tempo. Le tolgo?</item>
+        <item quantity="other">Non apri %1$d app da molto tempo. Le tolgo?</item>
+    </plurals>
 </resources>

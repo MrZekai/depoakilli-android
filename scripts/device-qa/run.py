@@ -33,6 +33,10 @@ def adb(*args, check=False, timeout=60):
     return p.stdout
 
 
+def adb_bytes(*args, timeout=60):
+    return subprocess.run(["adb", *args], capture_output=True, timeout=timeout).stdout
+
+
 def sh(cmd, timeout=60):
     return adb("shell", cmd, timeout=timeout)
 
@@ -242,13 +246,13 @@ def seed_documents():
     sh("content call --uri content://media --method scan_volume --arg external_primary >/dev/null 2>&1")
 
 
-# Home with a plan: whichever step the robot is on, it can be put off.
-STEP = r"^(?-i:Clean up now|Skip for now)$"
-HOME = r"^(?-i:Scan phone|Clean up now|Skip for now|Check again|Show the skipped steps)$"
+# Home with a plan: whatever the robot asks, it can be put off.
+STEP = r"^(?-i:Yes, move to Trash|Ask later)$"
+HOME = r"^(?-i:Scan phone|Yes, move to Trash|Ask later|Check again|Show the skipped steps)$"
 
 
 def open_findings():
-    """The full list, from the last row under the robot's next steps."""
+    """The full list, from the link under the robot's question."""
     row = scroll_to(r"^See everything I found$", 4)
     if row:
         tap(row)
@@ -524,11 +528,11 @@ def main():
     dismiss_ads()
 
     # 1. Home → scan.
-    first = wait_for(r"^(?-i:Scan phone|Clean up now)$", 40)
+    first = wait_for(r"^(?-i:Scan phone|Yes, move to Trash)$", 40)
     check("Uygulama açıldı, Home göründü", first, screenshot=shot("home-start"))
     if first and first.label.upper() == "SCAN PHONE":
         tap(first)
-    plan = wait_for(r"^(?-i:Clean up now)$", 180)
+    plan = wait_for(r"^(?-i:Yes, move to Trash)$", 180)
     check("Tarama bitti, plan Home'da 'CLEAN UP' var", plan, screenshot=shot("home-plan"))
 
     document_section()
@@ -587,12 +591,12 @@ def main():
     to_home()
     log("before apps line: " + " | ".join(texts())[:600])
 
-    # 3b. The robot leads: one step, the next ones below it, and the map opens what it shows.
-    check("Home: robot sıradaki adımları sayıyor", find(r"^\d+ more steps?$"), screenshot=shot("home-guide"))
+    # 3b. The robot leads: one question at a time, and the map below opens what it shows.
+    check("Home: robot tek soru soruyor", find(r"(to Trash\?|Shall we .+\?)$"), note=" | ".join(texts())[:300], screenshot=shot("home-guide"))
     before = texts()
-    tap_text(r"^Skip for now$", 10)
+    tap_text(r"^Ask later$", 10)
     time.sleep(1)
-    check("'Skip for now' sıradaki adıma geçiyor", texts() != before and find(HOME), screenshot=shot("home-next-step"))
+    check("'Ask later' sıradaki soruya geçiyor", texts() != before and find(HOME), screenshot=shot("home-next-step"))
     sh(f"input swipe {W // 2} {int(H * 0.35)} {W // 2} {int(H * 0.75)} 350")
     photos = scroll_to(r"^(Images|Photos)$", 6)
     check("Home: telefon haritasının satırları var", photos, screenshot=shot("home-map"))
@@ -608,13 +612,13 @@ def main():
     again = wait_for(HOME, 30)
     if again and again.label == "Check again":
         tap(again)
-    wait_for(r"^(?-i:Clean up now)$", 180)
+    wait_for(r"^(?-i:Yes, move to Trash)$", 180)
 
     # 4. Clean up → result button order.
     before_trash_files = sh("ls /sdcard/Download | grep -c qa-a-").strip()
-    tap_text(r"^(?-i:Clean up now)$", 20)
+    tap_text(r"^(?-i:Show me first)$", 20)
     confirm = wait_for(r"^Yes, clean up$", 20)
-    check("Temizlik onayı soruluyor ('Yes, clean up')", confirm, screenshot=shot("confirm"))
+    check("'Show me first' dosyaları ve onayı gösteriyor ('Yes, clean up')", confirm, screenshot=shot("confirm"))
     if confirm:
         tap(confirm)
     free_now = wait_for(r"^Get .+ back now$", 90)
@@ -660,19 +664,22 @@ def main():
     sh(f"am force-stop {PKG}")
     launch()
     dismiss_ads()
-    n = wait_for(r"^(?-i:Scan phone|Clean up now)$", 20)
+    n = wait_for(r"^(?-i:Scan phone|Yes, move to Trash)$", 20)
     if not n:
         # The app may reopen on another tab; go to the Clean tab first.
         tap_text(r"^Clean$", 10)
-        n = wait_for(r"^(?-i:Scan phone|Clean up now)$", 20)
+        n = wait_for(r"^(?-i:Scan phone|Yes, move to Trash)$", 20)
     if n and n.label.upper() == "SCAN PHONE":
         tap(n)
-    # On a saved summary "CLEAN UP" first starts a fresh scan (HomeLogic.SCAN);
-    # the confirmation comes on the plan that scan shows, so tap again then.
+    # "Yes" cleans at once when every file can wait in Trash; if one cannot, the
+    # sheet with the real split asks first.
     for _ in range(3):
-        wait_for(r"^(?-i:Clean up now)$", 180)
-        tap_text(r"^(?-i:Clean up now)$", 20)
-        if tap_text(r"^Yes, clean up$", 15):
+        wait_for(r"^(?-i:Yes, move to Trash)$", 180)
+        tap_text(r"^(?-i:Yes, move to Trash)$", 20)
+        n = wait_for(r"^(Yes, clean up|Get .+ back now)$", 25)
+        if n and n.label == "Yes, clean up":
+            tap(n)
+        if n:
             break
         log("second cleanup: no confirmation yet: " + " | ".join(texts())[:300])
     free_now = wait_for(r"^Get .+ back now$", 90)
@@ -964,6 +971,51 @@ def main():
         if row:
             back()
             time.sleep(1)
+    # 12. Everything above ran with Android's animations off. Now with them on:
+    # the robot's films play, the answer sweeps files into the bin, nothing hangs.
+    sh("settings put global window_animation_scale 1; settings put global transition_animation_scale 1; settings put global animator_duration_scale 1")
+    seed_files("c")
+    sh(f"pm clear {PKG}")
+    sh(f"appops set {PKG} MANAGE_EXTERNAL_STORAGE allow")
+    sh(f"appops set {PKG} GET_USAGE_STATS allow")
+    launch()
+    dismiss_ads()
+    n = wait_for(r"^(?-i:Scan phone|Yes, move to Trash)$", 40)
+    shot("motion-hello")
+    if n and n.label == "Scan phone":
+        tap(n)
+        time.sleep(1)
+        shot("motion-scan")
+    yes = wait_for(r"^(?-i:Yes, move to Trash)$", 180)
+    check("Animasyonlar açıkken soru geliyor", yes, screenshot=shot("motion-question-1"))
+    first_look = adb_bytes("exec-out", "screencap", "-p")
+    time.sleep(1.3)
+    second_look = adb_bytes("exec-out", "screencap", "-p")
+    check("Robot gerçekten hareket ediyor (iki kare farklı)", first_look != second_look, screenshot=shot("motion-question-2"))
+    sh(f"dumpsys gfxinfo {PKG} reset >/dev/null")
+    for tab in (r"^Tools$", r"^Trash$", r"^Clean$", r"^Tools$", r"^Clean$"):
+        tap_text(tab, 10)
+        time.sleep(1.2)
+    frames = [l.strip() for l in sh(f"dumpsys gfxinfo {PKG}").splitlines() if re.search(r"Total frames|Janky frames:|50th|90th|95th", l)]
+    log("gfxinfo (emulator, software drawing): " + " | ".join(frames))
+    check("Animasyonlar açıkken sayfalar arası gezinti çalışıyor", find(HOME) or wait_for(HOME, 15), note=" ".join(frames)[:118])
+    tap_text(r"^(?-i:Yes, move to Trash)$", 20)
+    time.sleep(0.5)
+    sheet = find(r"^Yes, clean up$")
+    if sheet:
+        tap(sheet)
+    time.sleep(1.2)
+    shot("motion-sweep-1")
+    time.sleep(0.7)
+    shot("motion-sweep-2")
+    check("Süpürme sahnesi bitince sonuç düğmeleri geliyor", wait_for(r"^Get .+ back now$", 60), screenshot=shot("motion-result"))
+    undo = find(r"^Undo$")
+    if undo:
+        tap(undo)
+        time.sleep(3)
+        check("Animasyonlu akışta 'Undo' dosyaları geri getiriyor", int(sh("ls /sdcard/Download | grep -c qa-c-").strip() or 0) > 0,
+              screenshot=shot("motion-undo"))
+
     # Crash check.
     crashes = adb("logcat", "-d", "-b", "crash")
     crashed = PKG in crashes

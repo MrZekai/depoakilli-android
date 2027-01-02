@@ -1117,23 +1117,12 @@
     <string name="guide_intro">We can free up to %1$s.</string>
     <string name="guide_go_on">Good, let’s go on.</string>
     <string name="guide_safe_title">Files you don’t need</string>
-    <string name="guide_safe_say">Start here. These are copies, leftover installers and temporary files. I suggest deleting them all.</string>
-    <string name="guide_picks_title">My picks for you</string>
     <string name="guide_picks_say">You very likely don’t need these: %1$s. I suggest deleting them.</string>
     <string name="guide_similar_say">You took several shots of the same moment. I picked the best one in each group, you can delete the rest.</string>
     <string name="guide_review_say">I’ll show them to you, and you tell me what stays.</string>
-    <string name="guide_shrink_title">Big videos</string>
-    <string name="guide_shrink_say">I can make these smaller without deleting them. You see the result first.</string>
-    <string name="guide_apps_say">You haven’t opened these apps for a long time. Remove the ones you don’t want.</string>
     <string name="guide_trash_say">Deleted files wait in Trash and still take space. Empty it if you need the space now.</string>
-    <string name="guide_advice_delete">I’d delete</string>
-    <string name="guide_advice_choose">You choose</string>
-    <string name="guide_advice_shrink">Make smaller</string>
-    <string name="guide_advice_empty">Empty</string>
-    <string name="guide_go_picks">Check and delete</string>
     <string name="guide_go_show">Show me</string>
     <string name="guide_go_trash">Open Trash</string>
-    <string name="guide_skip">Skip for now</string>
     <string name="guide_all">See everything I found</string>
     <string name="guide_done_title">That’s enough for now.</string>
     <string name="guide_done_body">The steps you skipped are still here. We can go back to them whenever you like.</string>
@@ -1144,11 +1133,6 @@
     <string name="guide_first_title">Hi! I’m your cleaning robot.</string>
     <string name="guide_first_say">Let me look at your phone. Then I’ll tell you step by step what you can delete.</string>
     <string name="guide_tools_say">Looking for something specific? Pick it here. If you’re not sure, follow my steps on the Clean page.</string>
-    <plurals name="guide_next">
-        <item quantity="one">%1$d more step</item>
-        <item quantity="other">%1$d more steps</item>
-    </plurals>
-    <string name="guide_used">Your phone is %1$s full</string>
     <string name="guide_left">%1$s left.</string>
     <string name="guide_scan_say">I’m only looking for now. Nothing is deleted until you say so.</string>
     <string name="guide_list_say">Everything I found is here. Start at the top, that’s what you need least.</string>
@@ -1157,7 +1141,41 @@
     <string name="advice_old">It hasn’t changed for over a year. I’d delete it.</string>
     <string name="advice_unsure">I can’t tell if you need this one. You know best.</string>
     <string name="advice_pick">The biggest are on top. Tick what you don’t need. Tap a picture if you’re not sure.</string>
-    <string name="guide_trash_hint">You can restore files from Trash for 7 days. The space opens when Trash is emptied.</string>
-    <string name="guide_saving">%1$s, about this much saved</string>
     <string name="guide_hard_say">Photos and videos take the most space: %1$s. Let’s look at the biggest ones first.</string>
+    <string name="ask_safe_body">Copies, old installers and temporary files, %1$s in total. You can get them back for 7 days.</string>
+    <string name="ask_size">%1$s in total.</string>
+    <string name="ask_review">%1$s: %2$s. Shall we look together?</string>
+    <string name="ask_apps_body">They take up %1$s. Android asks you once more before it removes one.</string>
+    <string name="ask_trash">%1$s is waiting in Trash. Shall we empty it?</string>
+    <string name="ask_yes_trash">Yes, move to Trash</string>
+    <string name="ask_yes_look">Yes, let’s look</string>
+    <string name="ask_show">Show me first</string>
+    <string name="ask_later">Ask later</string>
+    <string name="ask_step">Question %1$d of %2$d</string>
+    <string name="ask_all">See it all</string>
+    <string name="tools_most">%1$s take the most space: %2$s</string>
+    <string name="tools_shrink_say">I can free about %1$s without deleting anything.</string>
+    <string name="tools_what">What shall we do?</string>
+    <string name="tools_rest">More tools</string>
+    <string name="result_sweeping">Sweeping it all into Trash</string>
+    <plurals name="ask_safe">
+        <item quantity="one">I found %1$d file you don’t need. Move it to Trash?</item>
+        <item quantity="other">I found %1$d files you don’t need. Move them to Trash?</item>
+    </plurals>
+    <plurals name="ask_picks">
+        <item quantity="one">I picked %1$d more file you can let go. Shall we look?</item>
+        <item quantity="other">I picked %1$d more files you can let go. Shall we look?</item>
+    </plurals>
+    <plurals name="ask_similar">
+        <item quantity="one">%1$d photo looks like another one. Keep only the best?</item>
+        <item quantity="other">%1$d photos look like others. Keep only the best ones?</item>
+    </plurals>
+    <plurals name="ask_shrink">
+        <item quantity="one">%1$d video takes a lot of space. Shall we make it smaller?</item>
+        <item quantity="other">%1$d videos take a lot of space. Shall we make them smaller?</item>
+    </plurals>
+    <plurals name="ask_apps">
+        <item quantity="one">You haven’t opened %1$d app for a long time. Remove it?</item>
+        <item quantity="other">You haven’t opened %1$d apps for a long time. Remove them?</item>
+    </plurals>
 </resources>

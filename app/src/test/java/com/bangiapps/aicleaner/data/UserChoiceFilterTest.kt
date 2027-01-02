@@ -43,4 +43,24 @@ class UserChoiceFilterTest {
         assertEquals(1, result.hiddenKept)
         assertEquals(1, result.hiddenExcluded)
     }
+
+    @Test
+    fun `video copies join only while still there and not decided on`() {
+        fun copy(id: String) = item(id, CleanupGroup.VIDEO_COPY, "Movies").copy(
+            protectedDuplicateUri = "file:///v/Movies/$id-original",
+            protectedDuplicateSizeBytes = 20,
+        )
+        val kept = copy("kept")
+        val gone = copy("gone")
+        val orphan = copy("orphan")
+        val fine = copy("fine")
+
+        val result = UserChoiceFilter.stillJoinable(
+            listOf(kept, gone, orphan, fine),
+            kept = setOf(KeptItemsStore.keyOf(kept)),
+            excluded = emptyList(),
+        ) { uri, _ -> uri != gone.uri && uri != orphan.protectedDuplicateUri }
+
+        assertEquals(listOf("fine"), result.map(CleanableItem::id))
+    }
 }

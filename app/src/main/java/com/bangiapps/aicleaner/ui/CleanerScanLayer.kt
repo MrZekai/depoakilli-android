@@ -83,6 +83,12 @@ abstract class CleanerScanLayer(
         )
     }
 
+    /** The last look before a delete: drops what the shield protects right now, even if the list has not caught up. */
+    internal fun unprotected(items: List<CleanableItem>): List<CleanableItem> {
+        val shield = shieldApp?.shield ?: return items
+        return items.filterNot { shield.isProtected(it.uri, it.sizeBytes, it.modifiedAtMillis) }
+    }
+
     /** Works the plan's sums out before the screen asks for them, so no page waits for a few thousand files. */
     internal fun com.bangiapps.aicleaner.model.ScanSummary.prepared(): com.bangiapps.aicleaner.model.ScanSummary = apply {
         plan.suggestedBytes
@@ -104,8 +110,10 @@ abstract class CleanerScanLayer(
         while (true) {
             val before = _state.first { !it.cleanupInProgress && !it.scanning }
             val (summary, plan) = withContext(Dispatchers.Default) {
-                change(before.summary, before.scanFocus == ScanFocus.SMART).prepared() to
-                    before.planSummary?.let { change(it, true).prepared() }
+                fun changed(input: com.bangiapps.aicleaner.model.ScanSummary, isPlan: Boolean) =
+                    change(input, isPlan).let { if (it !== input) it.prepared() else it }
+                changed(before.summary, before.scanFocus == ScanFocus.SMART) to
+                    before.planSummary?.let { changed(it, true) }
             }
             var done = false
             _state.update { state ->
@@ -124,14 +132,15 @@ abstract class CleanerScanLayer(
         videoCopyJob?.cancel()
         videoCopyJob = viewModelScope.launch {
             runSuspendCatching {
-                val twins = withContext(com.bangiapps.aicleaner.work.QuietWork.dispatcher) {
+                val twins = withContext(com.bangiapps.aicleaner.work.QuietWork.videoDispatcher) {
                     val job = kotlin.coroutines.coroutineContext[Job]
                     com.bangiapps.aicleaner.video.VideoTwinFinder(getApplication()).find(shouldStop = { job?.isActive == false })
                 }
                 if (twins.isEmpty()) return@runSuspendCatching
-                val copies = repository.videoCopies(twins)
-                val uris = copies.mapTo(HashSet(), CleanableItem::uri)
+                val found = repository.videoCopies(twins)
                 fun joined(summary: com.bangiapps.aicleaner.model.ScanSummary): com.bangiapps.aicleaner.model.ScanSummary {
+                    val copies = repository.stillJoinable(found)
+                    val uris = copies.mapTo(HashSet(), CleanableItem::uri)
                     // An exact copy or an installer keeps its own, stronger reason.
                     val auto = summary.items.filter { it.assessment.group.auto || it.protectedDuplicateUri != null }.mapTo(HashSet(), CleanableItem::uri)
                     return summary.copy(

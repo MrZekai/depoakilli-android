@@ -133,7 +133,7 @@ internal fun SmartCleanResultsScreen(
     if (swipe != null && state.hasAllFilesAccess && !state.scanning) {
         SwipeReviewScreen(
             review = swipe,
-            items = swipeItemsFor(swipeGroup, state.summary.items),
+            items = remember(swipeGroup, state.summary.items) { swipeItemsFor(swipeGroup, state.summary.items) },
             onMark = onSwipeMark,
             onUndo = onSwipeUndo,
             onShowGrid = onSwipeGrid,
@@ -195,7 +195,13 @@ internal fun SmartCleanResultsScreen(
             onOpenFolder = onOpenFolder,
             onOpenAppInfo = onOpenAppInfo,
             onExcludeFolder = onExcludeFolder,
-            sharedFigures = state.planFigures(),
+            sharedFigures = remember(
+                state.scanFocus,
+                state.summary,
+                state.planSummary,
+                state.installedApps,
+                state.hasUsageAccess,
+            ) { state.planFigures() },
             autoOpenSuggestion = autoOpenSuggestion,
             onSuggestionOpened = onSuggestionOpened,
             onVerifyAndSelect = onVerifyAndSelect,
@@ -270,8 +276,10 @@ internal fun SmartResultsContent(
 
     val category = activeCategoryReview
     if (category != null) {
-        val reviewItems = summary.byCategory[category].orEmpty().let { allItems ->
-            activeCategoryReviewIds?.let { ids -> allItems.filter { it.id in ids } } ?: allItems
+        val reviewItems = remember(summary, category, activeCategoryReviewIds) {
+            summary.byCategory[category].orEmpty().let { allItems ->
+                activeCategoryReviewIds?.let { ids -> allItems.filter { it.id in ids } } ?: allItems
+            }
         }
         CategoryDetailPage(
             category = category,

@@ -1,6 +1,19 @@
 package com.bangiapps.aicleaner.ui
 
 import androidx.compose.foundation.background
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.tween
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.geometry.Offset
+import com.bangiapps.aicleaner.ui.guide.Stage
+import com.bangiapps.aicleaner.ui.motion.Bin
+import com.bangiapps.aicleaner.ui.motion.Confetti
+import com.bangiapps.aicleaner.ui.motion.FlyingFiles
+import com.bangiapps.aicleaner.ui.motion.enter
+import com.bangiapps.aicleaner.ui.motion.motionOn
+import com.bangiapps.aicleaner.ui.motion.runningBytes
+import com.bangiapps.aicleaner.ui.robot.RobotPose
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -72,6 +85,18 @@ internal fun CleanupResultDialog(
     val partial = result.failedCount > 0 || result.cancelledCount > 0
     val figures = ResultFigures.of(result)
     val scale = rememberGiantScale()
+    // First the robot sweeps what was just moved into the bin, then it tells the result.
+    val moving = motionOn()
+    val sweeps = moving && figures.headline != ResultFigures.Headline.NOTHING
+    val sweep = remember { Animatable(if (sweeps) 0f else 1f) }
+    var finished by remember { mutableStateOf(!sweeps) }
+    val movedBytes = if (figures.headline == ResultFigures.Headline.TRASHED) result.trashedBytes else result.deletedBytes
+    LaunchedEffect(Unit) {
+        if (!finished) {
+            sweep.animateTo(1f, tween(SWEEP_MILLIS, easing = LinearEasing))
+            finished = true
+        }
+    }
 
     if (confirmEmptyTrash) {
         PermanentDeleteSheet(
@@ -94,6 +119,7 @@ internal fun CleanupResultDialog(
             decorFitsSystemWindows = false,
         ),
     ) {
+        val shownBytes by runningBytes(movedBytes, millis = SWEEP_MILLIS)
         PageFrame(modifier = Modifier.fillMaxSize()) {
             Column(
                 modifier = Modifier
@@ -106,16 +132,13 @@ internal fun CleanupResultDialog(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
-                com.bangiapps.aicleaner.ui.robot.Robot(
-                    if (partial) com.bangiapps.aicleaner.ui.robot.RobotPose.ASKING else com.bangiapps.aicleaner.ui.robot.RobotPose.DONE,
-                    width = 132.dp,
-                )
+                ResultStage(figures.headline, partial, sweep = { sweep.value }, finished = finished)
 
                 when (figures.headline) {
                     ResultFigures.Headline.TRASHED -> {
-                        GiantNumber(ByteFormatter.format(result.trashedBytes), scale, modifier = Modifier.fillMaxWidth())
-                        PageLabel(stringResource(R.string.result_moved_to_trash), strong = true)
-                        PageLabel(stringResource(R.string.result_space_note))
+                        GiantNumber(ByteFormatter.format(shownBytes), scale, modifier = Modifier.fillMaxWidth())
+                        PageLabel(stringResource(if (finished) R.string.result_moved_to_trash else R.string.result_sweeping), strong = true)
+                        if (finished) PageLabel(stringResource(R.string.result_space_note), modifier = Modifier.enter(1))
                         if (figures.showFreed) {
                             PageLabel(
                                 stringResource(R.string.result_freed_for_good, ByteFormatter.format(result.deletedBytes)),
@@ -124,7 +147,7 @@ internal fun CleanupResultDialog(
                         }
                     }
                     ResultFigures.Headline.FREED -> {
-                        GiantNumber(ByteFormatter.format(result.deletedBytes), scale, modifier = Modifier.fillMaxWidth())
+                        GiantNumber(ByteFormatter.format(shownBytes), scale, modifier = Modifier.fillMaxWidth())
                         PageLabel(
                             stringResource(
                                 if (result.kind != CleanupResultKind.FILES) {
@@ -170,79 +193,127 @@ internal fun CleanupResultDialog(
                         )
                     }
                 }
-                if (figures.headline != ResultFigures.Headline.NOTHING && result.kind == CleanupResultKind.APP_CACHE) {
-                    PageLabel(resultTitle(result, partial))
-                }
+                // Nothing to press while the robot sweeps; then the answers come in together.
+                if (finished) Column(
+                    Modifier.fillMaxWidth().enter(2),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    if (figures.headline != ResultFigures.Headline.NOTHING && result.kind == CleanupResultKind.APP_CACHE) {
+                        PageLabel(resultTitle(result, partial))
+                    }
 
-                ResultDetails(result)
+                    ResultDetails(result)
 
-                // C2: after tier 1, the next step is the "My pick" card.
-                if (nextSuggestedBytes > 0L) {
-                    SurfaceCard(contentPadding = PaddingValues(18.dp)) {
-                        Text(
-                            stringResource(R.string.plan_suggest_title),
-                            color = OnCard,
-                            fontSize = 16.sp,
-                            lineHeight = 21.sp,
-                            fontWeight = AppWeights.Title,
+                    // C2: after tier 1, the next step is the "My pick" card.
+                    if (nextSuggestedBytes > 0L) {
+                        SurfaceCard(contentPadding = PaddingValues(18.dp)) {
+                            Text(
+                                stringResource(R.string.plan_suggest_title),
+                                color = OnCard,
+                                fontSize = 16.sp,
+                                lineHeight = 21.sp,
+                                fontWeight = AppWeights.Title,
+                            )
+                            PillButton(
+                                text = stringResource(R.string.plan_suggest_action, ByteFormatter.format(nextSuggestedBytes)),
+                                onClick = onOpenSuggested,
+                                style = PillStyle.PRIMARY,
+                                modifier = Modifier.padding(top = 12.dp),
+                            )
+                        }
+                    }
+                    // V9: the biggest group still left in the plan, one line above "Done".
+                    val nextGroup = nextReview?.group
+                    if (nextSuggestedBytes <= 0L && nextReview != null && nextGroup != null) {
+                        LinkButton(
+                            text = stringResource(
+                                R.string.result_next_group,
+                                stringResource(nextGroup.titleRes),
+                                ByteFormatter.format(nextReview.bytes),
+                            ) + " · " + stringResource(R.string.result_review_next),
+                            onClick = onReviewNext,
+                            modifier = Modifier.fillMaxWidth(),
                         )
+                    }
+
+                    // Faz 6 (E2): when files wait in Trash the first button frees them now
+                    // (the permanent-delete sheet with its big "Cancel" still comes first),
+                    // then an outlined "Done", then "Undo". Otherwise only "Done".
+                    if (figures.canEmptyTrash) {
                         PillButton(
-                            text = stringResource(R.string.plan_suggest_action, ByteFormatter.format(nextSuggestedBytes)),
-                            onClick = onOpenSuggested,
-                            style = PillStyle.PRIMARY,
-                            modifier = Modifier.padding(top = 12.dp),
+                            text = stringResource(R.string.result_free_now_bytes, ByteFormatter.format(result.trashedBytes)),
+                            onClick = { confirmEmptyTrash = true },
+                            style = PillStyle.PAGE_ACTION,
+                        )
+                    }
+                    PillButton(
+                        text = stringResource(R.string.result_done),
+                        onClick = onDone,
+                        style = if (figures.canEmptyTrash) PillStyle.INK_OUTLINE else PillStyle.PAGE_ACTION,
+                    )
+                    if (figures.canEmptyTrash) {
+                        LinkButton(
+                            text = stringResource(R.string.result_undo),
+                            onClick = onUndo,
+                            modifier = Modifier.fillMaxWidth(),
+                        )
+                    }
+                    if (onAdFree != null) {
+                        LinkButton(
+                            text = stringResource(R.string.buy_title),
+                            onClick = onAdFree,
+                            modifier = Modifier.fillMaxWidth(),
+                        )
+                    }
+                    Spacer(Modifier.height(24.dp))
+                    // The labelled ad sits last, 24 dp below the buttons, in a slot of fixed height.
+                    CleanupResultAdSurface(modifier = Modifier.fillMaxWidth())
+                    Spacer(Modifier.height(24.dp))
+                }
+            }
+            if (finished && !partial && figures.headline != ResultFigures.Headline.NOTHING) Confetti()
+        }
+    }
+}
+
+private const val SWEEP_MILLIS = 2_400
+
+/** The robot and the bin: files fly in when they went to Trash, the bin shakes itself empty when they are gone for good. */
+@Composable
+private fun ResultStage(headline: ResultFigures.Headline, partial: Boolean, sweep: () -> Float, finished: Boolean) {
+    val withBin = headline != ResultFigures.Headline.NOTHING
+    val trashed = headline == ResultFigures.Headline.TRASHED
+    Box(Modifier.fillMaxWidth().height(230.dp)) {
+        Stage(
+            pose = when {
+                !finished -> RobotPose.SWEEPING
+                partial -> RobotPose.ASKING
+                !withBin -> RobotPose.WAITING
+                else -> RobotPose.DONE
+            },
+            gesture = finished,
+            beside = if (!withBin) null else {
+                {
+                    Bin(
+                        size = 118.dp,
+                        open = { if (!trashed) 0f else (sweep() / .1f).coerceIn(0f, 1f) * ((1f - sweep()) / .08f).coerceIn(0f, 1f) },
+                        shake = { if (trashed || sweep() >= 1f) 0f else sweep() },
+                        squash = { if (!trashed || sweep() !in .3f..< 1f) 0f else kotlin.math.abs(kotlin.math.sin(sweep() * 48f)) },
+                        modifier = Modifier.align(Alignment.BottomEnd).padding(end = 18.dp, bottom = 8.dp),
+                    )
+                    if (trashed) {
+                        val rtl = androidx.compose.ui.platform.LocalLayoutDirection.current == androidx.compose.ui.unit.LayoutDirection.Rtl
+                        FlyingFiles(
+                            progress = sweep,
+                            from = { Offset(size.width * (if (rtl) .7f else .3f), size.height * .8f) },
+                            to = { Offset(if (rtl) 77.dp.toPx() else size.width - 77.dp.toPx(), size.height - 104.dp.toPx()) },
+                            modifier = Modifier.fillMaxSize(),
                         )
                     }
                 }
-                // V9: the biggest group still left in the plan, one line above "Done".
-                val nextGroup = nextReview?.group
-                if (nextSuggestedBytes <= 0L && nextReview != null && nextGroup != null) {
-                    LinkButton(
-                        text = stringResource(
-                            R.string.result_next_group,
-                            stringResource(nextGroup.titleRes),
-                            ByteFormatter.format(nextReview.bytes),
-                        ) + " · " + stringResource(R.string.result_review_next),
-                        onClick = onReviewNext,
-                        modifier = Modifier.fillMaxWidth(),
-                    )
-                }
-
-                // Faz 6 (E2): when files wait in Trash the first button frees them now
-                // (the permanent-delete sheet with its big "Cancel" still comes first),
-                // then an outlined "Done", then "Undo". Otherwise only "Done".
-                if (figures.canEmptyTrash) {
-                    PillButton(
-                        text = stringResource(R.string.result_free_now_bytes, ByteFormatter.format(result.trashedBytes)),
-                        onClick = { confirmEmptyTrash = true },
-                        style = PillStyle.PAGE_ACTION,
-                    )
-                }
-                PillButton(
-                    text = stringResource(R.string.result_done),
-                    onClick = onDone,
-                    style = if (figures.canEmptyTrash) PillStyle.INK_OUTLINE else PillStyle.PAGE_ACTION,
-                )
-                if (figures.canEmptyTrash) {
-                    LinkButton(
-                        text = stringResource(R.string.result_undo),
-                        onClick = onUndo,
-                        modifier = Modifier.fillMaxWidth(),
-                    )
-                }
-                if (onAdFree != null) {
-                    LinkButton(
-                        text = stringResource(R.string.buy_title),
-                        onClick = onAdFree,
-                        modifier = Modifier.fillMaxWidth(),
-                    )
-                }
-                Spacer(Modifier.height(24.dp))
-                // The labelled ad sits last, 24 dp below the buttons, in a slot of fixed height.
-                CleanupResultAdSurface(modifier = Modifier.fillMaxWidth())
-                Spacer(Modifier.height(24.dp))
-            }
-        }
+            },
+        )
     }
 }
 

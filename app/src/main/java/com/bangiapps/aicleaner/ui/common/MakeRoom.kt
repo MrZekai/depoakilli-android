@@ -2,6 +2,9 @@ package com.bangiapps.aicleaner.ui.common
 
 import android.app.Activity
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.LocalIndication
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import com.bangiapps.aicleaner.ui.motion.press
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -190,13 +193,15 @@ fun MainButton(
     enabled: Boolean = true,
     busy: Boolean = false,
 ) {
+    val touch = remember { MutableInteractionSource() }
     BoxWithConstraints(
         modifier
+            .press(touch)
             .fillMaxWidth()
             .heightIn(min = 64.dp)
             .clip(MakeRoomShapes.Pill)
             .background(if (enabled) Accent else CardChip)
-            .clickable(enabled = enabled && !busy, role = Role.Button, onClick = onClick)
+            .clickable(touch, LocalIndication.current, enabled = enabled && !busy, role = Role.Button, onClick = onClick)
             .padding(horizontal = 24.dp, vertical = 10.dp),
         contentAlignment = Alignment.Center,
     ) {
@@ -389,7 +394,7 @@ fun CardDivider() {
 }
 
 /** Look of a full-width pill button. */
-enum class PillStyle { PRIMARY, PAGE_PRIMARY, PAGE_ACTION, STRONG, DANGER_OUTLINE, INK_OUTLINE, OUTLINE }
+enum class PillStyle { PRIMARY, PAGE_PRIMARY, PAGE_ACTION, STRONG, DANGER_OUTLINE, INK_OUTLINE, OUTLINE, SOFT }
 
 /** Fully rounded 56 dp button in one of the design's styles. */
 @Composable
@@ -413,11 +418,15 @@ fun PillButton(
         PillStyle.DANGER_OUTLINE -> Triple(Color.Transparent, Danger, BorderStroke(2.dp, Danger))
         PillStyle.INK_OUTLINE -> Triple(Color.Transparent, Ink, BorderStroke(2.dp, Ink))
         PillStyle.OUTLINE -> Triple(Color.Transparent, Accent, BorderStroke(2.dp, Accent))
+        PillStyle.SOFT -> Triple(CardChip, Accent, null)
     }
+    val touch = remember { MutableInteractionSource() }
     Surface(
         onClick = onClick,
         enabled = enabled && !busy,
+        interactionSource = touch,
         modifier = modifier
+            .press(touch)
             .fillMaxWidth()
             .heightIn(min = 56.dp),
         shape = MakeRoomShapes.Pill,

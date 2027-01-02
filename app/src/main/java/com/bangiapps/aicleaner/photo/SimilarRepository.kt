@@ -12,6 +12,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import java.util.concurrent.atomic.AtomicBoolean
 import org.json.JSONArray
 
 sealed interface SimilarState {
@@ -82,26 +83,31 @@ class SimilarRepository(private val appContext: Context) {
     val state: StateFlow<SimilarState> = _state.asStateFlow()
 
     private var job: Job? = null
-    @Volatile private var stopRequested = false
+    /** One flag per run, so a new run never revives the one that was told to stop. */
+    private var stop = AtomicBoolean(false)
     @Volatile private var pausedAll: Boolean? = null
     private var lastAll = false
 
     fun start(all: Boolean = false) {
-        if (job?.isActive == true) return
-        stopRequested = false
+        val previous = job
+        if (previous?.isActive == true && !stop.get()) return
+        val mine = AtomicBoolean(false)
+        stop = mine
         lastAll = all
         if (_state.value !is SimilarState.Ready || all) _state.value = SimilarState.Looking(0, 1)
         job = scope.launch {
+            // A stopped run may still be on its last photo.
+            previous?.join()
             val started = android.os.SystemClock.elapsedRealtime()
             val result = finder.find(
                 all = all,
                 dismissed = store.dismissed(),
                 reviewedKeep = store.reviewedKeep(),
                 onProgress = { p -> if (_state.value !is SimilarState.Ready || all) _state.value = SimilarState.Looking(p.done, p.total) },
-                shouldStop = { stopRequested },
+                shouldStop = { mine.get() },
             )
             if (result.stopped) {
-                pausedAll = all
+                if (stop === mine) pausedAll = all
                 return@launch
             }
             pausedAll = null
@@ -118,7 +124,7 @@ class SimilarRepository(private val appContext: Context) {
     /** The app went to the background: stop between photos; the cache keeps the work. */
     fun pause() {
         if (job?.isActive == true) {
-            stopRequested = true
+            stop.set(true)
             pausedAll = lastAll
         }
     }

@@ -30,4 +30,19 @@ object UserChoiceFilter {
         }
         return Result(visible, hiddenKept, hiddenExcluded)
     }
+
+    /**
+     * Video copies found earlier, checked again as they join the plan: the copy
+     * and the file it was compared with must still be on disk unchanged, and the
+     * user must not have kept the copy or excluded its folder meanwhile.
+     */
+    fun stillJoinable(
+        copies: List<CleanableItem>,
+        kept: Set<String>,
+        excluded: List<ExcludedFolder>,
+        onDisk: (uri: String, sizeBytes: Long) -> Boolean,
+    ): List<CleanableItem> = apply(copies, kept, excluded).items.filter { copy ->
+        val original = copy.protectedDuplicateUri
+        onDisk(copy.uri, copy.sizeBytes) && (original == null || onDisk(original, copy.protectedDuplicateSizeBytes ?: -1L))
+    }
 }

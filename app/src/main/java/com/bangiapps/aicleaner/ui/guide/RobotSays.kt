@@ -21,6 +21,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.bangiapps.aicleaner.ui.motion.enter
 import com.bangiapps.aicleaner.ui.robot.Robot
 import com.bangiapps.aicleaner.ui.robot.RobotPose
 import com.bangiapps.aicleaner.ui.theme.AppWeights
@@ -50,6 +51,7 @@ fun RobotSays(
             Modifier
                 .weight(1f)
                 .padding(start = 12.dp, bottom = 10.dp)
+                .enter(1, gesture)
                 .drawBehind {
                     // The bubble's tail points at the robot.
                     val edge = if (rtl) size.width else 0f

@@ -824,7 +824,7 @@ for expected in (
 
 # Converted (was: no ad on the result screen): one ad, last on the page, 24 dp
 # below the buttons, in a slot of fixed height.
-if cleanup_dialog.count("CleanupResultAdSurface(modifier") != 1 or "Spacer(Modifier.height(24.dp))\n                // The labelled ad sits last" not in cleanup_dialog:
+if cleanup_dialog.count("CleanupResultAdSurface(modifier") != 1 or not re.search(r"Spacer\(Modifier\.height\(24\.dp\)\)\n +// The labelled ad sits last", cleanup_dialog):
     errors.append("the result ad comes last, 24 dp below the buttons")
 if "slotHeight" not in read("app/src/main/java/com/bangiapps/aicleaner/ads/ResultAdComponents.kt"):
     errors.append("the result ad needs a slot of fixed height (no layout shift)")

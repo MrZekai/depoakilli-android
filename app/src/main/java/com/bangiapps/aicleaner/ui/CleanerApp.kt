@@ -55,6 +55,7 @@ import com.bangiapps.aicleaner.rewards.RewardGate
 import com.bangiapps.aicleaner.rewards.RewardStore
 import com.bangiapps.aicleaner.ui.common.HubTabs
 import com.bangiapps.aicleaner.ui.common.SystemBarIcons
+import com.bangiapps.aicleaner.ui.motion.enter
 import com.bangiapps.aicleaner.ui.rewards.RewardHost
 import com.bangiapps.aicleaner.ui.theme.Ink
 import com.bangiapps.aicleaner.ui.theme.PageBg
@@ -131,6 +132,17 @@ fun CleanerApp(
     var openSuggestionRequested by rememberSaveable { mutableStateOf(false) }
     /** A review opened by a step or the map on Home: Back goes straight to Home. */
     var openedFromGuide by rememberSaveable { mutableStateOf(false) }
+    /** Questions put off on Home, for this scan only: a new scan asks again. */
+    var skippedSteps by rememberSaveable { mutableStateOf(emptyList<String>()) }
+    var skippedForScan by rememberSaveable { androidx.compose.runtime.mutableLongStateOf(0L) }
+    LaunchedEffect(state.planScannedAtElapsed) {
+        if (state.planScannedAtElapsed != skippedForScan) {
+            skippedForScan = state.planScannedAtElapsed
+            skippedSteps = emptyList()
+        }
+    }
+    /** The Apps page opened by the robot's question shows only what it asked about. */
+    var appsUnusedOnly by rememberSaveable { mutableStateOf(false) }
     var scrollToAppsRequested by rememberSaveable { mutableStateOf(false) }
     // Faz 3A-2: video candidates (headers only, cached) are looked for after each scan.
     val shrinkApp = androidx.compose.ui.platform.LocalContext.current.applicationContext as? com.bangiapps.aicleaner.CleanerApplication
@@ -208,6 +220,7 @@ fun CleanerApp(
     LaunchedEffect(Unit) {
         if (detailScreen == DetailScreen.CLEAN_RESULTS && !state.lastScanCompleted && !state.scanning) {
             detailScreen = null
+            openedFromGuide = false
         }
     }
     val snackbarHostState = remember { SnackbarHostState() }
@@ -240,6 +253,7 @@ fun CleanerApp(
     /** Findings list (T5.4). */
     fun openFindings() {
         legalReturnScreen = null
+        openedFromGuide = false
         viewModel.showPlan()
         detailScreen = DetailScreen.CLEAN_RESULTS
     }
@@ -266,6 +280,7 @@ fun CleanerApp(
             com.bangiapps.aicleaner.guide.GuideStep.Kind.SIMILAR -> detailScreen = DetailScreen.SIMILAR
             com.bangiapps.aicleaner.guide.GuideStep.Kind.SHRINK -> detailScreen = DetailScreen.VIDEOS
             com.bangiapps.aicleaner.guide.GuideStep.Kind.APPS -> {
+                appsUnusedOnly = true
                 detailScreen = DetailScreen.APP_MANAGER
                 viewModel.refreshInstalledApps()
             }
@@ -337,6 +352,7 @@ fun CleanerApp(
     }
 
     fun navigateBackInApp() {
+        appsUnusedOnly = false
         val backToHome = openedFromGuide && detailScreen == DetailScreen.CLEAN_RESULTS
         openedFromGuide = false
         if (backToHome) {
@@ -608,7 +624,9 @@ fun CleanerApp(
                     onSelect = { index -> openHubTab(hub, index) },
                 )
             }
-            Box(Modifier.weight(1f)) {
+            // Pages where the robot stands bring their parts in one by one; the others slide in whole.
+            val plainPage = detailScreen != null && detailScreen !in ROBOT_PAGES
+            Box(Modifier.weight(1f).then(if (plainPage) Modifier.enter(0, detailScreen) else Modifier)) {
                 when (detailScreen) {
                     DetailScreen.CLEAN_RESULTS -> CleanScreen(
                         state = state,
@@ -676,6 +694,7 @@ fun CleanerApp(
                         onRefresh = viewModel::refreshInstalledApps,
                         onUninstallApp = onUninstallApp,
                         onOpenAppInfo = onOpenAppInfo,
+                        unusedOnly = appsUnusedOnly,
                         modifier = Modifier,
                     )
 
@@ -905,6 +924,8 @@ fun CleanerApp(
                                         ?.let { com.bangiapps.aicleaner.guide.GuideExtra(it.totalSavingBytes, it.candidates.size) }
                                 },
                                 onGuide = ::openGuideStep,
+                                skipped = skippedSteps,
+                                onSkipped = { skippedSteps = it },
                                 onMapPart = ::openMapPart,
                                 onOpenTrash = { selectedTabIndex = AppTab.TRASH.ordinal },
                                 hardActions = HomeHardActions(
@@ -963,12 +984,14 @@ fun CleanerApp(
                                 if (state.hasWhatsAppAccess) viewModel.scanWhatsAppLibrary()
                             },
                             onOpenAppManager = {
+                                appsUnusedOnly = false
                                 detailScreen = DetailScreen.APP_MANAGER
                                 viewModel.refreshInstalledApps()
                             },
                             videoSavingBytes = videoResult?.totalSavingBytes,
                             onOpenVideos = { detailScreen = DetailScreen.VIDEOS },
                             onOpenPlan = { detailScreen = DetailScreen.PLAN },
+                            onMapPart = ::openMapPart,
                             onOpenFilters = { detailScreen = DetailScreen.FILTERS },
                             similarBytes = similarResult?.trashBytes,
                             onOpenSimilar = {
@@ -1133,6 +1156,9 @@ fun CleanerApp(
     }
     }
 }
+
+/** Pages that open with the robot. */
+private val ROBOT_PAGES = setOf(DetailScreen.CLEAN_RESULTS, DetailScreen.SIMILAR, DetailScreen.VIDEOS)
 
 /** Size of the files that could not go to Trash, for the permanent-delete title. */
 private fun trashFallbackBytes(state: CleanerUiState, fallback: TrashFallback): Long {

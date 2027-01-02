@@ -1395,23 +1395,12 @@
     <string name="guide_intro">يمكنني تحرير حتى %1$s.</string>
     <string name="guide_go_on">جيد، لنكمل.</string>
     <string name="guide_safe_title">ملفات غير ضرورية</string>
-    <string name="guide_safe_say">ابدأ من هنا. هذه نسخ مكررة وملفات تثبيت قديمة وملفات مؤقتة. أنصحك بحذفها كلها.</string>
-    <string name="guide_picks_title">اختياراتي لك</string>
     <string name="guide_picks_say">على الأرجح لا تحتاج إلى هذه: %1$s. أنصحك بحذفها.</string>
     <string name="guide_similar_say">التقطت صورًا عدة للحظة نفسها. اخترت أفضل صورة في كل مجموعة، ويمكنك حذف البقية.</string>
     <string name="guide_review_say">سأعرضها عليك، وأنت تحدد ما الذي يبقى.</string>
-    <string name="guide_shrink_title">فيديوهات كبيرة</string>
-    <string name="guide_shrink_say">يمكنني تصغيرها دون حذفها. ستشاهد النتيجة أولًا.</string>
-    <string name="guide_apps_say">لم تُفتح هذه التطبيقات منذ وقت طويل. أزل ما لا تريده.</string>
     <string name="guide_trash_say">الملفات المحذوفة تبقى في المهملات وما زالت تشغل مساحة. أفرغها إذا احتجت المساحة الآن.</string>
-    <string name="guide_advice_delete">أنصح بالحذف</string>
-    <string name="guide_advice_choose">أنت تختار</string>
-    <string name="guide_advice_shrink">تصغير</string>
-    <string name="guide_advice_empty">إفراغ</string>
-    <string name="guide_go_picks">راجع واحذف</string>
     <string name="guide_go_show">أرني</string>
     <string name="guide_go_trash">افتح المهملات</string>
-    <string name="guide_skip">تخطَّ الآن</string>
     <string name="guide_all">اعرض كل ما وجدته</string>
     <string name="guide_done_title">هذا يكفي الآن.</string>
     <string name="guide_done_body">الخطوات التي تخطيتها ما زالت موجودة. يمكننا العودة إليها متى شئت.</string>
@@ -1422,15 +1411,6 @@
     <string name="guide_first_title">مرحبًا! أنا روبوت التنظيف الخاص بك.</string>
     <string name="guide_first_say">دعني أنظر إلى هاتفك. ثم سأخبرك خطوة بخطوة بما يمكنك حذفه.</string>
     <string name="guide_tools_say">تبحث عن شيء محدد؟ اختره من هنا. وإذا لم تكن متأكدًا، اتبع خطواتي في تبويب تنظيف.</string>
-    <plurals name="guide_next">
-        <item quantity="zero">%1$d خطوات متبقية</item>
-        <item quantity="one">%1$d خطوة متبقية</item>
-        <item quantity="two">%1$d خطوتان متبقيتان</item>
-        <item quantity="few">%1$d خطوات متبقية</item>
-        <item quantity="many">%1$d خطوة متبقية</item>
-        <item quantity="other">%1$d خطوة متبقية</item>
-    </plurals>
-    <string name="guide_used">هاتفك ممتلئ بنسبة %1$s</string>
     <string name="guide_left">بقي لديك %1$s.</string>
     <string name="guide_scan_say">أنا أنظر فقط الآن. لن يُحذف شيء قبل موافقتك.</string>
     <string name="guide_list_say">كل ما وجدته هنا. ابدأ من الأعلى، فهو أقل ما تحتاج إليه.</string>
@@ -1439,7 +1419,61 @@
     <string name="advice_old">لم يتغير منذ أكثر من عام. أنصح بحذفه.</string>
     <string name="advice_unsure">لا أعرف إن كنت تحتاج إليه. أنت أدرى.</string>
     <string name="advice_pick">الأكبر في الأعلى. حدّد ما لا تحتاج إليه. اضغط على الصورة إن لم تكن متأكدًا.</string>
-    <string name="guide_trash_hint">يمكنك استعادة ما في السلة خلال 7 أيام. تتوفر المساحة عند إفراغها.</string>
-    <string name="guide_saving">%1$s، توفير تقريبي</string>
     <string name="guide_hard_say">الصور والفيديوهات تشغل أكبر مساحة: %1$s. لنبدأ بالأكبر.</string>
+    <string name="ask_safe_body">نسخ، وملفات تثبيت قديمة، وملفات مؤقتة، مجموعها %1$s. يمكنك استعادتها خلال 7 أيام.</string>
+    <string name="ask_size">المجموع %1$s.</string>
+    <string name="ask_review">%1$s: %2$s. نلقي نظرة معًا؟</string>
+    <string name="ask_apps_body">تشغل %1$s. سيسألك Android مرة أخرى قبل إزالة أي منها.</string>
+    <string name="ask_trash">توجد %1$s في المهملات. نفرغها؟</string>
+    <string name="ask_yes_trash">نعم، انقل إلى المهملات</string>
+    <string name="ask_yes_look">نعم، لنلقِ نظرة</string>
+    <string name="ask_show">أرني أولًا</string>
+    <string name="ask_later">اسأل لاحقًا</string>
+    <string name="ask_step">السؤال %1$d من %2$d</string>
+    <string name="ask_all">اعرض الكل</string>
+    <string name="tools_most">أكثر مساحة: %1$s، %2$s</string>
+    <string name="tools_shrink_say">أستطيع تحرير حوالي %1$s دون حذف أي شيء.</string>
+    <string name="tools_what">ماذا نفعل؟</string>
+    <string name="tools_rest">أدوات أخرى</string>
+    <string name="result_sweeping">أكنس كل شيء إلى المهملات</string>
+    <plurals name="ask_safe">
+        <item quantity="zero">وجدت %1$d ملفات لا تحتاجها. أنقلها إلى المهملات؟</item>
+        <item quantity="one">%1$d ملف لا تحتاجه. أنقله إلى المهملات؟</item>
+        <item quantity="two">%1$d ملفان لا تحتاجهما. أنقلهما إلى المهملات؟</item>
+        <item quantity="few">%1$d ملفات لا تحتاجها. أنقلها إلى المهملات؟</item>
+        <item quantity="many">%1$d ملفًا لا تحتاجه. أنقله إلى المهملات؟</item>
+        <item quantity="other">%1$d ملف لا تحتاجه. أنقله إلى المهملات؟</item>
+    </plurals>
+    <plurals name="ask_picks">
+        <item quantity="zero">اخترت %1$d ملفات إضافية يمكنك التخلص منها. نلقي نظرة؟</item>
+        <item quantity="one">اخترت %1$d ملفًا إضافيًا يمكنك التخلص منه. نلقي نظرة؟</item>
+        <item quantity="two">اخترت %1$d ملفان إضافيان يمكنك التخلص منهما. نلقي نظرة؟</item>
+        <item quantity="few">اخترت %1$d ملفات إضافية يمكنك التخلص منها. نلقي نظرة؟</item>
+        <item quantity="many">اخترت %1$d ملفًا إضافيًا يمكنك التخلص منه. نلقي نظرة؟</item>
+        <item quantity="other">اخترت %1$d ملفات إضافية يمكنك التخلص منها. نلقي نظرة؟</item>
+    </plurals>
+    <plurals name="ask_similar">
+        <item quantity="zero">%1$d صور تشبه غيرها. نحتفظ بالأفضل فقط؟</item>
+        <item quantity="one">%1$d صورة تشبه صورة أخرى. نحتفظ بالأفضل فقط؟</item>
+        <item quantity="two">%1$d صورتان متشابهتان. نحتفظ بالأفضل فقط؟</item>
+        <item quantity="few">%1$d صور تشبه غيرها. نحتفظ بالأفضل فقط؟</item>
+        <item quantity="many">%1$d صورة تشبه غيرها. نحتفظ بالأفضل فقط؟</item>
+        <item quantity="other">%1$d صور تشبه غيرها. نحتفظ بالأفضل فقط؟</item>
+    </plurals>
+    <plurals name="ask_shrink">
+        <item quantity="zero">%1$d فيديوهات تأخذ مساحة كبيرة. نصغّرها؟</item>
+        <item quantity="one">%1$d فيديو يأخذ مساحة كبيرة. نصغّره؟</item>
+        <item quantity="two">%1$d فيديوهان يأخذان مساحة كبيرة. نصغّرهما؟</item>
+        <item quantity="few">%1$d فيديوهات تأخذ مساحة كبيرة. نصغّرها؟</item>
+        <item quantity="many">%1$d فيديو يأخذ مساحة كبيرة. نصغّره؟</item>
+        <item quantity="other">%1$d فيديوهات تأخذ مساحة كبيرة. نصغّرها؟</item>
+    </plurals>
+    <plurals name="ask_apps">
+        <item quantity="zero">%1$d تطبيقات لم تفتحها منذ وقت طويل. أزيلها؟</item>
+        <item quantity="one">%1$d تطبيق لم تفتحه منذ وقت طويل. أزيله؟</item>
+        <item quantity="two">%1$d تطبيقان لم تفتحهما منذ وقت طويل. أزيلهما؟</item>
+        <item quantity="few">%1$d تطبيقات لم تفتحها منذ وقت طويل. أزيلها؟</item>
+        <item quantity="many">%1$d تطبيقًا لم تفتحه منذ وقت طويل. أزيله؟</item>
+        <item quantity="other">%1$d تطبيقات لم تفتحها منذ وقت طويل. أزيلها؟</item>
+    </plurals>
 </resources>

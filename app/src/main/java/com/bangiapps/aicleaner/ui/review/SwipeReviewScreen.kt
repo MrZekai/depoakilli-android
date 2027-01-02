@@ -1,9 +1,14 @@
 package com.bangiapps.aicleaner.ui.review
 
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -11,7 +16,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
@@ -28,24 +32,31 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.AbsoluteAlignment
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.bangiapps.aicleaner.R
+import com.bangiapps.aicleaner.guide.FileAdvice
 import com.bangiapps.aicleaner.model.ByteFormatter
 import com.bangiapps.aicleaner.model.CleanableItem
 import com.bangiapps.aicleaner.ui.common.LinkButton
@@ -55,20 +66,23 @@ import com.bangiapps.aicleaner.ui.common.RelativeAge
 import com.bangiapps.aicleaner.ui.common.SystemBarIcons
 import com.bangiapps.aicleaner.ui.common.bidiWrap
 import com.bangiapps.aicleaner.ui.media.MediaPreviewContent
+import com.bangiapps.aicleaner.ui.motion.enter
+import com.bangiapps.aicleaner.ui.motion.motionOn
+import com.bangiapps.aicleaner.ui.motion.press
+import com.bangiapps.aicleaner.ui.robot.RobotPose
 import com.bangiapps.aicleaner.ui.smart.SelectedItemsPreviewSheet
 import com.bangiapps.aicleaner.ui.theme.Accent
 import com.bangiapps.aicleaner.ui.theme.AppWeights
 import com.bangiapps.aicleaner.ui.theme.CardBg
 import com.bangiapps.aicleaner.ui.theme.CardChip
-import com.bangiapps.aicleaner.ui.theme.Danger
 import com.bangiapps.aicleaner.ui.theme.GiantScale
 import com.bangiapps.aicleaner.ui.theme.OnAccent
 import com.bangiapps.aicleaner.ui.theme.OnCard
 import com.bangiapps.aicleaner.ui.theme.OnCardSoft
-import com.bangiapps.aicleaner.ui.theme.OnDanger
+import com.bangiapps.aicleaner.ui.theme.Turquoise
 import com.bangiapps.aicleaner.ui.toMediaPreview
 import com.bangiapps.aicleaner.ui.toSmartPreview
-import kotlin.math.roundToInt
+import kotlinx.coroutines.launch
 
 /**
  * Swipe review (T1.11, Faz 5 T5.5): the only black screen that shows a file,
@@ -154,38 +168,45 @@ internal fun SwipeReviewScreen(
                     }
                 } else if (currentItem != null) {
                     // The robot has a word on every file; the decision stays with the user.
+                    val advice = remember(currentItem.id) { FileAdvice.of(currentItem, System.currentTimeMillis()) }
+                    // The card flies off first, then the decision counts.
+                    var leaving by remember(currentItem.id) { mutableStateOf<Boolean?>(null) }
+                    Box(Modifier.weight(1f).fillMaxWidth()) {
+                        androidx.compose.runtime.key(currentItem.id) { SwipeCard(item = currentItem, leaving = leaving, onMark = onMark) }
+                    }
                     com.bangiapps.aicleaner.ui.guide.RobotSays(
                         text = stringResource(
-                            when (com.bangiapps.aicleaner.guide.FileAdvice.of(currentItem, System.currentTimeMillis())) {
-                                com.bangiapps.aicleaner.guide.FileAdvice.KEEP_HABIT -> R.string.advice_keep_habit
-                                com.bangiapps.aicleaner.guide.FileAdvice.YOUR_SHOT -> R.string.advice_your_shot
-                                com.bangiapps.aicleaner.guide.FileAdvice.DELETE_OLD -> R.string.advice_old
-                                com.bangiapps.aicleaner.guide.FileAdvice.UNSURE -> R.string.advice_unsure
+                            when (advice) {
+                                FileAdvice.KEEP_HABIT -> R.string.advice_keep_habit
+                                FileAdvice.YOUR_SHOT -> R.string.advice_your_shot
+                                FileAdvice.DELETE_OLD -> R.string.advice_old
+                                FileAdvice.UNSURE -> R.string.advice_unsure
                             },
                         ),
-                        pose = com.bangiapps.aicleaner.ui.robot.RobotPose.ASKING,
-                        robot = 72.dp,
+                        pose = when {
+                            leaving != null -> RobotPose.NODDING
+                            advice == FileAdvice.DELETE_OLD -> RobotPose.WAITING
+                            else -> RobotPose.ASKING
+                        },
+                        robot = 84.dp,
                         bubble = com.bangiapps.aicleaner.ui.theme.PageBg,
                         gesture = currentItem.id,
                     )
-                    Box(Modifier.weight(1f).fillMaxWidth()) {
-                        SwipeCard(item = currentItem, onMark = onMark)
-                    }
+                    // What the robot would do is the strong button; places never change.
+                    val wouldKeep = advice == FileAdvice.KEEP_HABIT || advice == FileAdvice.YOUR_SHOT
                     Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                         SwipeChoiceButton(
                             text = stringResource(R.string.swipe_delete),
                             icon = Icons.Outlined.Delete,
-                            container = Danger,
-                            content = OnDanger,
-                            onClick = { onMark(true) },
+                            strong = advice == FileAdvice.DELETE_OLD,
+                            onClick = { if (leaving == null) leaving = true },
                             modifier = Modifier.weight(1f),
                         )
                         SwipeChoiceButton(
                             text = stringResource(R.string.swipe_keep),
                             icon = Icons.Outlined.Check,
-                            container = Accent,
-                            content = OnAccent,
-                            onClick = { onMark(false) },
+                            strong = wouldKeep,
+                            onClick = { if (leaving == null) leaving = false },
                             modifier = Modifier.weight(1f),
                         )
                     }
@@ -267,27 +288,29 @@ internal fun SwipeReviewScreen(
     }
 }
 
-/** One of the two 76 dp choice buttons (Danger DELETE, Accent KEEP). */
+/** One of the two large choice buttons; the one the robot suggests is [strong]. */
 @Composable
 private fun SwipeChoiceButton(
     text: String,
     icon: ImageVector,
-    container: Color,
-    content: Color,
+    strong: Boolean,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val content = if (strong) OnAccent else Accent
+    val touch = remember { MutableInteractionSource() }
     Surface(
         onClick = onClick,
-        modifier = modifier.heightIn(min = 76.dp),
-        shape = RoundedCornerShape(38.dp),
-        color = container,
+        interactionSource = touch,
+        modifier = modifier.press(touch).heightIn(min = 68.dp),
+        shape = RoundedCornerShape(34.dp),
+        color = if (strong) Accent else CardChip,
         contentColor = content,
     ) {
         Row(
             horizontalArrangement = Arrangement.Center,
             verticalAlignment = Alignment.CenterVertically,
-            modifier = Modifier.padding(horizontal = 12.dp, vertical = 18.dp),
+            modifier = Modifier.padding(horizontal = 12.dp, vertical = 16.dp),
         ) {
             Icon(icon, contentDescription = null, tint = content, modifier = Modifier.size(26.dp))
             Spacer(Modifier.width(8.dp))
@@ -296,28 +319,53 @@ private fun SwipeChoiceButton(
     }
 }
 
+/** Drag left to delete, right to keep. [leaving] is the answer given with a button. */
 @Composable
-private fun SwipeCard(item: CleanableItem, onMark: (Boolean) -> Unit) {
-    var dragX by remember(item.id) { mutableFloatStateOf(0f) }
+private fun SwipeCard(item: CleanableItem, leaving: Boolean?, onMark: (Boolean) -> Unit) {
+    val moving = motionOn()
+    val x = remember { Animatable(0f) }
+    val scope = rememberCoroutineScope()
+    var width by remember { mutableFloatStateOf(1f) }
+    var gone by remember { mutableStateOf(false) }
+    val decide = rememberUpdatedState(onMark)
+    suspend fun leave(delete: Boolean) {
+        if (gone) return
+        gone = true
+        if (moving) x.animateTo(if (delete) -width * 1.25f else width * 1.25f, tween(LEAVE_MILLIS))
+        decide.value(delete)
+    }
+    LaunchedEffect(leaving) { leaving?.let { leave(it) } }
     val preview = remember(item.id) { item.toSmartPreview() }
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .offset { IntOffset(dragX.roundToInt(), 0) }
+            .enter(0)
+            .onSizeChanged { width = it.width.toFloat().coerceAtLeast(1f) }
+            .graphicsLayer {
+                translationX = x.value
+                rotationZ = x.value / width * 14f
+                // Deleted cards also sink and shrink, on their way to the bin.
+                val down = (-x.value / width - .3f).coerceAtLeast(0f)
+                translationY = down * size.height * .35f
+                scaleX = 1f - down * .35f
+                scaleY = scaleX
+            }
             .pointerInput(item.id) {
                 val threshold = size.width * 0.28f
                 detectHorizontalDragGestures(
                     onDragEnd = {
-                        when {
-                            dragX <= -threshold -> onMark(true)
-                            dragX >= threshold -> onMark(false)
+                        scope.launch {
+                            when {
+                                x.value <= -threshold -> leave(true)
+                                x.value >= threshold -> leave(false)
+                                else -> x.animateTo(0f, spring(dampingRatio = .6f))
+                            }
                         }
-                        dragX = 0f
                     },
-                    onDragCancel = { dragX = 0f },
+                    onDragCancel = { scope.launch { x.animateTo(0f) } },
                 ) { change, amount ->
                     change.consume()
-                    dragX += amount
+                    if (!gone) scope.launch { x.snapTo(x.value + amount) }
                 }
             },
     ) {
@@ -328,6 +376,8 @@ private fun SwipeCard(item: CleanableItem, onMark: (Boolean) -> Unit) {
         ) {
             Box(contentAlignment = Alignment.Center) {
                 MediaPreviewContent(preview.toMediaPreview(), allowAudio = false, muted = true)
+                SwipeStamp(stringResource(R.string.swipe_delete), AbsoluteAlignment.TopRight, CardBg) { -x.value / width }
+                SwipeStamp(stringResource(R.string.swipe_keep), AbsoluteAlignment.TopLeft, Turquoise) { x.value / width }
             }
         }
         // C6: "10 months ago", not "Age (days): 297".
@@ -366,3 +416,22 @@ private fun SwipeCard(item: CleanableItem, onMark: (Boolean) -> Unit) {
     }
 }
 
+/** What letting go would do, written on the card while it is dragged. */
+@Composable
+private fun BoxScope.SwipeStamp(text: String, place: Alignment, ground: Color, amount: () -> Float) {
+    Text(
+        text,
+        color = OnCard,
+        fontSize = 19.sp,
+        fontWeight = AppWeights.Giant,
+        modifier = Modifier
+            .align(place)
+            .padding(16.dp)
+            .graphicsLayer { alpha = (amount() * 4f).coerceIn(0f, 1f) }
+            .clearAndSetSemantics {}
+            .background(ground, RoundedCornerShape(20.dp))
+            .padding(horizontal = 16.dp, vertical = 8.dp),
+    )
+}
+
+private const val LEAVE_MILLIS = 280

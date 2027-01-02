@@ -1099,23 +1099,12 @@
     <string name="guide_intro">Ich kann bis zu %1$s freimachen.</string>
     <string name="guide_go_on">Weiter</string>
     <string name="guide_safe_title">Unnötige Dateien</string>
-    <string name="guide_safe_say">Fang hier an. Das sind Kopien, alte Installationsdateien und temporäre Dateien. Ich würde alle löschen.</string>
-    <string name="guide_picks_title">Meine Auswahl für dich</string>
     <string name="guide_picks_say">Die brauchst du wahrscheinlich nicht: %1$s. Ich würde sie löschen.</string>
     <string name="guide_similar_say">Du hast denselben Moment mehrmals fotografiert. Ich habe in jeder Gruppe das beste Bild ausgesucht, den Rest kannst du löschen.</string>
     <string name="guide_review_say">Ich zeige sie dir, und du sagst mir, was bleibt.</string>
-    <string name="guide_shrink_title">Große Videos</string>
-    <string name="guide_shrink_say">Ich kann sie verkleinern, ohne sie zu löschen. Das Ergebnis siehst du vorher.</string>
-    <string name="guide_apps_say">Diese Apps werden seit Langem nicht geöffnet. Entfern die, die du nicht willst.</string>
     <string name="guide_trash_say">Gelöschte Dateien liegen im Papierkorb und belegen weiter Platz. Wenn du den Platz jetzt brauchst, leer ihn.</string>
-    <string name="guide_advice_delete">Ich würde löschen</string>
-    <string name="guide_advice_choose">Du entscheidest</string>
-    <string name="guide_advice_shrink">Verkleinern</string>
-    <string name="guide_advice_empty">Leeren</string>
-    <string name="guide_go_picks">Prüfen und löschen</string>
     <string name="guide_go_show">Zeig sie mir</string>
     <string name="guide_go_trash">Papierkorb öffnen</string>
-    <string name="guide_skip">Jetzt überspringen</string>
     <string name="guide_all">Alles sehen, was ich fand</string>
     <string name="guide_done_title">Das reicht fürs Erste.</string>
     <string name="guide_done_body">Die Schritte, die du übersprungen hast, sind noch da. Wir können jederzeit dorthin zurückkehren.</string>
@@ -1126,11 +1115,6 @@
     <string name="guide_first_title">Hallo! Ich bin dein Reinigungsroboter.</string>
     <string name="guide_first_say">Ich schaue mir dein Telefon mal an. Dann sage ich dir Schritt für Schritt, was du löschen kannst.</string>
     <string name="guide_tools_say">Suchst du etwas Bestimmtes? Wähl es hier aus. Wenn du unsicher bist, folge meinen Schritten im Tab Bereinigen.</string>
-    <plurals name="guide_next">
-        <item quantity="one">Noch %1$d Schritt</item>
-        <item quantity="other">Noch %1$d Schritte</item>
-    </plurals>
-    <string name="guide_used">Dein Handy ist zu %1$s voll</string>
     <string name="guide_left">Noch %1$s frei.</string>
     <string name="guide_scan_say">Ich schaue erst mal nur. Gelöscht wird nichts, bis du zustimmst.</string>
     <string name="guide_list_say">Hier ist alles, was ich gefunden habe. Fang oben an, das brauchst du am wenigsten.</string>
@@ -1139,7 +1123,41 @@
     <string name="advice_old">Seit über einem Jahr unverändert. Ich würde es löschen.</string>
     <string name="advice_unsure">Ob du das brauchst, kann ich nicht sagen. Das weißt du besser.</string>
     <string name="advice_pick">Die größten stehen oben. Hake an, was weg kann. Tippe auf ein Bild, wenn du unsicher bist.</string>
-    <string name="guide_trash_hint">Aus dem Papierkorb kannst du 7 Tage lang alles zurückholen. Platz entsteht, wenn er geleert ist.</string>
-    <string name="guide_saving">%1$s, etwa so viel gespart</string>
     <string name="guide_hard_say">Fotos und Videos brauchen am meisten: %1$s. Schauen wir zuerst die größten an.</string>
+    <string name="ask_safe_body">Kopien, alte Installationsdateien und temporäre Dateien, insgesamt %1$s. Du kannst sie 7 Tage lang zurückholen.</string>
+    <string name="ask_size">Insgesamt %1$s.</string>
+    <string name="ask_review">%1$s: %2$s. Schauen wir zusammen nach?</string>
+    <string name="ask_apps_body">Sie belegen %1$s. Android fragt dich noch einmal, bevor eine entfernt wird.</string>
+    <string name="ask_trash">Im Papierkorb liegen %1$s. Sollen wir ihn leeren?</string>
+    <string name="ask_yes_trash">Ja, in den Papierkorb</string>
+    <string name="ask_yes_look">Ja, schauen wir</string>
+    <string name="ask_show">Zeig mir zuerst</string>
+    <string name="ask_later">Später fragen</string>
+    <string name="ask_step">Frage %1$d von %2$d</string>
+    <string name="ask_all">Alles ansehen</string>
+    <string name="tools_most">Am meisten Platz: %1$s, %2$s</string>
+    <string name="tools_shrink_say">Ich kann etwa %1$s freigeben, ohne etwas zu löschen.</string>
+    <string name="tools_what">Was machen wir?</string>
+    <string name="tools_rest">Weitere Werkzeuge</string>
+    <string name="result_sweeping">Ich fege alles in den Papierkorb</string>
+    <plurals name="ask_safe">
+        <item quantity="one">Ich habe %1$d Datei gefunden, die du nicht brauchst. In den Papierkorb verschieben?</item>
+        <item quantity="other">Ich habe %1$d Dateien gefunden, die du nicht brauchst. In den Papierkorb verschieben?</item>
+    </plurals>
+    <plurals name="ask_picks">
+        <item quantity="one">Ich habe %1$d weitere Datei ausgesucht, die du loslassen kannst. Schauen wir nach?</item>
+        <item quantity="other">Ich habe %1$d weitere Dateien ausgesucht, die du loslassen kannst. Schauen wir nach?</item>
+    </plurals>
+    <plurals name="ask_similar">
+        <item quantity="one">%1$d Foto sieht einem anderen ähnlich. Nur das beste behalten?</item>
+        <item quantity="other">%1$d Fotos sehen anderen ähnlich. Nur die besten behalten?</item>
+    </plurals>
+    <plurals name="ask_shrink">
+        <item quantity="one">%1$d Video braucht viel Platz. Sollen wir es kleiner machen?</item>
+        <item quantity="other">%1$d Videos brauchen viel Platz. Sollen wir sie kleiner machen?</item>
+    </plurals>
+    <plurals name="ask_apps">
+        <item quantity="one">Du hast %1$d App lange nicht geöffnet. Entfernen?</item>
+        <item quantity="other">Du hast %1$d Apps lange nicht geöffnet. Entfernen?</item>
+    </plurals>
 </resources>

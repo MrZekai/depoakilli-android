@@ -514,6 +514,12 @@ class DeviceRepository(
         UserChoiceFilter.apply(items, keptItems.keys(), excludedFolders.folders()).items
     }
 
+    /** [videoCopies] may be minutes old by the time they join the plan. */
+    fun stillJoinable(copies: List<CleanableItem>): List<CleanableItem> =
+        UserChoiceFilter.stillJoinable(copies, keptItems.keys(), excludedFolders.folders()) { uri, size ->
+            Uri.parse(uri).path?.let(::File)?.let { it.isFile && it.length() == size } == true
+        }
+
     // V10: files kept in the swipe review.
     fun keepItem(item: CleanableItem) = keptItems.add(KeptItemsStore.keyOf(item))
 

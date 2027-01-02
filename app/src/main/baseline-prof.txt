@@ -1,0 +1,9 @@
+# Compiled when the app is installed, so the first open and the first scrolls are not interpreted.
+HSPLcom/bangiapps/aicleaner/ui/**->**(**)**
+HSPLcom/bangiapps/aicleaner/guide/**->**(**)**
+HSPLcom/bangiapps/aicleaner/model/**->**(**)**
+HSPLcom/bangiapps/aicleaner/MainActivity;->**(**)**
+HSPLcom/bangiapps/aicleaner/CleanerApplication;->**(**)**
+Lcom/bangiapps/aicleaner/ui/**;
+Lcom/bangiapps/aicleaner/guide/**;
+Lcom/bangiapps/aicleaner/model/**;

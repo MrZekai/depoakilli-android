@@ -85,6 +85,9 @@ class ShieldRepository(private val context: Context) {
                     unsaved = 0
                     store.save()
                     _state.update { it.copy(generation = it.generation + 1) }
+                } else if (answer?.verdict == ShieldVerdict.DOCUMENT) {
+                    // A document leaves the lists at once, not with the next batch.
+                    _state.update { it.copy(generation = it.generation + 1) }
                 }
                 if (reader.modelMissing) {
                     modelMissing = true

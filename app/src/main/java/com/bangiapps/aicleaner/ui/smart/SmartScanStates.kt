@@ -41,6 +41,7 @@ import com.bangiapps.aicleaner.ui.common.PillStyle
 import com.bangiapps.aicleaner.ui.common.SurfaceCard
 import com.bangiapps.aicleaner.ui.common.indexingProgress
 import com.bangiapps.aicleaner.ui.guide.RobotSays
+import com.bangiapps.aicleaner.ui.motion.enter
 import com.bangiapps.aicleaner.ui.robot.RobotPose
 import com.bangiapps.aicleaner.ui.theme.Accent
 import com.bangiapps.aicleaner.ui.theme.AppWeights
@@ -237,3 +238,71 @@ private fun ScanStageLine(title: String, value: String?, status: StageStatus) {
     }
 }
 
+
+/** The Smart scan on Home: the robot looks through the phone and says at once what it finds. */
+@Composable
+internal fun ScanStage(state: CleanerUiState, page: androidx.compose.ui.unit.Dp, onCancel: () -> Unit) {
+    val found = state.scanFoundByCategory
+    val bytes = found?.values?.sum() ?: 0L
+    val locale = LocalConfiguration.current.locales[0]
+    com.bangiapps.aicleaner.ui.guide.StageLayout(
+        page = page,
+        stage = { com.bangiapps.aicleaner.ui.guide.Stage(RobotPose.SEARCHING, gesture = state.scanHashing, searching = true) },
+    ) {
+        Text(
+            // Never "0 B": until something is found, the files being checked are the news.
+            if (bytes > 0L) {
+                stringResource(R.string.home_scan_label) + " " + ByteFormatter.format(bytes)
+            } else {
+                pluralStringResource(R.plurals.scan_files_checking, state.scanProgressFiles, state.scanProgressFiles)
+            },
+            color = com.bangiapps.aicleaner.ui.theme.Ink,
+            fontSize = 26.sp,
+            lineHeight = 31.sp,
+            fontWeight = AppWeights.Giant,
+            textAlign = TextAlign.Center,
+        )
+        Text(
+            stringResource(R.string.guide_scan_say),
+            color = InkSoft,
+            fontSize = 16.sp,
+            lineHeight = 22.sp,
+            fontWeight = AppWeights.Strong,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.padding(top = 8.dp, bottom = 14.dp),
+        )
+        val hashTotal = state.scanHashTotalBytes
+        AccentProgressBar(
+            progress = when {
+                found == null -> indexingProgress(state.scanProgressFiles)
+                state.scanHashing && hashTotal > 0L -> 0.5f + 0.5f * (state.scanHashDoneBytes.toFloat() / hashTotal.toFloat())
+                else -> 0.5f
+            },
+        )
+        Spacer(Modifier.height(14.dp))
+        SurfaceCard(contentPadding = PaddingValues(horizontal = 18.dp, vertical = 14.dp)) {
+            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                ScanStageLine(
+                    title = stringResource(R.string.smart_scan_files_label),
+                    value = NumberFormat.getIntegerInstance(locale).format(state.scanProgressFiles),
+                    status = if (found == null) StageStatus.RUNNING else StageStatus.DONE,
+                )
+                found.orEmpty()
+                    .filterKeys { it != CleanCategory.DUPLICATE }
+                    .filterValues { it > 0L }
+                    .entries.sortedByDescending { it.value }
+                    .take(SCAN_LINES)
+                    .forEachIndexed { index, (category, size) ->
+                        androidx.compose.runtime.key(category) {
+                            Box(Modifier.enter(index + 1)) { ScanStageLine(stringResource(category.titleRes), ByteFormatter.format(size), StageStatus.DONE) }
+                        }
+                    }
+                if (state.scanHashing) ScanStageLine(stringResource(CleanCategory.DUPLICATE.titleRes), null, StageStatus.RUNNING)
+            }
+        }
+        Spacer(Modifier.height(12.dp))
+        PillButton(text = stringResource(R.string.cancel), onClick = onCancel, style = PillStyle.SOFT)
+    }
+}
+
+private const val SCAN_LINES = 3

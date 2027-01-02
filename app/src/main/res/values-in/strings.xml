@@ -1025,23 +1025,12 @@
     <string name="guide_intro">Aku bisa membebaskan hingga %1$s.</string>
     <string name="guide_go_on">Lanjut</string>
     <string name="guide_safe_title">File yang tidak perlu</string>
-    <string name="guide_safe_say">Mulai dari sini. Ini salinan, installer lama, dan file sementara. Aku sarankan hapus semuanya.</string>
-    <string name="guide_picks_title">Pilihanku untukmu</string>
     <string name="guide_picks_say">Kamu kemungkinan besar tidak membutuhkan ini: %1$s. Aku sarankan menghapusnya.</string>
     <string name="guide_similar_say">Kamu memotret momen yang sama beberapa kali. Aku memilih yang terbaik di tiap grup, sisanya bisa kamu hapus.</string>
     <string name="guide_review_say">Aku tampilkan, lalu kamu yang memutuskan mana yang disimpan.</string>
-    <string name="guide_shrink_title">Video besar</string>
-    <string name="guide_shrink_say">Aku bisa mengecilkannya tanpa menghapus. Kamu lihat hasilnya dulu.</string>
-    <string name="guide_apps_say">Kamu sudah lama tidak membuka aplikasi ini. Hapus yang tidak kamu mau.</string>
     <string name="guide_trash_say">File yang dihapus menunggu di Sampah dan masih memakan ruang. Kosongkan jika kamu butuh ruang sekarang.</string>
-    <string name="guide_advice_delete">Sebaiknya hapus</string>
-    <string name="guide_advice_choose">Kamu pilih</string>
-    <string name="guide_advice_shrink">Kecilkan</string>
-    <string name="guide_advice_empty">Kosongkan</string>
-    <string name="guide_go_picks">Cek dan hapus</string>
     <string name="guide_go_show">Tunjukkan</string>
     <string name="guide_go_trash">Buka Sampah</string>
-    <string name="guide_skip">Lewati dulu</string>
     <string name="guide_all">Lihat semua temuanku</string>
     <string name="guide_done_title">Cukup dulu untuk sekarang.</string>
     <string name="guide_done_body">Langkah yang kamu lewati masih ada. Kita bisa kembali kapan saja.</string>
@@ -1052,10 +1041,6 @@
     <string name="guide_first_title">Halo! Aku robot pembersihmu.</string>
     <string name="guide_first_say">Biar aku lihat ponselmu dulu. Lalu aku beri tahu langkah demi langkah apa yang bisa kamu hapus.</string>
     <string name="guide_tools_say">Cari sesuatu yang spesifik? Pilih di sini. Kalau ragu, ikuti langkahku di tab Bersihkan.</string>
-    <plurals name="guide_next">
-        <item quantity="other">Masih ada %1$d langkah lagi</item>
-    </plurals>
-    <string name="guide_used">Ponselmu terisi %1$s</string>
     <string name="guide_left">Tersisa %1$s.</string>
     <string name="guide_scan_say">Aku baru melihat-lihat. Tidak ada yang dihapus sebelum kamu setuju.</string>
     <string name="guide_list_say">Semua yang kutemukan ada di sini. Mulai dari atas, itu yang paling tidak kamu perlukan.</string>
@@ -1064,7 +1049,36 @@
     <string name="advice_old">Tidak berubah lebih dari setahun. Sebaiknya hapus.</string>
     <string name="advice_unsure">Aku tidak tahu apakah kamu perlu ini. Kamu lebih tahu.</string>
     <string name="advice_pick">Yang terbesar di atas. Centang yang tidak perlu. Ketuk gambar kalau ragu.</string>
-    <string name="guide_trash_hint">File di Sampah bisa dipulihkan selama 7 hari. Ruang baru terbuka setelah dikosongkan.</string>
-    <string name="guide_saving">%1$s, perkiraan hemat</string>
     <string name="guide_hard_say">Foto dan video paling banyak makan tempat: %1$s. Lihat yang terbesar dulu.</string>
+    <string name="ask_safe_body">Salinan, installer lama, dan file sementara, totalnya %1$s. Kamu bisa mengembalikannya dalam 7 hari.</string>
+    <string name="ask_size">Total %1$s.</string>
+    <string name="ask_review">%1$s: %2$s. Kita lihat bersama?</string>
+    <string name="ask_apps_body">Aplikasi ini memakai %1$s. Android akan bertanya sekali lagi sebelum menghapus salah satunya.</string>
+    <string name="ask_trash">%1$s ada di Sampah. Kita kosongkan?</string>
+    <string name="ask_yes_trash">Ya, pindahkan ke Sampah</string>
+    <string name="ask_yes_look">Ya, kita lihat</string>
+    <string name="ask_show">Tunjukkan dulu</string>
+    <string name="ask_later">Tanya nanti</string>
+    <string name="ask_step">Pertanyaan %1$d dari %2$d</string>
+    <string name="ask_all">Lihat semua</string>
+    <string name="tools_most">Paling banyak memakan ruang: %1$s, %2$s</string>
+    <string name="tools_shrink_say">Aku bisa membebaskan sekitar %1$s tanpa menghapus apa pun.</string>
+    <string name="tools_what">Mau kita apakan?</string>
+    <string name="tools_rest">Alat lainnya</string>
+    <string name="result_sweeping">Semua kusapu ke Sampah</string>
+    <plurals name="ask_safe">
+        <item quantity="other">Aku menemukan %1$d file yang tidak kamu perlukan. Pindahkan ke Sampah?</item>
+    </plurals>
+    <plurals name="ask_picks">
+        <item quantity="other">Aku memilih %1$d file lagi yang bisa kamu lepas. Kita lihat?</item>
+    </plurals>
+    <plurals name="ask_similar">
+        <item quantity="other">%1$d foto mirip dengan foto lain. Simpan hanya yang terbaik?</item>
+    </plurals>
+    <plurals name="ask_shrink">
+        <item quantity="other">%1$d video memakan banyak ruang. Kita perkecil?</item>
+    </plurals>
+    <plurals name="ask_apps">
+        <item quantity="other">Kamu sudah lama tidak membuka %1$d aplikasi. Hapus saja?</item>
+    </plurals>
 </resources>

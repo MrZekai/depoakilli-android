@@ -1173,23 +1173,12 @@
     <string name="guide_intro">Je peux libérer jusqu’à %1$s.</string>
     <string name="guide_go_on">On continue</string>
     <string name="guide_safe_title">Fichiers inutiles</string>
-    <string name="guide_safe_say">Commence ici. Ce sont des copies, d’anciens installeurs et des fichiers temporaires. Je te conseille de tout supprimer.</string>
-    <string name="guide_picks_title">Mes choix pour toi</string>
     <string name="guide_picks_say">Tu n’en as sûrement pas besoin : %1$s. Je te conseille de les supprimer.</string>
     <string name="guide_similar_say">Tu as pris plusieurs photos du même moment. J’ai choisi la meilleure de chaque groupe, tu peux supprimer le reste.</string>
     <string name="guide_review_say">Je te les montre, et tu me dis ce qui reste.</string>
-    <string name="guide_shrink_title">Grosses vidéos</string>
-    <string name="guide_shrink_say">Je peux les réduire sans les supprimer. Tu vois d’abord le résultat.</string>
-    <string name="guide_apps_say">Tu n’ouvres pas ces applis depuis longtemps. Enlève celles que tu ne veux pas.</string>
     <string name="guide_trash_say">Les fichiers supprimés restent dans la Corbeille et occupent encore de la place. Vide-la si tu as besoin de place maintenant.</string>
-    <string name="guide_advice_delete">Je supprimerais</string>
-    <string name="guide_advice_choose">À toi de choisir</string>
-    <string name="guide_advice_shrink">Réduire</string>
-    <string name="guide_advice_empty">Vider</string>
-    <string name="guide_go_picks">Voir et supprimer</string>
     <string name="guide_go_show">Montre-moi</string>
     <string name="guide_go_trash">Ouvrir Corbeille</string>
-    <string name="guide_skip">Plus tard</string>
     <string name="guide_all">Voir tout ce que j’ai trouvé</string>
     <string name="guide_done_title">C’est assez pour l’instant.</string>
     <string name="guide_done_body">Les étapes que tu as passées sont toujours là. On peut y revenir quand tu veux.</string>
@@ -1200,12 +1189,6 @@
     <string name="guide_first_title">Salut ! Je suis ton robot de nettoyage.</string>
     <string name="guide_first_say">Laisse-moi regarder ton téléphone. Ensuite, je te dirai étape par étape ce que tu peux supprimer.</string>
     <string name="guide_tools_say">Tu cherches quelque chose de précis ? Choisis-le ici. Si tu hésites, suis mes étapes dans l’onglet Nettoyer.</string>
-    <plurals name="guide_next">
-        <item quantity="one">Encore %1$d étape</item>
-        <item quantity="many">Encore %1$d étapes</item>
-        <item quantity="other">Encore %1$d étapes</item>
-    </plurals>
-    <string name="guide_used">Ton téléphone est plein à %1$s</string>
     <string name="guide_left">Il te reste %1$s.</string>
     <string name="guide_scan_say">Pour l’instant, je regarde seulement. Rien n’est supprimé sans ton accord.</string>
     <string name="guide_list_say">Voici tout ce que j’ai trouvé. Commence en haut, c’est ce qui te sert le moins.</string>
@@ -1214,7 +1197,46 @@
     <string name="advice_old">Inchangé depuis plus d’un an. Je le supprimerais.</string>
     <string name="advice_unsure">Je ne sais pas si tu en as besoin. Tu le sais mieux que moi.</string>
     <string name="advice_pick">Les plus gros sont en haut. Coche ce qui ne te sert pas. Touche une image si tu hésites.</string>
-    <string name="guide_trash_hint">Tu peux récupérer ce qui est dans la corbeille pendant 7 jours. La place se libère quand elle est vidée.</string>
-    <string name="guide_saving">%1$s, gain approximatif</string>
     <string name="guide_hard_say">Les photos et vidéos prennent le plus de place : %1$s. Regardons d’abord les plus grosses.</string>
+    <string name="ask_safe_body">Copies, anciens installeurs et fichiers temporaires, %1$s au total. Tu peux les récupérer pendant 7 jours.</string>
+    <string name="ask_size">%1$s au total.</string>
+    <string name="ask_review">%1$s : %2$s. On regarde ensemble ?</string>
+    <string name="ask_apps_body">Elles prennent %1$s. Android te demande encore une fois avant d’en retirer une.</string>
+    <string name="ask_trash">Il y a %1$s dans la Corbeille. On la vide ?</string>
+    <string name="ask_yes_trash">Oui, mettre à la Corbeille</string>
+    <string name="ask_yes_look">Oui, on regarde</string>
+    <string name="ask_show">Montre-moi d’abord</string>
+    <string name="ask_later">Demander plus tard</string>
+    <string name="ask_step">Question %1$d sur %2$d</string>
+    <string name="ask_all">Tout voir</string>
+    <string name="tools_most">Le plus de place : %1$s, %2$s</string>
+    <string name="tools_shrink_say">Je peux libérer environ %1$s sans rien supprimer.</string>
+    <string name="tools_what">On fait quoi ?</string>
+    <string name="tools_rest">Autres outils</string>
+    <string name="result_sweeping">Je balaie tout dans la Corbeille</string>
+    <plurals name="ask_safe">
+        <item quantity="one">J’ai trouvé %1$d fichier dont tu n’as pas besoin. Le mettre à la Corbeille ?</item>
+        <item quantity="many">J’ai trouvé %1$d fichiers dont tu n’as pas besoin. Les mettre à la Corbeille ?</item>
+        <item quantity="other">J’ai trouvé %1$d fichiers dont tu n’as pas besoin. Les mettre à la Corbeille ?</item>
+    </plurals>
+    <plurals name="ask_picks">
+        <item quantity="one">J’ai choisi %1$d fichier de plus que tu peux laisser partir. On regarde ?</item>
+        <item quantity="many">J’ai choisi %1$d fichiers de plus que tu peux laisser partir. On regarde ?</item>
+        <item quantity="other">J’ai choisi %1$d fichiers de plus que tu peux laisser partir. On regarde ?</item>
+    </plurals>
+    <plurals name="ask_similar">
+        <item quantity="one">%1$d photo ressemble à une autre. Garder seulement la meilleure ?</item>
+        <item quantity="many">%1$d photos ressemblent à d’autres. Garder seulement les meilleures ?</item>
+        <item quantity="other">%1$d photos ressemblent à d’autres. Garder seulement les meilleures ?</item>
+    </plurals>
+    <plurals name="ask_shrink">
+        <item quantity="one">%1$d vidéo prend beaucoup de place. On la réduit ?</item>
+        <item quantity="many">%1$d vidéos prennent beaucoup de place. On les réduit ?</item>
+        <item quantity="other">%1$d vidéos prennent beaucoup de place. On les réduit ?</item>
+    </plurals>
+    <plurals name="ask_apps">
+        <item quantity="one">Tu n’as pas ouvert %1$d application depuis longtemps. La supprimer ?</item>
+        <item quantity="many">Tu n’as pas ouvert %1$d applications depuis longtemps. Les supprimer ?</item>
+        <item quantity="other">Tu n’as pas ouvert %1$d applications depuis longtemps. Les supprimer ?</item>
+    </plurals>
 </resources>

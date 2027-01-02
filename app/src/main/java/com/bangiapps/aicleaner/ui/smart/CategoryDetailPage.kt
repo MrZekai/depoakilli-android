@@ -75,12 +75,12 @@ internal fun CategoryDetailPage(
     verifyFeedback: String? = null,
 ) {
     var confirmCleanup by remember { mutableStateOf(false) }
-    val displayItems = items.sortedByDescending(CleanableItem::sizeBytes)
-    val selectedItems = items.filter(CleanableItem::selected)
+    val displayItems = remember(items) { items.sortedByDescending(CleanableItem::sizeBytes) }
+    val selectedItems = remember(items) { items.filter(CleanableItem::selected) }
     val selectedCount = selectedItems.size
-    val selectedBytes = selectedItems.sumOf(CleanableItem::sizeBytes)
+    val selectedBytes = remember(selectedItems) { selectedItems.sumOf(CleanableItem::sizeBytes) }
     // D1: the box counts the files it can act on (not those shown to differ).
-    val candidates = com.bangiapps.aicleaner.ui.PlanSelection.selectAllCandidates(items)
+    val candidates = remember(items) { com.bangiapps.aicleaner.ui.PlanSelection.selectAllCandidates(items) }
     val allSelected = candidates.isNotEmpty() && candidates.all(CleanableItem::selected)
     val selectionState = sectionSelectionState(candidates.count(CleanableItem::selected), candidates.size)
     val accent = categoryAccent(category)
@@ -91,7 +91,7 @@ internal fun CategoryDetailPage(
             .background(SmartBackground),
     ) {
         // Why these files are here; mixed groups get the general line.
-        val reason = items.map { it.rowGroup }.distinct().singleOrNull()?.let(::askReasonRes)
+        val reason = remember(items) { items.map { it.rowGroup }.distinct().singleOrNull()?.let(::askReasonRes) }
         com.bangiapps.aicleaner.ui.guide.RobotSays(
             text = listOfNotNull(reason?.let { stringResource(it) }, stringResource(R.string.advice_pick)).joinToString(" "),
             pose = com.bangiapps.aicleaner.ui.robot.RobotPose.ASKING,
@@ -128,7 +128,7 @@ internal fun CategoryDetailPage(
                         shape = RoundedCornerShape(16.dp),
                     ) {
                         Text(
-                            ByteFormatter.format(items.sumOf(CleanableItem::sizeBytes)),
+                            ByteFormatter.format(remember(items) { items.sumOf(CleanableItem::sizeBytes) }),
                             color = accent,
                             fontWeight = FontWeight.Black,
                             modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),

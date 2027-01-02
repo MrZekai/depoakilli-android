@@ -179,7 +179,7 @@ class CleanerViewModel internal constructor(
             }
             TrashFallback.Source.PLAN -> Unit
         }
-        val items = _state.value.summary.items.filter { it.id in ids }
+        val items = unprotected(_state.value.summary.items.filter { it.id in ids })
         if (items.isEmpty() || _state.value.cleanupInProgress) return
         _state.update { it.copy(cleanupInProgress = true, cleanupResult = null) }
         viewModelScope.launch {
@@ -344,11 +344,13 @@ class CleanerViewModel internal constructor(
         onCleanupCompleted: (Boolean) -> Unit,
     ) {
         if (_state.value.cleanupInProgress) return
-        val selected = if (itemIds == null) {
-            _state.value.summary.selectedItems
-        } else {
-            _state.value.summary.items.filter { it.id in itemIds && it.selected }
-        }
+        val selected = unprotected(
+            if (itemIds == null) {
+                _state.value.summary.selectedItems
+            } else {
+                _state.value.summary.items.filter { it.id in itemIds && it.selected }
+            },
+        )
         if (selected.isEmpty()) {
             _state.update { it.copy(message = getApplication<Application>().getString(R.string.message_select_item)) }
             return

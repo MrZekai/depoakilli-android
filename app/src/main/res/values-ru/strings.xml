@@ -1247,23 +1247,12 @@
     <string name="guide_intro">Могу освободить до %1$s.</string>
     <string name="guide_go_on">Продолжим</string>
     <string name="guide_safe_title">Ненужные файлы</string>
-    <string name="guide_safe_say">Начни отсюда. Это копии, старые установщики и временные файлы. Советую удалить все.</string>
-    <string name="guide_picks_title">Мой выбор для тебя</string>
     <string name="guide_picks_say">Скорее всего, это тебе не нужно: %1$s. Советую удалить.</string>
     <string name="guide_similar_say">Один и тот же момент снят несколько раз. Я выбрал лучший снимок в каждой группе, остальные можно удалить.</string>
     <string name="guide_review_say">Я покажу их, а ты скажешь, что оставить.</string>
-    <string name="guide_shrink_title">Большие видео</string>
-    <string name="guide_shrink_say">Могу уменьшить их, не удаляя. Сначала ты увидишь результат.</string>
-    <string name="guide_apps_say">Эти приложения давно не запускались. Убери те, которые не нужны.</string>
     <string name="guide_trash_say">Удалённые файлы лежат в Корзине и всё ещё занимают место. Если место нужно сейчас, очисти её.</string>
-    <string name="guide_advice_delete">Советую удалить</string>
-    <string name="guide_advice_choose">Тебе решать</string>
-    <string name="guide_advice_shrink">Уменьшить</string>
-    <string name="guide_advice_empty">Очистить</string>
-    <string name="guide_go_picks">Проверить, удалить</string>
     <string name="guide_go_show">Показать их</string>
     <string name="guide_go_trash">Открыть Корзину</string>
-    <string name="guide_skip">Пропустить пока</string>
     <string name="guide_all">Показать всё, что найдено</string>
     <string name="guide_done_title">Пока хватит.</string>
     <string name="guide_done_body">Пропущенные шаги никуда не делись. Вернуться к ним можно в любой момент.</string>
@@ -1274,13 +1263,6 @@
     <string name="guide_first_title">Привет! Я твой робот-уборщик.</string>
     <string name="guide_first_say">Сейчас посмотрю, что в телефоне. Потом шаг за шагом подскажу, что можно удалить.</string>
     <string name="guide_tools_say">Ищешь что-то конкретное? Выбери здесь. Если не уверен, следуй моим советам на вкладке Очистка.</string>
-    <plurals name="guide_next">
-        <item quantity="one">Ещё %1$d шаг</item>
-        <item quantity="few">Ещё %1$d шага</item>
-        <item quantity="many">Ещё %1$d шагов</item>
-        <item quantity="other">Ещё %1$d шага</item>
-    </plurals>
-    <string name="guide_used">Телефон заполнен на %1$s</string>
     <string name="guide_left">Осталось %1$s.</string>
     <string name="guide_scan_say">Пока я только смотрю. Без твоего согласия ничего не удалится.</string>
     <string name="guide_list_say">Здесь всё, что я нашёл. Начни сверху, это нужно меньше всего.</string>
@@ -1289,7 +1271,51 @@
     <string name="advice_old">Не менялся больше года. Я бы удалил.</string>
     <string name="advice_unsure">Не знаю, нужен ли он тебе. Тебе виднее.</string>
     <string name="advice_pick">Самые большие сверху. Отметь ненужное. Если сомневаешься, нажми на картинку.</string>
-    <string name="guide_trash_hint">Файлы из корзины можно вернуть 7 дней. Место освободится, когда она опустеет.</string>
-    <string name="guide_saving">%1$s, примерная экономия</string>
     <string name="guide_hard_say">Больше всего занимают фото и видео: %1$s. Начнём с самых больших.</string>
+    <string name="ask_safe_body">Копии, старые установочные файлы и временные файлы, всего %1$s. Ты сможешь вернуть их в течение 7 дней.</string>
+    <string name="ask_size">Всего %1$s.</string>
+    <string name="ask_review">%1$s: %2$s. Посмотрим вместе?</string>
+    <string name="ask_apps_body">Они занимают %1$s. Android спросит тебя ещё раз, прежде чем что-то удалить.</string>
+    <string name="ask_trash">В корзине %1$s. Очистим её?</string>
+    <string name="ask_yes_trash">Да, в корзину</string>
+    <string name="ask_yes_look">Да, посмотрим</string>
+    <string name="ask_show">Сначала покажи</string>
+    <string name="ask_later">Спросить позже</string>
+    <string name="ask_step">Вопрос %1$d из %2$d</string>
+    <string name="ask_all">Показать всё</string>
+    <string name="tools_most">Больше всего места: %1$s, %2$s</string>
+    <string name="tools_shrink_say">Я могу освободить около %1$s, ничего не удаляя.</string>
+    <string name="tools_what">Что делаем?</string>
+    <string name="tools_rest">Другие инструменты</string>
+    <string name="result_sweeping">Сметаю всё в Корзину</string>
+    <plurals name="ask_safe">
+        <item quantity="one">Нашлось %1$d ненужный файл. Переложить его в корзину?</item>
+        <item quantity="few">Нашлось %1$d ненужных файла. Переложить их в корзину?</item>
+        <item quantity="many">Нашлось %1$d ненужных файлов. Переложить их в корзину?</item>
+        <item quantity="other">Нашлось %1$d ненужных файла. Переложить их в корзину?</item>
+    </plurals>
+    <plurals name="ask_picks">
+        <item quantity="one">Ещё выбрано %1$d файл, который можно убрать. Посмотрим?</item>
+        <item quantity="few">Ещё выбрано %1$d файла, которые можно убрать. Посмотрим?</item>
+        <item quantity="many">Ещё выбрано %1$d файлов, которые можно убрать. Посмотрим?</item>
+        <item quantity="other">Ещё выбрано %1$d файла, которые можно убрать. Посмотрим?</item>
+    </plurals>
+    <plurals name="ask_similar">
+        <item quantity="one">%1$d фото похоже на другое. Оставить только лучшее?</item>
+        <item quantity="few">%1$d фото похожи на другие. Оставить только лучшие?</item>
+        <item quantity="many">%1$d фото похожи на другие. Оставить только лучшие?</item>
+        <item quantity="other">%1$d фото похожи на другие. Оставить только лучшие?</item>
+    </plurals>
+    <plurals name="ask_shrink">
+        <item quantity="one">%1$d видео занимает много места. Сделать его меньше?</item>
+        <item quantity="few">%1$d видео занимают много места. Сделать их меньше?</item>
+        <item quantity="many">%1$d видео занимают много места. Сделать их меньше?</item>
+        <item quantity="other">%1$d видео занимают много места. Сделать их меньше?</item>
+    </plurals>
+    <plurals name="ask_apps">
+        <item quantity="one">Давно не запускали %1$d приложение. Удалить его?</item>
+        <item quantity="few">Давно не запускали %1$d приложения. Удалить их?</item>
+        <item quantity="many">Давно не запускали %1$d приложений. Удалить их?</item>
+        <item quantity="other">Давно не запускали %1$d приложения. Удалить их?</item>
+    </plurals>
 </resources>

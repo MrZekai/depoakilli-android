@@ -17,12 +17,17 @@ import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -44,6 +49,7 @@ import com.bangiapps.aicleaner.ui.theme.Accent
 import com.bangiapps.aicleaner.ui.theme.AppWeights
 import com.bangiapps.aicleaner.ui.theme.CardBg
 import com.bangiapps.aicleaner.ui.theme.Ink
+import com.bangiapps.aicleaner.ui.theme.OnAccent
 import com.bangiapps.aicleaner.ui.theme.OnCard
 import com.bangiapps.aicleaner.ui.theme.OnCardSoft
 
@@ -55,7 +61,12 @@ internal fun AppManagerScreen(
     onUninstallApp: (String) -> Unit,
     onOpenAppInfo: (String) -> Unit,
     modifier: Modifier = Modifier,
+    unusedOnly: Boolean = false,
 ) {
+    var onlyUnused by rememberSaveable { mutableStateOf(unusedOnly) }
+    // Null without Usage access or an app list: nothing is known, so all apps show.
+    val unused = remember(state.installedApps, state.hasUsageAccess) { state.findingsUnusedApps() }
+    val apps = if (onlyUnused) unused ?: state.installedApps else state.installedApps
     PageFrame(modifier = modifier) {
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
@@ -75,7 +86,7 @@ internal fun AppManagerScreen(
         item {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
                 Text(
-                    pluralStringResource(R.plurals.apps_found, state.installedApps.size, state.installedApps.size),
+                    pluralStringResource(R.plurals.apps_found, apps.size, apps.size),
                     color = Ink,
                     fontWeight = FontWeight.Black,
                     fontSize = 18.sp,
@@ -83,9 +94,23 @@ internal fun AppManagerScreen(
                 LinkButton(stringResource(R.string.cache_refresh), onClick = onRefresh)
             }
         }
+        if (unusedOnly && unused != null) {
+            item(key = "app-manager-unused-filter") {
+                FilterChip(
+                    selected = onlyUnused,
+                    onClick = { onlyUnused = !onlyUnused },
+                    label = { Text(pluralStringResource(R.plurals.plan_unused_apps, unused.size, unused.size)) },
+                    colors = FilterChipDefaults.filterChipColors(
+                        labelColor = Ink,
+                        selectedContainerColor = Accent,
+                        selectedLabelColor = OnAccent,
+                    ),
+                )
+            }
+        }
         // One small list ad after the third row, in lists of six or more.
-        val showAd = state.installedApps.size >= AdPolicy.NATIVE_LIST_MIN_ROWS
-        state.installedApps.forEachIndexed { index, app ->
+        val showAd = apps.size >= AdPolicy.NATIVE_LIST_MIN_ROWS
+        apps.forEachIndexed { index, app ->
             item(key = app.packageName) { AppManagerRow(app, onUninstallApp, onOpenAppInfo) }
             if (showAd && index == AdPolicy.NATIVE_LIST_AFTER_ROW - 1) {
                 item(key = "app-manager-native") { ListNativeAdCard() }
