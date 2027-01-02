@@ -17,6 +17,7 @@ Son güncelleme: 2 Ocak 2027
 - 1 Ocak 2027 (sahip): "Broomy AI" adı geri alındı; ad aranan kelimelerle başlar ve AI ile biter (tercih: Smart Cleaner AI). AI süs değil, uygulamanın baş oyuncusu olacak. Ödüllü reklam gelirin öznesi, geçiş reklamı kalır, isteyen reklamsız sürüme geçebilir. Ad, AI özellikleri ve reklamsız model için önce ChatGPT, DeepSeek ve Gemini'ye sorulur.
 - 2 Ocak 2027 (sahip): ad "Phone Cleaner AI Robot", robot, yeni renkler ve kodlama onaylandı. Mağaza yayını ve birleştirme onayı ayrıca alınacak.
 - 2 Ocak 2027 (sahip): reklam düzeni kısılmaz. Açılış reklamı günde en çok 4, geçiş günde 4 ve 3 dk ara, ödüllü video sınırsız.
+- 2 Ocak 2027 (sahip): "Robot sorar, sen karar verirsin" tasarımı, animasyonlar ve yeni Araçlar sayfası onaylandı. Uygulama akışı: tek ekranda tek soru; "Evet" onaydır (dosyaların hepsi Çöp’e gidebiliyorsa), değilse ayrıntılı onay sayfası önce gelir.
 - 1 Ocak 2027 (sahip): kişisel ad hiçbir yerde geçmez, yalnız "Bangi Apps".
 - Temizlik hiçbir zaman reklama bağlı değildir.
 - Ön seçili hiçbir dosya geri dönüşsüz silinmez (tek istisna: galerinin yeniden ürettiği önizlemeler).

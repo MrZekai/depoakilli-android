@@ -119,7 +119,7 @@ private fun titleSize(title: String): Int {
     val roomy = LocalConfiguration.current.screenHeightDp / LocalDensity.current.fontScale
     return when {
         roomy < 600f || title.length > 90 -> 22
-        roomy < 720f || title.length > 64 -> 25
+        roomy < 720f || title.length > 32 -> 25
         else -> 28
     }
 }
@@ -129,7 +129,7 @@ private fun titleSize(title: String): Int {
 internal fun Stage(pose: RobotPose, gesture: Any?, searching: Boolean = false, beside: (@Composable androidx.compose.foundation.layout.BoxScope.() -> Unit)? = null) {
     BoxWithConstraints(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
         val side = min(maxHeight, maxWidth).coerceAtMost(310.dp)
-        StageDisc(side * .96f)
+        StageDisc(side * .96f, beat = gesture)
         if (searching) PassingFiles(Modifier.fillMaxSize())
         if (beside == null) {
             Robot(pose, width = side * .74f, gesture = gesture)

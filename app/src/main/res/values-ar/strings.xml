@@ -639,7 +639,6 @@
     <string name="message_excluded_folders_full">يمكنك استبعاد 50 مجلدًا كحد أقصى. أزل مجلدًا من الإعدادات أولًا.</string>
     <string name="home_cta_make_room">افحص الهاتف</string>
     <string name="home_trust_line">لا يُحذف شيء قبل موافقتك. تبقى ملفاتك على هذا الهاتف.</string>
-    <string name="home_cta_clean">نظّف الآن</string>
     <string name="home_scan_label">ما وجدته حتى الآن</string>
     <string name="home_hard_sub">ما زال هاتفك ممتلئًا بنسبة %1$d%%.</string>
     <string name="home_tidy_title">لا يوجد ما يستحق الحذف الآن.</string>
@@ -667,7 +666,6 @@
     <string name="trash_restore_all">استعادة الكل</string>
     <string name="trash_empty_v2">أفرغ المهملات وحرّر %1$s</string>
     <string name="tool_move_to_trash">نقل إلى المهملات</string>
-    <string name="home_hard_photos">الصور والفيديوهات</string>
     <string name="home_hard_apps">التطبيقات</string>
     <string name="result_freed_for_good">تم تحرير %1$s</string>
     <string name="confirm_permanent_body">لا يمكن نقل هذه الملفات إلى المهملات، لذا ستُحذف فورًا.</string>

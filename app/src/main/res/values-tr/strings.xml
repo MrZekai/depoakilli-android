@@ -529,7 +529,6 @@
     <string name="message_excluded_folders_full">En fazla 50 klasör hariç tutulabilir. Önce Ayarlar’dan birini kaldır.</string>
     <string name="home_cta_make_room">Telefonu tara</string>
     <string name="home_trust_line">Sen onaylamadan hiçbir dosya silinmez. Dosyaların telefonundan çıkmaz.</string>
-    <string name="home_cta_clean">Şimdi temizle</string>
     <string name="home_scan_label">Şu ana kadar buldum</string>
     <string name="home_hard_sub">Telefonun hâlâ %%%1$d dolu.</string>
     <string name="home_tidy_title">Şu an silmeye değer bir şey yok.</string>
@@ -557,7 +556,6 @@
     <string name="trash_restore_all">Hepsini geri al</string>
     <string name="trash_empty_v2">Çöpü boşalt ve %1$s yer aç</string>
     <string name="tool_move_to_trash">Çöpe taşı</string>
-    <string name="home_hard_photos">Fotoğraf ve videolar</string>
     <string name="home_hard_apps">Uygulamalar</string>
     <string name="result_freed_for_good">%1$s yer açıldı</string>
     <string name="confirm_permanent_body">Bu dosyalar çöpe taşınamıyor; silinirse hemen ve kalıcı olarak silinir.</string>

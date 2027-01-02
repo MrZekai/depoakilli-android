@@ -520,7 +520,6 @@
     <string name="message_excluded_folders_full">Você pode excluir até 50 pastas. Remova uma em Configurações primeiro.</string>
     <string name="home_cta_make_room">Verificar celular</string>
     <string name="home_trust_line">Nada é apagado sem sua aprovação. Seus arquivos ficam neste celular.</string>
-    <string name="home_cta_clean">Limpar agora</string>
     <string name="home_scan_label">Encontrado até agora</string>
     <string name="home_hard_sub">Seu celular ainda está %1$d%% cheio.</string>
     <string name="home_tidy_title">Agora não há nada que valha a pena apagar.</string>
@@ -548,7 +547,6 @@
     <string name="trash_restore_all">Restaurar tudo</string>
     <string name="trash_empty_v2">Esvaziar a lixeira e liberar %1$s</string>
     <string name="tool_move_to_trash">Mover para a lixeira</string>
-    <string name="home_hard_photos">Fotos e vídeos</string>
     <string name="home_hard_apps">Apps</string>
     <string name="result_freed_for_good">%1$s liberados</string>
     <string name="confirm_permanent_body">Estes arquivos não podem ir para a lixeira, então seriam apagados na hora.</string>

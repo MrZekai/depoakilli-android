@@ -529,7 +529,6 @@
     <string name="message_excluded_folders_full">You can exclude up to 50 folders. Remove one in Settings first.</string>
     <string name="home_cta_make_room">Scan phone</string>
     <string name="home_trust_line">Nothing is deleted until you approve. Your files stay on this phone.</string>
-    <string name="home_cta_clean">Clean up now</string>
     <string name="home_scan_label">Found so far</string>
     <string name="home_hard_sub">Your phone is still %1$d%% full.</string>
     <string name="home_tidy_title">Nothing worth deleting right now.</string>
@@ -557,7 +556,6 @@
     <string name="trash_restore_all">Restore all</string>
     <string name="trash_empty_v2">Empty Trash and get %1$s back</string>
     <string name="tool_move_to_trash">Move to Trash</string>
-    <string name="home_hard_photos">Photos &amp; videos</string>
     <string name="home_hard_apps">Apps</string>
     <string name="result_freed_for_good">%1$s freed</string>
     <string name="confirm_permanent_body">These files can’t go to Trash, so they would be deleted right away.</string>

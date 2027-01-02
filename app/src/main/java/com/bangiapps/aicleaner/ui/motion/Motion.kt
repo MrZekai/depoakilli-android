@@ -5,7 +5,6 @@ import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.CubicBezierEasing
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.LinearEasing
-import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.infiniteRepeatable
@@ -30,7 +29,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
@@ -160,20 +158,25 @@ fun runningBytes(target: Long, start: Long = 0L, millis: Int = 1_200): State<Lon
     }
 }
 
-/** The white disc the robot stands in front of; it breathes slowly. */
+/**
+ * The white disc the robot stands in front of. It beats once when [beat]
+ * changes; an endless movement here would redraw the page all day.
+ */
 @Composable
-fun StageDisc(diameter: Dp, modifier: Modifier = Modifier) {
-    val scale = if (motionOn()) {
-        rememberInfiniteTransition(label = "disc").animateFloat(1f, 1.045f, infiniteRepeatable(tween(2_000), RepeatMode.Reverse), label = "disc")
-    } else {
-        remember { mutableFloatStateOf(1f) }
+fun StageDisc(diameter: Dp, modifier: Modifier = Modifier, beat: Any? = Unit) {
+    val grown = remember { Animatable(0f) }
+    if (motionOn()) {
+        LaunchedEffect(beat) {
+            grown.animateTo(1f, tween(220))
+            grown.animateTo(0f, spring(dampingRatio = .45f, stiffness = 220f))
+        }
     }
     Box(
         modifier
             .size(diameter)
             .graphicsLayer {
-                scaleX = scale.value
-                scaleY = scale.value
+                scaleX = 1f + .06f * grown.value
+                scaleY = scaleX
             }
             .background(Color.White, CircleShape),
     )

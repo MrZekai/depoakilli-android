@@ -23,6 +23,7 @@ Dolaylı bağımlılıkların tam ağacı çıkarılmadı: DOĞRULANMALI.
 
 | Öğe | Köken | Lisans | Kanıt |
 |---|---|---|---|
+| 3B robot filmleri, kova, dosya simgeleri (`res/raw/robot_*.webp`, `drawable-nodpi/`) | Kendi modelimiz, Blender ile kodla çizildi (`scripts/art/`) | Bize ait; hazır model, doku veya yapay zekâ görseli yok | Kaynak kod depoda |
 | `assets/models/similar_embedder.tflite` | MediaPipe MobileNet V3 small | Apache 2.0 | KANITLI (dosyanın kendi bilgisi, sabit SHA-256). İndirme adresi kayıtlı değil: DOĞRULANMALI |
 | `res/font/archivo_variable.ttf` | Omnibus-Type Archivo | SIL OFL 1.1 | KANITLI (`docs/ARCHIVO_FONT_LICENSE.txt`) |
 | Robot, ikon, bildirim simgesi, `icon-512.png`, afiş | Bu proje için koddan çizildi (`store-assets/render_art.py`, `ui/robot/Robot.kt`), dış görsel yok | Projenin kendisi | KANITLI |

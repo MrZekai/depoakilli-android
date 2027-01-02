@@ -575,7 +575,6 @@
     <string name="message_excluded_folders_full">Можно исключить до 50 папок. Сначала уберите одну в Настройках.</string>
     <string name="home_cta_make_room">Проверить телефон</string>
     <string name="home_trust_line">Ничего не удаляется без вашего подтверждения. Файлы остаются на этом телефоне.</string>
-    <string name="home_cta_clean">Очистить сейчас</string>
     <string name="home_scan_label">Найдено пока</string>
     <string name="home_hard_sub">Память всё ещё занята на %1$d%%.</string>
     <string name="home_tidy_title">Сейчас удалять нечего.</string>
@@ -603,7 +602,6 @@
     <string name="trash_restore_all">Восстановить всё</string>
     <string name="trash_empty_v2">Очистить корзину и освободить %1$s</string>
     <string name="tool_move_to_trash">В корзину</string>
-    <string name="home_hard_photos">Фото и видео</string>
     <string name="home_hard_apps">Приложения</string>
     <string name="result_freed_for_good">Освобождено %1$s</string>
     <string name="confirm_permanent_body">Эти файлы нельзя переместить в корзину, поэтому они будут удалены сразу.</string>

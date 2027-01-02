@@ -10,4 +10,4 @@ No outside artwork, font or stock image is used in it.
 - `drawable-xxxhdpi/ic_launcher_monochrome_art.png`: themed icon (Android 13+).
 - `drawable-*/ic_stat_watch.png`: notification icon.
 - `store-assets/icon-512.png`, `store-assets/feature-graphic-1024x500.png`: Play art.
-- In the app the robot is drawn by `ui/robot/Robot.kt` in five poses.
+- In the app the robot is our own 3D model (`scripts/art/robot3d.py`), rendered as seven short films (`robot_moves.py`, `pack_android.py`) and played by `ui/robot/Robot.kt`. With animations off a still is shown.

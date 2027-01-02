@@ -479,7 +479,6 @@
     <string name="message_excluded_folders_full">Kamu bisa mengecualikan hingga 50 folder. Hapus satu di Pengaturan terlebih dahulu.</string>
     <string name="home_cta_make_room">Pindai ponsel</string>
     <string name="home_trust_line">Tak ada yang dihapus sebelum kamu setuju. Filemu tetap di ponsel ini.</string>
-    <string name="home_cta_clean">Bersihkan sekarang</string>
     <string name="home_scan_label">Ditemukan sejauh ini</string>
     <string name="home_hard_sub">Ponselmu masih penuh %1$d%%.</string>
     <string name="home_tidy_title">Saat ini tak ada yang perlu dihapus.</string>
@@ -507,7 +506,6 @@
     <string name="trash_restore_all">Pulihkan semua</string>
     <string name="trash_empty_v2">Kosongkan Sampah dan bebaskan %1$s</string>
     <string name="tool_move_to_trash">Pindahkan ke Sampah</string>
-    <string name="home_hard_photos">Foto &amp; video</string>
     <string name="home_hard_apps">Aplikasi</string>
     <string name="result_freed_for_good">%1$s dikosongkan</string>
     <string name="confirm_permanent_body">File ini tak bisa masuk Sampah, jadi akan langsung dihapus.</string>

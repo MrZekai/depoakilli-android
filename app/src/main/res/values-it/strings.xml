@@ -543,7 +543,6 @@
     <string name="message_excluded_folders_full">Puoi escludere fino a 50 cartelle. Rimuovine prima una nelle Impostazioni.</string>
     <string name="home_cta_make_room">Scansiona telefono</string>
     <string name="home_trust_line">Niente viene eliminato senza il tuo ok. I tuoi file restano su questo telefono.</string>
-    <string name="home_cta_clean">Pulisci ora</string>
     <string name="home_scan_label">Trovato finora</string>
     <string name="home_hard_sub">Il telefono è ancora pieno al %1$d%%.</string>
     <string name="home_tidy_title">Al momento non c’è niente che valga la pena eliminare.</string>
@@ -571,7 +570,6 @@
     <string name="trash_restore_all">Ripristina tutto</string>
     <string name="trash_empty_v2">Svuota il cestino e libera %1$s</string>
     <string name="tool_move_to_trash">Sposta nel cestino</string>
-    <string name="home_hard_photos">Foto e video</string>
     <string name="home_hard_apps">App</string>
     <string name="result_freed_for_good">%1$s liberati</string>
     <string name="confirm_permanent_body">Questi file non possono andare nel cestino, quindi verrebbero eliminati subito.</string>

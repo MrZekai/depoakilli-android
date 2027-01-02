@@ -511,7 +511,6 @@
     <string name="message_excluded_folders_full">Du kannst bis zu 50 Ordner ausschließen. Entferne zuerst einen in den Einstellungen.</string>
     <string name="home_cta_make_room">Handy scannen</string>
     <string name="home_trust_line">Nichts wird ohne dein OK gelöscht. Deine Dateien bleiben auf diesem Handy.</string>
-    <string name="home_cta_clean">Jetzt aufräumen</string>
     <string name="home_scan_label">Bisher gefunden</string>
     <string name="home_hard_sub">Dein Handy ist noch zu %1$d %% voll.</string>
     <string name="home_tidy_title">Gerade lohnt sich nichts zum Löschen.</string>
@@ -539,7 +538,6 @@
     <string name="trash_restore_all">Alle wiederherstellen</string>
     <string name="trash_empty_v2">Papierkorb leeren und %1$s freigeben</string>
     <string name="tool_move_to_trash">In den Papierkorb</string>
-    <string name="home_hard_photos">Fotos &amp; Videos</string>
     <string name="home_hard_apps">Apps</string>
     <string name="result_freed_for_good">%1$s freigegeben</string>
     <string name="confirm_permanent_body">Diese Dateien können nicht in den Papierkorb, sie würden sofort gelöscht.</string>

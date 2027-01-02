@@ -598,7 +598,8 @@ def main():
     time.sleep(1)
     check("'Ask later' sıradaki soruya geçiyor", texts() != before and find(HOME), screenshot=shot("home-next-step"))
     sh(f"input swipe {W // 2} {int(H * 0.35)} {W // 2} {int(H * 0.75)} 350")
-    photos = scroll_to(r"^(Images|Photos)$", 6)
+    # A kind of files below 2 % of the phone has no box of its own.
+    photos = scroll_to(r"^(Images|Videos)$", 6)
     check("Home: telefon haritasının satırları var", photos, screenshot=shot("home-map"))
     if photos:
         tap(photos)

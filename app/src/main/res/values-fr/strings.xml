@@ -543,7 +543,6 @@
     <string name="message_excluded_folders_full">Tu peux exclure jusqu’à 50 dossiers. Retires-en d’abord un dans les Paramètres.</string>
     <string name="home_cta_make_room">Lancer l’analyse</string>
     <string name="home_trust_line">Rien n’est supprimé sans ton accord. Tes fichiers restent sur ce téléphone.</string>
-    <string name="home_cta_clean">Nettoyer</string>
     <string name="home_scan_label">Trouvé jusqu’ici</string>
     <string name="home_hard_sub">Ton téléphone est encore plein à %1$d %%.</string>
     <string name="home_tidy_title">Rien qui vaille la peine d’être supprimé pour l’instant.</string>
@@ -571,7 +570,6 @@
     <string name="trash_restore_all">Tout restaurer</string>
     <string name="trash_empty_v2">Vider la corbeille et libérer %1$s</string>
     <string name="tool_move_to_trash">Mettre à la corbeille</string>
-    <string name="home_hard_photos">Photos et vidéos</string>
     <string name="home_hard_apps">Applis</string>
     <string name="result_freed_for_good">%1$s libérés</string>
     <string name="confirm_permanent_body">Ces fichiers ne peuvent pas aller à la corbeille : ils seraient supprimés tout de suite.</string>

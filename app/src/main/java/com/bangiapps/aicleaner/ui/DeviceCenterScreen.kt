@@ -3,6 +3,7 @@ package com.bangiapps.aicleaner.ui
 import androidx.annotation.StringRes
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
@@ -24,23 +25,25 @@ import androidx.compose.material.icons.outlined.Security
 import androidx.compose.material.icons.outlined.Storage
 import androidx.compose.material.icons.outlined.VideoFile
 import androidx.compose.material3.Icon
+import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.bangiapps.aicleaner.R
@@ -57,6 +60,7 @@ import com.bangiapps.aicleaner.ui.common.PageFrame
 import com.bangiapps.aicleaner.ui.common.PillButton
 import com.bangiapps.aicleaner.ui.common.PillStyle
 import com.bangiapps.aicleaner.ui.common.SurfaceCard
+import com.bangiapps.aicleaner.ui.common.giantLabelSize
 import com.bangiapps.aicleaner.ui.guide.RobotSays
 import com.bangiapps.aicleaner.ui.motion.AppsScene
 import com.bangiapps.aicleaner.ui.motion.DownloadsScene
@@ -120,7 +124,7 @@ internal fun DeviceCenterScreen(
     onOpenPlan: (() -> Unit)? = null,
     onOpenFilters: (() -> Unit)? = null,
     /** Null leaves the storage map out. */
-    onMapPart: ((MapPart.Key) -> Unit)? = {},
+    onMapPart: ((MapPart.Key) -> Unit)? = null,
 ) {
     val smartPlan = state.smartSummary()?.plan
     fun size(bytes: Long?): String? = bytes?.takeIf { it > 0L }?.let(ByteFormatter::format)
@@ -244,65 +248,69 @@ internal fun DeviceCenterScreen(
     }
 
     PageFrame(modifier = modifier) {
-        LazyColumn(
-            modifier = Modifier.fillMaxSize(),
-            // The last part ends above the banner and the menu, never under them.
-            contentPadding = PaddingValues(start = 20.dp, top = 4.dp, end = 20.dp, bottom = 24.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
-        ) {
-            item(key = "tools-say") {
-                RobotSays(title = title, text = say, pose = RobotPose.WAITING)
-            }
-            if (videos != null && saving != null) {
-                item(key = "tools-shrink") {
-                    MainButton(label = stringResource(R.string.video_title), onClick = videos, modifier = Modifier.enter(2))
+        BoxWithConstraints(Modifier.fillMaxSize()) {
+        // Room for a tile's title: half the page less the margins, the gap and the tile's padding.
+        val titleRoom = (maxWidth - 40.dp - 12.dp) / 2 - 28.dp
+            LazyColumn(
+                modifier = Modifier.fillMaxSize(),
+                // The last part ends above the banner and the menu, never under them.
+                contentPadding = PaddingValues(start = 20.dp, top = 4.dp, end = 20.dp, bottom = 24.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                item(key = "tools-say") {
+                    RobotSays(title = title, text = say, pose = RobotPose.WAITING)
                 }
-            }
-            if (!state.hasAllFilesAccess) {
-                item(key = "tools-access") {
-                    PermissionToolCard(
-                        title = stringResource(R.string.all_files_access_title),
-                        subtitle = stringResource(R.string.all_files_access_description),
-                        action = stringResource(R.string.grant_access),
-                        onClick = onRequestAllFilesAccess,
-                    )
+                if (videos != null && saving != null) {
+                    item(key = "tools-shrink") {
+                        MainButton(label = stringResource(R.string.video_title), onClick = videos, modifier = Modifier.enter(2))
+                    }
                 }
-            }
-            item(key = "tools-what") { Heading(stringResource(R.string.tools_what)) }
-            itemsIndexed(tiles.chunked(2), key = { _, pair -> "tools-" + pair.first().title }) { index, pair ->
-                Row(
-                    Modifier.fillMaxWidth().height(IntrinsicSize.Min).enter(3 + index),
-                    horizontalArrangement = Arrangement.spacedBy(12.dp),
-                ) {
-                    pair.forEach { Tile(it, Modifier.weight(1f).fillMaxHeight()) }
-                    if (pair.size == 1) Spacer(Modifier.weight(1f))
-                }
-            }
-            item(key = "tools-rest") { Heading(stringResource(R.string.tools_rest)) }
-            item(key = "tools-list") {
-                SurfaceCard {
-                    rows.forEachIndexed { index, row ->
-                        if (index > 0) CardDivider()
-                        CardRow(
-                            title = row.title,
-                            detail = row.subtitle,
-                            status = row.value,
-                            icon = row.icon,
-                            onClick = row.onClick,
-                            modifier = Modifier.semantics(mergeDescendants = true) { contentDescription = row.spoken },
+                if (!state.hasAllFilesAccess) {
+                    item(key = "tools-access") {
+                        PermissionToolCard(
+                            title = stringResource(R.string.all_files_access_title),
+                            subtitle = stringResource(R.string.all_files_access_description),
+                            action = stringResource(R.string.grant_access),
+                            onClick = onRequestAllFilesAccess,
                         )
                     }
                 }
-            }
-            if (onMapPart != null && state.summary.storageTypes.isNotEmpty()) {
-                item(key = "tools-map-title") {
-                    Column {
-                        Heading(stringResource(R.string.guide_map_title))
-                        Text(stringResource(R.string.guide_map_hint), color = InkSoft, fontSize = 14.sp, lineHeight = 19.sp)
+                item(key = "tools-what") { Heading(stringResource(R.string.tools_what)) }
+                itemsIndexed(tiles.chunked(2), key = { _, pair -> "tools-" + pair.first().title }) { index, pair ->
+                    Row(
+                        Modifier.fillMaxWidth().height(IntrinsicSize.Min).enter(3 + index),
+                        horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    ) {
+                        pair.forEach { Tile(it, titleRoom, Modifier.weight(1f).fillMaxHeight()) }
+                        if (pair.size == 1) Spacer(Modifier.weight(1f))
                     }
                 }
-                item(key = "tools-map") {
-                    StorageMap(state.storage, state.summary.storageTypes, onPart = onMapPart)
+                item(key = "tools-rest") { Heading(stringResource(R.string.tools_rest)) }
+                item(key = "tools-list") {
+                    SurfaceCard {
+                        rows.forEachIndexed { index, row ->
+                            if (index > 0) CardDivider()
+                            CardRow(
+                                title = row.title,
+                                detail = row.subtitle,
+                                status = row.value,
+                                icon = row.icon,
+                                onClick = row.onClick,
+                                modifier = Modifier.semantics(mergeDescendants = true) { contentDescription = row.spoken },
+                            )
+                        }
+                    }
+                }
+                if (onMapPart != null && state.summary.storageTypes.isNotEmpty()) {
+                    item(key = "tools-map-title") {
+                        Column {
+                            Heading(stringResource(R.string.guide_map_title))
+                            Text(stringResource(R.string.guide_map_hint), color = InkSoft, fontSize = 14.sp, lineHeight = 19.sp)
+                        }
+                    }
+                    item(key = "tools-map") {
+                        StorageMap(state.storage, state.summary.storageTypes, onPart = onMapPart)
+                    }
                 }
             }
         }
@@ -322,7 +330,7 @@ private fun Heading(text: String) {
 }
 
 @Composable
-private fun Tile(tool: Tool, modifier: Modifier = Modifier) {
+private fun Tile(tool: Tool, titleRoom: Dp, modifier: Modifier = Modifier) {
     val touch = remember { MutableInteractionSource() }
     Surface(
         onClick = tool.onClick,
@@ -336,7 +344,7 @@ private fun Tile(tool: Tool, modifier: Modifier = Modifier) {
             tool.scene?.invoke()
             // The card speaks for the whole tile.
             Column(Modifier.padding(top = 8.dp).clearAndSetSemantics {}) {
-                TileTitle(tool.title)
+                TileTitle(tool.title, titleRoom)
                 if (tool.value != null) {
                     Text(
                         tool.value,
@@ -352,24 +360,19 @@ private fun Tile(tool: Tool, modifier: Modifier = Modifier) {
     }
 }
 
-/** Wraps between words; a word too long for the tile gets smaller letters, never a break inside it. */
+/** Wraps between words or at a hyphen; a word wider than [room] gets smaller letters, never a break inside it. */
 @Composable
-private fun TileTitle(title: String) {
-    var size by remember(title) { mutableFloatStateOf(16f) }
-    Text(
-        title,
-        color = OnCard,
-        fontSize = size.sp,
-        lineHeight = (size * 1.25f).sp,
-        fontWeight = AppWeights.Title,
-        onTextLayout = { layout ->
-            val broken = (0 until layout.lineCount - 1).any { line ->
-                val last = title.getOrNull(layout.getLineEnd(line) - 1)
-                last != null && !last.isWhitespace() && last != '-'
-            }
-            if (broken && size > 11f) size -= 1f
-        },
-    )
+private fun TileTitle(title: String, room: Dp) {
+    val measurer = rememberTextMeasurer()
+    val style = LocalTextStyle.current.merge(TextStyle(fontWeight = AppWeights.Title))
+    val roomPx = with(LocalDensity.current) { room.roundToPx() }
+    val (shown, size) = remember(title, roomPx, style) {
+        fun fits(word: String, sp: Float) =
+            measurer.measure(word, style.merge(TextStyle(fontSize = sp.sp)), softWrap = false, maxLines = 1).size.width <= roomPx
+        val split = title.split(' ').joinToString(" ") { if (fits(it, 16f)) it else it.replace("-", "-\n") }
+        split to giantLabelSize(split, 16f, ::fits)
+    }
+    Text(shown, color = OnCard, fontSize = size.sp, lineHeight = (size * 1.25f).sp, fontWeight = AppWeights.Title)
 }
 
 @Composable
